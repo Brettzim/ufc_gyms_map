@@ -11,6 +11,15 @@ const mobileQuery = matchMedia("(max-width: 859px)");
 // Where the panel ad goes: pinned above the footer on tall desktop screens, else at the end of the list.
 const inlineAdQuery = matchMedia("(max-width: 859px), (max-height: 799px)");
 const isMobile = () => mobileQuery.matches;
+
+// On phones, outside links (UFC.com, Tapology, Google Maps, corrections) open in the same tab, so the
+// browser's Back button returns to the map in every browser: Chrome gives a new tab no history to go
+// back to. The selected gym and fighter are in the page address, so Back lands on the same card.
+// Desktop keeps new tabs. Long-press "Open in new tab" still works on phones.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[target="_blank"]');
+  if (a && isMobile() && !(e.metaKey || e.ctrlKey || e.shiftKey)) a.removeAttribute("target");
+}, true);
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 const $ = (sel, el = document) => el.querySelector(sel);
