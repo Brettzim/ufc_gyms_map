@@ -176,6 +176,8 @@ const hashId = (s) => [...s].reduce((h, c) => (Math.imul(31, h) + c.charCodeAt(0
 // Map
 // ═══════════════════════════════════════════════════════════════════════════
 
+const GLIDE = 1.6;
+
 function createMap() {
   map = new maplibregl.Map({
     container: "map",
@@ -192,6 +194,11 @@ function createMap() {
     fadeDuration: 150,
   });
   map.touchZoomRotate.disableRotation();
+  // Glide after a flick: how far the map keeps moving once you let go. MapLibre's default is 1;
+  // higher glides further and longer (deceleration 2500 / glide, top speed grows with it).
+  // Try other strengths on any device with ?glide=2 in the address (0.5–4).
+  const glide = Math.min(4, Math.max(0.5, parseFloat(new URLSearchParams(location.search).get("glide")) || GLIDE));
+  map.dragPan.enable({ deceleration: 2500 / glide, maxSpeed: 1400 * Math.sqrt(glide), linearity: 0.3 });
   // Faster scroll-wheel / trackpad zoom than MapLibre's defaults (1/450 and 1/100).
   map.scrollZoom.setWheelZoomRate(1 / 250);
   map.scrollZoom.setZoomRate(1 / 65);
