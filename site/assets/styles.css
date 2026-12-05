@@ -256,6 +256,9 @@ a { color: inherit; }
 }
 .panel-foot a { color: var(--muted); text-decoration: none; }
 .panel-foot a:hover { color: var(--text); }
+/* Phones have no footer: the same links sit at the end of the list. */
+.body-foot { padding: 22px 0 6px; text-align: center; color: var(--faint); font-size: 12.5px; }
+.body-foot a { color: var(--muted); text-decoration: none; padding: 6px 4px; }
 
 /* ── lists ────────────────────────────────────────────────────────────────── */
 .view.enter { animation: fade-in .24s var(--ease); }
@@ -465,6 +468,7 @@ a { color: inherit; }
   .tabs { margin: 0 18px; }
   .panel-body { padding: 10px 10px 18px; }
   .panel-foot { display: flex; }
+  .body-foot { display: none; }
   .legend { left: auto; right: 72px; top: 16px; }
   .map-controls { top: 16px; right: 16px; }
   .maplibregl-ctrl-bottom-right { bottom: 0; }

@@ -33,14 +33,15 @@
   <p>Every Tuesday, when the UFC usually publishes new rankings, an automated job reads the official rankings from <a href="https://www.ufc.com/rankings">UFC.com</a>. If that page is unreachable it uses the media-rankings tables on <a href="https://en.wikipedia.org/wiki/UFC_rankings">Wikipedia</a>, which mirror the official list. Wikipedia also supplies each fighter's nationality, record, and next fight. When a new rankings release appears, the job records what changed. Those changes are in the <b>Movers</b> tab.</p>
 
   <h2>How gyms are researched</h2>
-  <p>Training camps aren't published anywhere official, so this part is AI-assisted. For each fighter new to the rankings, an AI researcher (Anthropic's Claude) searches the web live: recent interviews, fight-week coverage, team listings, and gym announcements. It reports the fighter's current primary gym, where that gym is, how confident it is, and the pages it relied on.</p>
+  <p>Training camps aren't published anywhere official, so this part is AI-assisted. For each fighter new to the rankings, an AI researcher (Anthropic's Claude) searches the web live: recent interviews, fight-week coverage, team listings, and gym announcements. It reports the fighter's current primary gym, where that gym is, and the pages it relied on.</p>
   <p>Its answer is checked automatically before it's published:</p>
   <ul>
-    <li>Every source link must be a page the researcher actually retrieved. Invented links are dropped, and an answer with no real sources is marked low confidence.</li>
-    <li>The gym's coordinates are checked against OpenStreetMap. If they aren't within about 40&nbsp;km of the city named, the pin moves to the city centre and is labelled <i>Approximate location</i>.</li>
+    <li>Every source link must be a page the researcher actually retrieved. Invented links are dropped.</li>
+    <li>The gym's coordinates are checked against OpenStreetMap. If they aren't within about 40&nbsp;km of the city named, the pin moves to the city centre.</li>
+    <li>Each gym's street address comes from OpenStreetMap or from the gym's own listing, and the pin is placed on it. Gyms without a known address are pinned at their city centre.</li>
     <li>Gym names are matched to a shared list, so "AKA" and "American Kickboxing Academy" become one pin.</li>
   </ul>
-  <p>Results are re-checked every few months, because fighters change teams. Each fighter card shows when it was last checked and how confident the research is. The sources behind every answer are kept in the project's public data on GitHub.</p>
+  <p>Results are re-checked every few months, because fighters change teams. The sources behind every answer are kept in the project's public data on GitHub.</p>
 
   <aside id="ad-about" hidden aria-label="Advertisement"></aside>
 
@@ -50,6 +51,7 @@
   <h2>Credits</h2>
   <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, map tiles by <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org">OpenMapTiles</a>, rendered with <a href="https://maplibre.org">MapLibre</a>. Country shapes from <a href="https://github.com/topojson/world-atlas">Natural Earth / world-atlas</a>.</p>
   <p>Fight Camp Atlas is an independent fan project. It is not affiliated with or endorsed by the UFC, Zuffa or TKO. Rankings belong to their publishers.</p>
+  <p><a href="privacy.html">Privacy policy</a></p>
 </main>
 <script type="module">
   import { fillAd } from "./assets/ads.js";

@@ -122,10 +122,10 @@ The site has two ad spaces, and both stay hidden until you configure them:
 
 To preview where the ads will go, add `?ads=preview` to the URL, for example `…/?ads=preview` or `…/about.html?ads=preview`.
 
-Before you apply to AdSense:
+Before you apply to AdSense, the site already meets the two basic requirements:
 
-1. Serve the site from a domain you own. Google won't approve a `github.io` address, and `ads.txt` has to be at the root of the domain.
-2. Add a privacy policy page.
+1. It is served from a domain you own (fightcampfinder.org). Google won't approve a `github.io` address, and `ads.txt` has to be at the root of the domain.
+2. It has a privacy policy, [`site/privacy.html`](site/privacy.html), with the disclosures AdSense requires about advertising cookies. It is linked from the panel footer (on phones, the end of the list) and the About page.
 
 Once AdSense approves the site:
 
