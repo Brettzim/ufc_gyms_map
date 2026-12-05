@@ -20,5 +20,13 @@
     }
   },
   "fighters": {},
-  "gyms": {}
+  "gyms": {
+    "city-kickboxing-auckland": {
+      "address": "1 Gordon Road, Morningside, Auckland 1025",
+      "lat": -36.87577,
+      "lon": 174.73424,
+      "precision": "exact",
+      "address_source": "Correction from the site owner (Google Maps listing), 2026-12-05"
+    }
+  }
 }
