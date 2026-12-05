@@ -275,9 +275,11 @@ def research_fighter(client: Any, fighter: dict, known_gyms_text: str) -> Findin
         if calls:
             finding.data = dict(calls[-1].input)
             verified = [s for s in finding.data.get("sources", []) if _norm_url(s.get("url", "")) in finding.seen_urls]
-            if finding.tool_errors and not verified:
-                # The search tools failed, so the answer isn't based on anything: keep the old record, retry later.
-                codes = ", ".join(sorted(set(finding.tool_errors)))
+            search_failed = [e for e in finding.tool_errors if e.startswith("search:")]
+            if search_failed and not verified:
+                # Searches failed, so the answer isn't based on anything: keep the old record, retry later.
+                # (Failed page fetches alone don't count: many sites block automated readers.)
+                codes = ", ".join(sorted(set(search_failed)))
                 err = ResearchError(f"web tools failed ({codes})", retryable=True)
                 err.usage = finding.usage
                 raise err

@@ -143,6 +143,15 @@ def test_one_failed_search_is_fine_when_others_found_sources():
     assert f.data["gym_name"] == "Kings MMA" and f.tool_errors == ["search:too_many_requests"]
 
 
+def test_failed_page_fetches_alone_are_not_retried():
+    fetch_error = NS(type="web_fetch_tool_result", content=NS(type="web_fetch_tool_result_error",
+                                                               error_code="url_not_accessible"))
+    client = FakeClient([resp("tool_use", [search_block("https://example.com/other"), fetch_error,
+                                           record_call(status="not_found", gym_name="", sources=[])], searches=1)])
+    f = research_fighter(client, FIGHTER, "")
+    assert f.data["status"] == "not_found" and f.tool_errors == ["fetch:url_not_accessible"]
+
+
 KINGS = {"kings-mma-huntington-beach": {"name": "Kings MMA", "city": "Huntington Beach", "cc": "US",
                                         "lat": 33.7, "lon": -118.0, "precision": "legacy", "aliases": []}}
 OLD = {"jane-doe": {"name": "Jane Doe", "status": "found", "gym": "kings-mma-huntington-beach",
