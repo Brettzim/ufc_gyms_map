@@ -327,6 +327,17 @@ details.sources a:hover { text-decoration: underline; }
 .lg-dot.s { width: 6px; height: 6px; } .lg-dot.m { width: 9px; height: 9px; } .lg-dot.l { width: 13px; height: 13px; margin-right: 2px; }
 .lg-ring { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--gold); margin-right: 2px; }
 .lg-ramp { width: 34px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2a1d22, #6b2a2c, #c0392b); }
+/* ── ad spaces (hidden until AdSense is configured, see assets/ads.js) ─────── */
+.ad { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; overflow: hidden; }
+.ad[hidden] { display: none; }
+.ad-label { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.ad-placeholder {
+  display: grid; place-items: center; max-width: 100%; min-height: 90px; width: 100%;
+  border: 1px dashed var(--line-strong); border-radius: 10px; color: var(--faint); font-size: 12px;
+}
+#ad-panel { padding: 10px 0 12px; border-top: 1px solid var(--line); }
+.panel-body > #ad-panel { margin-top: 14px; border-top: 0; }
+
 .legend.no-nat .lg-nat { display: none; }
 
 .tooltip {

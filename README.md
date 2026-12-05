@@ -104,6 +104,26 @@ AI research can be wrong. To fix a fighter's gym, edit [`data/overrides.json`](d
 
 Fighter IDs are the keys in `data/fighters.json`, and gym IDs are the keys in `data/gyms.json`. You can also add a new gym under `"gyms"` with `name`, `city`, `country`, `cc`, `lat` and `lon`.
 
+## Ads
+
+The site has two ad spaces, and both stay hidden until you configure them:
+
+- **Map panel:** a 320×100 unit. On desktop it sits above the sidebar footer. On phones it appears at the end of the bottom sheet's content.
+- **About page:** a responsive unit.
+
+To preview where the ads will go, add `?ads=preview` to the URL, for example `…/?ads=preview` or `…/about.html?ads=preview`.
+
+Before you apply to AdSense:
+
+1. Serve the site from a domain you own. Google won't approve a `github.io` address, and `ads.txt` has to be at the root of the domain.
+2. Add a privacy policy page.
+
+Once AdSense approves the site:
+
+1. Fill in `client` and `slots` at the top of [`site/assets/ads.js`](site/assets/ads.js).
+2. Create `site/ads.txt` with the line AdSense gives you. It looks like `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`.
+3. In AdSense, go to **Privacy & messaging** and turn on a consent message for visitors from Europe. Google requires one for the EEA, the UK and Switzerland, and its own message works without any code changes here.
+
 ## Running locally
 
 ```bash
@@ -129,6 +149,6 @@ tests/      offline tests with saved copies of both rankings pages
 
 ## Credits
 
-Map data © OpenStreetMap contributors. The basemap is © CARTO, used under CARTO's free basemap terms, which allow non-commercial use. Maps are rendered with MapLibre GL, and country shapes come from Natural Earth / world-atlas.
+Map data © OpenStreetMap contributors. Map tiles come from [OpenFreeMap](https://openfreemap.org) (© OpenMapTiles), which is free and allows commercial use. Maps are rendered with MapLibre GL, and country shapes come from Natural Earth / world-atlas.
 
 This is an independent fan project. It is not affiliated with or endorsed by the UFC.

@@ -1,11 +1,15 @@
 // Fight Camp Atlas — map + panel. No build step: plain ES modules.
 import * as maplibregl from "../vendor/maplibre-gl/maplibre-gl.mjs";
+import { fillAd } from "./ads.js";
 
-const STYLE_URL = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
+// OpenFreeMap: free vector tiles from OpenStreetMap, commercial use allowed. Recoloured in restyleBasemap().
+const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
 const REPO_URL = "https://github.com/Brettzim/ufc_gyms_map";
 const HOME = { center: [-38, 26], zoomDesktop: 1.55, zoomMobile: 0.55 };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobileQuery = matchMedia("(max-width: 859px)");
+// Where the panel ad goes: pinned above the footer on tall desktop screens, else at the end of the list.
+const inlineAdQuery = matchMedia("(max-width: 859px), (max-height: 799px)");
 const isMobile = () => mobileQuery.matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -95,18 +99,39 @@ function createMap() {
 }
 
 function restyleBasemap() {
-  const set = (id, prop, val) => map.getLayer(id) && map.setPaintProperty(id, prop, val);
-  set("background", "background-color", "#15171c");
-  for (const id of ["landcover", "park_national_park", "park_nature_reserve", "landuse"]) set(id, "fill-color", "#15171c");
-  set("water", "fill-color", "#090b0f");
-  set("boundary_country_inner", "line-color", "#33363d");
-  set("boundary_country_outline", "line-color", "#0b0d10");
+  const paint = (id, props) => {
+    if (!map.getLayer(id)) return;
+    for (const [k, v] of Object.entries(props)) map.setPaintProperty(id, k, v);
+  };
+  const LAND = "#15171c", WATER = "#090b0f", HALO = "#0b0c0f";
+  paint("background", { "background-color": LAND });
+  paint("water", { "fill-color": WATER });
+  paint("waterway", { "line-color": WATER });
+  for (const id of ["landcover_ice_shelf", "landcover_glacier"]) paint(id, { "fill-color": "#1a1c21" });
+  paint("landuse_residential", { "fill-color": "#17191e" });
+  for (const id of ["landcover_wood", "landuse_park"]) paint(id, { "fill-color": "#181b1f" });
+  paint("building", { "fill-color": "#1b1d22", "fill-outline-color": "#23262c" });
+  paint("aeroway-area", { "fill-color": "#1a1c21" });
+  for (const id of ["highway_path", "highway_minor", "highway_motorway_subtle", "aeroway-taxiway"]) paint(id, { "line-color": "#202328" });
+  paint("highway_major_subtle", { "line-color": "#26292f" });
+  for (const id of ["highway_major_casing", "highway_motorway_casing", "aeroway-runway-casing"]) paint(id, { "line-color": "#2c2f36" });
+  for (const id of ["highway_major_inner", "highway_motorway_inner", "aeroway-runway"]) paint(id, { "line-color": "#1d2025" });
+  for (const id of ["railway", "railway_minor", "railway_transit"]) paint(id, { "line-color": "#24272d" });
+  for (const id of ["railway_dashline", "railway_minor_dashline", "railway_transit_dashline"]) paint(id, { "line-color": LAND });
+  paint("boundary_state", { "line-color": "#262930" });
+  for (const id of ["boundary_country_z0-4", "boundary_country_z5-"]) paint(id, { "line-color": "#3a3d44" });
+  for (const id of ["highway_name_other", "highway_name_motorway"]) paint(id, { "text-color": "#5c626b", "text-halo-color": HALO });
+  paint("water_name", { "text-color": "#3b4250", "text-halo-color": "rgba(0,0,0,0)" });
+  // English names only (the default style stacks the local script under them).
+  const NAME = ["coalesce", ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ["get", "name"]];
   for (const l of map.getStyle().layers) {
-    if (l.type === "symbol" && /^(poi_|watername_sea|watername_lake|roadname_minor)/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+    if (/^road_oneway/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+    if (l.type === "symbol" && /^(place_|water_name)/.test(l.id)) map.setLayoutProperty(l.id, "text-field", NAME);
     if (l.type === "symbol" && /^place_/.test(l.id)) {
-      map.setPaintProperty(l.id, "text-color", "#7d838c");
-      map.setPaintProperty(l.id, "text-halo-color", "#0b0c0f");
+      paint(l.id, { "text-color": /^place_country/.test(l.id) ? "#8a9099" : "#7d838c", "text-halo-color": HALO });
     }
+    // Keep the zoomed-out globe clean: the gym clusters are the labels there.
+    if (/^(place_country|place_state|water_name)/.test(l.id)) map.setLayerZoomRange(l.id, Math.max(l.minzoom ?? 0, 2.8), l.maxzoom ?? 24);
   }
 }
 
@@ -179,7 +204,7 @@ function addGyms() {
   map.addLayer({
     id: "gym-count", type: "symbol", source: "gyms", filter: [">", n, 1],
     layout: {
-      "text-field": ["to-string", n], "text-font": ["Montserrat SemiBold", "Open Sans Bold"],
+      "text-field": ["to-string", n], "text-font": ["Noto Sans Bold"],
       "text-size": ["interpolate", ["linear"], n, 2, 10, 12, 13, 30, 15], "text-allow-overlap": true, "text-ignore-placement": true,
     },
     paint: { "text-color": "#fff" },
@@ -187,7 +212,7 @@ function addGyms() {
   map.addLayer({
     id: "gym-name", type: "symbol", source: "gyms", minzoom: 4.5, filter: ["!", ["has", "point_count"]],
     layout: {
-      "text-field": ["get", "name"], "text-font": ["Montserrat SemiBold", "Open Sans Bold"], "text-size": 12,
+      "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12,
       "text-offset": [0, 1.35], "text-anchor": "top", "text-max-width": 10, "text-optional": true,
     },
     paint: { "text-color": "#f1f2f4", "text-halo-color": "rgba(8,9,11,0.9)", "text-halo-width": 1.4 },
@@ -741,6 +766,22 @@ function bindUI() {
 // Boot
 // ═══════════════════════════════════════════════════════════════════════════
 
+// One ad space in the panel: pinned above the footer on tall desktop screens, at the end of the
+// scrolling content on phones and short screens. Stays hidden until AdSense is configured (assets/ads.js).
+function initAds() {
+  const box = document.createElement("aside");
+  box.id = "ad-panel";
+  box.hidden = true;
+  box.setAttribute("aria-label", "Advertisement");
+  const place = () => {
+    if (inlineAdQuery.matches) $("#panel-body").appendChild(box);
+    else $("#panel").insertBefore(box, $(".panel-foot"));
+  };
+  place();
+  if (!fillAd(box, "panel", { width: 320, height: 100 })) return;
+  inlineAdQuery.addEventListener("change", place);
+}
+
 async function boot() {
   const atlasP = fetch("data/atlas.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const topoP = fetch("data/countries-110m.json").then((r) => r.json());
@@ -757,6 +798,7 @@ async function boot() {
   renderDivisions();
   bindUI();
   initSheet();
+  initAds();
   readHash({ fly: false });
 
   await createMap();

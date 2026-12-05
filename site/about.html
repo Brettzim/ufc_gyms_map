@@ -19,6 +19,7 @@
     .lead { color: var(--muted); font-size: 17px; }
     .back { margin-left: -10px; text-decoration: none; }
     code { background: var(--card); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: 13.5px; }
+    #ad-about { margin: 30px 0 0; }
     .note { padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
   </style>
 </head>
@@ -41,12 +42,18 @@
   </ul>
   <p>Results are re-checked every few months, because fighters change teams. Each fighter card shows when it was last checked and links to its sources.</p>
 
+  <aside id="ad-about" hidden aria-label="Advertisement"></aside>
+
   <h2>Corrections</h2>
   <p class="note">AI research can be wrong. If you know a fighter's current gym, use "Suggest a correction" on the gym's page, or open an issue on <a href="https://github.com/Brettzim/ufc_gyms_map/issues">GitHub</a> with a source. Manual corrections always override the AI.</p>
 
   <h2>Credits</h2>
-  <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, basemap &copy; <a href="https://carto.com/attributions">CARTO</a>, rendered with <a href="https://maplibre.org">MapLibre</a>. Country shapes from <a href="https://github.com/topojson/world-atlas">Natural Earth / world-atlas</a>.</p>
+  <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, map tiles by <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org">OpenMapTiles</a>, rendered with <a href="https://maplibre.org">MapLibre</a>. Country shapes from <a href="https://github.com/topojson/world-atlas">Natural Earth / world-atlas</a>.</p>
   <p>Fight Camp Atlas is an independent fan project. It is not affiliated with or endorsed by the UFC, Zuffa or TKO. Rankings belong to their publishers.</p>
 </main>
+<script type="module">
+  import { fillAd } from "./assets/ads.js";
+  fillAd(document.getElementById("ad-about"), "about");
+</script>
 </body>
 </html>
