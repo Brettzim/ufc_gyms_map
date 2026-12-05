@@ -104,7 +104,7 @@ a { color: inherit; }
 .panel.dragging { transition: none; }
 .sheet-handle {
   display: flex; justify-content: center; align-items: center;
-  height: 22px; width: 100%; flex: none; touch-action: none; cursor: grab;
+  height: 28px; width: 100%; flex: none; touch-action: none; cursor: grab;
 }
 .sheet-handle span { width: 40px; height: 5px; border-radius: 3px; background: var(--line-strong); }
 
@@ -159,8 +159,9 @@ a { color: inherit; }
 }
 .chip-sep { flex: none; width: 1px; margin: 6px 2px; background: var(--line-strong); }
 
-.search { position: relative; margin: 0 16px 10px; flex: none; }
-.search svg {
+.search { display: flex; align-items: center; margin: 0 16px 10px; flex: none; }
+.search-field { position: relative; flex: 1; min-width: 0; }
+.search-field > svg {
   position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%);
   fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none;
 }
@@ -179,6 +180,24 @@ a { color: inherit; }
   display: grid; place-items: center; border-radius: 10px; color: var(--muted); touch-action: manipulation;
 }
 .search-clear svg { width: 18px; height: 18px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: rgba(255, 255, 255, .12); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+/* Cancel (phones, while typing): slides in beside the field. */
+.search-cancel {
+  flex: none; width: 0; overflow: hidden; opacity: 0; padding: 0; height: 44px; white-space: nowrap;
+  color: var(--red); font: inherit; font-size: 15px; font-weight: 600; text-align: right;
+  transition: width .24s var(--ease), opacity .2s; pointer-events: none;
+}
+.panel.searching .search-cancel { width: 72px; opacity: 1; pointer-events: auto; }
+/* "Map" button over a full-screen list (phones). */
+.map-pill {
+  position: fixed; z-index: 12; left: 50%; bottom: calc(18px + var(--safe-b)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 23px;
+  background: #f4f4f5; color: #111; font: inherit; font-size: 15px; font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5); animation: pill-in .3s var(--ease);
+}
+.map-pill[hidden] { display: none; }
+.map-pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.map-pill:active { transform: translateX(-50%) scale(.96); }
+@keyframes pill-in { from { opacity: 0; transform: translate(-50%, 16px); } }
 .search-clear:hover, .search-clear:active { color: var(--text); }
 
 .tabs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 16px; border-bottom: 1px solid var(--line); flex: none; }
@@ -235,7 +254,6 @@ a { color: inherit; }
 
 /* ── lists ────────────────────────────────────────────────────────────────── */
 .view.enter { animation: fade-in .24s var(--ease); }
-@keyframes kb-in { from { opacity: .6; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .section-label {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -409,7 +427,7 @@ a { color: inherit; }
   .panel.kb {
     top: calc(var(--kb-top, 0px) + var(--safe-t) + 8px); bottom: auto;
     height: calc(var(--kb-h, 100dvh) - var(--safe-t) - 8px);
-    transform: none; transition: none; animation: kb-in .2s var(--ease);
+    transform: none; transition: none;
   }
   /* Keyboard closing after a result was picked: line the panel up with the full sheet it becomes. */
   .panel.kb.kb-closing {
@@ -418,12 +436,14 @@ a { color: inherit; }
   }
   .panel.kb .brand, .panel.kb .stats, .panel.kb .divisions, .panel.kb .tabs, .panel.kb .panel-foot { display: none; }
   .panel.kb .search { margin-top: 2px; }
+  .panel[data-snap="full"]:not(.kb) .panel-body { padding-bottom: calc(80px + var(--safe-b)); } /* clear of the Map button */
   .gym-hero h2 { font-size: 28px; }
 }
 
 /* ── desktop: floating sidebar ────────────────────────────────────────────── */
 @media (min-width: 860px) {
   :root { --offset: 0px !important; --peek: 0px; }
+  .search-cancel, .map-pill { display: none !important; }
   .panel {
     top: 16px; bottom: 16px; left: 16px; right: auto; width: 400px; height: auto;
     border: 1px solid var(--line-strong); border-radius: var(--radius); transform: none;

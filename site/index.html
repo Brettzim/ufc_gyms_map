@@ -51,9 +51,12 @@
     <nav class="divisions" id="divisions" aria-label="Weight class filter"></nav>
 
     <div class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Search fighters or gyms" autocomplete="off" enterkeyhint="search" aria-label="Search fighters or gyms">
-      <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search fighters or gyms" autocomplete="off" enterkeyhint="search" aria-label="Search fighters or gyms">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+      </div>
+      <button type="button" class="search-cancel" id="search-cancel">Cancel</button>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Views">
@@ -74,6 +77,10 @@
       <a href="about.html">About &amp; data</a>
     </footer>
   </aside>
+
+  <button type="button" class="map-pill" id="map-pill" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4-6 2.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z"/><path d="M9 4v13M15 6.5v13"/></svg>Map
+  </button>
 
   <div class="map-controls" role="toolbar" aria-label="Map controls">
     <button type="button" id="btn-layers" class="ctl" aria-pressed="true" title="Fighter nationalities">

@@ -328,6 +328,8 @@ function addGyms() {
   // lands on several of them at once only acts once.
   const CLICKABLE = ["gym-dot", "gym-name", "gym-halo"];
   map.on("click", (e) => {
+    // The strip of map above a full-screen list: a tap there means "show me the map".
+    if (isMobile() && sheet.snap === "full" && !$("#panel").classList.contains("kb")) return sheet.set("peek");
     const f = map.queryRenderedFeatures(e.point, { layers: CLICKABLE })[0];
     if (!f) return;
     if (f.properties.group) {
@@ -838,38 +840,50 @@ function fighterOnlyDetail(fid) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 // Closing the phone keyboard animates the screen (and iOS scrolls the page back). Moving the sheet
-// and flying the map during that made the screen shake, so while it closes the panel stays pinned
-// above the keyboard (the result already showing in it), and the motion starts once it is down.
-let kbClosing = false, kbWait = null, syncSearching = () => {};
+// or flying the map during that made the screen shake, so while it closes the panel stays pinned
+// above the keyboard and follows it down; the sheet settles and the map moves once it is gone.
+let kbClosing = false, kbQueue = [], exitTo = null, picking = false, syncSearching = () => {};
 function keyboardUp() {
   const vv = window.visualViewport;
   return isMobile() && !!vv && (window.innerHeight - vv.height > 80 || vv.offsetTop > 1);
 }
-function closeKeyboardThen(fn) {
-  const vv = window.visualViewport, field = $("#search");
-  const up = document.activeElement === field && keyboardUp();
-  if (kbWait) kbWait.done();
-  field.blur();
-  if (!up) return fn();
+// Run fn once the keyboard is down (now, if it isn't closing).
+function afterKeyboard(fn) {
+  if (kbClosing) kbQueue.push(fn); else fn();
+}
+// Where the sheet goes when typing ends: back where it was, or half height to show results and map.
+function searchExit() {
+  const before = sheet.beforeSearch || "half";
+  return state.query ? (before === "full" ? "full" : "half") : before;
+}
+function onSearchBlur() {
+  if (!isMobile()) return syncSearching();
+  if (exitTo == null) exitTo = searchExit();
+  const vv = window.visualViewport;
+  if (!keyboardUp() || kbClosing) return kbClosing || finishKeyboard();
   kbClosing = true;
   syncSearching();
   let settle = 0;
   const done = () => {
     clearTimeout(settle); clearTimeout(cap);
     vv.removeEventListener("resize", poke); vv.removeEventListener("scroll", poke);
-    kbWait = null; kbClosing = false;
-    syncSearching();
-    requestAnimationFrame(fn);
+    finishKeyboard();
   };
-  // Done when the viewport has stopped changing for a moment, or after 700 ms whatever happens.
+  // Down when the viewport has stopped changing for a moment, or after 700 ms whatever happens.
   const poke = () => { syncSearching(); clearTimeout(settle); settle = setTimeout(done, keyboardUp() ? 250 : 90); };
   const cap = setTimeout(done, 700);
   vv.addEventListener("resize", poke); vv.addEventListener("scroll", poke);
   settle = setTimeout(done, 250);
-  kbWait = { done };
+}
+function finishKeyboard() {
+  kbClosing = false;
+  syncSearching();                      // leaves the typing layout, sliding to `exitTo`
+  const queue = kbQueue;
+  kbQueue = [];
+  if (queue.length) requestAnimationFrame(() => queue.forEach((fn) => fn()));
 }
 
-function selectGym(gid, fid = null, { push = false, fly = true, wait = (fn) => fn() } = {}) {
+function selectGym(gid, fid = null, { push = false, fly = true, wait = afterKeyboard } = {}) {
   state.gym = gid;
   state.fighter = fid;
   spinning = false;
@@ -900,7 +914,7 @@ function selectFighter(fid, opts) {
   state.fighter = fid;
   pulse?.remove();
   render();
-  (opts?.wait || ((fn) => fn()))(() => { if (isMobile() && sheet.snap === "peek") sheet.set("half"); });
+  afterKeyboard(() => { if (isMobile() && sheet.snap === "peek") sheet.set("half"); });
   writeHash(opts?.push);
 }
 
@@ -958,6 +972,7 @@ const sheet = {
     this.panel.dataset.snap = snap;
     this.apply(isMobile() ? this.offsets()[snap] : 0);
     $("#sheet-handle").setAttribute("aria-label", snap === "full" ? "Collapse panel" : "Expand panel");
+    syncMapPill();
     if (recenter && changed && map && isMobile() && snap !== "full") {
       const g = state.gym && state.atlas.gyms[state.gym];
       map.easeTo({ padding: mapPadding(), ...(g ? { center: gymPos(state.gym) } : {}), duration: 450 });
@@ -969,6 +984,25 @@ const sheet = {
     document.documentElement.style.setProperty("--peek", isMobile() ? Math.min(visible, window.innerHeight * 0.5) + "px" : "0px");
   },
 };
+
+// "Map" button over a full-screen list: one tap back to the map.
+function syncMapPill() {
+  const panel = $("#panel");
+  $("#map-pill").hidden = !(isMobile() && panel.dataset.snap === "full" && !panel.classList.contains("kb"));
+}
+
+// Slide the panel from where it was drawn before a layout change to where it is drawn now.
+let panelSlide = null;
+function slidePanel(before, duration) {
+  const panel = $("#panel");
+  const off = panel.classList.contains("kb") ? 0 : parseFloat(panel.style.getPropertyValue("--offset")) || 0;
+  const after = panel.getBoundingClientRect().top;
+  panelSlide?.cancel();
+  if (Math.abs(before - after) < 2) { panel.classList.remove("dragging"); return; }
+  panelSlide = panel.animate([{ transform: `translateY(${before - after + off}px)` }, { transform: `translateY(${off}px)` }],
+    { duration, easing: "cubic-bezier(.3, .75, .2, 1)" });
+  panelSlide.finished.then(() => panel.classList.remove("dragging"), () => {});
+}
 
 function safeBottom() {
   const probe = document.createElement("div");
@@ -985,6 +1019,7 @@ function initSheet() {
 
   const start = (y) => {
     const offsets = sheet.offsets();
+    panelSlide?.cancel();
     drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t: performance.now(), v: 0, moved: false };
     panel.classList.add("dragging");
   };
@@ -1023,7 +1058,7 @@ function initSheet() {
   for (const el of [$("#sheet-handle"), $(".brand"), $(".stats")]) {
     el.addEventListener("pointerdown", (e) => {
       if (!isMobile() || e.button > 0) return;
-      $("#search").blur(); // a deliberate drag on the handle ends typing
+      if (document.activeElement === $("#search")) { exitTo = "full"; $("#search").blur(); } // a drag on the handle ends typing
       el.setPointerCapture(e.pointerId);
       start(e.clientY);
     });
@@ -1052,9 +1087,12 @@ function initSheet() {
   body.addEventListener("touchend", () => { if (touch?.mode === "drag") end(); touch = null; });
 
   $("#search").addEventListener("focus", () => {
+    exitTo = null;
     if (!isMobile()) return;
-    sheet.set("full");
+    if (!kbClosing) sheet.beforeSearch = sheet.snap;
+    sheet.set("full", { recenter: false });
   });
+  $("#map-pill").addEventListener("click", () => sheet.set("peek"));
   mobileQuery.addEventListener("change", () => sheet.set(sheet.snap));
   let resizing = 0;
   window.addEventListener("resize", () => {
@@ -1115,7 +1153,24 @@ function bindUI() {
   syncSearching = () => {
     const typing = document.activeElement === search, kb = (typing || kbClosing) && isMobile();
     panel.classList.toggle("searching", typing);
-    panel.classList.toggle("kb", kb);
+    if (kb !== panel.classList.contains("kb")) {
+      // Into or out of the typing layout: slide between the two positions instead of jumping.
+      const before = panel.getBoundingClientRect().top;
+      panel.classList.add("dragging");
+      panel.classList.toggle("kb", kb);
+      if (!kb) {
+        const target = exitTo || sheet.snap;
+        exitTo = null;
+        sheet.set(target, { recenter: !picking });
+        picking = false;
+      }
+      if (kb && vv) {
+        panel.style.setProperty("--kb-top", vv.offsetTop + "px");
+        panel.style.setProperty("--kb-h", vv.height + "px");
+      }
+      slidePanel(before, kb ? 260 : 380);
+      syncMapPill();
+    }
     panel.classList.toggle("kb-closing", kb && kbClosing);
     clear.hidden = !search.value;
     if (kb && vv) {
@@ -1125,7 +1180,18 @@ function bindUI() {
     }
   };
   search.addEventListener("focus", syncSearching);
-  search.addEventListener("blur", syncSearching);
+  search.addEventListener("blur", onSearchBlur);
+  // Cancel: clear the search, put the keyboard away and go back to where you were.
+  const cancel = $("#search-cancel");
+  cancel.addEventListener("pointerdown", (e) => e.preventDefault()); // decide the exit before the field blurs
+  cancel.addEventListener("click", () => {
+    cancelAnimationFrame(frame);
+    search.value = state.query = "";
+    clear.hidden = true;
+    render();
+    exitTo = sheet.beforeSearch || "half";
+    if (document.activeElement === search) search.blur(); else onSearchBlur();
+  });
   search.addEventListener("input", () => { clear.hidden = !search.value; });
   vv?.addEventListener("resize", syncSearching);
   vv?.addEventListener("scroll", syncSearching);
@@ -1174,12 +1240,14 @@ function bindUI() {
   });
   // Opens a result picked while typing: shown at once, the sheet and map move once the keyboard is down.
   const openResult = (el) => {
-    let wait;
-    closeKeyboardThen(() => wait ? wait.fn() : null);
-    const later = { wait: (fn) => { wait = { fn }; if (!kbClosing) fn(); } };
+    if (document.activeElement === search) {
+      picking = true;
+      exitTo = "half";
+      search.blur();
+    }
     if (el.matches("[data-back]")) return clearSelection();
-    if (el.matches("[data-gym]")) return selectGym(el.dataset.gym, null, { push: true, ...later });
-    if (el.matches("[data-fighter]")) return selectFighter(el.dataset.fighter, { push: true, ...later });
+    if (el.matches("[data-gym]")) return selectGym(el.dataset.gym, null, { push: true });
+    if (el.matches("[data-fighter]")) return selectFighter(el.dataset.fighter, { push: true });
   };
   body.addEventListener("click", (e) => {
     if (performance.now() - tappedAt < 700 && e.target.closest(RESULT)) return; // already opened on pointerup
