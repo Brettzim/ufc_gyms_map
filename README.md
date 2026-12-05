@@ -127,11 +127,12 @@ Before you apply to AdSense, the site already meets the two basic requirements:
 1. It is served from a domain you own (fightcampfinder.org). Google won't approve a `github.io` address, and `ads.txt` has to be at the root of the domain.
 2. It has a privacy policy, [`site/privacy.html`](site/privacy.html), with the disclosures AdSense requires about advertising cookies. It is linked from the panel footer (on phones, the end of the list) and the About page.
 
+The AdSense verification tag (publisher `ca-pub-3050085117145274`) is in the `<head>` of every page, the publisher ID is set in [`site/assets/ads.js`](site/assets/ads.js), and [`site/ads.txt`](site/ads.txt) is in place.
+
 Once AdSense approves the site:
 
-1. Fill in `client` and `slots` at the top of [`site/assets/ads.js`](site/assets/ads.js).
-2. Create `site/ads.txt` with the line AdSense gives you. It looks like `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`.
-3. In AdSense, go to **Privacy & messaging** and turn on a consent message for visitors from Europe. Google requires one for the EEA, the UK and Switzerland, and its own message works without any code changes here.
+1. Create two display ad units in AdSense (**Ads → By ad unit**) and put their IDs in `slots` at the top of [`site/assets/ads.js`](site/assets/ads.js). Prefer these over Auto ads: Auto ads place ads anywhere on the page, including over the map.
+2. In AdSense, go to **Privacy & messaging** and turn on a consent message for visitors from Europe. Google requires one for the EEA, the UK and Switzerland, and its own message works without any code changes here.
 
 ## Running locally
 

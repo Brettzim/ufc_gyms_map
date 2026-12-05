@@ -1,7 +1,8 @@
 // Ad spaces (Google AdSense).
 //
-// Until `client` and a slot ID are filled in, no ad code loads and the spaces stay hidden,
-// so the site looks exactly as it does without ads. Add ?ads=preview to the URL to see
+// Google's ad script is loaded by a tag in each page's <head> (AdSense asked for it to verify the
+// site). Until a slot ID is filled in, the ad spaces stay hidden, so the site looks as it does
+// without ads. Add ?ads=preview to the URL to see
 // where the ads will go.
 //
 // Once AdSense approves the site:
@@ -10,7 +11,7 @@
 //      panel: fixed size 320×100 · about: responsive
 //   3. Put site/ads.txt in place (see README → Ads).
 export const ADSENSE = {
-  client: "",
+  client: "ca-pub-3050085117145274",
   slots: {
     panel: "",
     about: "",
@@ -22,7 +23,7 @@ const preview = new URLSearchParams(location.search).get("ads") === "preview";
 
 let scriptAdded = false;
 function loadScript() {
-  if (scriptAdded) return;
+  if (scriptAdded || document.querySelector(`script[src^="${SCRIPT}"]`)) return; // already in <head>
   scriptAdded = true;
   const s = document.createElement("script");
   s.async = true;
