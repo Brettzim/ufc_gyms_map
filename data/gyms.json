@@ -1,4 +1,16 @@
 {
+  "011-mma-team-sao-paulo": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Sao Paulo",
+    "country": "Brazil",
+    "lat": -23.5738,
+    "lon": -46.6429,
+    "name": "011 MMA Team",
+    "precision": "approximate",
+    "region": "Sao Paulo"
+  },
   "303-training-center-westminster": {
     "added": "2026-03-26",
     "aliases": [],
@@ -10,6 +22,18 @@
     "name": "303 Training Center",
     "precision": "legacy",
     "region": null
+  },
+  "4oz-fight-club-houston": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Houston",
+    "country": "United States",
+    "lat": 29.9,
+    "lon": -95.57,
+    "name": "4oz Fight Club",
+    "precision": "approximate",
+    "region": "Texas"
   },
   "aka-american-kickboxing-academy-san-jose": {
     "added": "2026-03-26",
@@ -24,6 +48,30 @@
     "name": "AKA (American Kickboxing Academy)",
     "precision": "legacy",
     "region": null
+  },
+  "aka-thailand-phuket": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "TH",
+    "city": "Phuket",
+    "country": "Thailand",
+    "lat": 7.8804,
+    "lon": 98.3923,
+    "name": "AKA Thailand",
+    "precision": "city",
+    "region": "Phuket"
+  },
+  "alliance-mma-san-diego": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "San Diego",
+    "country": "United States",
+    "lat": 32.7157,
+    "lon": -117.1611,
+    "name": "Alliance MMA",
+    "precision": "city",
+    "region": "California"
   },
   "allstars-training-center-stockholm": {
     "added": "2026-03-26",
@@ -61,6 +109,78 @@
     "precision": "legacy",
     "region": null
   },
+  "arizona-combat-sports-phoenix": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Phoenix",
+    "country": "United States",
+    "lat": 33.4484,
+    "lon": -112.074,
+    "name": "Arizona Combat Sports",
+    "precision": "city",
+    "region": "Arizona"
+  },
+  "arizona-combat-sports-tempe": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Tempe",
+    "country": "United States",
+    "lat": 33.4255,
+    "lon": -111.94,
+    "name": "Arizona Combat Sports",
+    "precision": "city",
+    "region": "Arizona"
+  },
+  "aspinall-bjj-at-evolution-fitness-xl-st-helens": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "GB",
+    "city": "St Helens",
+    "country": "United Kingdom",
+    "lat": 53.4535,
+    "lon": -2.737,
+    "name": "Aspinall BJJ (at Evolution Fitness XL)",
+    "precision": "approximate",
+    "region": "Merseyside"
+  },
+  "aspinall-bjj-wigan": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "GB",
+    "city": "Wigan",
+    "country": "United Kingdom",
+    "lat": 53.5448,
+    "lon": -2.6318,
+    "name": "Aspinall BJJ",
+    "precision": "city",
+    "region": "England"
+  },
+  "atch-academy-pantin": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "FR",
+    "city": "Pantin",
+    "country": "France",
+    "lat": 48.8935,
+    "lon": 2.403,
+    "name": "Atch Academy",
+    "precision": "approximate",
+    "region": "Île-de-France"
+  },
+  "atletica-sports-makhachkala": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "RU",
+    "city": "Makhachkala",
+    "country": "Russia",
+    "lat": 42.9849,
+    "lon": 47.5047,
+    "name": "Atletica Sports",
+    "precision": "city",
+    "region": "Dagestan"
+  },
   "bangtao-muay-thai-mma-phuket": {
     "added": "2026-03-26",
     "aliases": [],
@@ -84,6 +204,18 @@
     "name": "Berkut WCA Fight Team",
     "precision": "legacy",
     "region": null
+  },
+  "bkk-fighters-colchester": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "GB",
+    "city": "Colchester",
+    "country": "United Kingdom",
+    "lat": 51.8832,
+    "lon": 0.9283,
+    "name": "BKK Fighters",
+    "precision": "approximate",
+    "region": "Essex"
   },
   "black-house-mma-los-angeles": {
     "added": "2026-03-26",
@@ -120,6 +252,18 @@
     "name": "Blackzilians",
     "precision": "legacy",
     "region": null
+  },
+  "bonfim-brothers-academy-brasilia": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Brasilia",
+    "country": "Brazil",
+    "lat": -15.7939,
+    "lon": -47.8828,
+    "name": "Bonfim Brothers Academy",
+    "precision": "city",
+    "region": "Distrito Federal"
   },
   "cage-combat-academy-victorville": {
     "added": "2026-03-26",
@@ -181,6 +325,30 @@
     "precision": "legacy",
     "region": null
   },
+  "cm-system-curitiba": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Curitiba",
+    "country": "Brazil",
+    "lat": -25.4284,
+    "lon": -49.2733,
+    "name": "CM System",
+    "precision": "city",
+    "region": "Paraná"
+  },
+  "cobra-kai-martial-arts-joe-stevensons-cobra-kai-victorville": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Victorville",
+    "country": "United States",
+    "lat": 34.5362,
+    "lon": -117.2928,
+    "name": "Cobra Kai Martial Arts (Joe Stevenson's Cobra Kai)",
+    "precision": "city",
+    "region": "California"
+  },
   "constrictor-team-brasilia": {
     "added": "2026-03-26",
     "aliases": [],
@@ -191,6 +359,18 @@
     "lon": -47.8919,
     "name": "Constrictor Team",
     "precision": "legacy",
+    "region": null
+  },
+  "dar-pro-team-almaty": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "KZ",
+    "city": "Almaty",
+    "country": "Kazakhstan",
+    "lat": 43.238,
+    "lon": 76.945,
+    "name": "DAR Pro Team",
+    "precision": "city",
     "region": null
   },
   "elevation-fight-team-aurora": {
@@ -255,6 +435,18 @@
     "precision": "legacy",
     "region": null
   },
+  "fight-sports-deerfield-beach-deerfield-beach": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Deerfield Beach",
+    "country": "United States",
+    "lat": 26.3184,
+    "lon": -80.0998,
+    "name": "Fight Sports Deerfield Beach",
+    "precision": "city",
+    "region": "Florida"
+  },
   "fighting-nerds-sao-paulo": {
     "added": "2026-03-26",
     "aliases": [],
@@ -291,6 +483,30 @@
     "precision": "legacy",
     "region": null
   },
+  "freestyle-fighting-gym-freestyle-mma-performance-centre-port-kembla-wollongong": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "AU",
+    "city": "Port Kembla (Wollongong)",
+    "country": "Australia",
+    "lat": -34.4705,
+    "lon": 150.89,
+    "name": "Freestyle Fighting Gym (Freestyle MMA Performance Centre)",
+    "precision": "approximate",
+    "region": "New South Wales"
+  },
+  "gaea-project-las-vegas": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Las Vegas",
+    "country": "United States",
+    "lat": 36.1699,
+    "lon": -115.1398,
+    "name": "GAEA Project",
+    "precision": "city",
+    "region": "Nevada"
+  },
   "glover-teixeira-mma-danbury": {
     "added": "2026-03-26",
     "aliases": [],
@@ -314,6 +530,18 @@
     "name": "Gorets MMA",
     "precision": "legacy",
     "region": null
+  },
+  "gracie-fighter-stockton-stockton": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Stockton",
+    "country": "United States",
+    "lat": 37.9577,
+    "lon": -121.2908,
+    "name": "Gracie Fighter Stockton",
+    "precision": "city",
+    "region": "California"
   },
   "gracie-jiu-jitsu-smeaton-grange-sydney": {
     "added": "2026-03-26",
@@ -339,6 +567,18 @@
     "precision": "legacy",
     "region": null
   },
+  "great-britain-top-team-london": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "GB",
+    "city": "London",
+    "country": "United Kingdom",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "name": "Great Britain Top Team",
+    "precision": "city",
+    "region": "England"
+  },
   "greg-jackson-mma-albuquerque": {
     "added": "2026-03-26",
     "aliases": [],
@@ -349,6 +589,18 @@
     "lon": -106.6504,
     "name": "Greg Jackson MMA",
     "precision": "legacy",
+    "region": null
+  },
+  "gym-23-vienna": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "AT",
+    "city": "Vienna",
+    "country": "Austria",
+    "lat": 48.2082,
+    "lon": 16.3738,
+    "name": "Gym 23",
+    "precision": "city",
     "region": null
   },
   "gym-alkmaar-alkmaar": {
@@ -363,6 +615,30 @@
     "precision": "legacy",
     "region": null
   },
+  "high-altitude-martial-arts-denver": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Denver",
+    "country": "United States",
+    "lat": 39.6545,
+    "lon": -104.887,
+    "name": "High Altitude Martial Arts",
+    "precision": "approximate",
+    "region": "Colorado"
+  },
+  "jackson-wink-mma-academy-albuquerque": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Albuquerque",
+    "country": "United States",
+    "lat": 35.0844,
+    "lon": -106.6504,
+    "name": "Jackson Wink MMA Academy",
+    "precision": "city",
+    "region": "New Mexico"
+  },
   "jetsaam-gym-brno-brno": {
     "added": "2026-03-26",
     "aliases": [],
@@ -375,6 +651,42 @@
     "precision": "legacy",
     "region": null
   },
+  "khk-mma-makhachkala": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "RU",
+    "city": "Makhachkala",
+    "country": "Russia",
+    "lat": 42.9849,
+    "lon": 47.5047,
+    "name": "KHK MMA",
+    "precision": "city",
+    "region": "Dagestan"
+  },
+  "kill-cliff-fc-deerfield-beach": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Deerfield Beach",
+    "country": "United States",
+    "lat": 26.3185,
+    "lon": -80.15,
+    "name": "Kill Cliff FC",
+    "precision": "approximate",
+    "region": "Florida"
+  },
+  "kings-mma-huntington-beach": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Huntington Beach",
+    "country": "United States",
+    "lat": 33.6603,
+    "lon": -117.9992,
+    "name": "Kings MMA",
+    "precision": "city",
+    "region": "California"
+  },
   "las-vegas-combat-club-las-vegas": {
     "added": "2026-03-26",
     "aliases": [],
@@ -386,6 +698,18 @@
     "name": "Las Vegas Combat Club",
     "precision": "legacy",
     "region": null
+  },
+  "lioness-studio-sunrise": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Sunrise",
+    "country": "United States",
+    "lat": 26.167,
+    "lon": -80.2564,
+    "name": "Lioness Studio",
+    "precision": "city",
+    "region": "Florida"
   },
   "lions-pride-mma-ipswich": {
     "added": "2026-03-26",
@@ -435,6 +759,30 @@
     "precision": "legacy",
     "region": null
   },
+  "marlon-veras-own-gym-rosas-team-headquarters-costa-mesa": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Costa Mesa",
+    "country": "United States",
+    "lat": 33.6411,
+    "lon": -117.9187,
+    "name": "Marlon Vera's own gym (Rosas team headquarters)",
+    "precision": "city",
+    "region": "California"
+  },
+  "marquez-mma-philadelphia": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Philadelphia",
+    "country": "United States",
+    "lat": 40.0075,
+    "lon": -75.095,
+    "name": "Marquez MMA",
+    "precision": "approximate",
+    "region": "Pennsylvania"
+  },
   "millennia-mma-rancho-cucamonga": {
     "added": "2026-03-26",
     "aliases": [],
@@ -446,6 +794,18 @@
     "name": "Millennia MMA",
     "precision": "legacy",
     "region": null
+  },
+  "mk-muay-thai-fair-lawn": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Fair Lawn",
+    "country": "United States",
+    "lat": 40.9317,
+    "lon": -74.1186,
+    "name": "MK Muay Thai",
+    "precision": "approximate",
+    "region": "New Jersey"
   },
   "mma-factory-paris": {
     "added": "2026-03-26",
@@ -470,6 +830,42 @@
     "name": "MMA Lab",
     "precision": "legacy",
     "region": null
+  },
+  "mma-masters-miami": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Miami",
+    "country": "United States",
+    "lat": 25.7617,
+    "lon": -80.1918,
+    "name": "MMA Masters",
+    "precision": "city",
+    "region": "Florida"
+  },
+  "muradov-legion-team-tashkent": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "UZ",
+    "city": "Tashkent",
+    "country": "Uzbekistan",
+    "lat": 41.2995,
+    "lon": 69.2401,
+    "name": "Muradov Legion Team",
+    "precision": "city",
+    "region": null
+  },
+  "next-generation-mma-frisco": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Frisco",
+    "country": "United States",
+    "lat": 33.1507,
+    "lon": -96.8236,
+    "name": "Next Generation MMA",
+    "precision": "city",
+    "region": "Texas"
   },
   "next-generation-mma-liverpool": {
     "added": "2026-03-26",
@@ -507,6 +903,18 @@
     "precision": "legacy",
     "region": null
   },
+  "onx-labs-arvada": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Arvada",
+    "country": "United States",
+    "lat": 39.8028,
+    "lon": -105.0875,
+    "name": "ONX Labs",
+    "precision": "city",
+    "region": "Colorado"
+  },
   "onx-labs-phoenix": {
     "added": "2026-03-26",
     "aliases": [],
@@ -519,6 +927,18 @@
     "precision": "legacy",
     "region": null
   },
+  "paragon-bjj-ventura": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Ventura",
+    "country": "United States",
+    "lat": 34.2746,
+    "lon": -119.229,
+    "name": "Paragon BJJ",
+    "precision": "city",
+    "region": "California"
+  },
   "parana-vale-tudo-curitiba": {
     "added": "2026-03-26",
     "aliases": [],
@@ -530,6 +950,54 @@
     "name": "Parana Vale Tudo",
     "precision": "legacy",
     "region": null
+  },
+  "phuket-fight-club-phuket": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "TH",
+    "city": "Phuket",
+    "country": "Thailand",
+    "lat": 7.8804,
+    "lon": 98.3923,
+    "name": "Phuket Fight Club",
+    "precision": "city",
+    "region": "Phuket"
+  },
+  "porrada-training-center-las-vegas": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Las Vegas",
+    "country": "United States",
+    "lat": 36.1667,
+    "lon": -115.2077,
+    "name": "Porrada Training Center",
+    "precision": "approximate",
+    "region": "Nevada"
+  },
+  "range-martial-arts-academy-gloucester": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "GB",
+    "city": "Gloucester",
+    "country": "United Kingdom",
+    "lat": 51.8642,
+    "lon": -2.238,
+    "name": "Range Martial Arts Academy",
+    "precision": "city",
+    "region": "Gloucestershire"
+  },
+  "reno-academy-of-combat-reno": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Reno",
+    "country": "United States",
+    "lat": 39.5296,
+    "lon": -119.8138,
+    "name": "Reno Academy of Combat",
+    "precision": "city",
+    "region": "Nevada"
   },
   "renzo-gracie-academy-new-york": {
     "added": "2026-03-26",
@@ -555,6 +1023,30 @@
     "precision": "legacy",
     "region": null
   },
+  "ribas-family-varginha": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Varginha",
+    "country": "Brazil",
+    "lat": -21.5514,
+    "lon": -45.43,
+    "name": "Ribas Family",
+    "precision": "city",
+    "region": "Minas Gerais"
+  },
+  "rosas-brothers-mma-las-vegas": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Las Vegas",
+    "country": "United States",
+    "lat": 36.1699,
+    "lon": -115.1398,
+    "name": "Rosas Brothers MMA",
+    "precision": "city",
+    "region": "Nevada"
+  },
   "roufusport-milwaukee": {
     "added": "2026-03-26",
     "aliases": [],
@@ -565,6 +1057,18 @@
     "lon": -87.9065,
     "name": "Roufusport",
     "precision": "legacy",
+    "region": null
+  },
+  "sbg-ireland-dublin": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "IE",
+    "city": "Dublin",
+    "country": "Ireland",
+    "lat": 53.3498,
+    "lon": -6.2603,
+    "name": "SBG Ireland",
+    "precision": "city",
     "region": null
   },
   "scrappy-mma-perth": {
@@ -603,6 +1107,18 @@
     "precision": "legacy",
     "region": null
   },
+  "skijitsu-spokane": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Spokane",
+    "country": "United States",
+    "lat": 47.6588,
+    "lon": -117.426,
+    "name": "Skijitsu",
+    "precision": "city",
+    "region": "Washington"
+  },
   "syndicate-mma-las-vegas": {
     "added": "2026-03-26",
     "aliases": [],
@@ -626,6 +1142,18 @@
     "name": "Team Alpha Male",
     "precision": "legacy",
     "region": null
+  },
+  "team-borracha-contagem": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Contagem",
+    "country": "Brazil",
+    "lat": -19.9319,
+    "lon": -44.0539,
+    "name": "Team Borracha",
+    "precision": "city",
+    "region": "Minas Gerais"
   },
   "team-buda-maceio": {
     "added": "2026-03-26",
@@ -662,6 +1190,18 @@
     "name": "Team Kaobon",
     "precision": "legacy",
     "region": null
+  },
+  "team-lucas-mineiro-sao-paulo": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "São Paulo",
+    "country": "Brazil",
+    "lat": -23.5668,
+    "lon": -46.6815,
+    "name": "Team Lucas Mineiro",
+    "precision": "approximate",
+    "region": "São Paulo"
   },
   "team-oyama-las-vegas": {
     "added": "2026-03-26",
@@ -723,6 +1263,18 @@
     "precision": "legacy",
     "region": null
   },
+  "top-brother-rio-de-janeiro": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Rio de Janeiro",
+    "country": "Brazil",
+    "lat": -22.9068,
+    "lon": -43.1729,
+    "name": "Top Brother",
+    "precision": "city",
+    "region": "Rio de Janeiro"
+  },
   "tristar-gym-montreal": {
     "added": "2026-03-26",
     "aliases": [],
@@ -734,6 +1286,42 @@
     "name": "Tristar Gym",
     "precision": "legacy",
     "region": null
+  },
+  "ufc-performance-institute-mexico-city-mexico-city": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "MX",
+    "city": "Mexico City",
+    "country": "Mexico",
+    "lat": 19.4326,
+    "lon": -99.1332,
+    "name": "UFC Performance Institute Mexico City",
+    "precision": "city",
+    "region": null
+  },
+  "ufd-gym-dusseldorf": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "DE",
+    "city": "Düsseldorf",
+    "country": "Germany",
+    "lat": 51.215,
+    "lon": 6.781,
+    "name": "UFD Gym",
+    "precision": "approximate",
+    "region": "North Rhine-Westphalia"
+  },
+  "us-metro-bizot-paris": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "FR",
+    "city": "Paris",
+    "country": "France",
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "name": "US Metro Bizot",
+    "precision": "city",
+    "region": "Île-de-France"
   },
   "valle-flow-striking-chicago": {
     "added": "2026-03-26",
@@ -758,6 +1346,42 @@
     "name": "Venum Training Camp",
     "precision": "legacy",
     "region": null
+  },
+  "westside-mma-little-rock": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Little Rock",
+    "country": "United States",
+    "lat": 34.7465,
+    "lon": -92.2896,
+    "name": "Westside MMA",
+    "precision": "city",
+    "region": "Arkansas"
+  },
+  "wilkes-martial-arts-bjj-mma-academy-perth": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "AU",
+    "city": "Perth",
+    "country": "Australia",
+    "lat": -31.9523,
+    "lon": 115.8613,
+    "name": "Wilkes Martial Arts, BJJ & MMA Academy",
+    "precision": "city",
+    "region": "Western Australia"
+  },
+  "wkx-world-kickboxing-xtrm-surrey": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "CA",
+    "city": "Surrey",
+    "country": "Canada",
+    "lat": 49.1913,
+    "lon": -122.849,
+    "name": "WKX (World Kickboxing Xtrm)",
+    "precision": "city",
+    "region": "British Columbia"
   },
   "xtreme-couture-las-vegas": {
     "added": "2026-03-26",
