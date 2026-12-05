@@ -1,0 +1,282 @@
+[
+  {
+    "bootstrap": true,
+    "detected_at": "2026-12-05T03:39:09+00:00",
+    "items": [
+      {
+        "division": "featherweight",
+        "fighter": "josh-emmett",
+        "to": "15",
+        "type": "new"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "mizuki-inoue",
+        "to": "15",
+        "type": "new"
+      },
+      {
+        "division": "light-heavyweight",
+        "fighter": "navajo-stirling",
+        "from": "5",
+        "to": "2",
+        "type": "up"
+      },
+      {
+        "division": "light-heavyweight",
+        "fighter": "dominick-reyes",
+        "from": "7",
+        "to": "6",
+        "type": "up"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "ikram-aliskerov",
+        "from": "13",
+        "to": "11",
+        "type": "up"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "bo-nickal",
+        "from": "14",
+        "to": "13",
+        "type": "up"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "sharabutdin-magomedov",
+        "from": "15",
+        "to": "14",
+        "type": "up"
+      },
+      {
+        "division": "welterweight",
+        "fighter": "uros-medic",
+        "from": "12",
+        "to": "11",
+        "type": "up"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "diego-lopes",
+        "from": "2",
+        "to": "1",
+        "type": "up"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "jean-silva",
+        "from": "5",
+        "to": "4",
+        "type": "up"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "kevin-vallejos",
+        "from": "9",
+        "to": "5",
+        "type": "up"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "pat-sabatini",
+        "from": "15",
+        "to": "13",
+        "type": "up"
+      },
+      {
+        "division": "bantamweight",
+        "fighter": "marcus-mcghee",
+        "from": "13",
+        "to": "12",
+        "type": "up"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "manel-kape",
+        "from": "2",
+        "to": "1",
+        "type": "up"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "beatriz-mesquita",
+        "from": "8",
+        "to": "7",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "denise-gomes",
+        "from": "4",
+        "to": "3",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "gillian-robertson",
+        "from": "5",
+        "to": "4",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "fatima-kline",
+        "from": "6",
+        "to": "5",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "yan-xiaonan",
+        "from": "7",
+        "to": "6",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "loopy-godinez",
+        "from": "8",
+        "to": "7",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "alexia-thainara",
+        "from": "9",
+        "to": "8",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "tabatha-ricci",
+        "from": "10",
+        "to": "9",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "amanda-lemos",
+        "from": "11",
+        "to": "10",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "jessica-andrade",
+        "from": "12",
+        "to": "11",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "amanda-ribas",
+        "from": "13",
+        "to": "12",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "piera-rodriguez",
+        "from": "14",
+        "to": "13",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "angela-hill",
+        "from": "15",
+        "to": "14",
+        "type": "up"
+      },
+      {
+        "division": "light-heavyweight",
+        "fighter": "jiri-prochazka",
+        "from": "2",
+        "to": "3",
+        "type": "down"
+      },
+      {
+        "division": "light-heavyweight",
+        "fighter": "alex-pereira",
+        "from": "3",
+        "to": "4",
+        "type": "down"
+      },
+      {
+        "division": "light-heavyweight",
+        "fighter": "khalil-rountree-jr",
+        "from": "4",
+        "to": "5",
+        "type": "down"
+      },
+      {
+        "division": "light-heavyweight",
+        "fighter": "paulo-costa",
+        "from": "6",
+        "to": "7",
+        "type": "down"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "abusupiyan-magomedov",
+        "from": "11",
+        "to": "12",
+        "type": "down"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "jared-cannonier",
+        "from": "12",
+        "to": "15",
+        "type": "down"
+      },
+      {
+        "division": "welterweight",
+        "fighter": "yaroslav-amosov",
+        "from": "11",
+        "to": "12",
+        "type": "down"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "aljamain-sterling",
+        "from": "4",
+        "to": "6",
+        "type": "down"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "arnold-allen",
+        "from": "6",
+        "to": "7",
+        "type": "down"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "yair-rodriguez",
+        "from": "7",
+        "to": "8",
+        "type": "down"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "youssef-zalal",
+        "from": "8",
+        "to": "9",
+        "type": "down"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "raquel-pennington",
+        "from": "7",
+        "to": "8",
+        "type": "down"
+      }
+    ],
+    "note": "after UFC Fight Night: Procházka vs. Stirling",
+    "released": "2026-11-24",
+    "source": "ufc.com"
+  }
+]

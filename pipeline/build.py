@@ -1,0 +1,173 @@
+"""Turn rankings + research registries into what the website needs.
+
+* `diff_rankings` — what changed between two rankings releases (for the "Movers" tab)
+* `build_atlas`  — the single JSON file the site loads (site/data/atlas.json)
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Any
+
+from .common import DIVISIONS, P4P_IDS, country_name, country_numeric, now_iso
+from .rankings import rank_num
+
+MAX_RELEASES_KEPT = 12
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Ranking changes
+# ══════════════════════════════════════════════════════════════════════════════
+
+def diff_rankings(prev: dict | None, new: dict) -> list[dict]:
+    """List of changes per division. Also stamps `movement` onto `new`'s entries."""
+    items: list[dict] = []
+    for d in DIVISIONS:
+        div = d["id"]
+        now = new["divisions"].get(div, [])
+        if prev is None:
+            # First snapshot: fall back to the movement column the source provided.
+            for f in now:
+                mv = f.get("movement")
+                if mv == "new":
+                    items.append({"type": "new", "division": div, "fighter": f["id"], "to": f["rank"]})
+                elif isinstance(mv, int) and mv:
+                    items.append({"type": "up" if mv > 0 else "down", "division": div, "fighter": f["id"],
+                                  "from": str(int(f["rank"]) + mv) if f["rank"].isdigit() else None, "to": f["rank"]})
+            continue
+        before = {f["id"]: f for f in prev["divisions"].get(div, [])}
+        after_ids = {f["id"] for f in now}
+        old_champ = next((f for f in before.values() if f["rank"] == "C"), None)
+        for f in now:
+            old = before.get(f["id"])
+            if f["rank"] == "C" and (old_champ is None or old_champ["id"] != f["id"]):
+                items.append({"type": "champion", "division": div, "fighter": f["id"],
+                              "previous": old_champ["id"] if old_champ else None})
+                f["movement"] = "champion"
+            elif old is None:
+                items.append({"type": "new", "division": div, "fighter": f["id"], "to": f["rank"]})
+                f["movement"] = "new"
+            else:
+                delta = rank_num(old["rank"]) - rank_num(f["rank"])
+                f["movement"] = delta
+                if delta:
+                    items.append({"type": "up" if delta > 0 else "down", "division": div,
+                                  "fighter": f["id"], "from": old["rank"], "to": f["rank"]})
+        for fid, old in before.items():
+            if fid not in after_ids:
+                items.append({"type": "out", "division": div, "fighter": fid, "from": old["rank"],
+                              "name": old["name"]})
+    order = {"champion": 0, "new": 1, "up": 2, "down": 3, "out": 4}
+    items.sort(key=lambda x: (order[x["type"]], [d["id"] for d in DIVISIONS].index(x["division"])))
+    return items
+
+
+def record_release(changes: list[dict], snapshot: dict, items: list[dict], bootstrap: bool) -> list[dict]:
+    entry = {"released": snapshot.get("released"), "note": snapshot.get("released_note"),
+             "detected_at": snapshot["fetched_at"], "source": snapshot["source"],
+             "bootstrap": bootstrap, "items": items}
+    return [entry] + changes[: MAX_RELEASES_KEPT - 1]
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Atlas (site data)
+# ══════════════════════════════════════════════════════════════════════════════
+
+def _apply_overrides(fighters: dict, gyms: dict, overrides: dict) -> tuple[dict, dict]:
+    fighters = {k: dict(v) for k, v in fighters.items()}
+    gyms = {k: dict(v) for k, v in gyms.items()}
+    for gid, patch in (overrides.get("gyms") or {}).items():
+        if gid.startswith("_"):
+            continue
+        gyms[gid] = {**gyms.get(gid, {"aliases": []}), **patch, "precision": patch.get("precision", "manual")}
+    for fid, patch in (overrides.get("fighters") or {}).items():
+        if fid.startswith("_"):
+            continue
+        base = fighters.get(fid, {"sources": [], "also_trains_at": []})
+        fighters[fid] = {**base, **patch, "status": "found", "method": "manual",
+                         "confidence": patch.get("confidence", "high")}
+    return fighters, gyms
+
+
+def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, changes: list[dict],
+                model: str | None = None) -> dict[str, Any]:
+    fighters, gyms = _apply_overrides(fighters, gyms, overrides)
+
+    # Every ranked fighter (some are ranked in two divisions and/or P4P).
+    ranked: dict[str, dict] = {}
+    for div, entries in snapshot["divisions"].items():
+        for e in entries:
+            ranked.setdefault(e["id"], e)
+
+    out_fighters: dict[str, dict] = {}
+    used_gyms: set[str] = set()
+    for fid, e in ranked.items():
+        r = fighters.get(fid, {})
+        gid = r.get("gym") if r.get("gym") in gyms else None
+        if gid:
+            used_gyms.add(gid)
+        out_fighters[fid] = {
+            k: v for k, v in {
+                "name": e["name"],
+                "cc": e.get("cc"),
+                "nat": country_name(e.get("cc")) or e.get("nationality"),
+                "record": e.get("record"),
+                "wiki": e.get("wiki"),
+                "ufc": e.get("ufc_url"),
+                "last": e.get("last_fight"),
+                "next": e.get("next_fight"),
+                "gym": gid,
+                "also": r.get("also_trains_at") or None,
+                "conf": r.get("confidence") if gid else None,
+                "evidence": r.get("evidence") or None,
+                "sources": r.get("sources") or None,
+                "as_of": r.get("as_of"),
+                "checked": r.get("researched_at"),
+                "method": r.get("method"),
+            }.items() if v not in (None, [], "")
+        }
+
+    out_gyms = {
+        gid: {k: gyms[gid].get(k) for k in ("name", "city", "region", "country", "cc", "lat", "lon", "precision")}
+        for gid in sorted(used_gyms)
+    }
+
+    divisions = []
+    for d in DIVISIONS:
+        divisions.append({**d, "ranks": [
+            {"f": e["id"], "r": e["rank"], **({"t": True} if e.get("tied") else {}),
+             **({"m": e["movement"]} if e.get("movement") not in (None, 0) else {})}
+            for e in snapshot["divisions"].get(d["id"], [])
+        ]})
+    p4p = [{"id": pid, "name": name, "ranks": [
+        {"f": e["id"], "r": e["rank"]} for e in snapshot["divisions"].get(pid, [])
+    ]} for pid, name in P4P_IDS.items()]
+
+    nat = Counter(f.get("cc") for f in out_fighters.values() if f.get("cc"))
+    nationalities = {
+        cc: {"n": n, "name": country_name(cc), "iso": country_numeric(cc)} for cc, n in nat.most_common()
+    }
+
+    return {
+        "meta": {
+            "generated_at": now_iso(),
+            "released": snapshot.get("released"),
+            "released_note": snapshot.get("released_note"),
+            "source": snapshot.get("source"),
+            "source_url": snapshot.get("source_url"),
+            "model": model,
+            "counts": {
+                "fighters": len(out_fighters),
+                "placed": sum(1 for f in out_fighters.values() if f.get("gym")),
+                "gyms": len(out_gyms),
+                "countries": len({g["cc"] for g in out_gyms.values() if g.get("cc")}),
+                "nationalities": len(nationalities),
+            },
+        },
+        "divisions": divisions,
+        "p4p": p4p,
+        "fighters": out_fighters,
+        "gyms": out_gyms,
+        "nationalities": nationalities,
+        "changes": changes,
+    }

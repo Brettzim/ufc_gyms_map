@@ -1,0 +1,774 @@
+// Fight Camp Atlas — map + panel. No build step: plain ES modules.
+import * as maplibregl from "../vendor/maplibre-gl/maplibre-gl.mjs";
+
+const STYLE_URL = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
+const REPO_URL = "https://github.com/Brettzim/ufc_gyms_map";
+const HOME = { center: [-38, 26], zoomDesktop: 1.55, zoomMobile: 0.55 };
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobileQuery = matchMedia("(max-width: 859px)");
+const isMobile = () => mobileQuery.matches;
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const flag = (cc) => (cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "");
+const fmtDate = (iso, opts = { month: "short", day: "numeric", year: "numeric" }) =>
+  iso ? new Date(iso.length === 7 ? iso + "-01T12:00:00Z" : iso.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", opts) : "";
+const norm = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const CROWN = `<svg class="crown" viewBox="0 0 24 24" aria-label="Champion"><path fill="currentColor" d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7Z"/></svg>`;
+const BACK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>`;
+
+const state = { atlas: null, division: "all", tab: "gyms", query: "", gym: null, fighter: null, nat: true };
+const idx = { ranks: {}, p4p: {}, divName: {}, gymFighters: {} };
+let map, pulse, spinning = false;
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Data
+// ═══════════════════════════════════════════════════════════════════════════
+
+function indexAtlas(a) {
+  for (const d of a.divisions) {
+    idx.divName[d.id] = d.name;
+    for (const r of d.ranks) (idx.ranks[r.f] ||= []).push({ div: d.id, r: r.r, t: r.t, m: r.m });
+  }
+  for (const p of a.p4p) for (const r of p.ranks) idx.p4p[r.f] = { label: p.id === "womens-p4p" ? "W P4P" : "P4P", r: r.r };
+  for (const [fid, f] of Object.entries(a.fighters)) if (f.gym) (idx.gymFighters[f.gym] ||= []).push(fid);
+}
+
+const rankVal = (r) => (r === "C" ? 0 : r === "IC" ? 0.5 : +r);
+const bestRank = (fid) => (idx.ranks[fid] || []).reduce((b, x) => (rankVal(x.r) < rankVal(b.r) ? x : b), { r: "99" });
+const inDivision = (fid) => state.division === "all" || (idx.ranks[fid] || []).some((x) => x.div === state.division);
+const isChamp = (fid) => (idx.ranks[fid] || []).some((x) => x.r === "C" && (state.division === "all" || x.div === state.division));
+
+function gymSummaries() {
+  const out = [];
+  for (const [gid, g] of Object.entries(state.atlas.gyms)) {
+    const fids = (idx.gymFighters[gid] || []).filter(inDivision);
+    if (!fids.length) continue;
+    out.push({ id: gid, ...g, fids, count: fids.length, champs: fids.filter(isChamp).length });
+  }
+  return out.sort((a, b) => b.count - a.count || b.champs - a.champs || a.name.localeCompare(b.name));
+}
+
+function gymGeoJSON() {
+  return {
+    type: "FeatureCollection",
+    features: gymSummaries().map((g) => ({
+      type: "Feature",
+      id: hashId(g.id),
+      properties: { id: g.id, name: g.name, city: g.city, count: g.count, champs: g.champs },
+      geometry: { type: "Point", coordinates: [g.lon, g.lat] },
+    })),
+  };
+}
+const hashId = (s) => [...s].reduce((h, c) => (Math.imul(31, h) + c.charCodeAt(0)) | 0, 7) >>> 0;
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Map
+// ═══════════════════════════════════════════════════════════════════════════
+
+function createMap() {
+  map = new maplibregl.Map({
+    container: "map",
+    style: STYLE_URL,
+    center: HOME.center,
+    zoom: isMobile() ? HOME.zoomMobile : HOME.zoomDesktop,
+    minZoom: 0.3,
+    maxZoom: 17,
+    maxPitch: 60,
+    pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    attributionControl: { compact: true },
+    dragRotate: false,
+    touchPitch: false,
+    fadeDuration: 150,
+  });
+  map.touchZoomRotate.disableRotation();
+  map.once("style.load", () => {
+    map.setProjection({ type: "globe" });
+    map.setSky({
+      "sky-color": "#08090b", "horizon-color": "#1a0f10", "fog-color": "#08090b",
+      "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.8, "fog-ground-blend": 0.9, "atmosphere-blend": 0.75,
+    });
+    restyleBasemap();
+  });
+  return new Promise((resolve) => map.once("load", resolve));
+}
+
+function restyleBasemap() {
+  const set = (id, prop, val) => map.getLayer(id) && map.setPaintProperty(id, prop, val);
+  set("background", "background-color", "#15171c");
+  for (const id of ["landcover", "park_national_park", "park_nature_reserve", "landuse"]) set(id, "fill-color", "#15171c");
+  set("water", "fill-color", "#090b0f");
+  set("boundary_country_inner", "line-color", "#33363d");
+  set("boundary_country_outline", "line-color", "#0b0d10");
+  for (const l of map.getStyle().layers) {
+    if (l.type === "symbol" && /^(poi_|watername_sea|watername_lake|roadname_minor)/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+    if (l.type === "symbol" && /^place_/.test(l.id)) {
+      map.setPaintProperty(l.id, "text-color", "#7d838c");
+      map.setPaintProperty(l.id, "text-halo-color", "#0b0c0f");
+    }
+  }
+}
+
+function firstSymbolLayer() {
+  return map.getStyle().layers.find((l) => l.type === "symbol")?.id;
+}
+
+function addCountries(topo) {
+  const fc = topojson.feature(topo, topo.objects.countries);
+  const byIso = {};
+  for (const n of Object.values(state.atlas.nationalities)) if (n.iso) byIso[String(+n.iso)] = n.n;
+  for (const f of fc.features) {
+    f.properties.n = byIso[String(+f.id)] || 0;
+    fixAntimeridian(f.geometry);
+  }
+  map.addSource("countries", { type: "geojson", data: fc });
+  const before = firstSymbolLayer();
+  map.addLayer({
+    id: "nat-fill", type: "fill", source: "countries",
+    filter: [">", ["get", "n"], 0],
+    paint: {
+      "fill-color": ["interpolate", ["linear"], ["get", "n"], 1, "#2a1a1d", 4, "#4e2226", 10, "#842b2b", 25, "#c0392b", 55, "#ff4d3a"],
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 1, 0.72, 3, 0.5, 5, 0.14, 7, 0],
+    },
+  }, before);
+  map.addLayer({
+    id: "nat-line", type: "line", source: "countries", filter: [">", ["get", "n"], 0],
+    paint: { "line-color": "rgba(255,90,70,0.35)", "line-width": 0.6, "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 1, 7, 0] },
+  }, before);
+}
+
+// Rings that jump across ±180° (Russia, Alaska, Fiji) draw a band around the pole
+// on the globe; shift their western half by +360° so each ring is continuous.
+function fixAntimeridian(geom) {
+  if (!geom) return;
+  const polys = geom.type === "Polygon" ? [geom.coordinates] : geom.type === "MultiPolygon" ? geom.coordinates : [];
+  for (const poly of polys) for (const ring of poly) {
+    let jumps = false;
+    for (let i = 1; i < ring.length; i++) if (Math.abs(ring[i][0] - ring[i - 1][0]) > 180) { jumps = true; break; }
+    if (jumps) for (const pt of ring) if (pt[0] < 0) pt[0] += 360;
+  }
+}
+
+function addGyms() {
+  map.addSource("gyms", {
+    type: "geojson", data: gymGeoJSON(), cluster: true, clusterRadius: 42, clusterMaxZoom: 9,
+    clusterProperties: { fighters: ["+", ["get", "count"]], champs: ["+", ["get", "champs"]] },
+  });
+  const n = ["coalesce", ["get", "fighters"], ["get", "count"]];
+  const ch = ["coalesce", ["get", "champs"], 0];
+  const radius = ["interpolate", ["linear"], n, 1, 5.5, 3, 8.5, 6, 12, 12, 16, 30, 23];
+  map.addLayer({
+    id: "gym-halo", type: "circle", source: "gyms",
+    paint: {
+      "circle-radius": ["*", radius, 2.3],
+      "circle-color": ["case", [">", ch, 0], "#ff8a3d", "#ff3b30"],
+      "circle-opacity": 0.16, "circle-blur": 0.9,
+    },
+  });
+  map.addLayer({
+    id: "gym-dot", type: "circle", source: "gyms",
+    paint: {
+      "circle-radius": radius,
+      "circle-color": ["interpolate", ["linear"], n, 1, "#e8352b", 8, "#ff5a36", 20, "#ff7b3d"],
+      "circle-stroke-color": ["case", [">", ch, 0], "#f6c453", "rgba(255,255,255,0.85)"],
+      "circle-stroke-width": ["case", [">", ch, 0], 2.4, 1.2],
+      "circle-pitch-alignment": "map",
+    },
+  });
+  map.addLayer({
+    id: "gym-count", type: "symbol", source: "gyms", filter: [">", n, 1],
+    layout: {
+      "text-field": ["to-string", n], "text-font": ["Montserrat SemiBold", "Open Sans Bold"],
+      "text-size": ["interpolate", ["linear"], n, 2, 10, 12, 13, 30, 15], "text-allow-overlap": true, "text-ignore-placement": true,
+    },
+    paint: { "text-color": "#fff" },
+  });
+  map.addLayer({
+    id: "gym-name", type: "symbol", source: "gyms", minzoom: 4.5, filter: ["!", ["has", "point_count"]],
+    layout: {
+      "text-field": ["get", "name"], "text-font": ["Montserrat SemiBold", "Open Sans Bold"], "text-size": 12,
+      "text-offset": [0, 1.35], "text-anchor": "top", "text-max-width": 10, "text-optional": true,
+    },
+    paint: { "text-color": "#f1f2f4", "text-halo-color": "rgba(8,9,11,0.9)", "text-halo-width": 1.4 },
+  });
+
+  for (const layer of ["gym-dot", "gym-halo"]) {
+    map.on("click", layer, (e) => {
+      const f = e.features[0];
+      if (f.properties.cluster) {
+        map.getSource("gyms").getClusterExpansionZoom(f.properties.cluster_id).then((z) =>
+          map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z + 0.3, 14), padding: mapPadding(), duration: 700 }));
+      } else {
+        selectGym(f.properties.id, null, { push: true });
+      }
+    });
+  }
+  map.on("mouseenter", "gym-dot", () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", "gym-dot", () => { map.getCanvas().style.cursor = ""; hideTooltip(); });
+  if (finePointer) map.on("mousemove", "gym-dot", (e) => showTooltip(e.features[0], e.point));
+}
+
+function refreshGyms() {
+  map?.getSource("gyms")?.setData(gymGeoJSON());
+}
+
+const tooltip = $("#tooltip");
+function showTooltip(f, pt) {
+  const p = f.properties;
+  tooltip.innerHTML = p.cluster
+    ? `<b>${p.fighters} ranked fighters</b><span>${p.point_count} gyms · click to zoom</span>`
+    : `<b>${esc(p.name)}</b><span>${esc(p.city)} · ${p.count} ranked fighter${p.count > 1 ? "s" : ""}</span>`;
+  tooltip.style.left = pt.x + "px";
+  tooltip.style.top = pt.y + "px";
+  tooltip.hidden = false;
+}
+function hideTooltip() { tooltip.hidden = true; }
+
+function mapPadding() {
+  if (!isMobile()) return { left: $("#panel").getBoundingClientRect().right + 10, right: 60, top: 40, bottom: 40 };
+  const panel = $("#panel");
+  const visible = panel.offsetHeight - (parseFloat(panel.style.getPropertyValue("--offset")) || 0);
+  return { left: 20, right: 20, top: 70, bottom: Math.max(visible, 0) + 20 };
+}
+
+function flyHome() {
+  map.flyTo({ center: HOME.center, zoom: isMobile() ? HOME.zoomMobile : HOME.zoomDesktop, padding: mapPadding(), pitch: 0, speed: 1.4 });
+}
+
+function startSpin() {
+  if (reducedMotion) return;
+  spinning = true;
+  const step = () => {
+    if (!spinning) return;
+    const c = map.getCenter();
+    map.easeTo({ center: [c.lng - 6, c.lat], duration: 1000, easing: (t) => t });
+  };
+  map.on("moveend", () => spinning && step());
+  for (const ev of ["mousedown", "touchstart", "wheel", "dragstart"]) map.on(ev, () => (spinning = false));
+  step();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Panel rendering
+// ═══════════════════════════════════════════════════════════════════════════
+
+function renderHeader() {
+  const m = state.atlas.meta;
+  $("#live-badge span").textContent = m.released ? fmtDate(m.released, { month: "short", day: "numeric" }) : "Live";
+  $("#live-badge").title = `Rankings released ${fmtDate(m.released)}${m.released_note ? " " + m.released_note : ""}`;
+  $("#foot-source").textContent = `Rankings: ${m.source === "ufc.com" ? "UFC.com" : "Wikipedia"} · ${fmtDate(m.released)}`;
+  const counts = { fighters: m.counts.fighters, gyms: m.counts.gyms, countries: m.counts.countries };
+  document.querySelectorAll("[data-count]").forEach((el) => countUp(el, counts[el.dataset.count]));
+}
+
+function countUp(el, to) {
+  if (reducedMotion) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = 1100;
+  const tick = (t) => {
+    const p = Math.min((t - t0) / dur, 1);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function renderDivisions() {
+  const nav = $("#divisions");
+  const men = state.atlas.divisions.filter((d) => d.gender === "men");
+  const women = state.atlas.divisions.filter((d) => d.gender === "women");
+  const chip = (id, label, full) =>
+    `<button type="button" class="chip" data-div="${id}" aria-pressed="${state.division === id}" title="${esc(full)}" aria-label="${esc(full)}">${label}</button>`;
+  nav.innerHTML = chip("all", "All", "All divisions")
+    + men.map((d) => chip(d.id, d.short, d.name)).join("")
+    + `<span class="chip-sep"></span>`
+    + women.map((d) => chip(d.id, d.short.replace(/^W/, "W·"), d.name)).join("");
+}
+
+function renderTabs() {
+  document.querySelectorAll(".tabs button").forEach((b, i) => {
+    const on = b.dataset.tab === state.tab;
+    b.setAttribute("aria-selected", on);
+    if (on) $(".tab-ink").style.transform = `translateX(${i * 100}%)`;
+  });
+}
+
+function render() {
+  renderTabs();
+  document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.div === state.division));
+  const list = $("#view-list"), detail = $("#view-detail");
+  $("#panel").classList.toggle("detail-mode", Boolean(state.gym || state.fighter));
+  if (state.gym || state.fighter) {
+    list.hidden = true;
+    detail.hidden = false;
+    detail.innerHTML = state.gym ? gymDetail(state.gym, state.fighter) : fighterOnlyDetail(state.fighter);
+    if (state.fighter) requestAnimationFrame(() => detail.querySelector(".fcard.focus")?.scrollIntoView({ block: "nearest" }));
+    return;
+  }
+  detail.hidden = true;
+  list.hidden = false;
+  list.innerHTML = state.query ? searchView() : state.tab === "gyms" ? gymsView() : state.tab === "fighters" ? rankingsView() : moversView();
+}
+
+const divLabel = () => (state.division === "all" ? "All divisions" : idx.divName[state.division]);
+
+function gymRow(g, i, max) {
+  return `<button type="button" class="row" data-gym="${g.id}">
+    <span class="row-idx">${i + 1}</span>
+    <span class="row-main">
+      <span class="row-title"><span>${esc(g.name)}</span>${g.champs ? CROWN : ""}</span>
+      <span class="row-sub">${flag(g.cc)} ${esc(g.city)}${g.country ? ", " + esc(g.country) : ""}</span>
+    </span>
+    <span class="row-side"><span class="count">${g.count}</span><span class="bar"><i style="width:${Math.max(8, (g.count / max) * 100)}%"></i></span></span>
+  </button>`;
+}
+
+function gymsView() {
+  const gyms = gymSummaries();
+  if (!gyms.length) return `<p class="empty">No mapped gyms for this division yet.</p>`;
+  const placed = gyms.reduce((s, g) => s + g.count, 0);
+  return `<div class="section-label"><span>${esc(divLabel())}</span><span>${gyms.length} gyms · ${placed} fighters</span></div>`
+    + gyms.map((g, i) => gymRow(g, i, gyms[0].count)).join("");
+}
+
+function mvBadge(m) {
+  if (m === undefined || m === null || m === 0) return "";
+  if (m === "new") return `<span class="mv new">NEW</span>`;
+  if (m === "champion") return CROWN;
+  return m > 0 ? `<span class="mv up">▲${m}</span>` : `<span class="mv down">▼${-m}</span>`;
+}
+
+function fighterRow(fid, r) {
+  const f = state.atlas.fighters[fid];
+  if (!f) return "";
+  const g = f.gym && state.atlas.gyms[f.gym];
+  return `<button type="button" class="row" data-fighter="${fid}">
+    <span class="rank ${r.r === "C" ? "c" : ""}">${r.r === "C" ? "C" : r.r}</span>
+    <span class="row-main">
+      <span class="row-title"><span class="flag">${flag(f.cc)}</span><span>${esc(f.name)}</span></span>
+      <span class="row-sub">${g ? `<span class="gym-tag">${esc(g.name)}</span>` : `<span class="gym-tag none">Gym not confirmed yet</span>`}</span>
+    </span>
+    <span class="row-side">${mvBadge(r.m)}</span>
+  </button>`;
+}
+
+function rankingsView() {
+  const divs = state.division === "all" ? state.atlas.divisions : state.atlas.divisions.filter((d) => d.id === state.division);
+  let html = divs.map((d) => `<div class="section-label"><span>${esc(d.name)}</span><span>${d.ranks.length - 1} + champion</span></div>`
+    + d.ranks.map((r) => fighterRow(r.f, r)).join("")).join("");
+  if (state.division === "all") {
+    html += state.atlas.p4p.map((p) => `<div class="section-label"><span>${esc(p.name)}</span></div>`
+      + p.ranks.map((r) => fighterRow(r.f, r)).join("")).join("");
+  }
+  return html;
+}
+
+const MOVER_GROUPS = [
+  ["champion", "New champions", "♛"], ["new", "Entered the rankings", "+"],
+  ["up", "Moved up", "▲"], ["down", "Moved down", "▼"], ["out", "Dropped out", "−"],
+];
+
+function moversView() {
+  const releases = state.atlas.changes || [];
+  if (!releases.length) return `<p class="empty">No ranking changes recorded yet.</p>`;
+  return releases.slice(0, 4).map((rel, i) => {
+    const items = rel.items.filter((it) => state.division === "all" || it.division === state.division);
+    const head = `<div class="release-head"><b>${i === 0 ? "Latest rankings" : "Earlier release"} · ${fmtDate(rel.released || rel.detected_at)}</b>
+      <p>${rel.note ? esc(rel.note.replace(/^after/, "After")) + " · " : ""}${items.length} change${items.length === 1 ? "" : "s"}${state.division !== "all" ? " in " + esc(divLabel()) : ""}</p></div>`;
+    if (!items.length) return head + `<p class="empty">No movement in this division.</p>`;
+    return head + MOVER_GROUPS.map(([type, label, icon]) => {
+      const group = items.filter((it) => it.type === type);
+      if (!group.length) return "";
+      return `<div class="section-label"><span>${label}</span><span>${group.length}</span></div>` + group.map((it) => {
+        const f = state.atlas.fighters[it.fighter];
+        const name = f?.name || it.name || it.fighter;
+        const detail = type === "champion" ? "Champion"
+          : type === "new" ? `Debuts at #${it.to}`
+          : type === "out" ? `Was #${it.from}`
+          : `#${it.from} → #${it.to}`;
+        return `<button type="button" class="mover" ${f ? `data-fighter="${it.fighter}"` : "disabled"}>
+          <span class="mover-ico ${type}">${icon}</span>
+          <span class="row-main"><span class="row-title"><span class="flag">${flag(f?.cc)}</span><span>${esc(name)}</span></span>
+          <span class="row-sub">${esc(idx.divName[it.division])}</span></span>
+          <span class="mv ${type === "up" ? "up" : type === "down" || type === "out" ? "down" : ""}">${detail}</span>
+        </button>`;
+      }).join("");
+    }).join("");
+  }).join("");
+}
+
+function searchView() {
+  const q = norm(state.query).trim();
+  const fighters = Object.entries(state.atlas.fighters).filter(([, f]) => norm(f.name).includes(q)).slice(0, 25);
+  const gyms = gymSummaries().filter((g) => norm(`${g.name} ${g.city} ${g.country}`).includes(q)).slice(0, 25);
+  if (!fighters.length && !gyms.length) return `<p class="empty">Nothing matches “${esc(state.query)}”.</p>`;
+  let html = "";
+  if (fighters.length) html += `<div class="section-label"><span>Fighters</span><span>${fighters.length}</span></div>`
+    + fighters.map(([fid]) => fighterRow(fid, bestRank(fid))).join("");
+  if (gyms.length) html += `<div class="section-label"><span>Gyms</span><span>${gyms.length}</span></div>`
+    + gyms.map((g, i) => gymRow(g, i, gyms[0].count)).join("");
+  return html;
+}
+
+function rankText(fid) {
+  const parts = (idx.ranks[fid] || []).map((x) => `${idx.divName[x.div]} ${x.r === "C" ? "Champion" : "#" + x.r}`);
+  if (idx.p4p[fid]) parts.push(`${idx.p4p[fid].label} #${idx.p4p[fid].r}`);
+  return parts.join(" · ");
+}
+
+function fighterCard(fid, focus) {
+  const f = state.atlas.fighters[fid];
+  const best = bestRank(fid);
+  const meta = [];
+  if (f.record) meta.push(`Record <b>${esc(f.record)}</b>`);
+  if (f.next) meta.push(`Next <b>${esc(f.next.event)}</b>${f.next.opponent ? " vs " + esc(f.next.opponent) : ""}`);
+  else if (f.last) meta.push(`Last <b>${esc(f.last.result || "")}</b> ${f.last.opponent ? "vs " + esc(f.last.opponent) : ""}`);
+  if (f.also?.length) meta.push(`Also trains at <b>${f.also.map(esc).join(", ")}</b>`);
+  const conf = f.conf ? `<span class="conf ${f.conf}" title="${f.conf} confidence"><i></i><i></i><i></i></span>` : "";
+  const verified = f.method === "manual" ? "Manually verified"
+    : f.method === "legacy" ? "Unverified legacy data — re-check queued"
+    : f.checked ? `AI-researched ${fmtDate(f.checked)}${f.as_of ? " · source dated " + fmtDate(f.as_of, f.as_of.length === 7 ? { month: "short", year: "numeric" } : undefined) : ""}` : "";
+  return `<article class="fcard ${focus ? "focus" : ""}" id="f-${fid}">
+    <div class="fcard-top">
+      <span class="rank ${best.r === "C" ? "c" : ""}">${best.r === "C" ? "C" : best.r}</span>
+      <div class="fcard-name"><b>${flag(f.cc)} ${esc(f.name)}</b><span>${esc(rankText(fid))}</span></div>
+      ${mvBadge(best.m)}
+    </div>
+    ${meta.length ? `<div class="fcard-meta">${meta.map((m) => `<span>${m}</span>`).join("")}</div>` : ""}
+    ${f.evidence && f.method !== "legacy" ? `<p class="evidence">${esc(f.evidence)}</p>` : ""}
+    <div class="fcard-meta">${conf}<span>${esc(verified)}</span></div>
+    ${f.sources?.length ? `<details class="sources"><summary>${f.sources.length} source${f.sources.length > 1 ? "s" : ""}</summary><ul>${f.sources
+      .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.title || s.url)}</a></li>`).join("")}</ul></details>` : ""}
+    <div class="links">${f.wiki ? `<a href="${esc(f.wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ""}${f.ufc ? `<a href="${esc(f.ufc)}" target="_blank" rel="noopener">UFC.com ↗</a>` : ""}</div>
+  </article>`;
+}
+
+function correctionLink(subject) {
+  const url = `${REPO_URL}/issues/new?title=${encodeURIComponent("Correction: " + subject)}&body=${encodeURIComponent("What's wrong, and a source showing the correct gym:\n\n")}`;
+  return `<a class="correction" href="${url}" target="_blank" rel="noopener">Spot a mistake? Suggest a correction ↗</a>`;
+}
+
+function gymDetail(gid, focusFid) {
+  const g = state.atlas.gyms[gid];
+  if (!g) return `<button class="back" data-back>${BACK}Back</button><p class="empty">Gym not found.</p>`;
+  const all = (idx.gymFighters[gid] || []).slice()
+    .sort((a, b) => (inDivision(b) - inDivision(a)) || rankVal(bestRank(a).r) - rankVal(bestRank(b).r));
+  const inDiv = state.division === "all" ? 0 : all.filter(inDivision).length;
+  const champs = all.filter((f) => (idx.ranks[f] || []).some((x) => x.r === "C")).length;
+  const approx = ["city", "legacy", "unverified"].includes(g.precision);
+  return `<button type="button" class="back" data-back>${BACK}All gyms</button>
+    <div class="gym-hero">
+      <h2>${esc(g.name)}</h2>
+      <div class="loc"><span class="flag">${flag(g.cc)}</span>${esc([g.city, g.region, g.country].filter(Boolean).join(", "))}</div>
+      <div class="pills">
+        <span class="pill"><b>${all.length}</b> ranked fighter${all.length > 1 ? "s" : ""}</span>
+        ${inDiv ? `<span class="pill"><b>${inDiv}</b> in ${esc(divLabel())}</span>` : ""}
+        ${champs ? `<span class="pill gold">${CROWN}<b>${champs}</b> champion${champs > 1 ? "s" : ""}</span>` : ""}
+        ${approx ? `<span class="pill warn" title="Pin placed at the city centre">Approximate location</span>` : ""}
+      </div>
+    </div>
+    ${all.map((fid) => fighterCard(fid, fid === focusFid)).join("")}
+    ${correctionLink(g.name)}`;
+}
+
+function fighterOnlyDetail(fid) {
+  const f = state.atlas.fighters[fid];
+  if (!f) return `<button class="back" data-back>${BACK}Back</button><p class="empty">Fighter not found.</p>`;
+  return `<button type="button" class="back" data-back>${BACK}Back</button>
+    <div class="gym-hero"><h2>${esc(f.name)}</h2><div class="loc">Training gym not confirmed yet</div></div>
+    ${fighterCard(fid, false)}
+    <p class="empty">This fighter is new to the rankings or still being researched. The map updates automatically once their gym is verified.</p>
+    ${correctionLink(f.name)}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Selection + URL state
+// ═══════════════════════════════════════════════════════════════════════════
+
+function selectGym(gid, fid = null, { push = false, fly = true } = {}) {
+  state.gym = gid;
+  state.fighter = fid;
+  spinning = false;
+  render();
+  $("#panel-body").scrollTop = 0;
+  if (isMobile() && sheet.snap !== "half") sheet.set("half", { recenter: false });
+  const g = state.atlas.gyms[gid];
+  if (g && map) {
+    pulse?.remove();
+    const el = document.createElement("div");
+    el.className = "pulse-marker";
+    pulse = new maplibregl.Marker({ element: el }).setLngLat([g.lon, g.lat]).addTo(map);
+    if (fly) {
+      const go = () => map.flyTo({ center: [g.lon, g.lat], zoom: Math.max(map.getZoom(), 10.5), padding: mapPadding(), speed: 1.3, curve: 1.6, essential: true });
+      isMobile() ? setTimeout(go, 60) : go();
+    }
+  }
+  writeHash(push);
+}
+
+function selectFighter(fid, opts) {
+  const f = state.atlas.fighters[fid];
+  if (f?.gym) return selectGym(f.gym, fid, opts);
+  state.gym = null;
+  state.fighter = fid;
+  pulse?.remove();
+  render();
+  if (isMobile() && sheet.snap === "peek") sheet.set("half");
+  writeHash(opts?.push);
+}
+
+function clearSelection({ push = true } = {}) {
+  state.gym = state.fighter = null;
+  pulse?.remove();
+  render();
+  writeHash(push);
+}
+
+function writeHash(push) {
+  const p = new URLSearchParams();
+  if (state.gym) p.set("gym", state.gym);
+  if (state.fighter) p.set("fighter", state.fighter);
+  if (state.division !== "all") p.set("division", state.division);
+  if (state.tab !== "gyms") p.set("view", state.tab);
+  const hash = p.toString() ? "#" + p : location.pathname + location.search;
+  if (("#" + p) === location.hash) return;
+  push ? history.pushState(null, "", hash) : history.replaceState(null, "", hash);
+}
+
+function readHash({ fly = true } = {}) {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const div = p.get("division");
+  state.division = div && idx.divName[div] ? div : "all";
+  state.tab = ["gyms", "fighters", "movers"].includes(p.get("view")) ? p.get("view") : "gyms";
+  refreshGyms();
+  const gym = p.get("gym"), fighter = p.get("fighter");
+  if (gym && state.atlas.gyms[gym]) selectGym(gym, fighter, { fly });
+  else if (fighter && state.atlas.fighters[fighter]) selectFighter(fighter, { fly });
+  else { state.gym = state.fighter = null; pulse?.remove(); render(); }
+  return Boolean(gym || fighter);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Bottom sheet (phones)
+// ═══════════════════════════════════════════════════════════════════════════
+
+const sheet = {
+  snap: "peek",
+  panel: $("#panel"),
+  peekH: 0,
+  offsets() {
+    const H = this.panel.offsetHeight;
+    const stats = $(".stats");
+    if (stats.offsetHeight) this.peekH = stats.offsetTop + stats.offsetHeight + 2 + safeBottom();
+    return { full: 0, half: Math.max(0, H - Math.round(window.innerHeight * 0.52)), peek: Math.max(0, H - this.peekH) };
+  },
+  set(snap, { recenter = true } = {}) {
+    const changed = snap !== this.snap;
+    if (this.snap === "peek") this.offsets(); // measure the peek height while the stats are visible
+    this.snap = snap;
+    this.panel.dataset.snap = snap;
+    this.apply(isMobile() ? this.offsets()[snap] : 0);
+    $("#sheet-handle").setAttribute("aria-label", snap === "full" ? "Collapse panel" : "Expand panel");
+    if (recenter && changed && map && isMobile() && snap !== "full") {
+      const g = state.gym && state.atlas.gyms[state.gym];
+      map.easeTo({ padding: mapPadding(), ...(g ? { center: [g.lon, g.lat] } : {}), duration: 450 });
+    }
+  },
+  apply(px) {
+    this.panel.style.setProperty("--offset", px + "px");
+    const visible = this.panel.offsetHeight - px;
+    document.documentElement.style.setProperty("--peek", isMobile() ? Math.min(visible, window.innerHeight * 0.5) + "px" : "0px");
+  },
+};
+
+function safeBottom() {
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;padding-bottom:env(safe-area-inset-bottom);visibility:hidden";
+  document.body.appendChild(probe);
+  const v = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
+  probe.remove();
+  return v;
+}
+
+function initSheet() {
+  const panel = sheet.panel;
+  let drag = null;
+
+  const start = (y) => {
+    const offsets = sheet.offsets();
+    drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t: performance.now(), v: 0, moved: false };
+    panel.classList.add("dragging");
+  };
+  const move = (y) => {
+    if (!drag) return;
+    const now = performance.now();
+    drag.v = (y - drag.last) / Math.max(now - drag.t, 1);
+    drag.last = y; drag.t = now;
+    if (Math.abs(y - drag.y0) > 4) drag.moved = true;
+    let off = drag.base + (y - drag.y0);
+    const max = drag.offsets.peek;
+    if (off < 0) off = off / 3;                     // rubber-band past the top
+    if (off > max) off = max + (off - max) / 3;
+    panel.style.setProperty("--offset", off + "px");
+  };
+  const end = () => {
+    if (!drag) return;
+    panel.classList.remove("dragging");
+    const cur = parseFloat(panel.style.getPropertyValue("--offset")) || 0;
+    const order = ["full", "half", "peek"];
+    let target;
+    if (!drag.moved) {
+      target = sheet.snap === "peek" ? "half" : sheet.snap === "half" ? "full" : "half";
+    } else if (Math.abs(drag.v) > 0.45) {
+      const i = order.indexOf(nearest(cur, drag.offsets));
+      target = order[Math.max(0, Math.min(2, drag.v > 0 ? i + (cur > drag.offsets[order[i]] ? 1 : 0) : i - (cur < drag.offsets[order[i]] ? 1 : 0)))];
+    } else {
+      target = nearest(cur, drag.offsets);
+    }
+    drag = null;
+    sheet.set(target);
+  };
+  const nearest = (cur, offs) => Object.entries(offs).sort((a, b) => Math.abs(a[1] - cur) - Math.abs(b[1] - cur))[0][0];
+
+  // Drag zones: handle + header + stats.
+  for (const el of [$("#sheet-handle"), $(".brand"), $(".stats")]) {
+    el.addEventListener("pointerdown", (e) => {
+      if (!isMobile() || e.button > 0) return;
+      el.setPointerCapture(e.pointerId);
+      start(e.clientY);
+    });
+    el.addEventListener("pointermove", (e) => drag && move(e.clientY));
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  }
+
+  // List gestures: swipe up expands; pull down at the top collapses.
+  const body = $("#panel-body");
+  let touch = null;
+  body.addEventListener("touchstart", (e) => {
+    if (!isMobile()) return;
+    touch = { y0: e.touches[0].clientY, top: body.scrollTop, mode: null };
+  }, { passive: true });
+  body.addEventListener("touchmove", (e) => {
+    if (!touch) return;
+    const y = e.touches[0].clientY, dy = y - touch.y0;
+    if (!touch.mode) {
+      if (sheet.snap !== "full" && dy < -10) { touch.mode = "expand"; sheet.set("full"); }
+      else if (touch.top <= 0 && dy > 8) { touch.mode = "drag"; start(touch.y0); }
+      else if (Math.abs(dy) > 10) touch.mode = "scroll";
+    }
+    if (touch.mode === "drag") { e.preventDefault(); move(y); }
+  }, { passive: false });
+  body.addEventListener("touchend", () => { if (touch?.mode === "drag") end(); touch = null; });
+
+  $("#search").addEventListener("focus", () => isMobile() && sheet.set("full"));
+  mobileQuery.addEventListener("change", () => sheet.set(sheet.snap));
+  window.addEventListener("resize", () => sheet.set(sheet.snap));
+  sheet.set("peek");
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Events
+// ═══════════════════════════════════════════════════════════════════════════
+
+function bindUI() {
+  $("#divisions").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-div]");
+    if (!b) return;
+    state.division = b.dataset.div;
+    state.gym = state.fighter = null;
+    pulse?.remove();
+    refreshGyms();
+    render();
+    writeHash(false);
+    b.scrollIntoView({ inline: "nearest", block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });
+    if (isMobile() && sheet.snap === "peek") sheet.set("half");
+  });
+  $(".tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]");
+    if (!b) return;
+    state.tab = b.dataset.tab;
+    state.gym = state.fighter = null;
+    state.query = $("#search").value = "";
+    pulse?.remove();
+    render();
+    $("#panel-body").scrollTop = 0;
+    writeHash(false);
+    if (isMobile() && sheet.snap === "peek") sheet.set("half");
+  });
+  let t;
+  $("#search").addEventListener("input", (e) => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      state.query = e.target.value;
+      state.gym = state.fighter = null;
+      render();
+    }, 90);
+  });
+  $("#search").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const first = $("#view-list [data-fighter], #view-list [data-gym]");
+      first?.click();
+      e.target.blur();
+    } else if (e.key === "Escape") {
+      e.target.value = state.query = "";
+      render();
+    }
+  });
+  $("#panel-body").addEventListener("click", (e) => {
+    const back = e.target.closest("[data-back]");
+    if (back) return clearSelection();
+    const g = e.target.closest("[data-gym]");
+    if (g) return selectGym(g.dataset.gym, null, { push: true });
+    const f = e.target.closest("[data-fighter]");
+    if (f) return selectFighter(f.dataset.fighter, { push: true });
+  });
+  $("#btn-reset").addEventListener("click", () => { clearSelection(); flyHome(); });
+  $("#btn-layers").addEventListener("click", (e) => {
+    state.nat = !state.nat;
+    e.currentTarget.setAttribute("aria-pressed", state.nat);
+    for (const id of ["nat-fill", "nat-line"]) map.setLayoutProperty(id, "visibility", state.nat ? "visible" : "none");
+    $("#legend").classList.toggle("no-nat", !state.nat);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && (state.gym || state.fighter) && document.activeElement !== $("#search")) clearSelection();
+    if (e.key === "/" && document.activeElement !== $("#search")) { e.preventDefault(); $("#search").focus(); }
+  });
+  window.addEventListener("popstate", () => readHash());
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Boot
+// ═══════════════════════════════════════════════════════════════════════════
+
+async function boot() {
+  const atlasP = fetch("data/atlas.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const topoP = fetch("data/countries-110m.json").then((r) => r.json());
+  let atlas;
+  try {
+    atlas = await atlasP;
+  } catch (err) {
+    $("#loader span").textContent = "Couldn't load the map data. Please refresh.";
+    throw err;
+  }
+  state.atlas = atlas;
+  indexAtlas(atlas);
+  renderHeader();
+  renderDivisions();
+  bindUI();
+  initSheet();
+  readHash({ fly: false });
+
+  await createMap();
+  if (new URLSearchParams(location.search).has("debug")) window.__map = map;
+  addCountries(await topoP);
+  addGyms();
+  $("#loader").classList.add("done");
+  const hasSelection = readHash({ fly: true });
+  if (!hasSelection) {
+    map.easeTo({ padding: mapPadding(), duration: 0 });
+    startSpin();
+  }
+}
+
+boot();

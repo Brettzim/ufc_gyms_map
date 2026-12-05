@@ -1,0 +1,94 @@
+name: Update data & deploy site
+
+on:
+  schedule:
+    # Daily. UFC usually publishes new rankings on Tuesdays after a card,
+    # but the date varies, so check every day; a run with no change commits nothing.
+    - cron: "17 15 * * *"
+  workflow_dispatch:
+    inputs:
+      max_research:
+        description: "Most fighters to research with AI this run (cost guard)"
+        default: "25"
+      only:
+        description: "Re-research these fighters now (comma-separated names, optional)"
+        default: ""
+  push:
+    branches: [main]
+    paths: ["site/**", "data/overrides.json", "pipeline/**", ".github/workflows/site.yml"]
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Fetch rankings, research new fighters, build site data
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX_RESEARCH: ${{ inputs.max_research || vars.MAX_RESEARCH || '25' }}
+          EVENT: ${{ github.event_name }}
+          GYM_RESEARCH_MODEL: ${{ vars.GYM_RESEARCH_MODEL }}
+          GYM_RESEARCH_EFFORT: ${{ vars.GYM_RESEARCH_EFFORT }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          # A push (site code, overrides, pipeline) only rebuilds the site data: no paid research.
+          if [ "$EVENT" = "push" ]; then export MAX_RESEARCH=0; fi
+          args=()
+          if [ -n "$ONLY" ]; then
+            IFS=',' read -ra names <<< "$ONLY"
+            for n in "${names[@]}"; do args+=("$(echo "$n" | xargs)"); done
+            python -m pipeline.update --only "${args[@]}"
+          else
+            python -m pipeline.update
+          fi
+
+      - name: Commit data changes
+        run: |
+          git add data site/data
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update rankings and gym data"
+          git push
+
+  deploy:
+    needs: update
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # the tip of the branch, including the data commit above
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

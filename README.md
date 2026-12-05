@@ -1,101 +1,132 @@
-# UFC Gyms Map
+# Fight Camp Atlas
 
-An interactive map showing where the top 10 ranked UFC fighters in each division currently train. Gym data is AI-researched using the xAI Grok API and plotted on a free, no-API-key Leaflet map.
+An interactive map of where the UFC's champions and top-15 ranked fighters train. It updates itself when the UFC publishes new rankings, and it uses AI to research each new fighter's gym.
 
-<img width="2058" height="1130" alt="Screenshot 2026-03-26 233623" src="https://github.com/user-attachments/assets/320702af-86b1-4b3b-9d44-4909b2d0cb69" />
+**Live site:** https://brettzim.github.io/ufc_gyms_map/
 
----
+![Fight Camp Atlas](site/og-image.png)
 
+## Features
+
+- 3D globe with clustered gym pins. Pins with a gold ring train a current champion.
+- A nationality layer that shades countries by how many ranked fighters they produced.
+- Filters for all 11 divisions, search across fighters and gyms, and the pound-for-pound lists.
+- A **Movers** tab showing each new rankings release: new champions, new entries, and who moved up, down or out.
+- Every fighter card shows its confidence level, the date it was checked, and its source links. A "Suggest a correction" link opens a prefilled GitHub issue.
+- Shareable links: the URL tracks the selected gym, fighter, division and tab.
+- Works on phones with a draggable bottom sheet, and on desktop with a sidebar.
+- A static site with no build step and no API keys in the browser.
 
 ## How it works
 
-1. **Scrape** — pulls the current top-10 fighters per division from [ufc.com/rankings](https://www.ufc.com/rankings)
-2. **Research** — sends the full fighter list to Grok-3, which looks up each fighter's current training gym and coordinates
-3. **Generate** — saves a `fighter_gyms.csv` and builds a self-contained `map.html` ready to open in any browser
+```
+GitHub Actions (daily)
+  └─ python -m pipeline.update
+       1. Rankings   ufc.com/rankings  ── fallback ──▶ Wikipedia "UFC rankings"
+                     merged with Wikipedia for nationality, record, next fight
+       2. Diff       new release? → record movers in data/rankings/changes.json
+       3. Research   new or stale fighters → Claude with live web search
+                     → verified sources + geocoded gym → data/fighters.json, data/gyms.json
+       4. Build      site/data/atlas.json  (the one file the site loads)
+  └─ commit data changes → deploy site/ to GitHub Pages
+```
 
----
+### AI research (`pipeline/research.py`)
 
-## Setup
+Training camps aren't published anywhere official, so this is the step that needs AI. For each fighter in the queue, Claude:
+
+- searches the web live (up to 6 searches and 3 page fetches),
+- reports the fighter's current primary gym through a strict schema: gym, city, coordinates, confidence, a date, a sentence of evidence, and sources,
+- is shown the list of known gyms, so it reuses existing gym IDs instead of creating duplicates.
+
+Every answer is checked before it's used:
+
+| Check | What happens when it fails |
+|---|---|
+| Each source URL must be a page the model actually retrieved in this run | The URL is dropped. If no sources remain, confidence becomes low |
+| Coordinates must be within 40 km of the named city (checked against OpenStreetMap Nominatim) | The pin moves to the city centre and is shown as "Approximate location" |
+| Gym names are matched to existing gyms by alias, initials (ATT, AKA) and core name | The fighter is attached to the existing gym instead of a duplicate |
+
+**Who gets researched, in priority order:**
+
+1. Fighters new to the rankings.
+2. Fighters the AI couldn't place last time.
+3. Unverified data carried over from the original version of this project.
+4. Findings older than 120 days (`GYM_REFRESH_DAYS`), because fighters change teams.
+
+Each run researches at most 25 fighters (`MAX_RESEARCH`) so costs stay predictable.
+
+## Setup (hosting your own copy)
+
+1. **Enable GitHub Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. **Add your API key:** Settings → Secrets and variables → Actions → New repository secret named `ANTHROPIC_API_KEY`. Get the key from https://console.anthropic.com.
+3. **Run it:** Actions → *Update data & deploy site* → Run workflow. After that it runs every day on its own.
+
+Without the secret, the site still updates rankings every day. Research is skipped and newly ranked fighters show up as "not yet placed".
+
+### Optional repository variables
+
+Set these under Settings → Secrets and variables → Actions → Variables.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `MAX_RESEARCH` | `25` | Most fighters researched per run |
+| `GYM_RESEARCH_MODEL` | `claude-opus-5-5` | Model used for research. `claude-sonnet-5-5` is cheaper |
+| `GYM_RESEARCH_EFFORT` | `medium` | `low`, `medium` or `high`: how hard the model works on each fighter |
+
+When you run the workflow by hand you can also set a different cap for that run, or list fighters to re-research right away.
+
+### Cost
+
+With the default model, each fighter costs roughly **$0.15–0.40**: tokens plus $10 per 1,000 web searches. The first full pass over about 176 fighters costs about $30–60, spread across the first week of daily runs at 25 per run. After that, a typical rankings release adds a handful of new fighters, and re-checks run at about 1–2 fighters a day. That comes to a few dollars to about $15 a month. Each run prints its estimated cost in the Actions summary.
+
+If a request is declined by a safety classifier, the request retries on a fallback model server-side (`fallbacks="default"` in `research.py`). Remove those two lines to turn this off.
+
+## Corrections
+
+AI research can be wrong. To fix a fighter's gym, edit [`data/overrides.json`](data/overrides.json) and push. Manual entries always win over research, and the push rebuilds the site without any paid research.
+
+```json
+{
+  "fighters": {
+    "islam-makhachev": {
+      "gym": "aka-american-kickboxing-academy-san-jose",
+      "sources": [{"url": "https://…", "title": "…"}],
+      "evidence": "Named AKA as his camp in fight-week interviews.",
+      "as_of": "2026-11-01"
+    }
+  },
+  "gyms": {}
+}
+```
+
+Fighter IDs are the keys in `data/fighters.json`, and gym IDs are the keys in `data/gyms.json`. You can also add a new gym under `"gyms"` with `name`, `city`, `country`, `cc`, `lat` and `lon`.
+
+## Running locally
 
 ```bash
-# Clone and enter the project
-git clone https://github.com/Brettzim/ufc_gyms_map.git
-cd ufc_gyms_map
-
-# Create and activate virtual environment
-python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # Mac/Linux
-
-# Install dependencies
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Add your xAI API key to .env
-echo XAI_API_KEY=your_key_here > .env
+python -m pytest -q                                  # offline tests (saved pages, fake Claude client)
+python -m pipeline.update --max-research 0           # rankings + site data, no AI
+ANTHROPIC_API_KEY=… python -m pipeline.update --max-research 5
+python -m pipeline.update --only "Ilia Topuria"      # re-research specific fighters
+
+cd site && python -m http.server 8000                # http://localhost:8000
 ```
 
-Get an xAI API key at [console.x.ai](https://console.x.ai).
-
----
-
-## Usage
-
-### Refresh the gym data and rebuild the map
-```bash
-python UFC_mapAPI/scripts/fetch_gyms_claude.py
-```
-This scrapes the latest UFC rankings, asks Grok to research every gym, archives the old CSV, and rebuilds `map.html`.
-
-### Rebuild the map from the existing CSV (no API call)
-```bash
-python UFC_mapAPI/scripts/build_data.py --from-csv
-```
-
-### Open the map
-```bash
-# Just open UFC_mapAPI/map.html in your browser — no server needed
-```
-
----
-
-## Project structure
+## Project layout
 
 ```
-ufc_gyms_map/
-├── UFC_mapAPI/
-│   ├── scripts/
-│   │   ├── fetch_gyms_claude.py   # scrape + Grok research + build map
-│   │   └── build_data.py          # build map from existing CSV
-│   ├── data/
-│   │   ├── fighter_gyms.csv       # current gym dataset
-│   │   ├── fighter_gyms.geojson   # GeoJSON for the map
-│   │   └── archive/               # previous CSVs (date-stamped)
-│   └── map.html                   # self-contained interactive map
-├── .env                           # XAI_API_KEY (not committed)
-├── requirements.txt
-└── venv/
+pipeline/   rankings.py (scrape + merge) · research.py (Claude) · geo.py · build.py · update.py (CLI)
+data/       fighters.json · gyms.json · overrides.json · rankings/ (latest, changes, history)
+site/       index.html · about.html · assets/ · data/atlas.json · vendor/ (MapLibre, fonts)
+tests/      offline tests with saved copies of both rankings pages
 ```
 
----
+## Credits
 
-## Map features
+Map data © OpenStreetMap contributors. The basemap is © CARTO, used under CARTO's free basemap terms, which allow non-commercial use. Maps are rendered with MapLibre GL, and country shapes come from Natural Earth / world-atlas.
 
-- **Dark theme** — CartoDB Dark Matter tiles, no API key required
-- **Nationality choropleth** — countries fully filled in red based on how many ranked fighters are from that country. USA, Brazil, and Russia glow the brightest. Hover a country to see the fighter count
-- **Gym pins** rendered on top of the choropleth, color-coded by number of ranked fighters at that gym:
-  - Blue — 1 fighter
-  - Orange — 2–3 fighters
-  - Purple — 4–5 fighters
-  - Gold — 6+ fighters
-- **Click any pin** to see the gym name, city, and all fighters listed with their division and rank
-
----
-
-## Dependencies
-
-| Package | Purpose |
-|---|---|
-| `openai` | xAI Grok API (OpenAI-compatible) |
-| `requests` + `beautifulsoup4` | Scrape UFC rankings |
-| `pandas` | CSV handling |
-| `python-dotenv` | Load `.env` API key |
+This is an independent fan project. It is not affiliated with or endorsed by the UFC.

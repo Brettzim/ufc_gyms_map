@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fight Camp Atlas — Where the UFC's top-ranked fighters train</title>
+  <meta name="description" content="An interactive map of the gyms behind every UFC champion and top-15 ranked fighter. Updated automatically when the rankings change.">
+  <meta name="theme-color" content="#08090b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fight Camp Atlas">
+  <meta property="og:description" content="Where the UFC's champions and top-15 fighters train — an interactive, auto-updating map.">
+  <meta property="og:image" content="https://brettzim.github.io/ufc_gyms_map/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="data/atlas.json" as="fetch" crossorigin>
+  <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="vendor/maplibre-gl/maplibre-gl.mjs">
+  <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div id="map" aria-label="World map of training gyms" role="region"></div>
+  <div class="map-vignette" aria-hidden="true"></div>
+
+  <!-- Panel: a floating sidebar on desktop, a draggable bottom sheet on phones -->
+  <aside id="panel" class="panel" data-snap="peek" aria-label="Fight Camp Atlas">
+    <button class="sheet-handle" id="sheet-handle" aria-label="Expand panel" type="button"><span></span></button>
+
+    <header class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M10.3 2h11.4L30 10.3v11.4L21.7 30H10.3L2 21.7V10.3z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="16" cy="16" r="4.2" fill="currentColor"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Fight Camp Atlas</h1>
+        <p>Where the UFC's top-ranked fighters train</p>
+      </div>
+      <span class="live-badge" id="live-badge" title="Rankings release this map reflects"><i></i><span>—</span></span>
+    </header>
+
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><b data-count="fighters">0</b><span>Ranked fighters</span></div>
+      <div class="stat"><b data-count="gyms">0</b><span>Gyms</span></div>
+      <div class="stat"><b data-count="countries">0</b><span>Gym countries</span></div>
+    </section>
+
+    <nav class="divisions" id="divisions" aria-label="Weight class filter"></nav>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search fighters or gyms" autocomplete="off" enterkeyhint="search" aria-label="Search fighters or gyms">
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" data-tab="gyms" aria-selected="true" type="button">Gyms</button>
+      <button role="tab" data-tab="fighters" aria-selected="false" type="button">Rankings</button>
+      <button role="tab" data-tab="movers" aria-selected="false" type="button">Movers</button>
+      <span class="tab-ink" aria-hidden="true"></span>
+    </div>
+
+    <div class="panel-body" id="panel-body" tabindex="-1">
+      <div class="view" id="view-list" role="tabpanel"></div>
+      <div class="view detail" id="view-detail" hidden></div>
+    </div>
+
+    <footer class="panel-foot">
+      <span id="foot-source"></span>
+      <a href="about.html">About &amp; data</a>
+    </footer>
+  </aside>
+
+  <div class="map-controls" role="toolbar" aria-label="Map controls">
+    <button type="button" id="btn-layers" class="ctl" aria-pressed="true" title="Fighter nationalities">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+      <span class="sr-only">Toggle nationality shading</span>
+    </button>
+    <button type="button" id="btn-reset" class="ctl" title="Reset view">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+      <span class="sr-only">Reset view</span>
+    </button>
+  </div>
+
+  <div class="legend" id="legend" aria-label="Legend">
+    <div><i class="lg-dot s"></i><i class="lg-dot m"></i><i class="lg-dot l"></i><span>Ranked fighters at gym</span></div>
+    <div><i class="lg-ring"></i><span>Trains a champion</span></div>
+    <div class="lg-nat"><i class="lg-ramp"></i><span>Fighter nationalities</span></div>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <div class="loader" id="loader"><div class="loader-mark"></div><span>Loading the atlas…</span></div>
+
+  <noscript><p class="noscript">This interactive map needs JavaScript.</p></noscript>
+  <script src="vendor/topojson-client.min.js" defer></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

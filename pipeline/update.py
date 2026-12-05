@@ -1,0 +1,193 @@
+"""Run the whole pipeline: rankings -> change detection -> AI research -> site data.
+
+    python -m pipeline.update                 # normal run (what the scheduled job does)
+    python -m pipeline.update --max-research 0 # rankings + site data only, no AI calls
+    python -m pipeline.update --only "Islam Makhachev"   # (re)research specific fighters
+
+Needs ANTHROPIC_API_KEY for the research step; without it, research is skipped
+and the site is rebuilt from what is already known.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date
+
+from .build import build_atlas, diff_rankings, record_release
+from .common import (
+    ATLAS_PATH, CHANGES_PATH, DIVISIONS, FIGHTERS_PATH, GYMS_PATH, HISTORY_DIR, OVERRIDES_PATH,
+    P4P_IDS, RANKINGS_PATH, read_json, slugify, today, write_json,
+)
+from .geo import Geocoder
+from .rankings import fetch_rankings, fingerprint, rank_num
+
+REFRESH_DAYS = int(os.environ.get("GYM_REFRESH_DAYS", "120"))   # re-verify AI findings this often
+RETRY_NOT_FOUND_DAYS = 21
+DIV_NAMES = {d["id"]: d["name"] for d in DIVISIONS} | P4P_IDS
+
+
+def _age_days(iso: str | None) -> int:
+    if not iso:
+        return 10_000
+    try:
+        return (date.today() - date.fromisoformat(iso[:10])).days
+    except ValueError:
+        return 10_000
+
+
+def accept_snapshot(prev: dict | None, new: dict) -> bool:
+    """Guard against flip-flopping between a fresh ufc.com list and a lagging Wikipedia one."""
+    if prev is None:
+        return True
+    if new["fingerprint"] == prev.get("fingerprint"):
+        return False
+    if new["source"] == "wikipedia" and prev.get("source") == "ufc.com":
+        return (new.get("released") or "") > (prev.get("released") or "")
+    return True
+
+
+def research_queue(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, only: list[str]) -> list[dict]:
+    entries: dict[str, dict] = {}
+    for div, ranked in snapshot["divisions"].items():
+        for e in ranked:
+            item = entries.setdefault(e["id"], {**e, "ranked_as": [], "best": 99})
+            label = f"{DIV_NAMES.get(div, div)} {'champion' if e['rank'] == 'C' else '#' + e['rank']}"
+            item["ranked_as"].append(label)
+            if not div.endswith("p4p"):
+                item["best"] = min(item["best"], rank_num(e["rank"]))
+
+    manual = set((overrides.get("fighters") or {}).keys())
+    wanted = {slugify(n) for n in only}
+    queue = []
+    for fid, item in entries.items():
+        rec = fighters.get(fid)
+        if wanted:
+            if fid not in wanted:
+                continue
+            priority = 0
+        elif fid in manual:
+            continue
+        elif rec is None or (rec.get("gym") and rec["gym"] not in gyms):
+            priority = 0                                    # new to the rankings
+        elif rec.get("method") == "legacy":
+            priority = 2                                    # old Grok data, never verified
+        elif rec.get("status") != "found" and _age_days(rec.get("researched_at")) >= RETRY_NOT_FOUND_DAYS:
+            priority = 1
+        elif _age_days(rec.get("researched_at")) >= REFRESH_DAYS:
+            priority = 3
+        else:
+            continue
+        if rec and rec.get("gym") in gyms:
+            item["previous_gym"] = f"{gyms[rec['gym']]['name']}, {gyms[rec['gym']]['city']}"
+            item["previous_date"] = rec.get("as_of") or rec.get("researched_at")
+        queue.append((priority, item["best"], _age_days(rec.get("researched_at")) * -1 if rec else 0, item))
+    queue.sort(key=lambda q: q[:3])
+    return [q[3] for q in queue]
+
+
+def run_research(queue: list[dict], fighters: dict, gyms: dict, workers: int, log=print):
+    import anthropic  # imported lazily so the rest of the pipeline works without it
+
+    from .research import MODEL, ResearchError, Usage, apply_finding, known_gyms_block, research_fighter
+
+    client = anthropic.Anthropic(max_retries=4)
+    known = known_gyms_block(gyms)
+    geocoder = Geocoder()
+    total = Usage()
+    failures: list[str] = []
+    log(f"[research] {len(queue)} fighter(s) with {MODEL}, {workers} at a time")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(research_fighter, client, f, known): f for f in queue}
+        for fut in as_completed(futures):
+            f = futures[fut]
+            try:
+                finding = fut.result()
+            except (ResearchError, anthropic.APIError) as exc:
+                failures.append(f"{f['name']}: {exc}")
+                log(f"    ! {f['name']}: {exc}")
+                continue
+            total.merge(finding.usage)
+            apply_finding(finding, fighters, gyms, geocoder, log=log)  # main thread: geocoder is sequential
+    geocoder.save()
+    log(f"[research] done: {total.requests} requests, {total.searches} searches, "
+        f"~${total.cost():.2f} estimated; {len(failures)} failed")
+    return total, failures
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--max-research", type=int, default=int(os.environ.get("MAX_RESEARCH") or 25),
+                    help="cap on AI research calls this run (cost guard; default 25)")
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--source", choices=["auto", "ufc", "wikipedia"], default="auto")
+    ap.add_argument("--only", nargs="*", default=[], help="fighter names to (re)research now")
+    ap.add_argument("--skip-fetch", action="store_true", help="reuse data/rankings/latest.json")
+    args = ap.parse_args(argv)
+
+    fighters = read_json(FIGHTERS_PATH, {})
+    gyms = read_json(GYMS_PATH, {})
+    overrides = read_json(OVERRIDES_PATH, {})
+    changes = read_json(CHANGES_PATH, [])
+    prev = read_json(RANKINGS_PATH, None)
+    summary: list[str] = []
+
+    # 1. Rankings ---------------------------------------------------------------
+    if args.skip_fetch and prev:
+        snapshot = prev
+    else:
+        print("[rankings] fetching")
+        snapshot = fetch_rankings(args.source)
+        if accept_snapshot(prev, snapshot):
+            items = diff_rankings(prev, snapshot)
+            changes = record_release(changes, snapshot, items, bootstrap=prev is None)
+            write_json(RANKINGS_PATH, snapshot)
+            write_json(HISTORY_DIR / f"{snapshot.get('released') or today()}-{snapshot['fingerprint']}.json", snapshot)
+            write_json(CHANGES_PATH, changes)
+            msg = f"New rankings detected (released {snapshot.get('released')}, {len(items)} changes)"
+            print(f"[rankings] {msg}")
+            summary.append(msg)
+        else:
+            print("[rankings] no change since last run")
+            snapshot = prev
+            snapshot["checked_at"] = today()
+
+    # 2. Research ---------------------------------------------------------------
+    queue = research_queue(snapshot, fighters, gyms, overrides, args.only)
+    print(f"[research] {len(queue)} fighter(s) need research")
+    if queue and args.max_research > 0:
+        if not os.environ.get("ANTHROPIC_API_KEY") and not os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+            print("[research] ANTHROPIC_API_KEY not set — skipping AI research")
+            summary.append(f"Research skipped (no API key); {len(queue)} fighter(s) waiting")
+        else:
+            batch = queue[: args.max_research]
+            usage, failures = run_research(batch, fighters, gyms, args.workers)
+            write_json(FIGHTERS_PATH, fighters)
+            write_json(GYMS_PATH, gyms)
+            summary.append(f"Researched {len(batch) - len(failures)} fighter(s), ~${usage.cost():.2f}; "
+                           f"{len(queue) - len(batch)} still queued")
+            summary += [f"Failed: {f}" for f in failures]
+
+    # 3. Site data --------------------------------------------------------------
+    from .research import MODEL
+    atlas = build_atlas(snapshot, fighters, gyms, overrides, changes, model=MODEL)
+    old = read_json(ATLAS_PATH, None)
+    if old and {**old, "meta": {**old["meta"], "generated_at": None}} == {**atlas, "meta": {**atlas["meta"], "generated_at": None}}:
+        print("[site] data unchanged")  # keep the old timestamp so nothing gets committed
+    else:
+        write_json(ATLAS_PATH, atlas, compact=True)
+    c = atlas["meta"]["counts"]
+    line = f"Site data: {c['placed']}/{c['fighters']} fighters placed at {c['gyms']} gyms in {c['countries']} countries"
+    print(f"[site] {line}")
+    summary.append(line)
+
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write("### Data update\n\n" + "\n".join(f"- {s}" for s in summary) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

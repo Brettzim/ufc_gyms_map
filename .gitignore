@@ -6,14 +6,12 @@
 
 # Virtual environment
 venv/
+.venv/
 
 # Python
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # OS
 .DS_Store
-
-# Old Jupyter checkpoints
-UFC_mapAPI/jupyter_notebooks/.ipynb_checkpoints/
-UFC_mapAPI/.ipynb_checkpoints/
