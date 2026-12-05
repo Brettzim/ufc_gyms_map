@@ -8,6 +8,7 @@
     "lat": -23.5738,
     "lon": -46.6429,
     "name": "011 MMA Team",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "Sao Paulo"
   },
@@ -20,6 +21,7 @@
     "lat": 39.8367,
     "lon": -105.0372,
     "name": "303 Training Center",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -32,6 +34,7 @@
     "lat": 29.9,
     "lon": -95.57,
     "name": "4oz Fight Club",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "Texas"
   },
@@ -46,19 +49,23 @@
     "lat": 37.3382,
     "lon": -121.8863,
     "name": "AKA (American Kickboxing Academy)",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
   "aka-thailand-phuket": {
     "added": "2026-12-05",
+    "address": "Viset Road 47/31-32 Moo 4, 83130 Rawai",
+    "address_source": "https://www.openstreetmap.org/way/1072609909",
     "aliases": [],
     "cc": "TH",
     "city": "Phuket",
     "country": "Thailand",
-    "lat": 7.8804,
-    "lon": 98.3923,
+    "lat": 7.8145,
+    "lon": 98.32866,
     "name": "AKA Thailand",
-    "precision": "city",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Phuket"
   },
   "alliance-mma-san-diego": {
@@ -70,6 +77,7 @@
     "lat": 32.7157,
     "lon": -117.1611,
     "name": "Alliance MMA",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "California"
   },
@@ -94,6 +102,7 @@
     "lat": 26.2806,
     "lon": -80.183,
     "name": "American Top Team",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -106,6 +115,7 @@
     "lat": 40.8681,
     "lon": -77.7467,
     "name": "American Top Team Happy Valley",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Pennsylvania"
   },
@@ -130,31 +140,38 @@
     "lat": 33.4484,
     "lon": -112.074,
     "name": "Arizona Combat Sports",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Arizona"
   },
   "arizona-combat-sports-tempe": {
     "added": "2026-12-05",
+    "address": "South McClintock Drive, Tempe, AZ 85288",
+    "address_source": "https://www.openstreetmap.org/node/12210293267",
     "aliases": [],
     "cc": "US",
     "city": "Tempe",
     "country": "United States",
-    "lat": 33.4255,
-    "lon": -111.94,
+    "lat": 33.42415,
+    "lon": -111.9086,
     "name": "Arizona Combat Sports",
-    "precision": "city",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Arizona"
   },
   "aspinall-bjj-at-evolution-fitness-xl-st-helens": {
     "added": "2026-12-05",
+    "address": "Unit 1 Duncan Street, St Helens WA10 3TF",
+    "address_source": "https://www.openstreetmap.org/node/14086184701",
     "aliases": [],
     "cc": "GB",
     "city": "St Helens",
     "country": "United Kingdom",
-    "lat": 53.4535,
-    "lon": -2.737,
+    "lat": 53.44918,
+    "lon": -2.7464,
     "name": "Aspinall BJJ (at Evolution Fitness XL)",
-    "precision": "approximate",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Merseyside"
   },
   "aspinall-bjj-wigan": {
@@ -166,19 +183,23 @@
     "lat": 53.5448,
     "lon": -2.6318,
     "name": "Aspinall BJJ",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "England"
   },
   "atch-academy-pantin": {
     "added": "2026-12-05",
+    "address": "Rue Courtois 3, 93500 Pantin",
+    "address_source": "https://www.openstreetmap.org/node/11491958330",
     "aliases": [],
     "cc": "FR",
     "city": "Pantin",
     "country": "France",
-    "lat": 48.8935,
-    "lon": 2.403,
+    "lat": 48.89321,
+    "lon": 2.41656,
     "name": "Atch Academy",
-    "precision": "approximate",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Île-de-France"
   },
   "atletica-sports-makhachkala": {
@@ -190,6 +211,7 @@
     "lat": 42.9849,
     "lon": 47.5047,
     "name": "Atletica Sports",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Dagestan"
   },
@@ -202,6 +224,7 @@
     "lat": 7.8906,
     "lon": 98.3981,
     "name": "Bangtao Muay Thai & MMA",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -214,31 +237,38 @@
     "lat": 52.2297,
     "lon": 21.0122,
     "name": "Berkut WCA Fight Team",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
   "bkk-fighters-colchester": {
     "added": "2026-12-05",
+    "address": "1 Spurgeon Street, Colchester CO2 8JZ",
+    "address_source": "https://www.openstreetmap.org/way/137197939",
     "aliases": [],
     "cc": "GB",
     "city": "Colchester",
     "country": "United Kingdom",
-    "lat": 51.8832,
-    "lon": 0.9283,
+    "lat": 51.88504,
+    "lon": 0.92602,
     "name": "BKK Fighters",
-    "precision": "approximate",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Essex"
   },
   "black-house-mma-los-angeles": {
     "added": "2026-03-26",
+    "address": "Artesia Boulevard, Redondo Beach, CA 90278",
+    "address_source": "https://www.openstreetmap.org/node/9042228001",
     "aliases": [],
     "cc": "US",
     "city": "Los Angeles",
     "country": "United States",
-    "lat": 34.0522,
-    "lon": -118.2437,
+    "lat": 33.87267,
+    "lon": -118.36705,
     "name": "Black House MMA",
-    "precision": "legacy",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": null
   },
   "black-lion-jiu-jitsu-grand-rapids": {
@@ -274,6 +304,7 @@
     "lat": -15.7939,
     "lon": -47.8828,
     "name": "Bonfim Brothers Academy",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Distrito Federal"
   },
@@ -310,19 +341,23 @@
     "lat": -23.5505,
     "lon": -46.6333,
     "name": "Chute Boxe Diego Lima",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
   "city-kickboxing-auckland": {
     "added": "2026-03-26",
+    "address": "10 Haultain Street, Auckland 1024",
+    "address_source": "https://www.openstreetmap.org/way/261494385",
     "aliases": [],
     "cc": "NZ",
     "city": "Auckland",
     "country": "New Zealand",
-    "lat": -36.8485,
-    "lon": 174.7633,
+    "lat": -36.86931,
+    "lon": 174.75513,
     "name": "City Kickboxing",
-    "precision": "legacy",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": null
   },
   "climent-club-alicante": {
@@ -334,19 +369,23 @@
     "lat": 38.3452,
     "lon": -0.4907,
     "name": "Climent Club",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
   "cm-system-curitiba": {
     "added": "2026-12-05",
+    "address": "Rua Desembargador Isaías Beviláqua 895, 80430-040 Curitiba",
+    "address_source": "https://www.openstreetmap.org/node/4341215812",
     "aliases": [],
     "cc": "BR",
     "city": "Curitiba",
     "country": "Brazil",
-    "lat": -25.4284,
-    "lon": -49.2733,
+    "lat": -25.4254,
+    "lon": -49.29036,
     "name": "CM System",
-    "precision": "city",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Paraná"
   },
   "cobra-kai-martial-arts-joe-stevensons-cobra-kai-victorville": {
@@ -358,6 +397,7 @@
     "lat": 34.5362,
     "lon": -117.2928,
     "name": "Cobra Kai Martial Arts (Joe Stevenson's Cobra Kai)",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "California"
   },
@@ -382,6 +422,7 @@
     "lat": 43.238,
     "lon": 76.945,
     "name": "DAR Pro Team",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": null
   },
@@ -396,6 +437,7 @@
     "lat": 39.7294,
     "lon": -104.8319,
     "name": "Elevation Fight Team",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -408,6 +450,7 @@
     "lat": 32.5149,
     "lon": -117.0382,
     "name": "Entram Gym",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -432,6 +475,7 @@
     "lat": 39.6478,
     "lon": -104.9878,
     "name": "Factory X",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -444,6 +488,7 @@
     "lat": 12.9276,
     "lon": 100.8775,
     "name": "Fairtex Training Center",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -456,6 +501,7 @@
     "lat": -15.7939,
     "lon": -47.8828,
     "name": "Fight House",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Distrito Federal"
   },
@@ -468,6 +514,7 @@
     "lat": 26.3184,
     "lon": -80.0998,
     "name": "Fight Sports Deerfield Beach",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Florida"
   },
@@ -480,6 +527,7 @@
     "lat": -23.5505,
     "lon": -46.6333,
     "name": "Fighting Nerds",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -497,14 +545,17 @@
   },
   "fortis-mma-dallas": {
     "added": "2026-03-26",
+    "address": "301 Texas Street, Dallas, TX 75204",
+    "address_source": "https://www.openstreetmap.org/way/1160438767",
     "aliases": [],
     "cc": "US",
     "city": "Dallas",
     "country": "United States",
-    "lat": 32.7767,
-    "lon": -96.797,
+    "lat": 32.78692,
+    "lon": -96.78619,
     "name": "Fortis MMA",
-    "precision": "legacy",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": null
   },
   "freestyle-fighting-gym-freestyle-mma-performance-centre-port-kembla-wollongong": {
@@ -516,6 +567,7 @@
     "lat": -34.4705,
     "lon": 150.89,
     "name": "Freestyle Fighting Gym (Freestyle MMA Performance Centre)",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "New South Wales"
   },
@@ -528,6 +580,7 @@
     "lat": 36.1699,
     "lon": -115.1398,
     "name": "GAEA Project",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Nevada"
   },
@@ -540,21 +593,25 @@
     "lat": 41.3948,
     "lon": -73.454,
     "name": "Glover Teixeira MMA",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
   "gor-mma-moscow": {
     "added": "2026-12-05",
+    "address": "Новочерёмушкинская улица 25, 117218 Moscow",
+    "address_source": "https://www.openstreetmap.org/node/9412166803",
     "aliases": [
       "GOR MMA"
     ],
     "cc": "RU",
     "city": "Moscow",
     "country": "Russia",
-    "lat": 55.6875,
-    "lon": 37.575,
+    "lat": 55.6808,
+    "lon": 37.57904,
     "name": "Gor MMA",
-    "precision": "approximate",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": null
   },
   "gorets-mma-makhachkala": {
@@ -578,19 +635,23 @@
     "lat": 37.9577,
     "lon": -121.2908,
     "name": "Gracie Fighter Stockton",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "California"
   },
   "gracie-jiu-jitsu-smeaton-grange-sydney": {
     "added": "2026-03-26",
+    "address": "Dunn Road, Sydney, NSW 2567",
+    "address_source": "https://www.openstreetmap.org/node/12206313565",
     "aliases": [],
     "cc": "AU",
     "city": "Sydney",
     "country": "Australia",
-    "lat": -34.0344,
-    "lon": 150.7583,
+    "lat": -34.03233,
+    "lon": 150.75472,
     "name": "Gracie Jiu-Jitsu Smeaton Grange",
-    "precision": "legacy",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": null
   },
   "gracie-technics-honolulu": {
@@ -602,6 +663,7 @@
     "lat": 21.3069,
     "lon": -157.8583,
     "name": "Gracie Technics",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -614,6 +676,7 @@
     "lat": 51.5074,
     "lon": -0.1278,
     "name": "Great Britain Top Team",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "England"
   },
@@ -626,6 +689,7 @@
     "lat": 35.0844,
     "lon": -106.6504,
     "name": "Greg Jackson MMA",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -638,6 +702,7 @@
     "lat": 48.2082,
     "lon": 16.3738,
     "name": "Gym 23",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": null
   },
@@ -655,26 +720,32 @@
   },
   "high-altitude-martial-arts-denver": {
     "added": "2026-12-05",
+    "address": "8988 East Hampden Avenue, Denver, CO 80231",
+    "address_source": "https://www.openstreetmap.org/node/2762916140",
     "aliases": [],
     "cc": "US",
     "city": "Denver",
     "country": "United States",
-    "lat": 39.6545,
-    "lon": -104.887,
+    "lat": 39.65174,
+    "lon": -104.88221,
     "name": "High Altitude Martial Arts",
-    "precision": "approximate",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Colorado"
   },
   "jackson-wink-mma-academy-albuquerque": {
     "added": "2026-12-05",
+    "address": "301 Doctor Martin Luther King Junior Avenue Northeast, Albuquerque, NM 87102",
+    "address_source": "https://www.openstreetmap.org/way/192757537",
     "aliases": [],
     "cc": "US",
     "city": "Albuquerque",
     "country": "United States",
-    "lat": 35.0844,
-    "lon": -106.6504,
+    "lat": 35.08664,
+    "lon": -106.64331,
     "name": "Jackson Wink MMA Academy",
-    "precision": "city",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "New Mexico"
   },
   "jetsaam-gym-brno-brno": {
@@ -686,6 +757,7 @@
     "lat": 49.1951,
     "lon": 16.6068,
     "name": "Jetsaam Gym Brno",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -698,6 +770,7 @@
     "lat": 40.8826,
     "lon": -74.306,
     "name": "K-Dojo Warrior Tribe",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "New Jersey"
   },
@@ -710,6 +783,7 @@
     "lat": 42.9849,
     "lon": 47.5047,
     "name": "KHK MMA",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Dagestan"
   },
@@ -722,6 +796,7 @@
     "lat": 26.3185,
     "lon": -80.15,
     "name": "Kill Cliff FC",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "Florida"
   },
@@ -734,6 +809,7 @@
     "lat": 33.6603,
     "lon": -117.9992,
     "name": "Kings MMA",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "California"
   },
@@ -758,6 +834,7 @@
     "lat": -12.2664,
     "lon": -38.9663,
     "name": "Life MMA",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Bahia"
   },
@@ -770,6 +847,7 @@
     "lat": 26.167,
     "lon": -80.2564,
     "name": "Lioness Studio",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Florida"
   },
@@ -794,6 +872,7 @@
     "lat": 20.6597,
     "lon": -103.3496,
     "name": "Lobo Gym",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -806,6 +885,7 @@
     "lat": 53.4808,
     "lon": -2.2426,
     "name": "Manchester Top Team",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -818,6 +898,7 @@
     "lat": -1.4558,
     "lon": -48.4902,
     "name": "Marajo Brothers Team",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -830,6 +911,7 @@
     "lat": 33.6411,
     "lon": -117.9187,
     "name": "Marlon Vera's own gym (Rosas team headquarters)",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "California"
   },
@@ -842,6 +924,7 @@
     "lat": 40.0075,
     "lon": -75.095,
     "name": "Marquez MMA",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "Pennsylvania"
   },
@@ -854,31 +937,38 @@
     "lat": 34.1064,
     "lon": -117.5931,
     "name": "Millennia MMA",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
   "mk-muay-thai-fair-lawn": {
     "added": "2026-12-05",
+    "address": "Broadway, Fair Lawn, NJ 07410",
+    "address_source": "https://www.openstreetmap.org/node/7726701675",
     "aliases": [],
     "cc": "US",
     "city": "Fair Lawn",
     "country": "United States",
-    "lat": 40.9317,
-    "lon": -74.1186,
+    "lat": 40.92503,
+    "lon": -74.10182,
     "name": "MK Muay Thai",
-    "precision": "approximate",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "New Jersey"
   },
   "mma-factory-paris": {
     "added": "2026-03-26",
+    "address": "Boulevard Poniatowski, 75012 Paris",
+    "address_source": "https://www.openstreetmap.org/node/13131061885",
     "aliases": [],
     "cc": "FR",
     "city": "Paris",
     "country": "France",
-    "lat": 48.8566,
-    "lon": 2.3522,
+    "lat": 48.83416,
+    "lon": 2.4036,
     "name": "MMA Factory",
-    "precision": "legacy",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": null
   },
   "mma-gold-fight-team-el-dorado-hills": {
@@ -890,6 +980,7 @@
     "lat": 38.6857,
     "lon": -121.0822,
     "name": "MMA Gold Fight Team",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "California"
   },
@@ -902,6 +993,7 @@
     "lat": 33.5387,
     "lon": -112.1859,
     "name": "MMA Lab",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -914,6 +1006,7 @@
     "lat": 25.7617,
     "lon": -80.1918,
     "name": "MMA Masters",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Florida"
   },
@@ -926,6 +1019,7 @@
     "lat": 26.167,
     "lon": -80.2564,
     "name": "MMA Science Academy",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Florida"
   },
@@ -938,6 +1032,7 @@
     "lat": 41.2995,
     "lon": 69.2401,
     "name": "Muradov Legion Team",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": null
   },
@@ -950,6 +1045,7 @@
     "lat": 33.1507,
     "lon": -96.8236,
     "name": "Next Generation MMA",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Texas"
   },
@@ -962,6 +1058,7 @@
     "lat": 53.4084,
     "lon": -2.9916,
     "name": "Next Generation MMA",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -974,6 +1071,7 @@
     "lat": 43.1594,
     "lon": -79.2466,
     "name": "Niagara Top Team",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -998,6 +1096,7 @@
     "lat": 39.8028,
     "lon": -105.0875,
     "name": "ONX Labs",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Colorado"
   },
@@ -1010,6 +1109,7 @@
     "lat": 33.4484,
     "lon": -112.074,
     "name": "ONX Labs",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1022,6 +1122,7 @@
     "lat": 34.2746,
     "lon": -119.229,
     "name": "Paragon BJJ",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "California"
   },
@@ -1034,19 +1135,23 @@
     "lat": -25.4284,
     "lon": -49.2733,
     "name": "Parana Vale Tudo",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
   "phuket-fight-club-phuket": {
     "added": "2026-12-05",
+    "address": "Pa Lai Road, 83230 Chalong",
+    "address_source": "https://www.openstreetmap.org/way/1073350642",
     "aliases": [],
     "cc": "TH",
     "city": "Phuket",
     "country": "Thailand",
-    "lat": 7.8804,
-    "lon": 98.3923,
+    "lat": 7.84118,
+    "lon": 98.36303,
     "name": "Phuket Fight Club",
-    "precision": "city",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Phuket"
   },
   "pitbull-brothers-natal": {
@@ -1058,6 +1163,7 @@
     "lat": -5.9,
     "lon": -35.2,
     "name": "Pitbull Brothers",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "Rio Grande do Norte"
   },
@@ -1070,6 +1176,7 @@
     "lat": 36.1667,
     "lon": -115.2077,
     "name": "Porrada Training Center",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "Nevada"
   },
@@ -1082,6 +1189,7 @@
     "lat": 51.8642,
     "lon": -2.238,
     "name": "Range Martial Arts Academy",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Gloucestershire"
   },
@@ -1094,6 +1202,7 @@
     "lat": 39.5296,
     "lon": -119.8138,
     "name": "Reno Academy of Combat",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Nevada"
   },
@@ -1106,6 +1215,7 @@
     "lat": 40.7128,
     "lon": -74.006,
     "name": "Renzo Gracie Academy",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1118,6 +1228,7 @@
     "lat": 39.9526,
     "lon": -75.1652,
     "name": "Renzo Gracie Philly",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1130,6 +1241,7 @@
     "lat": -21.5514,
     "lon": -45.43,
     "name": "Ribas Family",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Minas Gerais"
   },
@@ -1142,19 +1254,23 @@
     "lat": 36.1699,
     "lon": -115.1398,
     "name": "Rosas Brothers MMA",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Nevada"
   },
   "roufusport-milwaukee": {
     "added": "2026-03-26",
+    "address": "321 North 76th Street, Milwaukee, WI 53213",
+    "address_source": "https://www.openstreetmap.org/node/10219563964",
     "aliases": [],
     "cc": "US",
     "city": "Milwaukee",
     "country": "United States",
-    "lat": 43.0389,
-    "lon": -87.9065,
+    "lat": 43.03442,
+    "lon": -88.00822,
     "name": "Roufusport",
-    "precision": "legacy",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": null
   },
   "santo-performance-studio-newport-beach": {
@@ -1166,6 +1282,7 @@
     "lat": 33.6264,
     "lon": -117.9288,
     "name": "Santo Performance Studio",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "California"
   },
@@ -1178,6 +1295,7 @@
     "lat": 53.3498,
     "lon": -6.2603,
     "name": "SBG Ireland",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": null
   },
@@ -1190,6 +1308,7 @@
     "lat": -31.9505,
     "lon": 115.8605,
     "name": "Scrappy MMA",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1202,6 +1321,7 @@
     "lat": 40.8682,
     "lon": -73.4257,
     "name": "Serra-Longo Fight Team",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1214,6 +1334,7 @@
     "lat": 29.7604,
     "lon": -95.3698,
     "name": "Silverback Fight Club",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1226,6 +1347,7 @@
     "lat": 47.6588,
     "lon": -117.426,
     "name": "Skijitsu",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Washington"
   },
@@ -1238,6 +1360,7 @@
     "lat": 36.1147,
     "lon": -115.1728,
     "name": "Syndicate MMA",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1250,6 +1373,7 @@
     "lat": 38.5816,
     "lon": -121.4944,
     "name": "Team Alpha Male",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1262,6 +1386,7 @@
     "lat": -19.9319,
     "lon": -44.0539,
     "name": "Team Borracha",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Minas Gerais"
   },
@@ -1274,6 +1399,7 @@
     "lat": -9.6498,
     "lon": -35.7089,
     "name": "Team Buda",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1286,6 +1412,7 @@
     "lat": -25.7479,
     "lon": 28.2293,
     "name": "Team CIT",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1310,6 +1437,7 @@
     "lat": -23.5668,
     "lon": -46.6815,
     "name": "Team Lucas Mineiro",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "São Paulo"
   },
@@ -1322,6 +1450,7 @@
     "lat": 36.1147,
     "lon": -115.1728,
     "name": "Team Oyama",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1334,6 +1463,7 @@
     "lat": 52.4862,
     "lon": -1.8904,
     "name": "Team Renegade",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1358,6 +1488,7 @@
     "lat": 26.2124,
     "lon": 127.6792,
     "name": "The Paraestra Okinawa",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1370,6 +1501,7 @@
     "lat": 39.5953,
     "lon": -104.8628,
     "name": "Tiger Beetle Martial Arts",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "Colorado"
   },
@@ -1382,6 +1514,7 @@
     "lat": 7.8906,
     "lon": 98.3981,
     "name": "Tiger Muay Thai",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1394,19 +1527,23 @@
     "lat": -22.9068,
     "lon": -43.1729,
     "name": "Top Brother",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Rio de Janeiro"
   },
   "tristar-gym-montreal": {
     "added": "2026-03-26",
+    "address": "5275 Rue Ferrier, Montreal, QC H4P 1L7",
+    "address_source": "https://www.openstreetmap.org/node/10812724982",
     "aliases": [],
     "cc": "CA",
     "city": "Montreal",
     "country": "Canada",
-    "lat": 45.5017,
-    "lon": -73.5673,
+    "lat": 45.49824,
+    "lon": -73.6573,
     "name": "Tristar Gym",
-    "precision": "legacy",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": null
   },
   "ufc-performance-institute-mexico-city-mexico-city": {
@@ -1418,6 +1555,7 @@
     "lat": 19.4326,
     "lon": -99.1332,
     "name": "UFC Performance Institute Mexico City",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": null
   },
@@ -1430,6 +1568,7 @@
     "lat": 51.215,
     "lon": 6.781,
     "name": "UFD Gym",
+    "osm_checked": "2026-12-05",
     "precision": "approximate",
     "region": "North Rhine-Westphalia"
   },
@@ -1442,19 +1581,23 @@
     "lat": -36.8485,
     "lon": 174.7633,
     "name": "Unity MMA",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": null
   },
   "us-metro-bizot-paris": {
     "added": "2026-12-05",
+    "address": "Rue Mousset-Robert, 75012 Paris",
+    "address_source": "https://www.openstreetmap.org/way/78000202",
     "aliases": [],
     "cc": "FR",
     "city": "Paris",
     "country": "France",
-    "lat": 48.8566,
-    "lon": 2.3522,
+    "lat": 48.84331,
+    "lon": 2.4045,
     "name": "US Metro Bizot",
-    "precision": "city",
+    "osm_checked": "2026-12-05",
+    "precision": "exact",
     "region": "Île-de-France"
   },
   "valle-flow-striking-chicago": {
@@ -1466,6 +1609,7 @@
     "lat": 41.8781,
     "lon": -87.6298,
     "name": "Valle Flow Striking",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1478,6 +1622,7 @@
     "lat": 48.8566,
     "lon": 2.3522,
     "name": "Venum Training Camp",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   },
@@ -1490,6 +1635,7 @@
     "lat": 34.7465,
     "lon": -92.2896,
     "name": "Westside MMA",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Arkansas"
   },
@@ -1502,6 +1648,7 @@
     "lat": -31.9523,
     "lon": 115.8613,
     "name": "Wilkes Martial Arts, BJJ & MMA Academy",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "Western Australia"
   },
@@ -1514,6 +1661,7 @@
     "lat": 49.1913,
     "lon": -122.849,
     "name": "WKX (World Kickboxing Xtrm)",
+    "osm_checked": "2026-12-05",
     "precision": "city",
     "region": "British Columbia"
   },
@@ -1526,6 +1674,7 @@
     "lat": 36.1147,
     "lon": -115.1728,
     "name": "Xtreme Couture",
+    "osm_checked": "2026-12-05",
     "precision": "legacy",
     "region": null
   }

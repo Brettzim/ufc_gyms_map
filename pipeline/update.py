@@ -153,6 +153,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--source", choices=["auto", "ufc", "wikipedia"], default="auto")
     ap.add_argument("--only", nargs="*", default=[], help="fighter names to (re)research now")
     ap.add_argument("--skip-fetch", action="store_true", help="reuse data/rankings/latest.json")
+    ap.add_argument("--max-addresses", type=int, default=int(os.environ.get("MAX_ADDRESS_LOOKUPS") or 100),
+                    help="cap on AI street-address lookups this run (OpenStreetMap is tried first, free); "
+                         "-1 skips the address step")
     args = ap.parse_args(argv)
 
     fighters = read_json(FIGHTERS_PATH, {})
@@ -207,6 +210,26 @@ def main(argv: list[str] | None = None) -> int:
             summary.append(f"Researched {len(batch) - len(failures)} fighter(s), ~${usage.cost():.2f}; "
                            f"{len(queue) - len(batch)} still queued")
             summary += [f"Failed: {f}" for f in failures]
+
+    # Street addresses + exact positions for gyms on the map (OpenStreetMap, then AI) --
+    if not args.skip_fetch and args.max_addresses >= 0:
+        from .address import Nominatim, update_addresses
+        from .research import MODEL, Usage
+        ranked_ids = {e["id"] for es in snapshot["divisions"].values() for e in es}
+        wanted = {fighters[fid]["gym"] for fid in ranked_ids if (fighters.get(fid) or {}).get("gym") in gyms}
+        client = None
+        if args.max_addresses > 0 and has_claude_credentials():
+            import anthropic
+            client = anthropic.Anthropic(max_retries=4)
+        found, used = update_addresses(gyms, wanted, Nominatim(), client, MODEL, max_ai=args.max_addresses)
+        write_json(GYMS_PATH, gyms)
+        cost = Usage()
+        for u in used:
+            cost.add(u)
+        have = sum(1 for gid in wanted if gyms[gid].get("address"))
+        line = f"Gym addresses: {have}/{len(wanted)} known (+{found} this run" + (f", ~${cost.cost():.2f} AI" if used else "") + ")"
+        print(f"[address] {line}")
+        summary.append(line)
 
     # 3. Site data --------------------------------------------------------------
     from .research import MODEL

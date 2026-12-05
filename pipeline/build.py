@@ -125,7 +125,8 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
         }
 
     out_gyms = {
-        gid: {k: gyms[gid].get(k) for k in ("name", "city", "region", "country", "cc", "lat", "lon", "precision")}
+        gid: {k: v for k in ("name", "city", "region", "country", "cc", "lat", "lon", "precision", "address")
+              if (v := gyms[gid].get(k)) is not None}
         for gid in sorted(used_gyms)
     }
 

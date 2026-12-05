@@ -301,6 +301,12 @@ a { color: inherit; }
 .gym-hero { padding: 6px 8px 14px; }
 .gym-hero h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1.02; letter-spacing: .015em; text-transform: uppercase; }
 .gym-hero .loc { display: flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--muted); }
+.gym-hero .address {
+  display: inline-flex; align-items: flex-start; gap: 7px; margin-top: 7px; color: var(--text); font-size: 13px;
+  text-decoration: none; border-bottom: 1px dotted transparent; line-height: 1.4;
+}
+.gym-hero .address svg { width: 15px; height: 15px; flex: none; margin-top: 2px; fill: none; stroke: var(--red-2); stroke-width: 2; }
+.gym-hero .address:hover span { text-decoration: underline; text-decoration-color: var(--red-2); text-underline-offset: 3px; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .pill b { color: var(--text); font-weight: 700; }

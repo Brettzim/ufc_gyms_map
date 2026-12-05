@@ -20,6 +20,7 @@ const fmtDate = (iso, opts = { month: "short", day: "numeric", year: "numeric" }
   iso ? new Date(iso.length === 7 ? iso + "-01T12:00:00Z" : iso.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-US", opts) : "";
 const norm = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const CROWN = `<svg class="crown" viewBox="0 0 24 24" aria-label="Champion"><path fill="currentColor" d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7Z"/></svg>`;
+const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 const BACK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>`;
 
 const state = { atlas: null, division: "all", tab: "gyms", query: "", gym: null, fighter: null, nat: true };
@@ -799,16 +800,16 @@ function gymDetail(gid, focusFid) {
     .sort((a, b) => (inDivision(b) - inDivision(a)) || rankVal(bestRank(a).r) - rankVal(bestRank(b).r));
   const inDiv = state.division === "all" ? 0 : all.filter(inDivision).length;
   const champs = all.filter((f) => (idx.ranks[f] || []).some((x) => x.r === "C")).length;
-  const approx = ["city", "legacy", "unverified"].includes(g.precision);
+  const maps = g.address && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${g.name}, ${g.address}`)}`;
   return `<button type="button" class="back" data-back>${BACK}All gyms</button>
     <div class="gym-hero">
       <h2>${esc(g.name)}</h2>
       <div class="loc"><span class="flag">${flag(g.cc)}</span>${esc([g.city, g.region, g.country].filter(Boolean).join(", "))}</div>
+      ${g.address ? `<a class="address" href="${esc(maps)}" target="_blank" rel="noopener" title="Open in Google Maps">${PIN}<span>${esc(g.address)}</span></a>` : ""}
       <div class="pills">
         <span class="pill"><b>${all.length}</b> ranked fighter${all.length > 1 ? "s" : ""}</span>
         ${inDiv ? `<span class="pill"><b>${inDiv}</b> in ${esc(divLabel())}</span>` : ""}
         ${champs ? `<span class="pill gold">${CROWN}<b>${champs}</b> champion${champs > 1 ? "s" : ""}</span>` : ""}
-        ${approx ? `<span class="pill warn" title="Pin placed at the city centre">Approximate location</span>` : ""}
       </div>
     </div>
     ${all.map((fid) => fighterCard(fid, fid === focusFid)).join("")}
@@ -909,7 +910,6 @@ const sheet = {
     return { full: 0, half: Math.max(0, H - Math.round(window.innerHeight * 0.52)), peek: Math.max(0, H - this.peekH) };
   },
   set(snap, { recenter = true } = {}) {
-    if (isMobile() && snap !== "full" && document.activeElement === $("#search")) snap = "full"; // keep the search bar while typing
     const changed = snap !== this.snap;
     if (this.snap === "peek") this.offsets(); // measure the peek height while the stats are visible
     this.snap = snap;
@@ -1104,12 +1104,35 @@ function bindUI() {
   // Touching a result while typing must not move focus off the field yet: that would end the typing
   // layout, the list would jump, and the tap would land on something else. The click handler below
   // then closes the keyboard and opens the result.
-  $("#panel-body").addEventListener("pointerdown", (e) => {
-    if (document.activeElement === search && e.target.closest("[data-gym], [data-fighter], [data-back]")) e.preventDefault();
+  // Phones can also drop the "click" that follows a tap while the keyboard is up, so while typing a
+  // result opens as soon as the finger lifts (unless the finger moved: that was a scroll).
+  const RESULT = "[data-gym], [data-fighter], [data-back]";
+  let tap = null, tappedAt = 0;
+  const body = $("#panel-body");
+  body.addEventListener("pointerdown", (e) => {
+    const row = e.target.closest(RESULT);
+    if (document.activeElement !== search || !row) return;
+    e.preventDefault();
+    tap = { row, x: e.clientX, y: e.clientY, id: e.pointerId };
   });
-  $("#panel-body").addEventListener("click", (e) => {
+  body.addEventListener("pointercancel", () => { tap = null; });
+  body.addEventListener("pointerup", (e) => {
+    const t = tap;
+    tap = null;
+    if (!t || e.pointerId !== t.id || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return;
+    tappedAt = performance.now();
+    search.blur();
+    openResult(t.row);
+  });
+  const openResult = (el) => {
+    if (el.matches("[data-back]")) return clearSelection();
+    if (el.matches("[data-gym]")) return selectGym(el.dataset.gym, null, { push: true });
+    if (el.matches("[data-fighter]")) return selectFighter(el.dataset.fighter, { push: true });
+  };
+  body.addEventListener("click", (e) => {
+    if (performance.now() - tappedAt < 700 && e.target.closest(RESULT)) return; // already opened on pointerup
     // Picking a result while typing: put the keyboard away first, then open it.
-    if (document.activeElement === search && e.target.closest("[data-gym], [data-fighter], [data-back]")) search.blur();
+    if (document.activeElement === search && e.target.closest(RESULT)) search.blur();
     const step = e.target.closest("[data-hist-step]");
     if (step) { histPlay(false); return histGo(+step.dataset.histStep); }
     if (e.target.closest("[data-hist-play]")) return histPlay();
