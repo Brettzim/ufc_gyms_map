@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 180   # a first full research pass can take over an hour
     permissions:
       contents: write
+      id-token: write   # lets the job sign in to the Claude API without a stored key
     steps:
       - uses: actions/checkout@v4
 
@@ -42,7 +43,15 @@ jobs:
 
       - name: Fetch rankings, research new fighters, build site data
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Claude API sign-in, either:
+          #  a) Workload Identity Federation (no stored key): repository variables
+          #     ANTHROPIC_FEDERATION_RULE_ID and ANTHROPIC_ORGANIZATION_ID, or
+          #  b) an API key in the repository secret ANTHROPIC_API_KEY.
+          FED_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          FED_ORG_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          FED_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          FED_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX_RESEARCH: ${{ inputs.max_research || vars.MAX_RESEARCH || '25' }}
           EVENT: ${{ github.event_name }}
           GYM_RESEARCH_MODEL: ${{ vars.GYM_RESEARCH_MODEL }}
@@ -51,6 +60,32 @@ jobs:
         run: |
           # A push (site code, overrides, pipeline) only rebuilds the site data: no paid research.
           if [ "$EVENT" = "push" ]; then export MAX_RESEARCH=0; fi
+
+          # Export only the credentials that are set: an empty ANTHROPIC_API_KEY would
+          # still take precedence over federation in the SDK.
+          if [ -n "$FED_RULE_ID" ] && [ -n "$FED_ORG_ID" ] && [ "$MAX_RESEARCH" != "0" ]; then
+            export ANTHROPIC_FEDERATION_RULE_ID="$FED_RULE_ID" ANTHROPIC_ORGANIZATION_ID="$FED_ORG_ID"
+            if [ -n "$FED_SERVICE_ACCOUNT_ID" ]; then export ANTHROPIC_SERVICE_ACCOUNT_ID="$FED_SERVICE_ACCOUNT_ID"; fi
+            if [ -n "$FED_WORKSPACE_ID" ]; then export ANTHROPIC_WORKSPACE_ID="$FED_WORKSPACE_ID"; fi
+            export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/anthropic-id-token"
+            fetch_token() {
+              curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+                "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+                | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" \
+                && mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+            }
+            fetch_token
+            # GitHub's identity tokens last about 5 minutes and a research run can take an
+            # hour, so keep a fresh one in the file; the SDK re-reads it on each sign-in.
+            ( while sleep 180; do fetch_token || echo "::warning::identity token refresh failed"; done ) &
+            refresher=$!
+            trap 'kill $refresher 2>/dev/null' EXIT
+            echo "Claude API: Workload Identity Federation"
+          elif [ -n "$API_KEY" ]; then
+            export ANTHROPIC_API_KEY="$API_KEY"
+            echo "Claude API: API key"
+          fi
+
           args=()
           if [ -n "$ONLY" ]; then
             IFS=',' read -ra names <<< "$ONLY"

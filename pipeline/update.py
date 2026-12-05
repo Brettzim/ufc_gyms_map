@@ -117,6 +117,15 @@ def run_research(queue: list[dict], fighters: dict, gyms: dict, workers: int, lo
     return total, failures
 
 
+def has_claude_credentials() -> bool:
+    """An API key, an auth token, or Workload Identity Federation (see .github/workflows/site.yml)."""
+    env = os.environ.get
+    if env("ANTHROPIC_API_KEY") or env("ANTHROPIC_AUTH_TOKEN") or env("ANTHROPIC_PROFILE"):
+        return True
+    return bool(env("ANTHROPIC_FEDERATION_RULE_ID") and env("ANTHROPIC_ORGANIZATION_ID")
+                and (env("ANTHROPIC_IDENTITY_TOKEN_FILE") or env("ANTHROPIC_IDENTITY_TOKEN")))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--max-research", type=int, default=int(os.environ.get("MAX_RESEARCH") or 25),
@@ -158,9 +167,9 @@ def main(argv: list[str] | None = None) -> int:
     queue = research_queue(snapshot, fighters, gyms, overrides, args.only)
     print(f"[research] {len(queue)} fighter(s) need research")
     if queue and args.max_research > 0:
-        if not os.environ.get("ANTHROPIC_API_KEY") and not os.environ.get("ANTHROPIC_AUTH_TOKEN"):
-            print("[research] ANTHROPIC_API_KEY not set — skipping AI research")
-            summary.append(f"Research skipped (no API key); {len(queue)} fighter(s) waiting")
+        if not has_claude_credentials():
+            print("[research] no Claude API credentials (API key or workload identity) — skipping AI research")
+            summary.append(f"Research skipped (no Claude API credentials); {len(queue)} fighter(s) waiting")
         else:
             batch = queue[: args.max_research]
             usage, failures = run_research(batch, fighters, gyms, args.workers)

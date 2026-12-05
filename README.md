@@ -59,10 +59,17 @@ Each run researches at most 25 fighters (`MAX_RESEARCH`) so costs stay predictab
 ## Setup (hosting your own copy)
 
 1. **Enable GitHub Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-2. **Add your API key:** Settings → Secrets and variables → Actions → New repository secret named `ANTHROPIC_API_KEY`. Get the key from https://console.anthropic.com.
+2. **Connect the Claude API.** Option A is recommended because it stores no key anywhere.
+   - **A. Workload Identity Federation.** GitHub vouches for the workflow, and the Claude API gives it short-lived access.
+     1. In the Claude Console, open **Workload identity**: https://platform.claude.com/keys/workload-identity. Choose **Connect workload → GitHub Actions** and follow the wizard. When it asks for the subject, use `repo:Brettzim/ufc_gyms_map:ref:refs/heads/main`. Keep the audience at `https://api.anthropic.com`.
+     2. In GitHub, go to Settings → Secrets and variables → Actions → **Variables**. Add `ANTHROPIC_FEDERATION_RULE_ID` (the `fdrl_…` ID the wizard shows) and `ANTHROPIC_ORGANIZATION_ID` (from https://platform.claude.com/settings/organization). These two IDs aren't secrets.
+     3. If the wizard's rule covers more than one workspace, also add `ANTHROPIC_WORKSPACE_ID`. Adding `ANTHROPIC_SERVICE_ACCOUNT_ID` is optional.
+   - **B. API key.** Create a key at https://platform.claude.com/settings/keys. Add it under Settings → Secrets and variables → Actions → **Secrets** as `ANTHROPIC_API_KEY`.
+
+   If both are set, the workflow uses Workload Identity Federation.
 3. **Run it:** Actions → *Update data & deploy site* → Run workflow. Set **Most fighters to research with AI this run** to `200` for this first run so every fighter gets checked at once. After that it runs every Tuesday on its own.
 
-Without the secret, the site still updates rankings every week. Research is skipped and newly ranked fighters show up as "not yet placed".
+Without either option, the site still updates rankings every week. Research is skipped and newly ranked fighters show up as "not yet placed".
 
 ### Optional repository variables
 
