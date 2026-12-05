@@ -12,7 +12,8 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 - A nationality layer that shades countries by how many ranked fighters they produced.
 - Filters for all 11 divisions, search across fighters and gyms, and the pound-for-pound lists.
 - A **Movers** tab showing each new rankings release: new champions, new entries, and who moved up, down or out.
-- Every fighter card shows its confidence level and the date it was checked. The fighter's name links to their UFC.com profile and their record links to their Tapology page. A "Suggest a correction" link opens a prefilled GitHub issue.
+- A **History** tab: each week's map is saved, and you can step or play through the weeks to watch fighters move between gyms. It lists who changed gyms, and who joined or left the map, compared with the week before.
+- Fighter cards link the fighter's name to their UFC.com profile and their record to their Tapology page. A "Suggest a correction" link opens a prefilled GitHub issue.
 - Shareable links: the URL tracks the selected gym, fighter, division and tab.
 - Works on phones with a draggable bottom sheet, and on desktop with a sidebar.
 - A static site with no build step and no API keys in the browser.
@@ -28,6 +29,7 @@ GitHub Actions (weekly, Tuesdays)
        3. Research   new or stale fighters → Claude with live web search
                      → verified sources + geocoded gym → data/fighters.json, data/gyms.json
        4. Build      site/data/atlas.json  (the one file the site loads)
+                     + site/data/history/<week>.json  (this week's map, for the History tab)
   └─ commit data changes → deploy site/ to GitHub Pages
 ```
 

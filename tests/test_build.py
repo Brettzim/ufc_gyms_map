@@ -53,6 +53,6 @@ def test_build_atlas_applies_overrides_and_counts_unique_fighters():
                  "fighters": {"b": {"gym": "g2"}}}
     atlas = build_atlas(s, fighters, gyms, overrides, [])
     assert atlas["meta"]["counts"]["fighters"] == 2
-    assert atlas["fighters"]["b"]["gym"] == "g2" and atlas["fighters"]["b"]["method"] == "manual"
+    assert atlas["fighters"]["b"]["gym"] == "g2"
     assert atlas["gyms"]["g2"]["precision"] == "manual"
     assert atlas["p4p"][0]["ranks"] == [{"f": "a", "r": "1"}]

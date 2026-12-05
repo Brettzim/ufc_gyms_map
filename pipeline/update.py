@@ -22,6 +22,7 @@ from .common import (
     P4P_IDS, RANKINGS_PATH, read_json, slugify, today, write_json,
 )
 from .geo import Geocoder
+from .history import save_week
 from .rankings import _get, fetch_rankings, fingerprint, rank_num
 from .tapology import other_language_links, update_links, wikidata_links
 
@@ -215,6 +216,8 @@ def main(argv: list[str] | None = None) -> int:
         print("[site] data unchanged")  # keep the old timestamp so nothing gets committed
     else:
         write_json(ATLAS_PATH, atlas, compact=True)
+    if save_week(atlas):
+        print("[history] saved this week's map")
     c = atlas["meta"]["counts"]
     line = f"Site data: {c['placed']}/{c['fighters']} fighters placed at {c['gyms']} gyms in {c['countries']} countries"
     print(f"[site] {line}")

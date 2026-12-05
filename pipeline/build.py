@@ -121,12 +121,6 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
                 "next": e.get("next_fight"),
                 "gym": gid,
                 "also": r.get("also_trains_at") or None,
-                "conf": r.get("confidence") if gid else None,
-                "evidence": r.get("evidence") or None,
-                "sources": r.get("sources") or None,
-                "as_of": r.get("as_of"),
-                "checked": r.get("researched_at"),
-                "method": r.get("method"),
             }.items() if v not in (None, [], "")
         }
 

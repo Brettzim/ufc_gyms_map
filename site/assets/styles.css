@@ -181,17 +181,45 @@ a { color: inherit; }
 .search-clear svg { width: 18px; height: 18px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: rgba(255, 255, 255, .12); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .search-clear:hover, .search-clear:active { color: var(--text); }
 
-.tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 16px; border-bottom: 1px solid var(--line); flex: none; }
+.tabs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 16px; border-bottom: 1px solid var(--line); flex: none; }
 .tabs button {
   height: 42px; color: var(--muted); font-family: var(--display); font-weight: 600; font-size: 16px;
-  letter-spacing: .07em; text-transform: uppercase; transition: color .2s;
+  letter-spacing: .05em; text-transform: uppercase; transition: color .2s;
 }
 .tabs button[aria-selected="true"] { color: var(--text); }
 .tab-ink {
-  position: absolute; bottom: -1px; left: 0; height: 2px; width: calc(100% / 3);
+  position: absolute; bottom: -1px; left: 0; height: 2px; width: 25%;
   background: linear-gradient(90deg, var(--red), var(--red-2)); border-radius: 2px;
   transition: transform .35s var(--ease);
 }
+
+/* ── history tab ───────────────────────────────────────────────────────────── */
+.hist { margin: 4px 4px 6px; padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.hist-nav { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 6px; }
+.hist-nav button, .hist-play {
+  height: 40px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .25);
+  display: grid; place-items: center; color: var(--text); transition: background .15s, opacity .15s;
+}
+.hist-nav button:hover:not(:disabled), .hist-play:hover { background: rgba(255, 255, 255, .06); }
+.hist-nav button:disabled { opacity: .3; cursor: default; }
+.hist-nav svg, .hist-play svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hist-play svg.fill { fill: currentColor; stroke: none; }
+.hist-week { text-align: center; min-width: 0; }
+.hist-week b { display: block; font-family: var(--display); font-size: 21px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.1; }
+.hist-week span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.hist-scrub { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 10px; margin-top: 10px; }
+.hist-scrub input { width: 100%; accent-color: var(--red); }
+.hist-scrub input:disabled { opacity: .35; }
+.hist-ticks { display: flex; justify-content: space-between; margin: 2px 0 0 50px; color: var(--faint); font-size: 10.5px; }
+.hist-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.hist-stats div { padding: 8px 10px; border-radius: 10px; background: rgba(0, 0, 0, .2); }
+.hist-stats b { display: block; font-family: var(--display); font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hist-stats span { color: var(--muted); font-size: 11px; }
+.hist-stats i { font-style: normal; font-size: 12px; margin-left: 4px; }
+.hist-stats i.up { color: var(--up); } .hist-stats i.down { color: var(--down); }
+.hist-note { margin: 12px 6px 4px; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.hist-move { color: var(--muted); }
+.hist-move b { color: var(--text); font-weight: 500; }
 
 .panel-body {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
@@ -291,11 +319,6 @@ a { color: inherit; }
 .fcard-name a.fname:hover { text-decoration: underline; text-decoration-color: var(--red-2); text-underline-offset: 3px; }
 .fcard-meta a.record { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--line-strong); }
 .fcard-meta a.record:hover { color: var(--text); border-bottom-color: var(--red-2); }
-.conf { display: inline-flex; gap: 2px; vertical-align: middle; }
-.conf i { width: 5px; height: 10px; border-radius: 1px; background: var(--line-strong); }
-.conf.high i, .conf.medium i:nth-child(-n+2), .conf.low i:first-child { background: var(--up); }
-.conf.medium i:nth-child(-n+2) { background: #f6c453; }
-.conf.low i:first-child { background: var(--down); }
 .correction { display: block; margin: 16px 8px 4px; color: var(--muted); font-size: 12.5px; }
 
 /* ── floating map controls & legend ───────────────────────────────────────── */
@@ -319,9 +342,13 @@ a { color: inherit; }
   display: flex; flex-direction: column; gap: 6px; padding: 9px 12px; border-radius: 14px;
   background: var(--panel); border: 1px solid var(--line);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  font-size: 11px; color: var(--muted); pointer-events: none;
+  font-size: 11px; color: var(--muted); text-align: left; max-width: 258px; cursor: default;
 }
-.legend div { display: flex; align-items: center; gap: 6px; }
+.legend .lg-row, .lg-short { display: flex; align-items: center; gap: 8px; }
+.legend b { color: var(--text); font-weight: 600; }
+.lg-ico { display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 36px; flex: none; }
+.lg-note { margin: 3px 0 0; padding-top: 7px; border-top: 1px solid var(--line); font-size: 10.5px; line-height: 1.45; color: var(--faint); }
+.lg-short { display: none; color: var(--text); font-weight: 600; }
 .lg-dot { display: inline-block; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red-glow); }
 .lg-dot.s { width: 6px; height: 6px; } .lg-dot.m { width: 9px; height: 9px; } .lg-dot.l { width: 13px; height: 13px; margin-right: 2px; }
 .lg-ring { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--gold); margin-right: 2px; }
@@ -363,7 +390,9 @@ a { color: inherit; }
 @media (max-width: 859px) {
   .brand p { display: none; }
   .legend { right: 64px; left: auto; padding: 7px 10px; }
-  .legend div:not(:first-child) { display: none; }
+  .legend { cursor: pointer; max-width: calc(100vw - 150px); }
+  .legend[aria-expanded="false"] > :not(.lg-short) { display: none; }
+  .legend[aria-expanded="false"] .lg-short { display: flex; }
   .panel[data-snap="full"] ~ .map-controls, .panel[data-snap="full"] ~ .legend { opacity: 0; pointer-events: none; }
   /* Give the list room: stats only show in the peek state, filters hide while a gym is open. */
   .panel:not([data-snap="peek"]) .stats { display: none; }

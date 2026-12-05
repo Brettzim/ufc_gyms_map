@@ -60,6 +60,7 @@
       <button role="tab" data-tab="gyms" aria-selected="true" type="button">Gyms</button>
       <button role="tab" data-tab="fighters" aria-selected="false" type="button">Rankings</button>
       <button role="tab" data-tab="movers" aria-selected="false" type="button">Movers</button>
+      <button role="tab" data-tab="history" aria-selected="false" type="button">History</button>
       <span class="tab-ink" aria-hidden="true"></span>
     </div>
 
@@ -85,11 +86,13 @@
     </button>
   </div>
 
-  <div class="legend" id="legend" aria-label="Legend">
-    <div><i class="lg-dot s"></i><i class="lg-dot m"></i><i class="lg-dot l"></i><span>Ranked fighters at gym</span></div>
-    <div><i class="lg-ring"></i><span>Trains a champion</span></div>
-    <div class="lg-nat"><i class="lg-ramp"></i><span>Fighter nationalities</span></div>
-  </div>
+  <button type="button" class="legend" id="legend" aria-label="Map key" aria-expanded="false">
+    <span class="lg-short"><span class="lg-ico"><i class="lg-dot s"></i><i class="lg-dot m"></i><i class="lg-dot l"></i></span>Map key</span>
+    <div class="lg-row"><span class="lg-ico"><i class="lg-dot s"></i><i class="lg-dot m"></i><i class="lg-dot l"></i></span><span><b>Gyms</b> · number of ranked fighters training there</span></div>
+    <div class="lg-row"><span class="lg-ico"><i class="lg-ring"></i></span><span>Gym of a current champion</span></div>
+    <div class="lg-row lg-nat"><span class="lg-ico"><i class="lg-ramp"></i></span><span><b>Country shading</b> · where ranked fighters are from</span></div>
+    <p class="lg-note">Markers show the gym each fighter has most recently been linked to, found by mining open sources (news, interviews, fight records). Shading counts fighters by nationality.</p>
+  </button>
 
   <div class="tooltip" id="tooltip" role="status" hidden></div>
   <div class="loader" id="loader"><div class="loader-mark"></div><span>Loading the atlas…</span></div>
