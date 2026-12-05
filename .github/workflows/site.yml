@@ -2,9 +2,9 @@ name: Update data & deploy site
 
 on:
   schedule:
-    # Daily. UFC usually publishes new rankings on Tuesdays after a card,
-    # but the date varies, so check every day; a run with no change commits nothing.
-    - cron: "17 15 * * *"
+    # Weekly, Tuesday 23:17 UTC (6:17 pm US Eastern in winter). The UFC usually
+    # publishes new rankings on Tuesday after the weekend's card.
+    - cron: "17 23 * * 2"
   workflow_dispatch:
     inputs:
       max_research:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180   # a first full research pass can take over an hour
     permissions:
       contents: write
     steps:

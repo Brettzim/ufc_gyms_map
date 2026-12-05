@@ -20,7 +20,7 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 ## How it works
 
 ```
-GitHub Actions (daily)
+GitHub Actions (weekly, Tuesdays)
   └─ python -m pipeline.update
        1. Rankings   ufc.com/rankings  ── fallback ──▶ Wikipedia "UFC rankings"
                      merged with Wikipedia for nationality, record, next fight
@@ -60,9 +60,9 @@ Each run researches at most 25 fighters (`MAX_RESEARCH`) so costs stay predictab
 
 1. **Enable GitHub Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. **Add your API key:** Settings → Secrets and variables → Actions → New repository secret named `ANTHROPIC_API_KEY`. Get the key from https://console.anthropic.com.
-3. **Run it:** Actions → *Update data & deploy site* → Run workflow. After that it runs every day on its own.
+3. **Run it:** Actions → *Update data & deploy site* → Run workflow. Set **Most fighters to research with AI this run** to `200` for this first run so every fighter gets checked at once. After that it runs every Tuesday on its own.
 
-Without the secret, the site still updates rankings every day. Research is skipped and newly ranked fighters show up as "not yet placed".
+Without the secret, the site still updates rankings every week. Research is skipped and newly ranked fighters show up as "not yet placed".
 
 ### Optional repository variables
 
@@ -71,16 +71,18 @@ Set these under Settings → Secrets and variables → Actions → Variables.
 | Variable | Default | Purpose |
 |---|---|---|
 | `MAX_RESEARCH` | `25` | Most fighters researched per run |
-| `GYM_RESEARCH_MODEL` | `claude-opus-5-5` | Model used for research. `claude-sonnet-5-5` is cheaper |
+| `GYM_RESEARCH_MODEL` | `claude-sonnet-5-5` | Model used for research. `claude-opus-5-5` costs twice as much per token and is stronger when sources conflict |
 | `GYM_RESEARCH_EFFORT` | `medium` | `low`, `medium` or `high`: how hard the model works on each fighter |
 
 When you run the workflow by hand you can also set a different cap for that run, or list fighters to re-research right away.
 
 ### Cost
 
-With the default model, each fighter costs roughly **$0.15–0.40**: tokens plus $10 per 1,000 web searches. The first full pass over about 176 fighters costs about $30–60, spread across the first week of daily runs at 25 per run. After that, a typical rankings release adds a handful of new fighters, and re-checks run at about 1–2 fighters a day. That comes to a few dollars to about $15 a month. Each run prints its estimated cost in the Actions summary.
+With the default model (Claude Sonnet 5.5), each fighter costs roughly **$0.10–0.25**: tokens plus $10 per 1,000 web searches. The first full pass over about 176 fighters costs about $20–40. After that, a typical rankings release adds a handful of new fighters, and findings older than 120 days are re-checked, about 10 fighters a week. That comes to roughly $5–10 a month. With Opus 5.5 the token part roughly doubles. Each run prints its estimated cost in the Actions summary.
 
-If a request is declined by a safety classifier, the request retries on a fallback model server-side (`fallbacks="default"` in `research.py`). Remove those two lines to turn this off.
+You can also run the workflow by hand at any time, for example if the UFC publishes rankings on a day other than Tuesday.
+
+If a request is declined by a safety classifier, the request retries on a fallback model server-side (`fallbacks="default"` in `pipeline/research.py`). Delete the `kwargs.update(...)` line there to turn this off.
 
 ## Corrections
 

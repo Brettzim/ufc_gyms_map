@@ -29,7 +29,7 @@
   <p class="lead">Fight Camp Atlas maps the gyms behind every UFC champion and top-15 ranked fighter. It updates itself when the official rankings change.</p>
 
   <h2>Rankings</h2>
-  <p>Every day an automated job reads the official rankings from <a href="https://www.ufc.com/rankings">UFC.com</a>. If that page is unreachable it uses the media-rankings tables on <a href="https://en.wikipedia.org/wiki/UFC_rankings">Wikipedia</a>, which mirror the official list. Wikipedia also supplies each fighter's nationality, record, and next fight. When a new rankings release appears, the job records what changed. Those changes are in the <b>Movers</b> tab.</p>
+  <p>Every Tuesday, when the UFC usually publishes new rankings, an automated job reads the official rankings from <a href="https://www.ufc.com/rankings">UFC.com</a>. If that page is unreachable it uses the media-rankings tables on <a href="https://en.wikipedia.org/wiki/UFC_rankings">Wikipedia</a>, which mirror the official list. Wikipedia also supplies each fighter's nationality, record, and next fight. When a new rankings release appears, the job records what changed. Those changes are in the <b>Movers</b> tab.</p>
 
   <h2>How gyms are researched</h2>
   <p>Training camps aren't published anywhere official, so this part is AI-assisted. For each fighter new to the rankings, an AI researcher (Anthropic's Claude) searches the web live: recent interviews, fight-week coverage, team listings, and gym announcements. It reports the fighter's current primary gym, where that gym is, how confident it is, and the pages it relied on.</p>

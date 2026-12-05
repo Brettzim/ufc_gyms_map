@@ -25,7 +25,8 @@ from typing import Any
 from .common import country_code, country_name, slugify, today
 from .geo import Geocoder, haversine_km
 
-MODEL = os.environ.get("GYM_RESEARCH_MODEL") or "claude-opus-5-5"   # empty = default
+# Sonnet handles search-and-extract well at half Opus's token price. Set GYM_RESEARCH_MODEL to change it.
+MODEL = os.environ.get("GYM_RESEARCH_MODEL") or "claude-sonnet-5-5"   # empty = default
 EFFORT = os.environ.get("GYM_RESEARCH_EFFORT") or "medium"
 MAX_TOKENS = 16000
 MAX_REQUESTS_PER_FIGHTER = 8      # pause_turn resumes + one nudge
@@ -145,7 +146,7 @@ class Usage:
             setattr(self, k, getattr(self, k) + getattr(other, k))
 
     def cost(self, model: str = MODEL) -> float:
-        pin, pout = PRICES.get(model, PRICES["claude-opus-5-5"])
+        pin, pout = PRICES.get(model, PRICES["claude-opus-5-5"])  # unknown model: estimate high
         return (
             self.input_tokens * pin
             + self.cache_write * pin * 1.25
@@ -233,10 +234,10 @@ def research_fighter(client: Any, fighter: dict, known_gyms_text: str) -> Findin
             messages=messages,
             thinking={"type": "adaptive"},
             output_config={"effort": EFFORT},
-            # If a safety classifier declines, retry on a fallback model server-side.
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
         )
+        if "haiku" not in MODEL:  # Haiku has no server-side fallback
+            # If a safety classifier declines, retry on a fallback model server-side.
+            kwargs.update(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
         if container_id:
             kwargs["container"] = container_id
         resp = client.beta.messages.create(**kwargs)
