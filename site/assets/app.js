@@ -782,7 +782,11 @@ function fighterCard(fid, focus) {
     : `Record <b>${esc(f.record)}</b>`);
   if (f.next) meta.push(`Next <b>${esc(f.next.event)}</b>${f.next.opponent ? " vs " + esc(f.next.opponent) : ""}`);
   else if (f.last) meta.push(`Last <b>${esc(f.last.result || "")}</b> ${f.last.opponent ? "vs " + esc(f.last.opponent) : ""}`);
-  if (f.also?.length) meta.push(`Also trains at <b>${f.also.map(esc).join(", ")}</b>`);
+  // A gym that is on the map links to its pin; others stay plain text.
+  const also = (a) => typeof a === "string" ? esc(a)
+    : a.gym && state.atlas.gyms[a.gym] ? `<button type="button" class="also-link" data-gym="${esc(a.gym)}" title="Show ${esc(state.atlas.gyms[a.gym].name)} on the map">${esc(a.name)}</button>`
+    : esc(a.name);
+  if (f.also?.length) meta.push(`Also trains at <b>${f.also.map(also).join(" · ")}</b>`);
   return `<article class="fcard ${focus ? "focus" : ""}" id="f-${fid}">
     <div class="fcard-top">
       <span class="rank ${best.r === "C" ? "c" : ""}">${best.r === "C" ? "C" : best.r}</span>

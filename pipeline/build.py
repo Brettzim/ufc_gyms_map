@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections import Counter
 from typing import Any
 
@@ -89,6 +91,36 @@ def _apply_overrides(fighters: dict, gyms: dict, overrides: dict) -> tuple[dict,
     return fighters, gyms
 
 
+def _norm(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().lower()
+    return " ".join(re.findall(r"[a-z0-9]+", text))
+
+
+def _also_gyms(names: list[str], own: str | None, gyms: dict, on_map: set[str]) -> list[dict]:
+    """Link each "also trains at" name to a gym on the map when the name clearly is that gym.
+
+    Research writes these freely ("Tiger Muay Thai (Phuket)", "Fortis MMA, Dallas"): the part before
+    the place must equal a gym's name, a name in its parentheses, or an alias. When several gyms on
+    the map share that name, the place picks one; if it can't, the name stays unlinked."""
+    index: dict[str, list[str]] = {}
+    for gid in on_map:
+        g = gyms[gid]
+        variants = [re.sub(r"\s*\(.*?\)", "", g.get("name", "")), *re.findall(r"\((.*?)\)", g.get("name", "")),
+                    *(g.get("aliases") or [])]
+        for v in {_norm(v) for v in variants if v}:
+            index.setdefault(v, []).append(gid)
+    out = []
+    for name in names:
+        core = re.split(r"\s*[(,]", name, maxsplit=1)[0]
+        place = _norm(name[len(core):])
+        hits = [gid for gid in index.get(_norm(core), []) if gid != own]
+        if len(hits) > 1:
+            hits = [gid for gid in hits if place and any(
+                _norm(gyms[gid].get(k)) and _norm(gyms[gid].get(k)) in place for k in ("city", "region"))]
+        out.append({"name": name, **({"gym": hits[0]} if len(hits) == 1 else {})})
+    return out
+
+
 def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, changes: list[dict],
                 model: str | None = None, tapology: dict | None = None) -> dict[str, Any]:
     fighters, gyms = _apply_overrides(fighters, gyms, overrides)
@@ -123,6 +155,10 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
                 "also": r.get("also_trains_at") or None,
             }.items() if v not in (None, [], "")
         }
+
+    for fid, f in out_fighters.items():
+        if f.get("also"):
+            f["also"] = _also_gyms(f["also"], f.get("gym"), gyms, used_gyms)
 
     out_gyms = {
         gid: {k: v for k in ("name", "city", "region", "country", "cc", "lat", "lon", "precision", "address")

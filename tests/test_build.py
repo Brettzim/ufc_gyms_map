@@ -56,3 +56,21 @@ def test_build_atlas_applies_overrides_and_counts_unique_fighters():
     assert atlas["fighters"]["b"]["gym"] == "g2"
     assert atlas["gyms"]["g2"]["precision"] == "manual"
     assert atlas["p4p"][0]["ranks"] == [{"f": "a", "r": "1"}]
+
+
+def test_also_trains_at_links_only_clear_matches_on_the_map():
+    from pipeline.build import _also_gyms
+    gyms = {
+        "att": {"name": "American Top Team", "city": "Coconut Creek"},
+        "ng-frisco": {"name": "Next Generation MMA", "city": "Frisco"},
+        "ng-liverpool": {"name": "Next Generation MMA", "city": "Liverpool"},
+        "fortis": {"name": "Fortis MMA", "city": "Dallas"},
+        "freestyle": {"name": "Freestyle Fighting Gym (Freestyle MMA Performance Centre)", "city": "Port Kembla"},
+        "off-map": {"name": "Team Kaobon", "city": "Liverpool"},
+    }
+    on_map = set(gyms) - {"off-map"}
+    out = _also_gyms(["American Top Team (Florida)", "American Top Team Zagreb", "Fortis MMA, Dallas",
+                      "Next Generation MMA (Liverpool)", "Next Generation MMA", "Team Kaobon (Liverpool)",
+                      "Freestyle MMA Performance Centre (Sydney)", "Fortis MMA"], "fortis", gyms, on_map)
+    assert [o.get("gym") for o in out] == ["att", None, None, "ng-liverpool", None, None, "freestyle", None]
+    assert out[0]["name"] == "American Top Team (Florida)"
