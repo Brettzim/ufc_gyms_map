@@ -73,6 +73,8 @@ def research_queue(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, 
         elif rec is None or (rec.get("gym") and rec["gym"] not in gyms):
             priority = 0                                    # new to the rankings
         elif rec.get("method") == "legacy":
+            if _age_days(rec.get("last_attempt")) < RETRY_NOT_FOUND_DAYS:
+                continue                                    # recently tried, inconclusive
             priority = 2                                    # old Grok data, never verified
         elif rec.get("status") != "found" and _age_days(rec.get("researched_at")) >= RETRY_NOT_FOUND_DAYS:
             priority = 1
@@ -99,18 +101,33 @@ def run_research(queue: list[dict], fighters: dict, gyms: dict, workers: int, lo
     total = Usage()
     failures: list[str] = []
     log(f"[research] {len(queue)} fighter(s) with {MODEL}, {workers} at a time")
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(research_fighter, client, f, known): f for f in queue}
-        for fut in as_completed(futures):
-            f = futures[fut]
-            try:
-                finding = fut.result()
-            except (ResearchError, anthropic.APIError) as exc:
-                failures.append(f"{f['name']}: {exc}")
-                log(f"    ! {f['name']}: {exc}")
-                continue
-            total.merge(finding.usage)
-            apply_finding(finding, fighters, gyms, geocoder, log=log)  # main thread: geocoder is sequential
+
+    def run_batch(batch: list[dict], n: int) -> list[dict]:
+        retry: list[dict] = []
+        with ThreadPoolExecutor(max_workers=n) as pool:
+            futures = {pool.submit(research_fighter, client, f, known): f for f in batch}
+            for fut in as_completed(futures):
+                f = futures[fut]
+                try:
+                    finding = fut.result()
+                except (ResearchError, anthropic.APIError) as exc:
+                    total.merge(getattr(exc, "usage", None) or Usage())
+                    if getattr(exc, "retryable", False) and n > 1:
+                        retry.append(f)
+                        log(f"    ~ {f['name']}: {exc} (will retry)")
+                    else:
+                        failures.append(f"{f['name']}: {exc}")
+                        log(f"    ! {f['name']}: {exc}")
+                    continue
+                total.merge(finding.usage)
+                apply_finding(finding, fighters, gyms, geocoder, log=log)  # main thread: geocoder is sequential
+        return retry
+
+    retry = run_batch(queue, workers)
+    if retry:
+        # Search errors are often transient or caused by parallel load: try those once more, one at a time.
+        log(f"[research] retrying {len(retry)} fighter(s) whose web searches failed, one at a time")
+        run_batch(retry, 1)
     geocoder.save()
     log(f"[research] done: {total.requests} requests, {total.searches} searches, "
         f"~${total.cost():.2f} estimated; {len(failures)} failed")

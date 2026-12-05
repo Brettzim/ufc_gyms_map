@@ -53,7 +53,7 @@ RECORD_TOOL: dict[str, Any] = {
         "required": [
             "status", "gym_name", "known_gym_id", "city", "region", "country",
             "latitude", "longitude", "coordinate_precision", "also_trains_at",
-            "confidence", "as_of", "evidence", "sources",
+            "confidence", "as_of", "evidence", "sources", "previous_gym_status",
         ],
         "properties": {
             "status": {"type": "string", "enum": ["found", "not_found"],
@@ -75,6 +75,12 @@ RECORD_TOOL: dict[str, Any] = {
             "as_of": {"type": "string",
                       "description": "Date (YYYY-MM or YYYY-MM-DD) of the most recent source confirming it."},
             "evidence": {"type": "string", "description": "One or two sentences: what the sources say."},
+            "previous_gym_status": {
+                "type": "string", "enum": ["no_previous", "still_current", "left", "unclear"],
+                "description": "What happened to the previously recorded gym, if one was given: still_current if "
+                               "sources confirm it, left if sources show the fighter moved away from it, unclear "
+                               "if you could not tell. no_previous if none was given.",
+            },
             "sources": {
                 "type": "array",
                 "items": {
@@ -115,12 +121,16 @@ otherwise the city centre with coordinate_precision "city". Never guess an addre
 - If the gym is in the known-gyms list below (same gym AND same location), set \
 known_gym_id to its id and reuse that exact name. Otherwise leave known_gym_id empty.
 - Only cite URLs that appeared in your search results or that you fetched.
+- If a previously recorded gym is given, say what happened to it in previous_gym_status. \
+Use "left" only when a source shows the move; if you simply found nothing, use "unclear".
 
 When done, call record_gym exactly once."""
 
 
 class ResearchError(RuntimeError):
-    pass
+    def __init__(self, message: str, *, retryable: bool = False):
+        super().__init__(message)
+        self.retryable = retryable
 
 
 @dataclass
@@ -162,6 +172,7 @@ class Finding:
     data: dict[str, Any]
     seen_urls: set[str] = field(default_factory=set)
     usage: Usage = field(default_factory=Usage)
+    tool_errors: list[str] = field(default_factory=list)   # web search / fetch error codes
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -197,21 +208,27 @@ def _norm_url(u: str) -> str:
     return u.lower()
 
 
-def _collect_urls(content: list[Any], into: set[str]) -> None:
+def _collect_urls(content: list[Any], into: set[str], errors: list[str] | None = None) -> None:
+    """Record every URL the server tools returned, and any error codes they reported."""
     for block in content:
         btype = getattr(block, "type", "")
-        if btype == "web_search_tool_result":
-            results = getattr(block, "content", None)
-            if isinstance(results, list):  # an error result is an object, not a list
-                for r in results:
-                    url = getattr(r, "url", None)
-                    if url:
-                        into.add(_norm_url(url))
-        elif btype == "web_fetch_tool_result":
-            res = getattr(block, "content", None)
-            url = getattr(res, "url", None)
-            if url:
-                into.add(_norm_url(url))
+        if btype not in ("web_search_tool_result", "web_fetch_tool_result"):
+            continue
+        res = getattr(block, "content", None)
+        if btype == "web_search_tool_result" and isinstance(res, list):
+            for r in res:
+                url = getattr(r, "url", None)
+                if url:
+                    into.add(_norm_url(url))
+            continue
+        code = getattr(res, "error_code", None)  # an error result is an object with error_code
+        if code is not None:
+            if errors is not None:
+                errors.append(f"{btype.split('_')[1]}:{code}")
+            continue
+        url = getattr(res, "url", None)
+        if url:
+            into.add(_norm_url(url))
 
 
 def research_fighter(client: Any, fighter: dict, known_gyms_text: str) -> Finding:
@@ -245,10 +262,10 @@ def research_fighter(client: Any, fighter: dict, known_gyms_text: str) -> Findin
         container = getattr(resp, "container", None)
         if container is not None and getattr(container, "id", None):
             container_id = container.id
-        _collect_urls(resp.content, finding.seen_urls)
+        _collect_urls(resp.content, finding.seen_urls, finding.tool_errors)
 
         if resp.stop_reason == "refusal":
-            raise ResearchError(f"{fighter['name']}: request declined")
+            raise ResearchError(f"request declined")
         if resp.stop_reason == "pause_turn":
             # Long server-side tool turn; send it back unchanged and the server resumes.
             messages.append({"role": "assistant", "content": resp.content})
@@ -257,16 +274,23 @@ def research_fighter(client: Any, fighter: dict, known_gyms_text: str) -> Findin
         calls = [b for b in resp.content if getattr(b, "type", "") == "tool_use" and b.name == "record_gym"]
         if calls:
             finding.data = dict(calls[-1].input)
+            verified = [s for s in finding.data.get("sources", []) if _norm_url(s.get("url", "")) in finding.seen_urls]
+            if finding.tool_errors and not verified:
+                # The search tools failed, so the answer isn't based on anything: keep the old record, retry later.
+                codes = ", ".join(sorted(set(finding.tool_errors)))
+                err = ResearchError(f"web tools failed ({codes})", retryable=True)
+                err.usage = finding.usage
+                raise err
             return finding
         if resp.stop_reason == "max_tokens":
-            raise ResearchError(f"{fighter['name']}: ran out of tokens before answering")
+            raise ResearchError(f"ran out of tokens before answering")
         if nudged:
             break
         messages.append({"role": "assistant", "content": resp.content})
         messages.append({"role": "user", "content": "Please call record_gym now with your findings."})
         nudged = True
 
-    raise ResearchError(f"{fighter['name']}: no record_gym call after {MAX_REQUESTS_PER_FIGHTER} requests")
+    raise ResearchError(f"no record_gym call after {MAX_REQUESTS_PER_FIGHTER} requests")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -327,6 +351,13 @@ def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocod
     notes = []
     if dropped:
         notes.append(f"dropped {dropped} unverified source URL(s)")
+
+    if (d.get("status") != "found" and d.get("previous_gym_status") != "left"
+            and prev.get("gym") in gyms and prev.get("status") == "found"):
+        # Couldn't confirm or refute the earlier gym: keep its pin (with its old label), retry in a few weeks.
+        fighters[fid] = {**prev, "last_attempt": today(), "last_attempt_note": d.get("evidence", "").strip()}
+        log(f"    {finding.name}: inconclusive, kept {gyms[prev['gym']]['name']} [{prev.get('confidence')}]")
+        return
 
     record: dict[str, Any] = {
         "name": finding.name,

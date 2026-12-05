@@ -25,6 +25,7 @@ def record_call(**overrides):
         "region": "California", "country": "USA", "latitude": 33.70, "longitude": -117.99,
         "coordinate_precision": "exact", "also_trains_at": [], "confidence": "high", "as_of": "2026-10",
         "evidence": "Trains at Kings.", "sources": [{"url": "https://example.com/news/jane", "title": "News"}],
+        "previous_gym_status": "no_previous",
     }
     data.update(overrides)
     return NS(type="tool_use", name="record_gym", id="tu_1", input=data)
@@ -120,6 +121,50 @@ def test_apply_finding_reuses_known_gym_and_downgrades_unsourced():
     assert fighters["jane-doe"]["confidence"] == "low"
     assert "Kings MMA Academy" in gyms["kings-mma-huntington-beach"]["aliases"]
     assert len(gyms) == 1
+
+
+def search_error(code="too_many_requests"):
+    return NS(type="web_search_tool_result", content=NS(type="web_search_tool_result_error", error_code=code))
+
+
+def test_failed_searches_raise_retryable_instead_of_answering():
+    client = FakeClient([resp("tool_use", [search_error(), record_call(
+        status="not_found", gym_name="", sources=[], evidence="Search tool was unavailable.")], searches=1)])
+    with pytest.raises(ResearchError) as exc:
+        research_fighter(client, FIGHTER, "")
+    assert exc.value.retryable and "too_many_requests" in str(exc.value)
+    assert exc.value.usage.searches == 1
+
+
+def test_one_failed_search_is_fine_when_others_found_sources():
+    client = FakeClient([resp("tool_use", [search_error(), search_block("https://example.com/news/jane"),
+                                           record_call()], searches=2)])
+    f = research_fighter(client, FIGHTER, "")
+    assert f.data["gym_name"] == "Kings MMA" and f.tool_errors == ["search:too_many_requests"]
+
+
+KINGS = {"kings-mma-huntington-beach": {"name": "Kings MMA", "city": "Huntington Beach", "cc": "US",
+                                        "lat": 33.7, "lon": -118.0, "precision": "legacy", "aliases": []}}
+OLD = {"jane-doe": {"name": "Jane Doe", "status": "found", "gym": "kings-mma-huntington-beach",
+                    "method": "legacy", "confidence": "low", "sources": []}}
+
+
+def test_inconclusive_answer_keeps_previous_pin():
+    fighters, gyms = {k: dict(v) for k, v in OLD.items()}, dict(KINGS)
+    f = Finding("jane-doe", "Jane Doe", record_call(status="not_found", gym_name="", sources=[],
+                                                    previous_gym_status="unclear", evidence="Nothing recent.").input)
+    apply_finding(f, fighters, gyms, StubGeocoder(None), log=lambda *_: None)
+    rec = fighters["jane-doe"]
+    assert rec["gym"] == "kings-mma-huntington-beach" and rec["method"] == "legacy"
+    assert rec["last_attempt"] and rec["last_attempt_note"] == "Nothing recent."
+
+
+def test_left_previous_gym_removes_pin():
+    fighters, gyms = {k: dict(v) for k, v in OLD.items()}, dict(KINGS)
+    f = Finding("jane-doe", "Jane Doe", record_call(status="not_found", gym_name="", sources=[],
+                                                    previous_gym_status="left").input)
+    apply_finding(f, fighters, gyms, StubGeocoder(None), log=lambda *_: None)
+    assert fighters["jane-doe"]["gym"] is None and fighters["jane-doe"]["status"] == "not_found"
 
 
 def test_usage_cost_estimate():

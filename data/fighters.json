@@ -1,26 +1,4 @@
 {
-  "aaron-pico": {
-    "also_trains_at": [],
-    "as_of": "2026-10",
-    "confidence": "low",
-    "evidence": "April 2026 coverage places Pico at The Treigning Lab in California for his UFC 327 camp. October 2026 coverage has him in a roughly 2.5-month camp in Rabat, Morocco for UFC 333. I found no source naming a single primary fight-camp gym with a confirmed location.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Aaron Pico",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Khamzat Chimaev joins Aaron Pico's camp ahead of UFC 327",
-        "url": "https://bloodyelbow.com/2026/04/08/khamzat-chimaev-joins-aaron-picos-camp-ahead-of-ufc-327-return-from-devastating-debut-loss/"
-      },
-      {
-        "title": "Aaron Pico Details Morocco Camp For Losene Keita At UFC 333",
-        "url": "https://middleeasy.com/mma-news/aaron-pico-morocco-camp-losene-keita-ufc-333-embedded/"
-      }
-    ],
-    "status": "not_found"
-  },
   "abdul-rakhman-yakhyaev": {
     "also_trains_at": [
       "MMA Nuernberg (Germany)"
@@ -107,14 +85,14 @@
     "also_trains_at": [],
     "as_of": null,
     "confidence": "low",
-    "evidence": "My search tool failed before I could read any results, so I could not confirm whether the earlier Fighting Nerds (Sao Paulo) entry is still current. I did not want to guess.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Ailín Pérez",
-    "researched_at": "2026-12-05",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "fighting-nerds-sao-paulo",
+    "method": "legacy",
+    "model": "grok-3",
+    "name": "Ailin Perez",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "aleksandar-rakic": {
     "also_trains_at": [
@@ -294,29 +272,16 @@
     ],
     "status": "found"
   },
-  "alice-pereira": {
+  "aljamain-sterling": {
     "also_trains_at": [],
     "as_of": null,
     "confidence": "low",
-    "evidence": "My search returned results I couldn't read, and I couldn't run another one. No source confirmed a current gym for Alice Pereira.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Alice Pereira",
-    "researched_at": "2026-12-05",
-    "sources": [],
-    "status": "not_found"
-  },
-  "aljamain-sterling": {
-    "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "My web search failed because of a tool error, so I could not check for recent changes. This rests on the earlier record from 2026-03-26 and my background knowledge that Sterling has long trained under Ray Longo at Serra-Longo.",
+    "evidence": "Imported from the original Grok dataset (no web search).",
     "gym": "serra-longo-fight-team-huntington",
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Aljamain Sterling",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
     "status": "found"
   },
@@ -428,25 +393,16 @@
   },
   "amir-albazi": {
     "also_trains_at": [],
-    "as_of": "2026-11",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "Las Vegas Combat Club is not supported. In Feb 2026 Albazi said he trained at Atreus in Dubai. Wikipedia now lists Great Britain Top Team (2026–present), but I couldn't verify that or its location with a second source.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "las-vegas-combat-club-las-vegas",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Amir Albazi",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Amir Albazi - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Amir_Albazi"
-      },
-      {
-        "title": "UFC Vegas 113: Amir Albazi media day interview",
-        "url": "https://sports.yahoo.com/videos/ufc-vegas-113-amir-albazi-224743752.html"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "angela-hill": {
     "also_trains_at": [],
@@ -501,39 +457,29 @@
   },
   "anthony-hernandez": {
     "also_trains_at": [],
-    "as_of": "2026-12",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "UFC.com lists his gym as \"Team Fluffy\", not Team Alpha Male. The only Alpha Male mention found was an author bio on a MMAmania article, which isn't about him. I couldn't confirm a location, so the previous Team Alpha Male record can't be verified.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "team-alpha-male-sacramento",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Anthony Hernandez",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "UFC athlete page",
-        "url": "https://www.ufc.com/athlete/anthony-hernandez"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "arman-tsarukyan": {
     "also_trains_at": [],
     "as_of": null,
     "confidence": "low",
-    "evidence": "I could only see one search result headline, about a mountain training camp before UFC 331 against Ruffy. I couldn't read the content, so I couldn't confirm or refute the earlier AKA San Jose record.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "aka-american-kickboxing-academy-san-jose",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Arman Tsarukyan",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Arman Tsarukyan talks grueling first week of training camp in mountains for Mauricio Ruffy UFC 331 clash",
-        "url": "https://mmasucka.com/news/arman-tsarukyan-talks-grueling-first-week-of-training-camp-in-mountains-for-mauricio-ruffy-ufc-331/"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "arnold-allen": {
     "also_trains_at": [
@@ -597,25 +543,16 @@
   },
   "azamat-murzakanov": {
     "also_trains_at": [],
-    "as_of": "2026-12-05",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "I could not confirm the earlier Gorets MMA, Makhachkala entry. The sources I found don't name a current gym. Wikipedia only mentions his early training in Nalchik. A low-quality bio site mentions camps in New Jersey, which I couldn't verify.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "gorets-mma-makhachkala",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Azamat Murzakanov",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Azamat Murzakanov - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Azamat_Murzakanov"
-      },
-      {
-        "title": "Azamat Murzakanov Biography - Mabumbe",
-        "url": "https://mabumbe.com/people/azamat-murzakanov-biography-relationships-wiki-life-story/"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "beatriz-mesquita": {
     "also_trains_at": [],
@@ -698,36 +635,18 @@
     ],
     "status": "found"
   },
-  "bo-nickal": {
-    "also_trains_at": [],
-    "as_of": "2026-12-05",
-    "confidence": "low",
-    "evidence": "My searches didn't turn up a reliable, recent source that names his current primary gym. The only results I got were a Wikipedia page on RAF 07 and a generic analysis article. Neither named a gym. I didn't want to guess.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Bo Nickal",
-    "researched_at": "2026-12-05",
-    "sources": [],
-    "status": "not_found"
-  },
   "bogdan-guskov": {
     "also_trains_at": [],
-    "as_of": "2026-07",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "A Sherdog article from about July 2026 says Guskov and Valter Walker train at GorMMA under head coach Gor Azizyan. That contradicts the earlier American Top Team record. I couldn't confirm where GorMMA is, so I'm not recording a location.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "american-top-team-coconut-creek",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Bogdan Guskov",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Bogdan Guskov calls Valter Walker 'a moron' after wild training camp prank",
-        "url": "https://www.sherdog.com/news/news/Bogdan-Guskov-calls-Valter-Walker-a-moron-after-wild-training-camp-prank-201939"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "brandon-moreno": {
     "also_trains_at": [
@@ -756,29 +675,29 @@
   },
   "brandon-royval": {
     "also_trains_at": [],
-    "as_of": "2026-12-05",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "My searches did not return a source that names Royval's current gym. I couldn't confirm or refute the earlier Factory X record.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "factory-x-englewood",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Brandon Royval",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "brendan-allen": {
     "also_trains_at": [],
     "as_of": null,
     "confidence": "low",
-    "evidence": "My search tool failed before I could read any results, so I could not confirm or refute the earlier Roufusport (Milwaukee) record. I am not recording a gym I could not verify.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "roufusport-milwaukee",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Brendan Allen",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "bryce-mitchell": {
     "also_trains_at": [
@@ -854,51 +773,16 @@
   },
   "carlos-ulberg": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "My search tool failed, so I found no new source. I'm keeping the earlier record (City Kickboxing, Auckland, 2026-03-26) and my background knowledge that Ulberg is a long-time City Kickboxing fighter under Eugene Bareman. I found no sign of a move, but I did not confirm this.",
+    "evidence": "Imported from the original Grok dataset (no web search).",
     "gym": "city-kickboxing-auckland",
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Carlos Ulberg",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
     "status": "found"
-  },
-  "casey-oneill": {
-    "also_trains_at": [],
-    "as_of": "2026-09-16",
-    "confidence": "low",
-    "evidence": "UFC.com (Sep 2026) says she left Fight Ready in Arizona and went back to train in Thailand for her March 2026 fight. The sources I saw don't name the specific Thai gym, so I can't identify it.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Casey O'Neill",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Casey O'Neill Found Herself Again",
-        "url": "https://www.ufc.com/news/casey-oneill-found-herself-again-cryptocom-ufc-331"
-      },
-      {
-        "title": "Casey O'Neill | Back To Business",
-        "url": "https://www.ufc.com/news/casey-o-neill-back-business-ufc-fight-night-seattle"
-      }
-    ],
-    "status": "not_found"
-  },
-  "charles-johnson": {
-    "also_trains_at": [],
-    "as_of": "2026-12-05",
-    "confidence": "low",
-    "evidence": "The search tool failed, so I found no source that names his gym.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Charles Johnson",
-    "researched_at": "2026-12-05",
-    "sources": [],
-    "status": "not_found"
   },
   "charles-oliveira": {
     "also_trains_at": [],
@@ -1066,19 +950,6 @@
     ],
     "status": "found"
   },
-  "daniel-rodriguez": {
-    "also_trains_at": [],
-    "as_of": null,
-    "confidence": "low",
-    "evidence": "My searches returned no reliable source naming Daniel Rodriguez's current gym. The only relevant result was a UFC 329 Wikipedia page, which said a Leon Edwards fight was linked to him. It said nothing about his gym. My search tool then stopped working, so I couldn't verify anything further.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Daniel Rodriguez",
-    "researched_at": "2026-12-05",
-    "sources": [],
-    "status": "not_found"
-  },
   "david-martinez": {
     "also_trains_at": [
       "Bonebreakers MMA"
@@ -1110,19 +981,6 @@
       }
     ],
     "status": "found"
-  },
-  "david-onama": {
-    "also_trains_at": [],
-    "as_of": null,
-    "confidence": "low",
-    "evidence": "My search tool failed before returning any usable results, so I found no source naming David Onama's current gym. I did not guess.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "David Onama",
-    "researched_at": "2026-12-05",
-    "sources": [],
-    "status": "not_found"
   },
   "deiveson-figueiredo": {
     "also_trains_at": [
@@ -1194,25 +1052,16 @@
   },
   "diego-lopes": {
     "also_trains_at": [],
-    "as_of": "2026-01-18",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "Jan 2026 report says Lopes moved to a private gym for his own team before UFC 325, with no location named. Wikipedia still lists Lobo Gym MMA and Brazilian Warriors, which may be stale. I could not confirm Team Oyama as current.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "team-oyama-las-vegas",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Diego Lopes",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Diego Lopes made a huge change behind the scenes",
-        "url": "https://bloodyelbow.com/2026/01/18/diego-lopes-made-a-huge-change-behind-the-scenes-to-boost-his-chances-against-alexander-volkanovski/"
-      },
-      {
-        "title": "Diego Lopes (fighter) - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "dominick-reyes": {
     "also_trains_at": [
@@ -1272,19 +1121,6 @@
       }
     ],
     "status": "found"
-  },
-  "eduarda-moura": {
-    "also_trains_at": [],
-    "as_of": null,
-    "confidence": "low",
-    "evidence": "Search results could not be read because of a tool error, so no reliable source confirmed a gym.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Eduarda Moura",
-    "researched_at": "2026-12-05",
-    "sources": [],
-    "status": "not_found"
   },
   "erin-blanchfield": {
     "also_trains_at": [
@@ -1502,14 +1338,14 @@
   },
   "ilia-topuria": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "My web search failed because of a tool error, so I could not check for newer sources. This entry carries over the previous record from 2026-03-26, and I could not confirm it is still current.",
+    "evidence": "Imported from the original Grok dataset (no web search).",
     "gym": "climent-club-alicante",
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Ilia Topuria",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
     "status": "found"
   },
@@ -1547,32 +1383,17 @@
     "status": "found"
   },
   "israel-adesanya": {
-    "also_trains_at": [
-      "Freestyle MMA Performance Centre (Sydney)"
-    ],
-    "as_of": "2026-11-12",
+    "also_trains_at": [],
+    "as_of": null,
     "confidence": "low",
-    "evidence": "Adesanya left City Kickboxing in July 2026, so the earlier record is outdated. A Nov 12 2026 Bloody Elbow piece says his coaching team for the Dec 5 UFC Saudi Arabia fight is based at \"Unity MMA\", but I couldn't find that gym's city or address. In Sept 2026 he was also seen at Freestyle MMA Performance Centre in Sydney.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "city-kickboxing-auckland",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Israel Adesanya",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Adesanya reveals who will corner him (Unity MMA)",
-        "url": "https://bloodyelbow.com/2026/11/12/israel-adesanya-reveals-who-will-corner-him-for-ufc-saudi-arabia-fight-after-leaving-city-kickboxing/"
-      },
-      {
-        "title": "Adesanya training with Volkanovski after CKB exit",
-        "url": "https://bloodyelbow.com/2026/09/03/israel-adesanya-is-training-with-alexander-volkanovski-and-mauricio-ruffy-after-city-kickboxing-exit/"
-      },
-      {
-        "title": "Adesanya on first camp since leaving CKB",
-        "url": "https://bloodyelbow.com/2026/11/06/israel-adesanya-calls-his-first-training-camp-since-leaving-longtime-gym-the-best-hes-ever-had/"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "jack-della-maddalena": {
     "also_trains_at": [],
@@ -1728,16 +1549,16 @@
   },
   "jessica-andrade": {
     "also_trains_at": [],
-    "as_of": "2026-12-05",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "My search tool failed, so I could not check any source. I can't confirm the earlier Parana Vale Tudo (Curitiba) record from 2026-03-26, and I'm not re-asserting it.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "parana-vale-tudo-curitiba",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Jéssica Andrade",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "jiri-prochazka": {
     "also_trains_at": [
@@ -2012,25 +1833,16 @@
   },
   "karine-silva": {
     "also_trains_at": [],
-    "as_of": "2026-11-07",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "The sources I could open (Wikipedia and UFC.com) don't name her gym. They confirm she's active and fought Gabriella Fernandes on 2026-11-07. A Brazilian article titled \"Lutadores que treinam em Curitiba são destaque no UFC\" appeared in results, but I couldn't read it, so I can't tell whether it mentions her. My tool access ran out before I could confirm or refute the earlier Fighting Nerds record.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "fighting-nerds-sao-paulo",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Karine Silva",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Karine Silva - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Karine_Silva"
-      },
-      {
-        "title": "Karine Silva - UFC",
-        "url": "https://www.ufc.com/athlete/karine-silva"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "karol-rosa": {
     "also_trains_at": [],
@@ -2165,25 +1977,25 @@
     "also_trains_at": [],
     "as_of": null,
     "confidence": "low",
-    "evidence": "My web search failed to return results, so I could not confirm or refute the earlier Allstars Training Center, Stockholm entry.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "allstars-training-center-stockholm",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Khamzat Chimaev",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "kyoji-horiguchi": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "My search failed because of a tool error, so I could not re-check this. I am keeping the earlier record (2026-03-26) and have found no sign that he has moved.",
+    "evidence": "Imported from the original Grok dataset (no web search).",
     "gym": "american-top-team-coconut-creek",
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Kyoji Horiguchi",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
     "status": "found"
   },
@@ -2313,14 +2125,14 @@
     "also_trains_at": [],
     "as_of": null,
     "confidence": "low",
-    "evidence": "My search tool failed. The one query I ran errored, and I got no usable results. I could not confirm or refute the earlier Black House MMA (Los Angeles, 2026-03-26) record, so I am not re-asserting it.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "black-house-mma-los-angeles",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Mackenzie Dern",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "macy-chiasson": {
     "also_trains_at": [
@@ -2374,16 +2186,16 @@
   },
   "manel-kape": {
     "also_trains_at": [],
-    "as_of": "2026-12-05",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "My searches failed because of a tool error, so I could not confirm any gym. The earlier AKA San Jose record from 2026-03-26 is unverified.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "aka-american-kickboxing-academy-san-jose",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Manel Kape",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "manon-fiorot": {
     "also_trains_at": [
@@ -2500,51 +2312,29 @@
   },
   "mateusz-gamrot": {
     "also_trains_at": [],
-    "as_of": "2026-10-12",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "Gamrot left Czerwony Smok in June 2026. Before that he split time between Czerwony Smok and American Top Team (Miami) for camps. In Oct 2026 he said he is rebuilding in Poznań, using several places (Grunwald wrestling, Checkmat BJJ), with no named primary gym and no new camp announced. The ATT record is not confirmed as current.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "american-top-team-coconut-creek",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Mateusz Gamrot",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Mateusz Gamrot przekazał ważną nowinę",
-        "url": "https://mma.pl/mateusz-gamrot-przekazal-wazna-nowine-chodzi-o-jego-przyszlosc/"
-      },
-      {
-        "title": "Gamrot ujawnia, gdzie trenuje",
-        "url": "https://www.lowking.pl/octopus-chute-boxe-att-bardzo-dobra-banda-sie-tam-zebrala-mateusz-gamrot-ujawnia-gdzie-trenuje-i-jakie-ma-plany-dot-przygotowan/"
-      },
-      {
-        "title": "Gamrot wrócił do treningów",
-        "url": "https://www.lowking.pl/mateusz-gamrot-wrocil-do-treningow-wskazal-przyblizony-termin-kolejnej-walki-w-ufc-dzialamy-odbudowujemy-sie-na-nowo/"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "mauricio-ruffy": {
     "also_trains_at": [],
-    "as_of": "2026-09-18",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "Wikipedia lists his team as Fighting Nerds, not Chute Boxe Diego Lima. A Sept 2026 article says his UFC 331 camp was with Volkanovski, Brad and Frankie, which suggests a different location. I couldn't confirm which gym or city, so I can't name a current primary gym.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Maurício Ruffy",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Mauricio Ruffy Had Very Special Training Camp Ahead of UFC 331",
-        "url": "https://cagesidepress.com/2026/09/18/ufc-331-mauricio-ruffy-special-camp/"
-      },
-      {
-        "title": "Maurício Ruffy - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Maur%C3%ADcio_Ruffy"
-      }
-    ],
-    "status": "not_found"
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "chute-boxe-diego-lima-sao-paulo",
+    "method": "legacy",
+    "model": "grok-3",
+    "name": "Mauricio Ruffy",
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "max-holloway": {
     "also_trains_at": [],
@@ -2774,14 +2564,14 @@
   },
   "nassourdine-imavov": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "I could not read or verify any new sources. My one search returned results I couldn't inspect because of a tool error. This entry keeps the earlier record (MMA Factory, Paris, 2026-03-26) and is unconfirmed as of 2026-12-05.",
+    "evidence": "Imported from the original Grok dataset (no web search).",
     "gym": "mma-factory-paris",
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Nassourdine Imavov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
     "status": "found"
   },
@@ -2820,19 +2610,6 @@
     ],
     "status": "found"
   },
-  "nikita-krylov": {
-    "also_trains_at": [],
-    "as_of": null,
-    "confidence": "low",
-    "evidence": "The only source I found was a 2016 Bloody Elbow article. It said he was considering Kings MMA or Jackson-Winkeljohn for a camp, and it doesn't show where he trains now. My tool access ran out before I found a recent source.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Nikita Krylov",
-    "researched_at": "2026-12-05",
-    "sources": [],
-    "status": "not_found"
-  },
   "nora-cornolle": {
     "also_trains_at": [],
     "as_of": "2026-02",
@@ -2866,16 +2643,16 @@
   },
   "paddy-pimblett": {
     "also_trains_at": [],
-    "as_of": "2026-12-05",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "No research was completed: the search tool was unavailable. This does not show the earlier record (Next Generation MMA, Liverpool, 2026-03-26) is wrong. It is unverified, so keep the earlier record rather than overwriting it.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "next-generation-mma-liverpool",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Paddy Pimblett",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "pat-sabatini": {
     "also_trains_at": [
@@ -2904,28 +2681,6 @@
       }
     ],
     "status": "found"
-  },
-  "patricio-pitbull": {
-    "also_trains_at": [],
-    "as_of": "2026-09",
-    "confidence": "low",
-    "evidence": "Sept 2026 articles say he had a good camp and brought back his former boxing coach, but the snippets I saw didn't name the gym or its location. I couldn't verify one.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Patrício Pitbull",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Patricio Pitbull Gets Candid About Finally Finding His Comfort Zone in the UFC",
-        "url": "https://sports.yahoo.com/articles/patricio-pitbull-gets-candid-finally-075751154.html"
-      },
-      {
-        "title": "Patricio Pitbull Feels Ready for Doo-ho Choi",
-        "url": "https://mmasucka.com/news/patricio-pitbull-feels-ready-for-doo-ho-choi-amid-ufc-contract-confusion/"
-      }
-    ],
-    "status": "not_found"
   },
   "paulo-costa": {
     "also_trains_at": [
@@ -2975,14 +2730,14 @@
   },
   "petr-yan": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "I could not re-verify this. My search tool failed, so no new sources were read. I am keeping the earlier record (Fairtex Pattaya, 2026-03-26) and my prior knowledge that Yan has based his camps there. Nothing newer confirms it.",
+    "evidence": "Imported from the original Grok dataset (no web search).",
     "gym": "fairtex-training-center-pattaya",
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Petr Yan",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
     "status": "found"
   },
@@ -3215,16 +2970,16 @@
   },
   "renato-moicano": {
     "also_trains_at": [],
-    "as_of": "2026-12-05",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "My search tool failed before I could read any results, so I could not verify the previously recorded gym (American Top Team, Coconut Creek).",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "american-top-team-coconut-creek",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Renato Moicano",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
-    "status": "not_found"
+    "status": "found"
   },
   "rizvan-kuniev": {
     "also_trains_at": [
@@ -3394,14 +3149,14 @@
   },
   "sergei-pavlovich": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "My search failed (a code error, then the tool quota ran out), so I could not re-verify. This rests on the earlier 2026-03-26 record and on my background knowledge that Pavlovich has long trained at AKA in San Jose. I found no source of a move.",
+    "evidence": "Imported from the original Grok dataset (no web search).",
     "gym": "aka-american-kickboxing-academy-san-jose",
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Sergei Pavlovich",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-03-26",
     "sources": [],
     "status": "found"
   },
@@ -3871,24 +3626,6 @@
     ],
     "status": "found"
   },
-  "valter-walker": {
-    "also_trains_at": [],
-    "as_of": null,
-    "confidence": "low",
-    "evidence": "Searches found no reliable source naming Walker's current gym. One older video shows him training with Sergei Pavlovich, but it doesn't name a gym or location.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
-    "name": "Valter Walker",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Valter Walker back in the gym despite broken leg",
-        "url": "https://www.lowkickmma.com/valter-walker-back-in-the-gym-leg-ufc/"
-      }
-    ],
-    "status": "not_found"
-  },
   "virna-jandiroba": {
     "also_trains_at": [],
     "as_of": null,
@@ -4072,21 +3809,16 @@
   },
   "youssef-zalal": {
     "also_trains_at": [],
-    "as_of": "2026-09-05",
+    "as_of": null,
     "confidence": "low",
-    "evidence": "A Sept 2026 report says Zalal left Factory X after his main event loss. He has trained with Trevor Wittman in Colorado but was still choosing a permanent gym. I found no source confirming a new primary gym.",
-    "gym": null,
-    "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "evidence": "Imported from the original Grok dataset (no web search).",
+    "gym": "factory-x-englewood",
+    "method": "legacy",
+    "model": "grok-3",
     "name": "Youssef Zalal",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Top 10 UFC contender has trained with Justin Gaethje's coach after leaving prominent MMA gym",
-        "url": "https://bloodyelbow.com/2026/09/05/top-10-ufc-contender-has-trained-with-justin-gaethjes-coach-after-leaving-prominent-mma-gym/"
-      }
-    ],
-    "status": "not_found"
+    "researched_at": "2026-03-26",
+    "sources": [],
+    "status": "found"
   },
   "zhang-weili": {
     "also_trains_at": [],
