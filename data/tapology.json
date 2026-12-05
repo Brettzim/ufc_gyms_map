@@ -6,6 +6,7 @@
   },
   "abdul-rakhman-yakhyaev": {
     "checked": "2026-12-05",
+    "langs_checked": "2026-12-05",
     "url": null
   },
   "abusupiyan-magomedov": {
@@ -108,6 +109,11 @@
     "url": "https://www.tapology.com/fightcenter/fighters/23359-arnold-allen",
     "via": "wikidata"
   },
+  "asu-almabayev": {
+    "checked": "2026-12-05",
+    "langs_checked": "2026-12-05",
+    "url": null
+  },
   "azamat-murzakanov": {
     "checked": "2026-12-05",
     "url": "https://www.tapology.com/fightcenter/fighters/93373-azamat-murzakanov",
@@ -185,6 +191,7 @@
   },
   "charles-oliveira": {
     "checked": "2026-12-05",
+    "langs_checked": "2026-12-05",
     "url": null
   },
   "chelsea-chandler": {
@@ -194,7 +201,9 @@
   },
   "christian-leroy-duncan": {
     "checked": "2026-12-05",
-    "url": null
+    "langs_checked": "2026-12-05",
+    "url": "https://www.tapology.com/fightcenter/fighters/116334-christian-duncan",
+    "via": "wikipedia-other-language"
   },
   "ciryl-gane": {
     "checked": "2026-12-05",
@@ -213,6 +222,7 @@
   },
   "dan-hooker": {
     "checked": "2026-12-05",
+    "langs_checked": "2026-12-05",
     "url": null
   },
   "daniel-rodriguez": {
@@ -336,6 +346,7 @@
   },
   "jasmine-jasudavicius": {
     "checked": "2026-12-05",
+    "langs_checked": "2026-12-05",
     "url": null
   },
   "jean-silva": {
@@ -465,10 +476,13 @@
   },
   "luana-santos": {
     "checked": "2026-12-05",
-    "url": null
+    "langs_checked": "2026-12-05",
+    "url": "https://www.tapology.com/fightcenter/fighters/223129-luana-santos",
+    "via": "wikipedia-other-language"
   },
   "mackenzie-dern": {
     "checked": "2026-12-05",
+    "langs_checked": "2026-12-05",
     "url": null
   },
   "macy-chiasson": {
@@ -646,6 +660,11 @@
     "url": "https://www.tapology.com/fightcenter/fighters/94654-raul-rosas",
     "via": "wikidata"
   },
+  "regina-tarin": {
+    "checked": "2026-12-05",
+    "url": "https://www.tapology.com/fightcenter/fighters/366119-regina-tarin",
+    "via": "wikidata"
+  },
   "reinier-de-ridder": {
     "checked": "2026-12-05",
     "url": "https://www.tapology.com/fightcenter/fighters/49983-reinier-de-ridder",
@@ -788,6 +807,7 @@
   },
   "valter-walker": {
     "checked": "2026-12-05",
+    "langs_checked": "2026-12-05",
     "url": null
   },
   "vitor-petrino": {
@@ -827,6 +847,7 @@
   },
   "youssef-zalal": {
     "checked": "2026-12-05",
+    "langs_checked": "2026-12-05",
     "url": null
   },
   "zhang-weili": {
