@@ -97,6 +97,18 @@
     "precision": "legacy",
     "region": null
   },
+  "american-top-team-happy-valley-pleasant-gap": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Pleasant Gap",
+    "country": "United States",
+    "lat": 40.8681,
+    "lon": -77.7467,
+    "name": "American Top Team Happy Valley",
+    "precision": "city",
+    "region": "Pennsylvania"
+  },
   "ankos-mma-poznan": {
     "added": "2026-03-26",
     "aliases": [],
@@ -435,6 +447,18 @@
     "precision": "legacy",
     "region": null
   },
+  "fight-house-brasilia": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Brasília",
+    "country": "Brazil",
+    "lat": -15.7939,
+    "lon": -47.8828,
+    "name": "Fight House",
+    "precision": "city",
+    "region": "Distrito Federal"
+  },
   "fight-sports-deerfield-beach-deerfield-beach": {
     "added": "2026-12-05",
     "aliases": [],
@@ -517,6 +541,20 @@
     "lon": -73.454,
     "name": "Glover Teixeira MMA",
     "precision": "legacy",
+    "region": null
+  },
+  "gor-mma-moscow": {
+    "added": "2026-12-05",
+    "aliases": [
+      "GOR MMA"
+    ],
+    "cc": "RU",
+    "city": "Moscow",
+    "country": "Russia",
+    "lat": 55.6875,
+    "lon": 37.575,
+    "name": "Gor MMA",
+    "precision": "approximate",
     "region": null
   },
   "gorets-mma-makhachkala": {
@@ -651,6 +689,18 @@
     "precision": "legacy",
     "region": null
   },
+  "k-dojo-warrior-tribe-fairfield": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Fairfield",
+    "country": "United States",
+    "lat": 40.8826,
+    "lon": -74.306,
+    "name": "K-Dojo Warrior Tribe",
+    "precision": "city",
+    "region": "New Jersey"
+  },
   "khk-mma-makhachkala": {
     "added": "2026-12-05",
     "aliases": [],
@@ -698,6 +748,18 @@
     "name": "Las Vegas Combat Club",
     "precision": "legacy",
     "region": null
+  },
+  "life-mma-feira-de-santana": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Feira de Santana",
+    "country": "Brazil",
+    "lat": -12.2664,
+    "lon": -38.9663,
+    "name": "Life MMA",
+    "precision": "city",
+    "region": "Bahia"
   },
   "lioness-studio-sunrise": {
     "added": "2026-12-05",
@@ -819,6 +881,18 @@
     "precision": "legacy",
     "region": null
   },
+  "mma-gold-fight-team-el-dorado-hills": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "El Dorado Hills",
+    "country": "United States",
+    "lat": 38.6857,
+    "lon": -121.0822,
+    "name": "MMA Gold Fight Team",
+    "precision": "city",
+    "region": "California"
+  },
   "mma-lab-glendale": {
     "added": "2026-03-26",
     "aliases": [],
@@ -840,6 +914,18 @@
     "lat": 25.7617,
     "lon": -80.1918,
     "name": "MMA Masters",
+    "precision": "city",
+    "region": "Florida"
+  },
+  "mma-science-academy-sunrise": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Sunrise",
+    "country": "United States",
+    "lat": 26.167,
+    "lon": -80.2564,
+    "name": "MMA Science Academy",
     "precision": "city",
     "region": "Florida"
   },
@@ -963,6 +1049,18 @@
     "precision": "city",
     "region": "Phuket"
   },
+  "pitbull-brothers-natal": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Natal",
+    "country": "Brazil",
+    "lat": -5.9,
+    "lon": -35.2,
+    "name": "Pitbull Brothers",
+    "precision": "approximate",
+    "region": "Rio Grande do Norte"
+  },
   "porrada-training-center-las-vegas": {
     "added": "2026-12-05",
     "aliases": [],
@@ -1058,6 +1156,18 @@
     "name": "Roufusport",
     "precision": "legacy",
     "region": null
+  },
+  "santo-performance-studio-newport-beach": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Newport Beach",
+    "country": "United States",
+    "lat": 33.6264,
+    "lon": -117.9288,
+    "name": "Santo Performance Studio",
+    "precision": "approximate",
+    "region": "California"
   },
   "sbg-ireland-dublin": {
     "added": "2026-12-05",
@@ -1251,6 +1361,18 @@
     "precision": "legacy",
     "region": null
   },
+  "tiger-beetle-martial-arts-centennial": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "US",
+    "city": "Centennial",
+    "country": "United States",
+    "lat": 39.5953,
+    "lon": -104.8628,
+    "name": "Tiger Beetle Martial Arts",
+    "precision": "approximate",
+    "region": "Colorado"
+  },
   "tiger-muay-thai-phuket": {
     "added": "2026-03-26",
     "aliases": [],
@@ -1310,6 +1432,18 @@
     "name": "UFD Gym",
     "precision": "approximate",
     "region": "North Rhine-Westphalia"
+  },
+  "unity-mma-auckland": {
+    "added": "2026-12-05",
+    "aliases": [],
+    "cc": "NZ",
+    "city": "Auckland",
+    "country": "New Zealand",
+    "lat": -36.8485,
+    "lon": 174.7633,
+    "name": "Unity MMA",
+    "precision": "city",
+    "region": null
   },
   "us-metro-bizot-paris": {
     "added": "2026-12-05",

@@ -11,9 +11,21 @@
     39.80055,
     -105.08116
   ],
+  "auckland, new zealand": [
+    -36.85209,
+    174.76318
+  ],
   "brasilia, distrito federal, brazil": [
     -15.79399,
     -47.8828
+  ],
+  "brasília, distrito federal, brazil": [
+    -15.79399,
+    -47.8828
+  ],
+  "centennial, colorado, united states": [
+    39.57916,
+    -104.87692
   ],
   "colchester, essex, united kingdom": [
     51.88969,
@@ -47,9 +59,21 @@
     51.2254,
     6.77631
   ],
+  "el dorado hills, california, united states": [
+    38.68274,
+    -121.05368
+  ],
   "fair lawn, new jersey, united states": [
     40.93584,
     -74.11751
+  ],
+  "fairfield, new jersey, united states": [
+    40.88372,
+    -74.30687
+  ],
+  "feira de santana, bahia, brazil": [
+    -12.25789,
+    -38.9598
   ],
   "frisco, texas, united states": [
     33.1506,
@@ -91,6 +115,18 @@
     25.77416,
     -80.1936
   ],
+  "moscow, russia": [
+    55.62558,
+    37.60639
+  ],
+  "natal, rio grande do norte, brazil": [
+    -5.8054,
+    -35.20809
+  ],
+  "newport beach, california, united states": [
+    33.61701,
+    -117.92944
+  ],
   "pantin, île-de-france, france": [
     48.8965,
     2.40198
@@ -114,6 +150,10 @@
   "phuket, phuket, thailand": [
     7.88479,
     98.38915
+  ],
+  "pleasant gap, pennsylvania, united states": [
+    40.8675,
+    -77.74297
   ],
   "port kembla (wollongong), new south wales, australia": [
     -34.48097,
