@@ -172,7 +172,14 @@ a { color: inherit; }
 }
 .search input::placeholder { color: var(--faint); }
 .search input:focus { outline: none; border-color: rgba(255, 106, 61, .55); background: rgba(0, 0, 0, .4); }
-.search input::-webkit-search-cancel-button { filter: invert(1) opacity(.5); }
+.search input { padding-right: 46px; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.search-clear {
+  position: absolute; right: 4px; top: 50%; width: 38px; height: 38px; transform: translateY(-50%);
+  display: grid; place-items: center; border-radius: 10px; color: var(--muted); touch-action: manipulation;
+}
+.search-clear svg { width: 18px; height: 18px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: rgba(255, 255, 255, .12); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.search-clear:hover, .search-clear:active { color: var(--text); }
 
 .tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 16px; border-bottom: 1px solid var(--line); flex: none; }
 .tabs button {
@@ -200,6 +207,7 @@ a { color: inherit; }
 
 /* ── lists ────────────────────────────────────────────────────────────────── */
 .view.enter { animation: fade-in .24s var(--ease); }
+@keyframes kb-in { from { opacity: .6; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .section-label {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -361,6 +369,15 @@ a { color: inherit; }
   .panel:not([data-snap="peek"]) .stats { display: none; }
   .panel.detail-mode .divisions, .panel.detail-mode:not(.searching) .search, .panel.detail-mode .tabs { display: none; }
   .panel.detail-mode .panel-body { padding-top: 2px; }
+  /* Typing on a phone: the panel fills exactly the screen above the keyboard (top set from visualViewport
+     in app.js), so the search field can't be pushed out of view, and keeps only search + results. */
+  .panel.kb {
+    top: calc(var(--kb-top, 0px) + var(--safe-t) + 8px); bottom: auto;
+    height: calc(var(--kb-h, 100dvh) - var(--safe-t) - 8px);
+    transform: none; transition: none; animation: kb-in .2s var(--ease);
+  }
+  .panel.kb .brand, .panel.kb .stats, .panel.kb .divisions, .panel.kb .tabs, .panel.kb .panel-foot { display: none; }
+  .panel.kb .search { margin-top: 2px; }
   .gym-hero h2 { font-size: 28px; }
 }
 

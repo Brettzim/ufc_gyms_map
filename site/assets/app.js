@@ -468,7 +468,9 @@ function fighterCard(fid, focus) {
   const f = state.atlas.fighters[fid];
   const best = bestRank(fid);
   const meta = [];
-  if (f.record) meta.push(`<a class="record" href="${esc(tapologyUrl(f))}" target="_blank" rel="noopener" title="${f.tap ? "Tapology profile" : "Find on Tapology"}">Record <b>${esc(f.record)}</b> ↗</a>`);
+  if (f.record) meta.push(f.tap
+    ? `<a class="record" href="${esc(f.tap)}" target="_blank" rel="noopener" title="Tapology profile">Record <b>${esc(f.record)}</b> ↗</a>`
+    : `Record <b>${esc(f.record)}</b>`);
   if (f.next) meta.push(`Next <b>${esc(f.next.event)}</b>${f.next.opponent ? " vs " + esc(f.next.opponent) : ""}`);
   else if (f.last) meta.push(`Last <b>${esc(f.last.result || "")}</b> ${f.last.opponent ? "vs " + esc(f.last.opponent) : ""}`);
   if (f.also?.length) meta.push(`Also trains at <b>${f.also.map(esc).join(", ")}</b>`);
@@ -490,9 +492,6 @@ function fighterCard(fid, focus) {
 }
 
 // The fighter's Tapology profile when known; otherwise a Tapology search for their name.
-function tapologyUrl(f) {
-  return f.tap || `https://www.tapology.com/search?term=${encodeURIComponent(f.name)}&mainSearchFilter=fighters`;
-}
 
 function correctionLink(subject) {
   const url = `${REPO_URL}/issues/new?title=${encodeURIComponent("Correction: " + subject)}&body=${encodeURIComponent("What's wrong, and a source showing the correct gym:\n\n")}`;
@@ -717,8 +716,6 @@ function initSheet() {
   $("#search").addEventListener("focus", () => {
     if (!isMobile()) return;
     sheet.set("full");
-    // iOS can scroll the page to "reveal" the field above the keyboard; the layout is fixed, so undo that.
-    setTimeout(() => window.scrollTo(0, 0), 60);
   });
   mobileQuery.addEventListener("change", () => sheet.set(sheet.snap));
   window.addEventListener("resize", () => sheet.set(sheet.snap));
@@ -748,6 +745,7 @@ function bindUI() {
     state.tab = b.dataset.tab;
     state.gym = state.fighter = null;
     state.query = $("#search").value = "";
+    $("#search-clear").hidden = true;
     pulse?.remove();
     render();
     $("#panel-body").scrollTop = 0;
@@ -766,10 +764,35 @@ function bindUI() {
       $("#panel-body").scrollTop = 0;
     });
   });
-  // While the field has focus it is never hidden (see .panel.searching in styles.css).
-  const syncSearching = () => $("#panel").classList.toggle("searching", document.activeElement === search);
+  // While the field has focus it is never hidden (see .panel.searching and .panel.kb in styles.css).
+  const panel = $("#panel"), clear = $("#search-clear"), vv = window.visualViewport;
+  const syncSearching = () => {
+    const typing = document.activeElement === search;
+    panel.classList.toggle("searching", typing);
+    panel.classList.toggle("kb", typing && isMobile());
+    clear.hidden = !search.value;
+    if (typing && isMobile() && vv) {
+      // Pin the panel to the visible area above the on-screen keyboard, wherever the browser scrolled it.
+      panel.style.setProperty("--kb-top", vv.offsetTop + "px");
+      panel.style.setProperty("--kb-h", vv.height + "px");
+    }
+  };
   search.addEventListener("focus", syncSearching);
   search.addEventListener("blur", syncSearching);
+  search.addEventListener("input", () => { clear.hidden = !search.value; });
+  vv?.addEventListener("resize", syncSearching);
+  vv?.addEventListener("scroll", syncSearching);
+
+  // × clears the search and keeps typing (the keyboard stays up).
+  clear.addEventListener("pointerdown", (e) => e.preventDefault()); // don't steal focus from the field
+  clear.addEventListener("click", () => {
+    cancelAnimationFrame(frame);
+    search.value = state.query = "";
+    clear.hidden = true;
+    render();
+    $("#panel-body").scrollTop = 0;
+    if (document.activeElement !== search) search.focus();
+  });
   $("#search").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const first = $("#view-list [data-fighter], #view-list [data-gym]");
@@ -777,6 +800,7 @@ function bindUI() {
       e.target.blur();
     } else if (e.key === "Escape") {
       e.target.value = state.query = "";
+      $("#search-clear").hidden = true;
       render();
     }
   });

@@ -23,7 +23,7 @@ from .common import (
 )
 from .geo import Geocoder
 from .rankings import _get, fetch_rankings, fingerprint, rank_num
-from .tapology import update_links
+from .tapology import other_language_links, update_links, wikidata_links
 
 REFRESH_DAYS = int(os.environ.get("GYM_REFRESH_DAYS", "120"))   # re-verify AI findings this often
 RETRY_NOT_FOUND_DAYS = 21
@@ -181,11 +181,13 @@ def main(argv: list[str] | None = None) -> int:
             snapshot = prev
             snapshot["checked_at"] = today()
 
-    # Tapology profile links (from each fighter's Wikipedia page; new fighters only) ---
+    # Tapology profile links (Wikidata's Tapology ID, then Wikipedia pages in any language) ---
     tapology = read_json(TAPOLOGY_PATH, {})
     if not args.skip_fetch:
         ranked = list({e["id"]: e for es in snapshot["divisions"].values() for e in es}.values())
-        n = update_links(ranked, tapology, _get)
+        n = wikidata_links(ranked, tapology, _get)
+        n += update_links(ranked, tapology, _get)
+        n += other_language_links(ranked, tapology, _get)
         write_json(TAPOLOGY_PATH, tapology)
         print(f"[tapology] {sum(1 for v in tapology.values() if v.get('url'))} profile links known (+{n} this run)")
 
