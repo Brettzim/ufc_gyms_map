@@ -13,9 +13,10 @@ class FakeNominatim:
         self.replies, self.queries = replies, []
 
     def search(self, **params):
-        self.queries.append(params["q"])
+        q = params.get("q") or " ".join(f"{k}={v}" for k, v in params.items() if k != "countrycodes")
+        self.queries.append(q)
         for key, reply in self.replies.items():
-            if key in params["q"]:
+            if key in q:
                 return reply
         return []
 
@@ -101,3 +102,22 @@ def test_an_openstreetmap_miss_still_lets_ai_try():
     client = FakeClient("100 Example Rd, Pleasant Gap, PA 16823", "https://a.example/", seen="https://a.example/")
     assert update_addresses(gyms, {"att-hv"}, nom, client, "m", max_ai=5, log=lambda *a: None)[0] == 1
     assert nom.queries == ["100 Example Rd, Pleasant Gap, PA 16823"]
+
+
+def test_country_is_dropped_and_unit_numbers_do_not_stop_the_pin():
+    gyms = {"att-hv": dict(ATT_HV)}
+    nom = FakeNominatim({"100 Example Rd, Pleasant Gap": [osm_hit("", 40.86, -77.75)]})
+    client = FakeClient("100 Example Rd, Ste 2, Pleasant Gap, PA 16823, United States", "https://a.example/",
+                        seen="https://a.example/")
+    assert update_addresses(gyms, {"att-hv"}, nom, client, "m", max_ai=5, log=lambda *a: None)[0] == 1
+    g = gyms["att-hv"]
+    assert g["address"] == "100 Example Rd, Ste 2, Pleasant Gap, PA 16823"
+    assert (g["lat"], g["precision"]) == (40.86, "exact")
+    assert nom.queries[1:] == ["100 Example Rd, Ste 2, Pleasant Gap, PA 16823", "100 Example Rd, Pleasant Gap, PA 16823"]
+
+
+def test_a_known_address_without_a_pin_is_placed_later_falling_back_to_its_postcode():
+    gyms = {"att-hv": {**ATT_HV, "address": "Unit 9, Nowhere Lane, Pleasant Gap, PA 16823", "ai_checked": "2099-01-01"}}
+    nom = FakeNominatim({"postalcode=16823": [osm_hit("", 40.87, -77.74)]})
+    update_addresses(gyms, {"att-hv"}, nom, log=lambda *a: None)
+    assert (gyms["att-hv"]["lat"], gyms["att-hv"]["precision"]) == (40.87, "postcode")

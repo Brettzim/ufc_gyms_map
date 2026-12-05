@@ -5,8 +5,9 @@ The research step places most gyms at their city's centre. This step finds the b
 2. For the rest, Claude with web search reports the street address from the gym's own site or a
    listing, and Nominatim turns that address into a position. Either way the position must be
    within 40 km of the gym's city, or it is not used.
-Misses are retried after RECHECK_DAYS. Found addresses are kept; a gym with precision "exact" is
-never moved back to a city centre by later research.
+Misses are retried after RECHECK_DAYS, and so is placing a known address the geocoder could not
+read. Found addresses are kept; a gym with precision "exact" is never moved back to a city centre by
+later research. "postcode" means the pin is at the centre of the address's postcode area.
 """
 
 from __future__ import annotations
@@ -100,11 +101,62 @@ def osm_lookup(g: dict, nom: Nominatim) -> dict | None:
     return None
 
 
-def geocode_address(address: str, g: dict, nom: Nominatim) -> tuple[float, float] | None:
-    for res in nom.search(q=address, countrycodes=(g.get("cc") or "").lower()):
-        lat, lon = float(res["lat"]), float(res["lon"])
-        if haversine_km(g["lat"], g["lon"], lat, lon) <= MAX_KM:
-            return round(lat, 5), round(lon, 5)
+UNIT = re.compile(r"^(?:ste|suite|unit|units|bldg|building|shop|apt|floor|rear|#)\b\.?\s*[\w/-]*\s*", re.I)
+UNIT_TAIL = re.compile(r"\s+(?:ste|suite|unit|bldg|#)\.?\s*[\w/-]+$", re.I)
+POSTCODE = re.compile(r"\b(\d{5}-\d{3}|\d{5}(?:-\d{4})?|\d{3}\s?\d{2}|[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}|[A-Z]\d[A-Z]\s?\d[A-Z]\d|\d{4})\b")
+
+
+def _is_country(seg: str, cc: str) -> bool:
+    import pycountry
+    from .common import _COUNTRY_ALIASES, country_name
+    seg = seg.strip().lower()
+    c = pycountry.countries.get(alpha_2=cc) if cc else None
+    names = {country_name(cc) or "", *(getattr(c, a, "") for a in ("name", "common_name", "official_name"))}
+    return bool(cc) and (seg in {n.lower() for n in names if n} or _COUNTRY_ALIASES.get(seg) == cc)
+
+
+def clean_address(address: str, g: dict) -> str:
+    """The address as shown on the site: without a trailing country (the card already names it)."""
+    parts = [p.strip() for p in address.split(",") if p.strip()]
+    while len(parts) > 1 and _is_country(parts[-1], g.get("cc") or ""):
+        parts.pop()
+    return ", ".join(parts)
+
+
+def geocode_queries(address: str, g: dict) -> list[tuple[dict, str]]:
+    """Nominatim queries for an address, most precise first, each with the precision it gives.
+
+    Free-text search fails on suite/unit numbers and some local formats, so retry without them,
+    then as a structured street + city query, then fall back to the postcode's area."""
+    cc = g.get("cc") or ""
+    parts = [p.strip() for p in clean_address(address, g).split(",") if p.strip()]
+    bare = [UNIT_TAIL.sub("", UNIT.sub("", p)).strip() for p in parts]
+    bare = [p for p in bare if p and not re.fullmatch(r"(?:ste|suite|unit|#)?\s*[\w-]{1,4}", p, re.I)]
+    queries = [({"q": ", ".join(parts)}, "exact"), ({"q": ", ".join(bare)}, "exact")]
+    street = next((p for p in bare if re.search(r"\d", p) and re.search(r"[^\W\d]{3}", p)
+                   and not POSTCODE.fullmatch(p)), None)
+    if street:
+        street = re.sub(r"\s*[–-]\s*\d.*$", "", street)          # "Rua do Paraíso 67 – 3º andar"
+        queries.append(({"street": street, "city": g["city"]}, "exact"))
+    codes = POSTCODE.findall(", ".join(parts[1:]) or parts[0])
+    if codes:
+        queries.append(({"postalcode": codes[-1]}, "postcode"))
+    seen, out = set(), []
+    for params, precision in queries:
+        key = tuple(sorted(params.items()))
+        if key not in seen:
+            seen.add(key)
+            out.append(({**params, "countrycodes": cc.lower()}, precision))
+    return out
+
+
+def geocode_address(address: str, g: dict, nom: Nominatim) -> tuple[float, float, str] | None:
+    """(lat, lon, precision) for an address, within MAX_KM of the gym's city, or None."""
+    for params, precision in geocode_queries(address, g):
+        for res in nom.search(**params):
+            lat, lon = float(res["lat"]), float(res["lon"])
+            if haversine_km(g["lat"], g["lon"], lat, lon) <= MAX_KM:
+                return round(lat, 5), round(lon, 5), precision
     return None
 
 
@@ -170,7 +222,21 @@ def update_addresses(gyms: dict, wanted: set[str], nom: Nominatim, client: Any =
     found, usages, ai_left = 0, [], max_ai
     for gid in sorted(wanted):
         g = gyms.get(gid)
-        if not g or g.get("address"):
+        if not g:
+            continue
+        if g.get("address"):
+            # Known address but no pin yet (the geocoder couldn't read it): try again, free.
+            if g.get("precision") != "exact" and _age_days(g.get("geo_checked")) >= RECHECK_DAYS:
+                try:
+                    g["address"] = clean_address(g["address"], g)
+                    pos = geocode_address(g["address"], g, nom)
+                    g["geo_checked"] = today()
+                except Exception as exc:
+                    log(f"    address: {g['name']}: {exc}")
+                    continue
+                if pos:
+                    g.update(lat=pos[0], lon=pos[1], precision=pos[2])
+                    log(f"    pinned: {g['name']}: {g['address']} ({pos[2]})")
             continue
         try_osm = _age_days(g.get("osm_checked")) >= RECHECK_DAYS
         try_ai = client is not None and ai_left > 0 and _age_days(g.get("ai_checked")) >= RECHECK_DAYS
@@ -187,9 +253,11 @@ def update_addresses(gyms: dict, wanted: set[str], nom: Nominatim, client: Any =
                 answer, used = ai_address(client, g, model)
                 usages += used
                 if answer:
-                    pos = geocode_address(answer["street_address"], g, nom)
-                    hit = {"address": re.sub(r",\s*(United States|USA)$", "", answer["street_address"].strip()),
-                           "source": answer.get("source_url") or None, **({"lat": pos[0], "lon": pos[1]} if pos else {})}
+                    address = clean_address(answer["street_address"], g)
+                    pos = geocode_address(address, g, nom)
+                    g["geo_checked"] = today()
+                    hit = {"address": address, "source": answer.get("source_url") or None,
+                           **({"lat": pos[0], "lon": pos[1], "precision": pos[2]} if pos else {})}
         except Exception as exc:  # one gym's failure shouldn't stop the update; it is retried next run
             log(f"    address: {g['name']}: {exc}")
             continue
@@ -198,6 +266,6 @@ def update_addresses(gyms: dict, wanted: set[str], nom: Nominatim, client: Any =
             g["address"] = hit["address"]
             g["address_source"] = hit.get("source")
             if "lat" in hit:
-                g.update(lat=hit["lat"], lon=hit["lon"], precision="exact")
+                g.update(lat=hit["lat"], lon=hit["lon"], precision=hit.get("precision", "exact"))
             log(f"    address: {g['name']}: {hit['address']}" + ("" if "lat" in hit else " (position not found)"))
     return found, usages
