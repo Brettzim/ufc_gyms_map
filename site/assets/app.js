@@ -54,16 +54,94 @@ function gymSummaries() {
   return out.sort((a, b) => b.count - a.count || b.champs - a.champs || a.name.localeCompare(b.name));
 }
 
-function gymGeoJSON() {
+// ── Map markers ───────────────────────────────────────────────────────────
+// Gyms are grouped here rather than by the map library: its grouping works per map tile, and on a
+// globe the tiles near the edge are coarser, so the same place was grouped differently depending on
+// where it sat on screen. Here one rule applies everywhere, regrouped every half zoom level, and
+// each group sits on its biggest gym (never at an average position out at sea).
+const GROUP_STEP = 0.5;
+const GROUP_MAX_ZOOM = 12.5;                                // from here on, every gym has its own marker
+const groupRadius = (z) => (z < 6 ? 40 : z < 9 ? 34 : 28);  // screen pixels
+const SPREAD_M = 300;                                       // gyms pinned to the same spot are fanned out this far
+let gymPoints = [];
+let groupLevel = null;
+
+function buildGymPoints() {
+  const gyms = gymSummaries().map((g) => ({ ...g, x: g.lon, y: g.lat }));
+  // Several gyms pinned to the same spot (often a city centre): spread them on a small ring.
+  const done = new Set();
+  for (const g of gyms) {
+    if (done.has(g.id)) continue;
+    const same = gyms.filter((h) => !done.has(h.id) && metres(g, h) < 80);
+    same.forEach((h, k) => {
+      done.add(h.id);
+      if (same.length < 2) return;
+      const a = (2 * Math.PI * k) / same.length;
+      h.y = g.lat + (SPREAD_M * Math.cos(a)) / 111320;
+      h.x = g.lon + (SPREAD_M * Math.sin(a)) / (111320 * Math.cos((g.lat * Math.PI) / 180));
+    });
+  }
+  gymPoints = gyms; // biggest first (gymSummaries sorts them)
+}
+
+function metres(a, b) {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371008 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+const levelFor = (zoom) => Math.min(GROUP_MAX_ZOOM, Math.max(0, Math.floor(zoom / GROUP_STEP) * GROUP_STEP));
+
+function groupGyms(level) {
+  if (level >= GROUP_MAX_ZOOM) return gymPoints.map((g) => [g]);
+  const R = groupRadius(level), pxPerRadian = (512 * 2 ** level) / (2 * Math.PI);
+  const used = new Set(), groups = [];
+  for (const g of gymPoints) {
+    if (used.has(g.id)) continue;
+    used.add(g.id);
+    const group = [g];
+    for (const h of gymPoints) {
+      if (!used.has(h.id) && (metres({ lat: g.y, lon: g.x }, { lat: h.y, lon: h.x }) / 6371008) * pxPerRadian < R) {
+        used.add(h.id);
+        group.push(h);
+      }
+    }
+    groups.push(group);
+  }
+  return groups;
+}
+
+function gymGeoJSON(level) {
   return {
     type: "FeatureCollection",
-    features: gymSummaries().map((g) => ({
-      type: "Feature",
-      id: hashId(g.id),
-      properties: { id: g.id, name: g.name, city: g.city, count: g.count, champs: g.champs },
-      geometry: { type: "Point", coordinates: [g.lon, g.lat] },
-    })),
+    features: groupGyms(level).map(([g, ...rest]) => {
+      const all = [g, ...rest];
+      return {
+        type: "Feature",
+        id: hashId(g.id),
+        properties: {
+          id: g.id, name: g.name, city: g.city, group: rest.length > 0, gyms: all.length, ids: all.map((x) => x.id).join(","),
+          count: all.reduce((n, x) => n + x.count, 0), champs: all.reduce((n, x) => n + x.champs, 0),
+        },
+        geometry: { type: "Point", coordinates: [g.x, g.y] },
+      };
+    }),
   };
+}
+
+// Where a gym's marker is drawn (fanned out if it shares its spot with other gyms).
+function gymPos(gid) {
+  const p = gymPoints.find((x) => x.id === gid);
+  const g = state.atlas.gyms[gid];
+  return p ? [p.x, p.y] : [g.lon, g.lat];
+}
+
+// The zoom at which a gym gets a marker of its own (at least `from`).
+function soloZoom(gid, from) {
+  for (let z = levelFor(from); z < GROUP_MAX_ZOOM; z += GROUP_STEP) {
+    if (groupGyms(z).some((grp) => grp.length === 1 && grp[0].id === gid)) return Math.max(from, z);
+  }
+  return Math.max(from, GROUP_MAX_ZOOM);
 }
 const hashId = (s) => [...s].reduce((h, c) => (Math.imul(31, h) + c.charCodeAt(0)) | 0, 7) >>> 0;
 
@@ -179,13 +257,16 @@ function fixAntimeridian(geom) {
 }
 
 function addGyms() {
-  map.addSource("gyms", {
-    type: "geojson", data: gymGeoJSON(), cluster: true, clusterRadius: 42, clusterMaxZoom: 9,
-    clusterProperties: { fighters: ["+", ["get", "count"]], champs: ["+", ["get", "champs"]] },
+  buildGymPoints();
+  groupLevel = levelFor(map.getZoom());
+  map.addSource("gyms", { type: "geojson", data: gymGeoJSON(groupLevel) });
+  map.on("zoom", () => {
+    const level = levelFor(map.getZoom());
+    if (level !== groupLevel) { groupLevel = level; map.getSource("gyms").setData(gymGeoJSON(level)); }
   });
-  const n = ["coalesce", ["get", "fighters"], ["get", "count"]];
-  const ch = ["coalesce", ["get", "champs"], 0];
-  const radius = ["interpolate", ["linear"], n, 1, 5.5, 3, 8.5, 6, 12, 12, 16, 30, 23];
+  const n = ["get", "count"];
+  const ch = ["get", "champs"];
+  const radius = ["interpolate", ["linear"], n, 1, 9, 3, 11, 6, 13.5, 12, 17, 30, 23];
   map.addLayer({
     id: "gym-halo", type: "circle", source: "gyms",
     paint: {
@@ -201,22 +282,21 @@ function addGyms() {
       "circle-color": ["interpolate", ["linear"], n, 1, "#e8352b", 8, "#ff5a36", 20, "#ff7b3d"],
       "circle-stroke-color": ["case", [">", ch, 0], "#f6c453", "rgba(255,255,255,0.85)"],
       "circle-stroke-width": ["case", [">", ch, 0], 2.4, 1.2],
-      "circle-pitch-alignment": "map",
     },
   });
   map.addLayer({
-    id: "gym-count", type: "symbol", source: "gyms", filter: [">", n, 1],
+    id: "gym-count", type: "symbol", source: "gyms",
     layout: {
       "text-field": ["to-string", n], "text-font": ["Noto Sans Bold"],
-      "text-size": ["interpolate", ["linear"], n, 2, 10, 12, 13, 30, 15], "text-allow-overlap": true, "text-ignore-placement": true,
+      "text-size": ["interpolate", ["linear"], n, 1, 11, 12, 13, 30, 15], "text-allow-overlap": true, "text-ignore-placement": true,
     },
     paint: { "text-color": "#fff" },
   });
   map.addLayer({
-    id: "gym-name", type: "symbol", source: "gyms", minzoom: 4.5, filter: ["!", ["has", "point_count"]],
+    id: "gym-name", type: "symbol", source: "gyms", minzoom: 4.5, filter: ["!", ["get", "group"]],
     layout: {
       "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12,
-      "text-offset": [0, 1.35], "text-anchor": "top", "text-max-width": 10, "text-optional": true,
+      "text-offset": [0, 1.5], "text-anchor": "top", "text-max-width": 10, "text-optional": true,
     },
     paint: { "text-color": "#f1f2f4", "text-halo-color": "rgba(8,9,11,0.9)", "text-halo-width": 1.4 },
   });
@@ -227,9 +307,13 @@ function addGyms() {
   map.on("click", (e) => {
     const f = map.queryRenderedFeatures(e.point, { layers: CLICKABLE })[0];
     if (!f) return;
-    if (f.properties.cluster) {
-      map.getSource("gyms").getClusterExpansionZoom(f.properties.cluster_id).then((z) =>
-        map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z + 0.3, 14), padding: mapPadding(), duration: 480 }));
+    if (f.properties.group) {
+      // Frame the group's gyms: zooming to fit them is always enough to split the group.
+      const pts = f.properties.ids.split(",").map((id) => gymPoints.find((g) => g.id === id)).filter(Boolean);
+      const b = new maplibregl.LngLatBounds();
+      for (const g of pts) b.extend([g.x, g.y]);
+      const pad = mapPadding();
+      map.fitBounds(b, { padding: { ...pad, top: pad.top + 40, bottom: pad.bottom + 40, left: pad.left + 40, right: pad.right + 40 }, maxZoom: GROUP_MAX_ZOOM + 0.5, duration: 520 });
     } else {
       selectGym(f.properties.id, null, { push: true });
     }
@@ -242,14 +326,16 @@ function addGyms() {
 }
 
 function refreshGyms() {
-  map?.getSource("gyms")?.setData(gymGeoJSON());
+  if (!map?.getSource("gyms")) return;
+  buildGymPoints();
+  map.getSource("gyms").setData(gymGeoJSON(groupLevel));
 }
 
 const tooltip = $("#tooltip");
 function showTooltip(f, pt) {
   const p = f.properties;
-  tooltip.innerHTML = p.cluster
-    ? `<b>${p.fighters} ranked fighters</b><span>${p.point_count} gyms · click to zoom</span>`
+  tooltip.innerHTML = p.group
+    ? `<b>${p.count} ranked fighters</b><span>${p.gyms} gyms · click to zoom</span>`
     : `<b>${esc(p.name)}</b><span>${esc(p.city)} · ${p.count} ranked fighter${p.count > 1 ? "s" : ""}</span>`;
   tooltip.style.left = pt.x + "px";
   tooltip.style.top = pt.y + "px";
@@ -547,9 +633,9 @@ function selectGym(gid, fid = null, { push = false, fly = true } = {}) {
     pulse?.remove();
     const el = document.createElement("div");
     el.className = "pulse-marker";
-    pulse = new maplibregl.Marker({ element: el }).setLngLat([g.lon, g.lat]).addTo(map);
+    pulse = new maplibregl.Marker({ element: el }).setLngLat(gymPos(gid)).addTo(map);
     if (fly) {
-      const go = () => map.flyTo({ ...FLY, center: [g.lon, g.lat], zoom: Math.max(map.getZoom(), 10.5), padding: mapPadding() });
+      const go = () => map.flyTo({ ...FLY, center: gymPos(gid), zoom: Math.min(soloZoom(gid, Math.max(map.getZoom(), 10.5)), 14), padding: mapPadding() });
       isMobile() ? setTimeout(go, 60) : go();
     }
   }
@@ -622,7 +708,7 @@ const sheet = {
     $("#sheet-handle").setAttribute("aria-label", snap === "full" ? "Collapse panel" : "Expand panel");
     if (recenter && changed && map && isMobile() && snap !== "full") {
       const g = state.gym && state.atlas.gyms[state.gym];
-      map.easeTo({ padding: mapPadding(), ...(g ? { center: [g.lon, g.lat] } : {}), duration: 450 });
+      map.easeTo({ padding: mapPadding(), ...(g ? { center: gymPos(state.gym) } : {}), duration: 450 });
     }
   },
   apply(px) {
