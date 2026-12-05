@@ -2,7 +2,7 @@
 
 An interactive map of where the UFC's champions and top-15 ranked fighters train. It updates itself when the UFC publishes new rankings, and it uses AI to research each new fighter's gym.
 
-**Live site:** https://brettzim.github.io/ufc_gyms_map/
+**Live site:** https://fightcampfinder.org
 
 ![Fight Camp Atlas](site/og-image.png)
 
