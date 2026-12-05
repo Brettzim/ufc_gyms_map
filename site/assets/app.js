@@ -389,11 +389,18 @@ function mapPadding() {
   return { left: 20, right: 20, top: 70, bottom: Math.max(visible, 0) + 20 };
 }
 
-// Snappy flights: less zoom-out mid-flight (curve), higher speed, and a hard cap on duration.
-const FLY = { speed: 2.4, curve: 1.25, maxDuration: 1600, essential: true };
+// Snappy flights: less zoom-out mid-flight (curve) and a duration that grows with the trip but is
+// capped. (maxDuration would not cap it: a flight longer than that is cut to a jump.)
+function flyCamera(to, cap = 1700) {
+  const c = map.getCenter(), center = maplibregl.LngLat.convert(to.center);
+  const km = metres({ lat: c.lat, lon: c.lng }, { lat: center.lat, lon: center.lng }) / 1000;
+  const dz = Math.abs((to.zoom ?? map.getZoom()) - map.getZoom());
+  const duration = Math.round(Math.min(cap, Math.max(450, 420 + 95 * dz + 210 * Math.log2(1 + km / 20))));
+  map.flyTo({ curve: 1.25, essential: true, ...to, duration });
+}
 
 function flyHome() {
-  map.flyTo({ ...FLY, center: HOME.center, zoom: isMobile() ? HOME.zoomMobile : HOME.zoomDesktop, padding: mapPadding(), pitch: 0, maxDuration: 1200 });
+  flyCamera({ center: HOME.center, zoom: isMobile() ? HOME.zoomMobile : HOME.zoomDesktop, padding: mapPadding(), pitch: 0 }, 1300);
 }
 
 function startSpin() {
@@ -719,7 +726,7 @@ function openHistGym(gid) {
   hist.gym = gid;
   spinning = false;
   const p = gymPoints.find((g) => g.id === gid);
-  if (p && map) map.flyTo({ ...FLY, center: [p.x, p.y], zoom: Math.max(map.getZoom(), 6), padding: mapPadding() });
+  if (p && map) flyCamera({ center: [p.x, p.y], zoom: Math.max(map.getZoom(), 6), padding: mapPadding() });
   $("#panel-body").scrollTop = 0;
   showWeek(state.week);
   if (isMobile() && sheet.snap === "peek") sheet.set("half", { recenter: false });
@@ -830,24 +837,59 @@ function fighterOnlyDetail(fid) {
 // Selection + URL state
 // ═══════════════════════════════════════════════════════════════════════════
 
-function selectGym(gid, fid = null, { push = false, fly = true } = {}) {
+// Closing the phone keyboard animates the screen (and iOS scrolls the page back). Moving the sheet
+// and flying the map during that made the screen shake, so while it closes the panel stays pinned
+// above the keyboard (the result already showing in it), and the motion starts once it is down.
+let kbClosing = false, kbWait = null, syncSearching = () => {};
+function keyboardUp() {
+  const vv = window.visualViewport;
+  return isMobile() && !!vv && (window.innerHeight - vv.height > 80 || vv.offsetTop > 1);
+}
+function closeKeyboardThen(fn) {
+  const vv = window.visualViewport, field = $("#search");
+  const up = document.activeElement === field && keyboardUp();
+  if (kbWait) kbWait.done();
+  field.blur();
+  if (!up) return fn();
+  kbClosing = true;
+  syncSearching();
+  let settle = 0;
+  const done = () => {
+    clearTimeout(settle); clearTimeout(cap);
+    vv.removeEventListener("resize", poke); vv.removeEventListener("scroll", poke);
+    kbWait = null; kbClosing = false;
+    syncSearching();
+    requestAnimationFrame(fn);
+  };
+  // Done when the viewport has stopped changing for a moment, or after 700 ms whatever happens.
+  const poke = () => { syncSearching(); clearTimeout(settle); settle = setTimeout(done, keyboardUp() ? 250 : 90); };
+  const cap = setTimeout(done, 700);
+  vv.addEventListener("resize", poke); vv.addEventListener("scroll", poke);
+  settle = setTimeout(done, 250);
+  kbWait = { done };
+}
+
+function selectGym(gid, fid = null, { push = false, fly = true, wait = (fn) => fn() } = {}) {
   state.gym = gid;
   state.fighter = fid;
   spinning = false;
   render();
   $("#panel-body").scrollTop = 0;
-  if (isMobile() && sheet.snap !== "half") sheet.set("half", { recenter: false });
   const g = state.atlas.gyms[gid];
   if (g && map) {
     pulse?.remove();
     const el = document.createElement("div");
     el.className = "pulse-marker";
     pulse = new maplibregl.Marker({ element: el }).setLngLat(gymPos(gid)).addTo(map);
-    if (fly) {
-      const go = () => map.flyTo({ ...FLY, center: gymPos(gid), zoom: Math.min(soloZoom(gid, Math.max(map.getZoom(), 10.5)), 14), padding: mapPadding() });
+  }
+  wait(() => {
+    if (state.gym !== gid) return;                  // something else was opened meanwhile
+    if (isMobile() && sheet.snap !== "half") sheet.set("half", { recenter: false });
+    if (g && map && fly) {
+      const go = () => flyCamera({ center: gymPos(gid), zoom: Math.min(soloZoom(gid, Math.max(map.getZoom(), 10.5)), 14), padding: mapPadding() });
       isMobile() ? setTimeout(go, 60) : go();
     }
-  }
+  });
   writeHash(push);
 }
 
@@ -858,7 +900,7 @@ function selectFighter(fid, opts) {
   state.fighter = fid;
   pulse?.remove();
   render();
-  if (isMobile() && sheet.snap === "peek") sheet.set("half");
+  (opts?.wait || ((fn) => fn()))(() => { if (isMobile() && sheet.snap === "peek") sheet.set("half"); });
   writeHash(opts?.push);
 }
 
@@ -1014,7 +1056,14 @@ function initSheet() {
     sheet.set("full");
   });
   mobileQuery.addEventListener("change", () => sheet.set(sheet.snap));
-  window.addEventListener("resize", () => sheet.set(sheet.snap));
+  let resizing = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizing);
+    resizing = requestAnimationFrame(() => {
+      // The keyboard opening or closing resizes the window on some phones: the sheet waits for it.
+      if (!kbClosing && document.activeElement !== $("#search")) sheet.set(sheet.snap);
+    });
+  });
   sheet.set("peek");
 }
 
@@ -1063,12 +1112,13 @@ function bindUI() {
   });
   // While the field has focus it is never hidden (see .panel.searching and .panel.kb in styles.css).
   const panel = $("#panel"), clear = $("#search-clear"), vv = window.visualViewport;
-  const syncSearching = () => {
-    const typing = document.activeElement === search;
+  syncSearching = () => {
+    const typing = document.activeElement === search, kb = (typing || kbClosing) && isMobile();
     panel.classList.toggle("searching", typing);
-    panel.classList.toggle("kb", typing && isMobile());
+    panel.classList.toggle("kb", kb);
+    panel.classList.toggle("kb-closing", kb && kbClosing);
     clear.hidden = !search.value;
-    if (typing && isMobile() && vv) {
+    if (kb && vv) {
       // Pin the panel to the visible area above the on-screen keyboard, wherever the browser scrolled it.
       panel.style.setProperty("--kb-top", vv.offsetTop + "px");
       panel.style.setProperty("--kb-h", vv.height + "px");
@@ -1093,8 +1143,7 @@ function bindUI() {
   $("#search").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const first = $("#view-list [data-fighter], #view-list [data-gym]");
-      first?.click();
-      e.target.blur();
+      if (first) openResult(first); else e.target.blur();
     } else if (e.key === "Escape") {
       e.target.value = state.query = "";
       $("#search-clear").hidden = true;
@@ -1121,18 +1170,22 @@ function bindUI() {
     tap = null;
     if (!t || e.pointerId !== t.id || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) return;
     tappedAt = performance.now();
-    search.blur();
     openResult(t.row);
   });
+  // Opens a result picked while typing: shown at once, the sheet and map move once the keyboard is down.
   const openResult = (el) => {
+    let wait;
+    closeKeyboardThen(() => wait ? wait.fn() : null);
+    const later = { wait: (fn) => { wait = { fn }; if (!kbClosing) fn(); } };
     if (el.matches("[data-back]")) return clearSelection();
-    if (el.matches("[data-gym]")) return selectGym(el.dataset.gym, null, { push: true });
-    if (el.matches("[data-fighter]")) return selectFighter(el.dataset.fighter, { push: true });
+    if (el.matches("[data-gym]")) return selectGym(el.dataset.gym, null, { push: true, ...later });
+    if (el.matches("[data-fighter]")) return selectFighter(el.dataset.fighter, { push: true, ...later });
   };
   body.addEventListener("click", (e) => {
     if (performance.now() - tappedAt < 700 && e.target.closest(RESULT)) return; // already opened on pointerup
-    // Picking a result while typing: put the keyboard away first, then open it.
-    if (document.activeElement === search && e.target.closest(RESULT)) search.blur();
+    // Picking a result while typing: put the keyboard away, then move the map.
+    const typed = document.activeElement === search && e.target.closest(RESULT);
+    if (typed) return openResult(typed);
     const step = e.target.closest("[data-hist-step]");
     if (step) { histPlay(false); return histGo(+step.dataset.histStep); }
     if (e.target.closest("[data-hist-play]")) return histPlay();

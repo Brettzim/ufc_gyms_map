@@ -411,6 +411,11 @@ a { color: inherit; }
     height: calc(var(--kb-h, 100dvh) - var(--safe-t) - 8px);
     transform: none; transition: none; animation: kb-in .2s var(--ease);
   }
+  /* Keyboard closing after a result was picked: line the panel up with the full sheet it becomes. */
+  .panel.kb.kb-closing {
+    top: calc(var(--kb-top, 0px) + var(--sheet-top)); height: calc(var(--kb-h, 100dvh) - var(--sheet-top));
+    animation: none; transition: top .2s var(--ease);
+  }
   .panel.kb .brand, .panel.kb .stats, .panel.kb .divisions, .panel.kb .tabs, .panel.kb .panel-foot { display: none; }
   .panel.kb .search { margin-top: 2px; }
   .gym-hero h2 { font-size: 28px; }
