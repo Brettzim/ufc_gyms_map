@@ -90,8 +90,10 @@ def _apply_overrides(fighters: dict, gyms: dict, overrides: dict) -> tuple[dict,
 
 
 def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, changes: list[dict],
-                model: str | None = None) -> dict[str, Any]:
+                model: str | None = None, tapology: dict | None = None) -> dict[str, Any]:
     fighters, gyms = _apply_overrides(fighters, gyms, overrides)
+    manual_tap = {fid: p["tapology"] for fid, p in (overrides.get("fighters") or {}).items()
+                  if isinstance(p, dict) and p.get("tapology")}
 
     # Every ranked fighter (some are ranked in two divisions and/or P4P).
     ranked: dict[str, dict] = {}
@@ -114,6 +116,7 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
                 "record": e.get("record"),
                 "wiki": e.get("wiki"),
                 "ufc": e.get("ufc_url"),
+                "tap": manual_tap.get(fid) or (tapology or {}).get(fid, {}).get("url") or r.get("tapology"),
                 "last": e.get("last_fight"),
                 "next": e.get("next_fight"),
                 "gym": gid,

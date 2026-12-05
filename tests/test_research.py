@@ -25,7 +25,7 @@ def record_call(**overrides):
         "region": "California", "country": "USA", "latitude": 33.70, "longitude": -117.99,
         "coordinate_precision": "exact", "also_trains_at": [], "confidence": "high", "as_of": "2026-10",
         "evidence": "Trains at Kings.", "sources": [{"url": "https://example.com/news/jane", "title": "News"}],
-        "previous_gym_status": "no_previous",
+        "previous_gym_status": "no_previous", "tapology_url": "",
     }
     data.update(overrides)
     return NS(type="tool_use", name="record_gym", id="tu_1", input=data)
@@ -174,6 +174,16 @@ def test_left_previous_gym_removes_pin():
                                                     previous_gym_status="left").input)
     apply_finding(f, fighters, gyms, StubGeocoder(None), log=lambda *_: None)
     assert fighters["jane-doe"]["gym"] is None and fighters["jane-doe"]["status"] == "not_found"
+
+
+def test_tapology_link_kept_only_if_seen_and_matching():
+    tap = "https://www.tapology.com/fightcenter/fighters/42-jane-doe"
+    for seen, expected in (({"example.com/news/jane", "tapology.com/fightcenter/fighters/42-jane-doe"}, tap),
+                           ({"example.com/news/jane"}, None)):
+        fighters, gyms = {}, {}
+        f = Finding("jane-doe", "Jane Doe", record_call(tapology_url=tap).input, seen_urls=seen)
+        apply_finding(f, fighters, gyms, StubGeocoder((33.66, -118.0)), log=lambda *_: None)
+        assert fighters["jane-doe"].get("tapology") == expected
 
 
 def test_usage_cost_estimate():

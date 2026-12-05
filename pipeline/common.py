@@ -21,6 +21,7 @@ FIGHTERS_PATH = DATA_DIR / "fighters.json"          # per-fighter gym research (
 GYMS_PATH = DATA_DIR / "gyms.json"                  # canonical gym registry
 OVERRIDES_PATH = DATA_DIR / "overrides.json"        # manual corrections, always win
 GEOCODE_CACHE_PATH = DATA_DIR / "geocode_cache.json"
+TAPOLOGY_PATH = DATA_DIR / "tapology.json"            # fighter -> Tapology profile URL (from Wikipedia)
 RANKINGS_PATH = DATA_DIR / "rankings" / "latest.json"
 HISTORY_DIR = DATA_DIR / "rankings" / "history"
 CHANGES_PATH = DATA_DIR / "rankings" / "changes.json"

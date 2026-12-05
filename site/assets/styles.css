@@ -199,7 +199,7 @@ a { color: inherit; }
 .panel-foot a:hover { color: var(--text); }
 
 /* ── lists ────────────────────────────────────────────────────────────────── */
-.view { animation: fade-in .3s var(--ease); }
+.view.enter { animation: fade-in .24s var(--ease); }
 @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .section-label {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -279,24 +279,15 @@ a { color: inherit; }
 .fcard-name span { color: var(--muted); font-size: 12.5px; }
 .fcard-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; color: var(--muted); font-size: 12.5px; }
 .fcard-meta b { color: var(--text); font-weight: 600; }
-.evidence { margin: 10px 0 0; color: #b9bec6; font-size: 13px; }
-details.sources { margin-top: 8px; }
-details.sources summary { cursor: pointer; color: var(--muted); font-size: 12px; list-style: none; display: inline-flex; gap: 6px; align-items: center; min-height: 32px; }
-details.sources summary::-webkit-details-marker { display: none; }
-details.sources summary::before { content: "▸"; transition: transform .2s; }
-details.sources[open] summary::before { transform: rotate(90deg); }
-details.sources ul { margin: 2px 0 0; padding-left: 16px; }
-details.sources li { margin: 4px 0; font-size: 12.5px; overflow-wrap: anywhere; }
-details.sources a { color: #ffb199; text-decoration: none; }
-details.sources a:hover { text-decoration: underline; }
+.fcard-name a.fname { color: inherit; text-decoration: none; }
+.fcard-name a.fname:hover { text-decoration: underline; text-decoration-color: var(--red-2); text-underline-offset: 3px; }
+.fcard-meta a.record { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--line-strong); }
+.fcard-meta a.record:hover { color: var(--text); border-bottom-color: var(--red-2); }
 .conf { display: inline-flex; gap: 2px; vertical-align: middle; }
 .conf i { width: 5px; height: 10px; border-radius: 1px; background: var(--line-strong); }
 .conf.high i, .conf.medium i:nth-child(-n+2), .conf.low i:first-child { background: var(--up); }
 .conf.medium i:nth-child(-n+2) { background: #f6c453; }
 .conf.low i:first-child { background: var(--down); }
-.links { display: flex; gap: 12px; margin-top: 8px; font-size: 12.5px; }
-.links a { color: var(--muted); text-decoration: none; }
-.links a:hover { color: var(--text); }
 .correction { display: block; margin: 16px 8px 4px; color: var(--muted); font-size: 12.5px; }
 
 /* ── floating map controls & legend ───────────────────────────────────────── */
@@ -368,7 +359,7 @@ details.sources a:hover { text-decoration: underline; }
   .panel[data-snap="full"] ~ .map-controls, .panel[data-snap="full"] ~ .legend { opacity: 0; pointer-events: none; }
   /* Give the list room: stats only show in the peek state, filters hide while a gym is open. */
   .panel:not([data-snap="peek"]) .stats { display: none; }
-  .panel.detail-mode .divisions, .panel.detail-mode .search, .panel.detail-mode .tabs { display: none; }
+  .panel.detail-mode .divisions, .panel.detail-mode:not(.searching) .search, .panel.detail-mode .tabs { display: none; }
   .panel.detail-mode .panel-body { padding-top: 2px; }
   .gym-hero h2 { font-size: 28px; }
 }

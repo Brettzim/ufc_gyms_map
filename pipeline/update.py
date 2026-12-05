@@ -18,11 +18,12 @@ from datetime import date
 
 from .build import build_atlas, diff_rankings, record_release
 from .common import (
-    ATLAS_PATH, CHANGES_PATH, DIVISIONS, FIGHTERS_PATH, GYMS_PATH, HISTORY_DIR, OVERRIDES_PATH,
+    ATLAS_PATH, CHANGES_PATH, TAPOLOGY_PATH, DIVISIONS, FIGHTERS_PATH, GYMS_PATH, HISTORY_DIR, OVERRIDES_PATH,
     P4P_IDS, RANKINGS_PATH, read_json, slugify, today, write_json,
 )
 from .geo import Geocoder
-from .rankings import fetch_rankings, fingerprint, rank_num
+from .rankings import _get, fetch_rankings, fingerprint, rank_num
+from .tapology import update_links
 
 REFRESH_DAYS = int(os.environ.get("GYM_REFRESH_DAYS", "120"))   # re-verify AI findings this often
 RETRY_NOT_FOUND_DAYS = 21
@@ -180,6 +181,14 @@ def main(argv: list[str] | None = None) -> int:
             snapshot = prev
             snapshot["checked_at"] = today()
 
+    # Tapology profile links (from each fighter's Wikipedia page; new fighters only) ---
+    tapology = read_json(TAPOLOGY_PATH, {})
+    if not args.skip_fetch:
+        ranked = list({e["id"]: e for es in snapshot["divisions"].values() for e in es}.values())
+        n = update_links(ranked, tapology, _get)
+        write_json(TAPOLOGY_PATH, tapology)
+        print(f"[tapology] {sum(1 for v in tapology.values() if v.get('url'))} profile links known (+{n} this run)")
+
     # 2. Research ---------------------------------------------------------------
     queue = research_queue(snapshot, fighters, gyms, overrides, args.only)
     print(f"[research] {len(queue)} fighter(s) need research")
@@ -198,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # 3. Site data --------------------------------------------------------------
     from .research import MODEL
-    atlas = build_atlas(snapshot, fighters, gyms, overrides, changes, model=MODEL)
+    atlas = build_atlas(snapshot, fighters, gyms, overrides, changes, model=MODEL, tapology=tapology)
     old = read_json(ATLAS_PATH, None)
     if old and {**old, "meta": {**old["meta"], "generated_at": None}} == {**atlas, "meta": {**atlas["meta"], "generated_at": None}}:
         print("[site] data unchanged")  # keep the old timestamp so nothing gets committed

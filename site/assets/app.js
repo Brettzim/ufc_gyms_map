@@ -87,6 +87,9 @@ function createMap() {
     fadeDuration: 150,
   });
   map.touchZoomRotate.disableRotation();
+  // Faster scroll-wheel / trackpad zoom than MapLibre's defaults (1/450 and 1/100).
+  map.scrollZoom.setWheelZoomRate(1 / 250);
+  map.scrollZoom.setZoomRate(1 / 65);
   map.once("style.load", () => {
     map.setProjection({ type: "globe" });
     map.setSky({
@@ -218,20 +221,24 @@ function addGyms() {
     paint: { "text-color": "#f1f2f4", "text-halo-color": "rgba(8,9,11,0.9)", "text-halo-width": 1.4 },
   });
 
-  for (const layer of ["gym-dot", "gym-halo"]) {
-    map.on("click", layer, (e) => {
-      const f = e.features[0];
-      if (f.properties.cluster) {
-        map.getSource("gyms").getClusterExpansionZoom(f.properties.cluster_id).then((z) =>
-          map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z + 0.3, 14), padding: mapPadding(), duration: 700 }));
-      } else {
-        selectGym(f.properties.id, null, { push: true });
-      }
-    });
+  // Dots, their halos and their name labels all open the gym. One handler, so a click that
+  // lands on several of them at once only acts once.
+  const CLICKABLE = ["gym-dot", "gym-name", "gym-halo"];
+  map.on("click", (e) => {
+    const f = map.queryRenderedFeatures(e.point, { layers: CLICKABLE })[0];
+    if (!f) return;
+    if (f.properties.cluster) {
+      map.getSource("gyms").getClusterExpansionZoom(f.properties.cluster_id).then((z) =>
+        map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z + 0.3, 14), padding: mapPadding(), duration: 480 }));
+    } else {
+      selectGym(f.properties.id, null, { push: true });
+    }
+  });
+  for (const layer of ["gym-dot", "gym-name"]) {
+    map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
+    map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; hideTooltip(); });
+    if (finePointer) map.on("mousemove", layer, (e) => showTooltip(e.features[0], e.point));
   }
-  map.on("mouseenter", "gym-dot", () => (map.getCanvas().style.cursor = "pointer"));
-  map.on("mouseleave", "gym-dot", () => { map.getCanvas().style.cursor = ""; hideTooltip(); });
-  if (finePointer) map.on("mousemove", "gym-dot", (e) => showTooltip(e.features[0], e.point));
 }
 
 function refreshGyms() {
@@ -257,8 +264,11 @@ function mapPadding() {
   return { left: 20, right: 20, top: 70, bottom: Math.max(visible, 0) + 20 };
 }
 
+// Snappy flights: less zoom-out mid-flight (curve), higher speed, and a hard cap on duration.
+const FLY = { speed: 2.4, curve: 1.25, maxDuration: 1600, essential: true };
+
 function flyHome() {
-  map.flyTo({ center: HOME.center, zoom: isMobile() ? HOME.zoomMobile : HOME.zoomDesktop, padding: mapPadding(), pitch: 0, speed: 1.4 });
+  map.flyTo({ ...FLY, center: HOME.center, zoom: isMobile() ? HOME.zoomMobile : HOME.zoomDesktop, padding: mapPadding(), pitch: 0, maxDuration: 1200 });
 }
 
 function startSpin() {
@@ -318,6 +328,17 @@ function renderTabs() {
   });
 }
 
+// Fade content in when the view changes, not on every keystroke while searching.
+let lastView = "";
+function enter(el, key) {
+  if (key === lastView) return;
+  lastView = key;
+  if (reducedMotion) return;
+  el.classList.remove("enter");
+  void el.offsetWidth; // restart the animation
+  el.classList.add("enter");
+}
+
 function render() {
   renderTabs();
   document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.div === state.division));
@@ -327,12 +348,14 @@ function render() {
     list.hidden = true;
     detail.hidden = false;
     detail.innerHTML = state.gym ? gymDetail(state.gym, state.fighter) : fighterOnlyDetail(state.fighter);
+    enter(detail, `detail:${state.gym}:${state.fighter}`);
     if (state.fighter) requestAnimationFrame(() => detail.querySelector(".fcard.focus")?.scrollIntoView({ block: "nearest" }));
     return;
   }
   detail.hidden = true;
   list.hidden = false;
   list.innerHTML = state.query ? searchView() : state.tab === "gyms" ? gymsView() : state.tab === "fighters" ? rankingsView() : moversView();
+  enter(list, state.query ? "search" : `list:${state.tab}:${state.division}`);
 }
 
 const divLabel = () => (state.division === "all" ? "All divisions" : idx.divName[state.division]);
@@ -445,7 +468,7 @@ function fighterCard(fid, focus) {
   const f = state.atlas.fighters[fid];
   const best = bestRank(fid);
   const meta = [];
-  if (f.record) meta.push(`Record <b>${esc(f.record)}</b>`);
+  if (f.record) meta.push(`<a class="record" href="${esc(tapologyUrl(f))}" target="_blank" rel="noopener" title="${f.tap ? "Tapology profile" : "Find on Tapology"}">Record <b>${esc(f.record)}</b> ↗</a>`);
   if (f.next) meta.push(`Next <b>${esc(f.next.event)}</b>${f.next.opponent ? " vs " + esc(f.next.opponent) : ""}`);
   else if (f.last) meta.push(`Last <b>${esc(f.last.result || "")}</b> ${f.last.opponent ? "vs " + esc(f.last.opponent) : ""}`);
   if (f.also?.length) meta.push(`Also trains at <b>${f.also.map(esc).join(", ")}</b>`);
@@ -456,16 +479,19 @@ function fighterCard(fid, focus) {
   return `<article class="fcard ${focus ? "focus" : ""}" id="f-${fid}">
     <div class="fcard-top">
       <span class="rank ${best.r === "C" ? "c" : ""}">${best.r === "C" ? "C" : best.r}</span>
-      <div class="fcard-name"><b>${flag(f.cc)} ${esc(f.name)}</b><span>${esc(rankText(fid))}</span></div>
+      <div class="fcard-name"><b>${flag(f.cc)} ${f.ufc
+        ? `<a class="fname" href="${esc(f.ufc)}" target="_blank" rel="noopener" title="UFC.com athlete page">${esc(f.name)}</a>`
+        : esc(f.name)}</b><span>${esc(rankText(fid))}</span></div>
       ${mvBadge(best.m)}
     </div>
     ${meta.length ? `<div class="fcard-meta">${meta.map((m) => `<span>${m}</span>`).join("")}</div>` : ""}
-    ${f.evidence && f.method !== "legacy" ? `<p class="evidence">${esc(f.evidence)}</p>` : ""}
     <div class="fcard-meta">${conf}<span>${esc(verified)}</span></div>
-    ${f.sources?.length ? `<details class="sources"><summary>${f.sources.length} source${f.sources.length > 1 ? "s" : ""}</summary><ul>${f.sources
-      .map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.title || s.url)}</a></li>`).join("")}</ul></details>` : ""}
-    <div class="links">${f.wiki ? `<a href="${esc(f.wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ""}${f.ufc ? `<a href="${esc(f.ufc)}" target="_blank" rel="noopener">UFC.com ↗</a>` : ""}</div>
   </article>`;
+}
+
+// The fighter's Tapology profile when known; otherwise a Tapology search for their name.
+function tapologyUrl(f) {
+  return f.tap || `https://www.tapology.com/search?term=${encodeURIComponent(f.name)}&mainSearchFilter=fighters`;
 }
 
 function correctionLink(subject) {
@@ -524,7 +550,7 @@ function selectGym(gid, fid = null, { push = false, fly = true } = {}) {
     el.className = "pulse-marker";
     pulse = new maplibregl.Marker({ element: el }).setLngLat([g.lon, g.lat]).addTo(map);
     if (fly) {
-      const go = () => map.flyTo({ center: [g.lon, g.lat], zoom: Math.max(map.getZoom(), 10.5), padding: mapPadding(), speed: 1.3, curve: 1.6, essential: true });
+      const go = () => map.flyTo({ ...FLY, center: [g.lon, g.lat], zoom: Math.max(map.getZoom(), 10.5), padding: mapPadding() });
       isMobile() ? setTimeout(go, 60) : go();
     }
   }
@@ -588,6 +614,7 @@ const sheet = {
     return { full: 0, half: Math.max(0, H - Math.round(window.innerHeight * 0.52)), peek: Math.max(0, H - this.peekH) };
   },
   set(snap, { recenter = true } = {}) {
+    if (isMobile() && snap !== "full" && document.activeElement === $("#search")) snap = "full"; // keep the search bar while typing
     const changed = snap !== this.snap;
     if (this.snap === "peek") this.offsets(); // measure the peek height while the stats are visible
     this.snap = snap;
@@ -659,6 +686,7 @@ function initSheet() {
   for (const el of [$("#sheet-handle"), $(".brand"), $(".stats")]) {
     el.addEventListener("pointerdown", (e) => {
       if (!isMobile() || e.button > 0) return;
+      $("#search").blur(); // a deliberate drag on the handle ends typing
       el.setPointerCapture(e.pointerId);
       start(e.clientY);
     });
@@ -679,14 +707,19 @@ function initSheet() {
     const y = e.touches[0].clientY, dy = y - touch.y0;
     if (!touch.mode) {
       if (sheet.snap !== "full" && dy < -10) { touch.mode = "expand"; sheet.set("full"); }
-      else if (touch.top <= 0 && dy > 8) { touch.mode = "drag"; start(touch.y0); }
+      else if (touch.top <= 0 && dy > 8 && document.activeElement !== $("#search")) { touch.mode = "drag"; start(touch.y0); }
       else if (Math.abs(dy) > 10) touch.mode = "scroll";
     }
     if (touch.mode === "drag") { e.preventDefault(); move(y); }
   }, { passive: false });
   body.addEventListener("touchend", () => { if (touch?.mode === "drag") end(); touch = null; });
 
-  $("#search").addEventListener("focus", () => isMobile() && sheet.set("full"));
+  $("#search").addEventListener("focus", () => {
+    if (!isMobile()) return;
+    sheet.set("full");
+    // iOS can scroll the page to "reveal" the field above the keyboard; the layout is fixed, so undo that.
+    setTimeout(() => window.scrollTo(0, 0), 60);
+  });
   mobileQuery.addEventListener("change", () => sheet.set(sheet.snap));
   window.addEventListener("resize", () => sheet.set(sheet.snap));
   sheet.set("peek");
@@ -721,15 +754,22 @@ function bindUI() {
     writeHash(false);
     if (isMobile() && sheet.snap === "peek") sheet.set("half");
   });
-  let t;
-  $("#search").addEventListener("input", (e) => {
-    clearTimeout(t);
-    t = setTimeout(() => {
-      state.query = e.target.value;
+  // Results update on the next frame after a keystroke: no fixed delay, and fast typing is coalesced.
+  const search = $("#search");
+  let frame = 0;
+  search.addEventListener("input", () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      state.query = search.value;
       state.gym = state.fighter = null;
       render();
-    }, 90);
+      $("#panel-body").scrollTop = 0;
+    });
   });
+  // While the field has focus it is never hidden (see .panel.searching in styles.css).
+  const syncSearching = () => $("#panel").classList.toggle("searching", document.activeElement === search);
+  search.addEventListener("focus", syncSearching);
+  search.addEventListener("blur", syncSearching);
   $("#search").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const first = $("#view-list [data-fighter], #view-list [data-gym]");
@@ -741,6 +781,8 @@ function bindUI() {
     }
   });
   $("#panel-body").addEventListener("click", (e) => {
+    // Picking a result while typing: put the keyboard away first, then open it.
+    if (document.activeElement === search && e.target.closest("[data-gym], [data-fighter], [data-back]")) search.blur();
     const back = e.target.closest("[data-back]");
     if (back) return clearSelection();
     const g = e.target.closest("[data-gym]");

@@ -53,7 +53,7 @@ RECORD_TOOL: dict[str, Any] = {
         "required": [
             "status", "gym_name", "known_gym_id", "city", "region", "country",
             "latitude", "longitude", "coordinate_precision", "also_trains_at",
-            "confidence", "as_of", "evidence", "sources", "previous_gym_status",
+            "confidence", "as_of", "evidence", "sources", "previous_gym_status", "tapology_url",
         ],
         "properties": {
             "status": {"type": "string", "enum": ["found", "not_found"],
@@ -75,6 +75,11 @@ RECORD_TOOL: dict[str, Any] = {
             "as_of": {"type": "string",
                       "description": "Date (YYYY-MM or YYYY-MM-DD) of the most recent source confirming it."},
             "evidence": {"type": "string", "description": "One or two sentences: what the sources say."},
+            "tapology_url": {
+                "type": "string",
+                "description": "The fighter's Tapology profile (tapology.com/fightcenter/fighters/...) if it appeared "
+                               "in your results, else empty string. Don't search just for this.",
+            },
             "previous_gym_status": {
                 "type": "string", "enum": ["no_previous", "still_current", "left", "unclear"],
                 "description": "What happened to the previously recorded gym, if one was given: still_current if "
@@ -354,10 +359,12 @@ def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocod
     if dropped:
         notes.append(f"dropped {dropped} unverified source URL(s)")
 
+    tap = _tapology_url(d.get("tapology_url"), finding)
     if (d.get("status") != "found" and d.get("previous_gym_status") != "left"
             and prev.get("gym") in gyms and prev.get("status") == "found"):
         # Couldn't confirm or refute the earlier gym: keep its pin (with its old label), retry in a few weeks.
-        fighters[fid] = {**prev, "last_attempt": today(), "last_attempt_note": d.get("evidence", "").strip()}
+        fighters[fid] = {**prev, "last_attempt": today(), "last_attempt_note": d.get("evidence", "").strip(),
+                         **({"tapology": tap} if tap else {})}
         log(f"    {finding.name}: inconclusive, kept {gyms[prev['gym']]['name']} [{prev.get('confidence')}]")
         return
 
@@ -374,6 +381,8 @@ def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocod
         "method": "ai",
         "model": MODEL,
     }
+    if tap or prev.get("tapology"):
+        record["tapology"] = tap or prev["tapology"]
 
     if record["status"] == "found" and d.get("gym_name") and d.get("city"):
         cc = country_code(d.get("country"))
@@ -421,6 +430,14 @@ def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocod
     fighters[fid] = record
     gym_label = gyms[record["gym"]]["name"] if record["gym"] else record["status"]
     log(f"    {finding.name}: {gym_label} [{record['confidence']}]" + (f"  ({record['notes']})" if notes else ""))
+
+
+def _tapology_url(url: str | None, finding: Finding) -> str | None:
+    """Keep the model's Tapology link only if it's a fighter profile it actually saw and it matches the name."""
+    from .tapology import profile_for
+    if not url or _norm_url(url) not in finding.seen_urls:
+        return None
+    return profile_for(finding.name, url)
 
 
 def _check_coords(lat: float, lon: float, d: dict, geocoder: Geocoder) -> bool:

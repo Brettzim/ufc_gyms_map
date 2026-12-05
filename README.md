@@ -12,7 +12,7 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 - A nationality layer that shades countries by how many ranked fighters they produced.
 - Filters for all 11 divisions, search across fighters and gyms, and the pound-for-pound lists.
 - A **Movers** tab showing each new rankings release: new champions, new entries, and who moved up, down or out.
-- Every fighter card shows its confidence level, the date it was checked, and its source links. A "Suggest a correction" link opens a prefilled GitHub issue.
+- Every fighter card shows its confidence level and the date it was checked. The fighter's name links to their UFC.com profile and their record links to their Tapology page. A "Suggest a correction" link opens a prefilled GitHub issue.
 - Shareable links: the URL tracks the selected gym, fighter, division and tab.
 - Works on phones with a draggable bottom sheet, and on desktop with a sidebar.
 - A static site with no build step and no API keys in the browser.
