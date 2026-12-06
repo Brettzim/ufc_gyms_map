@@ -71,6 +71,12 @@
     }
   },
   "gyms": {
+    "freestyle-fighting-gym-freestyle-mma-performance-centre-port-kembla-wollongong": {
+      "name": "Freestyle MMA",
+      "address": "156 Shellharbour Rd, Port Kembla NSW 2505",
+      "aliases": ["FREESTYLE MMA", "Freestyle Fighting Gym", "Freestyle MMA Performance Centre"],
+      "address_source": "Correction from the site owner, 2026-12-06"
+    },
     "city-kickboxing-auckland": {
       "address": "1 Gordon Road, Morningside, Auckland 1025",
       "lat": -36.87577,
