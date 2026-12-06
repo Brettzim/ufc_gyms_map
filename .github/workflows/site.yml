@@ -89,7 +89,7 @@ jobs:
           args=()
           if [ -n "$ONLY" ]; then
             IFS=',' read -ra names <<< "$ONLY"
-            for n in "${names[@]}"; do args+=("$(echo "$n" | xargs)"); done
+            for n in "${names[@]}"; do args+=("$(sed 's/^[[:space:]]*//; s/[[:space:]]*$//' <<< "$n")"); done  # trim (names can hold apostrophes)
             python -m pipeline.update --only "${args[@]}"
           else
             python -m pipeline.update
