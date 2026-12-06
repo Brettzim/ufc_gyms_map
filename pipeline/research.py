@@ -57,7 +57,7 @@ RECORD_TOOL: dict[str, Any] = {
         ],
         "properties": {
             "status": {"type": "string", "enum": ["found", "not_found"],
-                       "description": "not_found if no reliable source names a current gym."},
+                       "description": "not_found only if no source names any gym for this fighter."},
             "gym_name": {"type": "string",
                          "description": "Primary current gym/team, official name. Empty if not_found."},
             "known_gym_id": {"type": "string",
@@ -108,8 +108,12 @@ TOOLS: list[dict[str, Any]] = [
 
 SYSTEM_RULES = """\
 You research where professional MMA fighters currently train, for a public map of \
-the gyms behind the UFC's ranked fighters. Accuracy matters more than coverage: a \
-wrong gym is worse than "not_found".
+the gyms behind the UFC's ranked fighters.
+
+When sources disagree or none is fully conclusive, pick the gym the evidence supports \
+best and record it, with confidence set to match (low if it is a judgement call). \
+Recent fight-camp coverage outweighs an older team listing (Wikipedia, UFC.com, \
+Tapology), which can lag behind a move. Use "not_found" only if no source names any gym.
 
 How to research:
 - Search the web. Prefer recent sources: fight-week interviews, UFC.com athlete \
