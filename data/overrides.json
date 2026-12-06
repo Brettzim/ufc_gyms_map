@@ -43,6 +43,13 @@
       "sources": [{"url": "https://en.wikipedia.org/wiki/Mackenzie_Dern", "title": "Mackenzie Dern - Wikipedia (team: RVCA; trainer: Jason Parillo)"}],
       "evidence": "Correction from the site owner: Dern trains at the RVCA Training Center. Wikipedia lists RVCA and her trainer Jason Parillo. The old pin (Black House MMA) came from the unsourced original dataset.",
       "as_of": "2026-12-06"
+    },
+    "belal-muhammad": {
+      "gym": "valle-flow-striking-chicago",
+      "also_trains_at": ["Roufusport (Milwaukee)", "Chicago Fight Team"],
+      "sources": [],
+      "evidence": "Correction from the site owner: Muhammad trains at Valle Flow Striking in Chicago. AI research had kept Roufusport (Milwaukee) as his main gym and listed Valle Flow Striking as a second one.",
+      "as_of": "2026-12-06"
     }
   },
   "gyms": {
