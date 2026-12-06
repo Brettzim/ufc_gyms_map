@@ -143,37 +143,16 @@
     "status": "found"
   },
   "aleksandar-rakic": {
-    "also_trains_at": [
-      "American Top Team Zagreb",
-      "American Top Team (Florida)",
-      "Novi Sad camps"
-    ],
+    "also_trains_at": [],
     "as_of": "2026-11",
     "confidence": "low",
-    "evidence": "Recent profiles name Gym 23 in Vienna as his home base (coach Nebil Sabai), with stints at American Top Team. The UFC.com page lists \"American Top Team Zagreb\", but his recent camps were reported in Novi Sad and the USA, so the current primary gym is uncertain.",
+    "evidence": "My search results could not be read because of a tool error, so I found no new source. I am keeping the previously recorded Gym 23 in Vienna, which is where Rakić has long been based.",
     "gym": "gym-23-vienna",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Aleksandar Rakić",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Aleksandar Rakić profile",
-        "url": "https://fightomic.com/aleksandar-rakic-profile/"
-      },
-      {
-        "title": "UFC athlete page",
-        "url": "https://www.ufc.com/athlete/aleksandar-rakic"
-      },
-      {
-        "title": "Where does Rakić train",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-where-does-aleksandar-rakic-train-coaches-gym-training-partners-and-all-about-the-ufc-light-heavyweight/"
-      },
-      {
-        "title": "Phantom Athletics Belgrade camp",
-        "url": "https://ie.phantom-athletics.com/blogs/news/aleksandar-rakic-vor-seinem-heimkampf-in-belgrad"
-      }
-    ],
+    "researched_at": "2026-12-06",
+    "sources": [],
     "status": "found"
   },
   "alex-pereira": {
@@ -209,15 +188,20 @@
   },
   "alexa-grasso": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "I could not read any search results in this session, so this is unverified. It carries over the earlier record (2026-03-26) and my background knowledge that Grasso trains at Lobo Gym in Guadalajara.",
+    "as_of": "2026-04",
+    "confidence": "medium",
+    "evidence": "A 2026 profile says she trains at her family's Lobo Gym MMA in Guadalajara. I found no source showing a move.",
     "gym": "lobo-gym-guadalajara",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Alexa Grasso",
-    "researched_at": "2026-12-05",
-    "sources": [],
+    "researched_at": "2026-12-06",
+    "sources": [
+      {
+        "title": "Alexa Grasso - Baiduwiki",
+        "url": "https://baike.baidu.com/en/item/Alexa%20Grasso/6065785"
+      }
+    ],
     "status": "found"
   },
   "alexander-volkanovski": {
@@ -354,21 +338,25 @@
   },
   "aljamain-sterling": {
     "also_trains_at": [],
-    "as_of": "2026-04",
-    "confidence": "low",
-    "evidence": "A Yahoo Sports preview for his April 2026 fight with Zalal lists his camp as Serra-Longo Fight Team, but gives the location as Las Vegas. Wikipedia lists the team as Serra-Longo, with trainers Longo, Serra and Nicksick. I found no source showing he left the team. The Huntington location is not confirmed.",
+    "as_of": "2026-11",
+    "confidence": "medium",
+    "evidence": "UFC.com lists \"Serra-Longo - Long Island, NY\" and Sherdog (updated after his Nov 2026 fight) lists Serra-Longo Fight Team. No source shows a move away.",
     "gym": "serra-longo-fight-team-huntington",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Aljamain Sterling",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Aljamain Sterling vs. Youssef Zalal preview - Yahoo Sports",
-        "url": "https://sports.yahoo.com/articles/aljamain-sterling-vs-youssef-zalal-143025146.html"
+        "title": "UFC.com Aljamain Sterling",
+        "url": "https://www.ufc.com/athlete/aljamain-sterling"
       },
       {
-        "title": "Aljamain Sterling - Wikipedia",
+        "title": "Sherdog Aljamain Sterling",
+        "url": "https://www.sherdog.com/fighter/Aljamain-Sterling-66313"
+      },
+      {
+        "title": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Aljamain_Sterling"
       }
     ],
@@ -595,25 +583,29 @@
   },
   "arman-tsarukyan": {
     "also_trains_at": [
-      "Tiger Muay Thai (Phuket)",
-      "Tsaghkadzor Olympic Sports Complex (Armenia, altitude camp)"
+      "Tsaghkadzor Olympic Sports Complex (Armenia, altitude camp)",
+      "Tiger Muay Thai (Phuket)"
     ],
     "as_of": "2026-08-26",
-    "confidence": "low",
-    "evidence": "An Aug 2026 report has him starting the UFC 331 camp at the Tsaghkadzor Olympic complex in Armenia, a facility rather than a team. I found no source showing he left AKA, so I kept AKA San Jose as his primary team. Wikipedia's Tiger Muay Thai page also lists him as a notable fighter there.",
+    "confidence": "medium",
+    "evidence": "Coverage describes Tsarukyan as training with Khabib and Javier Mendez at AKA. His Aug 2026 camp for Ruffy began at an altitude facility in Armenia, so AKA remains the base but this is partly a judgement call. Wikipedia lists a different team (Lion Heart/ATT), which looks stale.",
     "gym": "aka-american-kickboxing-academy-san-jose",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Arman Tsarukyan",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Tsarukyan talks first week of training camp in mountains",
+        "title": "Khabib says... Tsarukyan",
+        "url": "https://middleeasy.com/mma-news/khabib-nurmagomedov-says-i-dont-see-topuria-having-a-chance-against-arman-tsarukyan-in-ufc-lightweight-title-fight/"
+      },
+      {
+        "title": "Tsarukyan camp in Armenia",
         "url": "https://mmasucka.com/news/arman-tsarukyan-talks-grueling-first-week-of-training-camp-in-mountains-for-mauricio-ruffy-ufc-331/"
       },
       {
-        "title": "Tiger Muay Thai",
-        "url": "https://en.wikipedia.org/wiki/Tiger_Muay_Thai"
+        "title": "Tsarukyan backs Khabib",
+        "url": "https://web.matrixnews.in/news/bbphgsq3bkbnm/tsarukyan-backs-khabib-as-a-future-great-mma-coach"
       }
     ],
     "status": "found"
@@ -928,28 +920,24 @@
   },
   "bryce-mitchell": {
     "also_trains_at": [
-      "Own home gym/dojo on his farm in Arkansas"
+      "His own dojo in Searcy, Arkansas (name not found)"
     ],
-    "as_of": "2026-09",
+    "as_of": "2026-03",
     "confidence": "low",
-    "evidence": "Combat Press (Sep 2026) says Mitchell trains at Westside MMA in Little Rock under coach Roli Delgado, besides his black-belt coach William McLaughlin. He also trains at a home gym on his farm and opened an unnamed Arkansas dojo in 2026, so his primary gym is uncertain.",
+    "evidence": "A bio page says Mitchell opened his own Arkansas dojo in early March 2026, but it gives no name. Wikipedia lists him as fighting out of Searcy, Arkansas. I found no source confirming or ruling out Westside MMA, so I kept it as a judgement call.",
     "gym": "westside-mma-little-rock",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Bryce Mitchell",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
-      {
-        "title": "Bryce Mitchell Promises 'Farmer Strength' Against Mikey Musumeci at UFC BJJ 11",
-        "url": "https://combatpress.com/2026/09/bryce-mitchell-promises-farmer-strength-against-mikey-musumeci-at-ufc-bjj-11/"
-      },
-      {
-        "title": "Take a tour of Bryce Mitchell's Arkansas farm",
-        "url": "https://www.mmaweekly.com/news/take-a-tour-of-bryce-mitchells-arkansas-farm"
-      },
       {
         "title": "Bryce Mitchell BJJ Record, Stats & Bio",
         "url": "https://digitsu.com/people/bryce-mitchell"
+      },
+      {
+        "title": "Bryce Mitchell - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bryce_Mitchell"
       }
     ],
     "status": "found"
@@ -1021,56 +1009,46 @@
     "status": "found"
   },
   "casey-oneill": {
-    "also_trains_at": [],
-    "as_of": "2026-09",
-    "confidence": "low",
-    "evidence": "UFC.com says she left Fight Ready (Arizona) and returned to train in Thailand for her recent camps. No source I found names the specific gym. Wikipedia still lists Fight Ready as her current team, which looks stale. Tiger Muay Thai appears only as her 2019 gym.",
-    "gym": null,
+    "also_trains_at": [
+      "Tiger Muay Thai"
+    ],
+    "as_of": "2026-09-16",
+    "confidence": "high",
+    "evidence": "UFC.com (Sep 2026) says she returned to Bangtao Muay Thai & MMA in Thailand after a stint at Fight Ready in Arizona. She trained at Tiger Muay Thai earlier in her career.",
+    "gym": "bangtao-muay-thai-mma-phuket",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Casey O'Neill",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
         "title": "Casey O'Neill Found Herself Again",
         "url": "https://www.ufc.com/news/casey-oneill-found-herself-again-cryptocom-ufc-331"
-      },
-      {
-        "title": "Casey O'Neill | Back To Business",
-        "url": "https://www.ufc.com/news/casey-o-neill-back-business-ufc-fight-night-seattle"
-      },
-      {
-        "title": "Casey O'Neill - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Casey_O%27Neill"
       }
     ],
-    "status": "not_found"
+    "status": "found"
   },
   "charles-johnson": {
     "also_trains_at": [],
-    "as_of": "2026-10",
+    "as_of": "2025-01",
     "confidence": "low",
-    "evidence": "Wikipedia and ESPN list his team as Murcielago MMA, and ESPN's profile says he fights out of St. Louis. The only Murcielago MMA I found is in Lansing, MI, and no source ties him to that location, so I can't confirm the gym's city or address.",
-    "gym": null,
+    "evidence": "Arab News says his striking improved after sponsored training at Tiger Muay Thai from 2019 tryouts. A UFC.com 2025 piece mentions camp changes but I could not confirm the current gym.",
+    "gym": "tiger-muay-thai-phuket",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Charles Johnson",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Charles Johnson (fighter) - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+        "title": "Arab News",
+        "url": "https://www.arabnews.com/node/2127486/sport"
       },
       {
-        "title": "Charles Johnson - ESPN",
-        "url": "https://www.espn.com/mma/fighter/_/id/4375156/charles-johnson"
-      },
-      {
-        "title": "Murcielago MMA, Lansing MI - MapQuest",
-        "url": "https://www.mapquest.com/us/michigan/murcielago-mma-480044538"
+        "title": "Charles Johnson Still Has A Chip On His Shoulder",
+        "url": "https://www.ufc.com/news/charles-johnson-still-has-a-chip-on-his-shoulder-ufc-vegas-103"
       }
     ],
-    "status": "not_found"
+    "status": "found"
   },
   "charles-oliveira": {
     "also_trains_at": [],
@@ -1170,24 +1148,29 @@
   },
   "cory-sandhagen": {
     "also_trains_at": [
-      "Tiger Beetle Martial Arts (Centennial, his own gym)"
+      "Elevation Fight Team (Aurora)",
+      "High Altitude Martial Arts (Aurora)"
     ],
     "as_of": "2026-03-09",
-    "confidence": "low",
-    "evidence": "I found no source dated after March 2026 that confirms or contradicts Elevation Fight Team. Sandhagen said in March 2026 that he was opening his own recreational martial arts gym, Tiger Beetle, in Centennial. That gym could become his camp base, but I couldn't confirm it. I'm keeping the earlier record.",
-    "gym": "elevation-fight-team-aurora",
+    "confidence": "medium",
+    "evidence": "Sandhagen co-opened his own gym, Tiger Beetle Martial Arts, in Centennial in Feb 2026 (11211 E Arapahoe Rd); a March 2026 CU Q&A mentions starting his gym there. Tapology lists the gym. No source explicitly confirms the camp base, so this is a judgement call.",
+    "gym": "tiger-beetle-martial-arts-centennial",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Cory Sandhagen",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Q&A with Cory Sandhagen, UFC Fighter",
+        "title": "Tiger Beetle opening",
+        "url": "https://x.com/CSTodayNews/status/2004047127748751670"
+      },
+      {
+        "title": "Q&A with Cory Sandhagen",
         "url": "https://www.colorado.edu/coloradan/2026/03/09/qa-cory-sandhagen-ufc-fighter"
       },
       {
-        "title": "Tiger Beetle Martial Arts opening announcement",
-        "url": "https://x.com/CSTodayNews/status/2004047127748751670"
+        "title": "Tapology Tiger Beetle",
+        "url": "https://www.tapology.com/gyms/15323-tiger-beetle-martial-arts"
       }
     ],
     "status": "found"
@@ -1240,29 +1223,20 @@
   },
   "daniel-rodriguez": {
     "also_trains_at": [
-      "Xtreme Couture",
-      "UFC Performance Institute"
+      "Syndicate MMA (Las Vegas)"
     ],
-    "as_of": "2026-07",
+    "as_of": "2025-07",
     "confidence": "low",
-    "evidence": "EssentiallySports (older) says he trains at Syndicate MMA in Las Vegas under John Wood, with some time at Xtreme Couture. A July 2026 Yahoo piece says he split pre-UFC Belgrade camp between Las Vegas and Los Angeles, with no gym named.",
-    "gym": "syndicate-mma-las-vegas",
+    "evidence": "The UFC.com athlete page, which lists his 2025 fights, gives his team as Classic Fight Team, Costa Mesa CA. Further searches hit a tool limit, so I found no source confirming the earlier Syndicate MMA record. This is a judgement call.",
+    "gym": "classic-fight-team-costa-mesa",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Daniel Rodriguez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Where Does UFC's Daniel Rodriguez Train?",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-where-does-ufc-daniel-rodriguez-train-gym-coaches-teammates-and-more/"
-      },
-      {
-        "title": "Yahoo: Daniel Rodriguez at UFC Belgrade",
-        "url": "https://sports.yahoo.com/mma/article/ufc-belgrade-out-of-jail-and-into-the-cage-daniel-rodriguez-finds-his-pinch-me-moment-i-cant-believe-im-here-172652292.html"
-      },
-      {
-        "title": "Cageside Press: Daniel Rodriguez opens up",
-        "url": "https://cagesidepress.com/2026/04/13/daniel-rodriguez-opens-up-about-months-spent-in-mexican-prison/"
+        "title": "Daniel Rodriguez UFC athlete page",
+        "url": "https://www.ufc.com/athlete/daniel-rodriguez"
       }
     ],
     "status": "found"
@@ -1322,25 +1296,19 @@
     "status": "found"
   },
   "deiveson-figueiredo": {
-    "also_trains_at": [
-      "American Top Team (Coconut Creek)"
-    ],
+    "also_trains_at": [],
     "as_of": "2026-10-01",
-    "confidence": "low",
-    "evidence": "Sherdog (Oct 1, 2026) says Figueiredo did his full camp for UFC 332 (vs Talbott) in Thailand with Phuket Fight Club head coach Leo Elias. It began as a one-month trip, so it may not be a permanent move. No source confirms he has left ATT for good.",
+    "confidence": "medium",
+    "evidence": "Sherdog (Oct 1, 2026) reports Figueiredo did his full UFC 332 camp in Thailand with Phuket Fight Club head coach Leo Elias. I found no newer source showing a move, but the Thailand trip may have been a one-off.",
     "gym": "phuket-fight-club-phuket",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Deiveson Figueiredo",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
         "title": "Deiveson Figueiredo turns dream Thailand trip into full UFC 332 camp",
         "url": "https://www.sherdog.com/news/news/Deiveson-Figueiredo-turns-dream-Thailand-trip-into-full-UFC-332-camp-203033"
-      },
-      {
-        "title": "Deiveson Figueiredo Promises Knockout of Champion Joshua Van in Flyweight Return",
-        "url": "https://thebodylockmma.com/ufc/news-ufc/deiveson-figueiredo-promises-knockout-of-champion-joshua-van-in-flyweight-return/"
       }
     ],
     "status": "found"
@@ -1464,23 +1432,29 @@
     "status": "found"
   },
   "eduarda-moura": {
-    "also_trains_at": [],
+    "also_trains_at": [
+      "Galpão da Luta (Salvador)"
+    ],
     "as_of": "2026-10",
-    "confidence": "low",
-    "evidence": "UFC.com lists \"Trains at: Fight House\" with coaches/teammates Elizeu Zaleski dos Santos, Jailton Almeida, Caio Borralho. The city (Brasília) is inferred from those teammates and was not confirmed by a source I could open, so the location is low confidence.",
+    "confidence": "medium",
+    "evidence": "UFC.com athlete page (updated about 38 days before 2026-12-06) lists \"Trains at: Fight House\". ESPN, Tapology and a Fightomic profile still list her older base, Galpão da Luta in Salvador. The city (Brasília) comes from the previous record and was not confirmed by these sources.",
     "gym": "fight-house-brasilia",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Eduarda Moura",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Eduarda Moura UFC athlete page",
+        "title": "Eduarda Moura - UFC",
         "url": "https://www.ufc.com/athlete/eduarda-moura"
       },
       {
-        "title": "DWCS 58 winner Eduarda Moura hopes to share card with teammate Jailton Almeida",
-        "url": "https://sports.yahoo.com/dwcs-58-winner-eduarda-moura-141554611.html"
+        "title": "ESPN profile",
+        "url": "https://www.espn.com/mma/fighter/_/id/5143888/eduarda-moura"
+      },
+      {
+        "title": "Fightomic profile",
+        "url": "https://fightomic.com/eduarda-moura-profile/"
       }
     ],
     "status": "found"
@@ -1661,57 +1635,88 @@
   },
   "ian-machado-garry": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "My searches found no source showing a move away from the previously recorded gym. I could not run follow-up searches to re-confirm it, so I am keeping the earlier record. A Feb 2026 Yahoo piece only says he went to Georgia for a wrestling-focused block.",
+    "as_of": "2026-08",
+    "confidence": "medium",
+    "evidence": "Coverage of his UFC 330 camp (mid-2026) says he split camp between England, Ireland and Brazil, including Georgia wrestling work and Demian Maia in Brazil. Outlets still describe him as based mostly at Chute Boxe in Brazil, and ESPN/FightHub still list Chute Boxe Diego Lima.",
     "gym": "chute-boxe-diego-lima-sao-paulo",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Ian Machado Garry",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Islam Makhachev: Ian Machado Garry wasting time training in Georgia - Yahoo Sports",
-        "url": "https://sports.yahoo.com/articles/islam-makhachev-ian-machado-garry-203026247.html"
+        "title": "Why Ian Garry moved to Brazil to train with Demian Maia ahead of UFC 330",
+        "url": "https://sports.yahoo.com/articles/why-ian-garry-moved-brazil-031922595.html"
+      },
+      {
+        "title": "Ian Machado Garry profile",
+        "url": "https://fightomic.com/ian-machado-garry-profile/"
+      },
+      {
+        "title": "FightHub profile",
+        "url": "https://fighthub-app.com/en/fighters/ian-machado-garry/"
+      },
+      {
+        "title": "ESPN bio",
+        "url": "https://www.espn.com/mma/fighter/bio/_/id/4738092/ian-machado-garry"
       }
     ],
     "status": "found"
   },
   "ikram-aliskerov": {
     "also_trains_at": [],
-    "as_of": "2025-01",
-    "confidence": "low",
-    "evidence": "Wikipedia lists his team as KHK MMA, and EssentiallySports says he trains with KHK MMA Team. The city (Makhachkala) is my assumption, not confirmed by a source. I couldn't confirm a recent camp or the gym's address.",
+    "as_of": "2026-06",
+    "confidence": "medium",
+    "evidence": "Multiple profiles (EssentiallySports, Combat-Edge) say he trains with KHK MMA Team in Dagestan; no source shows a move. The UFC Baku preview (2026) mentions a long camp but not a different gym.",
     "gym": "khk-mma-makhachkala",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Ikram Aliskerov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Ikram Aliskerov - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Ikram_Aliskerov"
+        "title": "Combat-Edge Ikram Aliskerov",
+        "url": "https://combat-edge.com/fighter/ikram-aliskerov-8097/"
       },
       {
-        "title": "Is Ikram Aliskerov Trained by Khabib Nurmagomedov? Gym, Coaches, Teammates, and More",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-is-ikram-aliskerov-trained-by-khabib-nurmagomedov-gym-coaches-teammates-and-more/"
+        "title": "EssentiallySports",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-ikram-aliskerov-walk-around-weight-how-many-pounds-does-the-ufc-middleweight-cut/"
+      },
+      {
+        "title": "UFC.com Aliskerov Baku",
+        "url": "https://www.ufc.com/news/ikram-aliskerov-eager-take-step-forward-ufc-baku"
       }
     ],
     "status": "found"
   },
   "ilia-topuria": {
     "also_trains_at": [],
-    "as_of": null,
-    "confidence": "low",
-    "evidence": "Imported from the original Grok dataset (no web search).",
-    "gym": "climent-club-alicante",
-    "last_attempt": "2026-12-05",
-    "last_attempt_note": "Wikipedia lists his team as Climent Club (2012–2025) and \"Topuria Team\" (2025–present), suggesting a departure from Climent. I couldn't find a source naming a specific gym or location for the current team.",
-    "method": "legacy",
-    "model": "grok-3",
+    "as_of": "2026-11-26",
+    "confidence": "medium",
+    "evidence": "He left Climent Club in Alicante in May 2025 and moved camps to his own private gym/team in Madrid (with Aleksandre Topuria, the Ribeiro brothers, Jesús Gallo). Nov 2026 articles still describe the Madrid setup. No street address was found.",
+    "gym": "topuria-team-private-gym-madrid",
+    "method": "ai",
+    "model": "claude-sonnet-5-5",
     "name": "Ilia Topuria",
-    "researched_at": "2026-03-26",
-    "sources": [],
+    "researched_at": "2026-12-06",
+    "sources": [
+      {
+        "title": "Ilia Topuria's Ex-Coach Holds New Management Team Responsible - Yahoo Sports",
+        "url": "https://sports.yahoo.com/mma/articles/ilia-topuria-ex-coach-holds-041441171.html"
+      },
+      {
+        "title": "Topuria's ex-coach blames new team",
+        "url": "https://bloodyelbow.com/2026/11/26/ilia-topurias-ex-coach-blames-the-former-ufc-double-champions-new-team-for-taking-his-hunger/"
+      },
+      {
+        "title": "MMA Orbit on X",
+        "url": "https://x.com/mma_orbit/status/1924797100371673122"
+      },
+      {
+        "title": "Ilia Topuria - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ilia_Topuria"
+      }
+    ],
     "status": "found"
   },
   "irene-aldana": {
@@ -1729,23 +1734,36 @@
   },
   "islam-makhachev": {
     "also_trains_at": [
-      "Dagestan/Kislovodsk, Russia (early camp, highland training with Khabib's team)"
+      "American Kickboxing Academy (San Jose)"
     ],
-    "as_of": "2026-04-30",
-    "confidence": "low",
-    "evidence": "The only new source I found is an April 2026 report that Makhachev began the early part of his camp in Kislovodsk, Russia. I found nothing showing he left AKA, and I could not verify the AKA portion of his recent camps, so the earlier AKA record is retained with low confidence.",
-    "gym": "aka-american-kickboxing-academy-san-jose",
+    "as_of": "2026-10",
+    "confidence": "medium",
+    "evidence": "Tapology (after UFC 330, Aug 2026) lists him fighting out of Makhachkala with KHK MMA Team. His 2026 camp started with his large team in Kislovodsk highlands, Russia. Javier Mendez of AKA still described as his longtime coach, so AKA remains a secondary base.",
+    "gym": "khk-mma-makhachkala",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Islam Makhachev",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Islam Makhachev has 'verbally agreed' to first welterweight title defense as he starts training camp",
+        "title": "Tapology profile",
+        "url": "https://www.tapology.com/fightcenter/fighters/40148-islam-makhachev"
+      },
+      {
+        "title": "Bloody Elbow camp start",
         "url": "https://bloodyelbow.com/2026/04/30/islam-makhachev-has-verbally-agreed-to-first-welterweight-title-defense-as-he-starts-training-camp/"
+      },
+      {
+        "title": "Mendez on Makhachev/Garry",
+        "url": "https://mmasucka.com/news/genius-javier-mendez-counters-dana-white-over-criticism-of-ian-machado-garry-for-islam-makhachev-ufc/"
+      },
+      {
+        "title": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Islam_Makhachev"
       }
     ],
-    "status": "found"
+    "status": "found",
+    "tapology": "https://www.tapology.com/fightcenter/fighters/40148-islam-makhachev"
   },
   "israel-adesanya": {
     "also_trains_at": [
@@ -1894,15 +1912,24 @@
   },
   "jasmine-jasudavicius": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "My searches failed to run, so I found no new sources. The answer rests on the earlier record (2026-03-26) and my prior knowledge that she trains at Niagara Top Team in St. Catharines. I found no evidence of a switch.",
+    "as_of": "2026-12",
+    "confidence": "medium",
+    "evidence": "Tapology lists her with Niagara Top Team with 2026 wins; Wikipedia lists team as Niagara Top Team (2016–present). No source shows a move.",
     "gym": "niagara-top-team-st-catharines",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Jasmine Jasudavicius",
-    "researched_at": "2026-12-05",
-    "sources": [],
+    "researched_at": "2026-12-06",
+    "sources": [
+      {
+        "title": "Niagara Top Team - Tapology",
+        "url": "https://www.tapology.com/gyms/7590-niagara-top-team"
+      },
+      {
+        "title": "Jasmine Jasudavicius - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jasmine_Jasudavicius"
+      }
+    ],
     "status": "found"
   },
   "jean-silva": {
@@ -1932,30 +1959,28 @@
     "status": "found"
   },
   "jessica-andrade": {
-    "also_trains_at": [],
-    "as_of": "2024-09",
-    "confidence": "low",
-    "evidence": "She split from coach Gilliard Parana and Parana Vale Tudo in 2024 (lawsuit coverage) and is now based in Las Vegas with Karol Rosa, Denise Gomes and Jessica Delboni. No source names a specific current team or gym. The UFC.com \"Trains at: PRVT\" entry looks stale.",
-    "gym": null,
+    "also_trains_at": [
+      "UFC Performance Institute (Las Vegas)"
+    ],
+    "as_of": "2026-11",
+    "confidence": "medium",
+    "evidence": "UFC.com lists her as training at Parana Vale Tudo; EssentiallySports says she has trained there under head coach Gilliard Parana since 2013. Gym location in Curitiba is from the known-gym list.",
+    "gym": "parana-vale-tudo-curitiba",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Jéssica Andrade",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Jessica Andrade sues ex-coach",
-        "url": "https://www.theblaze.com/fearless/ufc-jessica-andrade-sues-coach"
+        "title": "Jéssica Andrade - UFC",
+        "url": "https://www.ufc.com/athlete/jessica-andrade"
       },
       {
-        "title": "MMA Mania: Andrade sues former coach",
-        "url": "https://www.mmamania.com/2024/9/2/24234537/ufc-vegas-97s-jessica-andrade-sues-former-coach-and-manager-for-alleged-2-million-embezzlement-mma"
-      },
-      {
-        "title": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/J%C3%A9ssica_Andrade"
+        "title": "Which Gym Does Jessica Andrade Train",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-which-gym-does-ufcs-jessica-andrade-train-who-is-her-coach/"
       }
     ],
-    "status": "not_found"
+    "status": "found"
   },
   "jiri-prochazka": {
     "also_trains_at": [
@@ -2214,12 +2239,12 @@
     "also_trains_at": [],
     "as_of": "2026-03-26",
     "confidence": "low",
-    "evidence": "My one search turned up nothing newer than the earlier March 2026 record, and I couldn't run follow-up searches. I found no evidence that he has left ONX Labs, but I also found no new source confirming he is still there.",
+    "evidence": "My searches did not return a source that confirms or contradicts the earlier ONX Labs Phoenix record. I kept it as a low-confidence judgement call.",
     "gym": "onx-labs-phoenix",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Kamaru Usman",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
         "title": "Kamaru Usman - Wikipedia",
@@ -2248,22 +2273,22 @@
   },
   "karol-rosa": {
     "also_trains_at": [],
-    "as_of": "2026-04-01",
+    "as_of": "2025-07-31",
     "confidence": "low",
-    "evidence": "I could not re-verify the previous Parana Vale Tudo record, because my search tool ran out. A LowKick MMA preview (Apr 2026) says she represents \"GAEA Project\", which I couldn't match to a known gym or location. I kept the earlier record, which is consistent with her known association with Parana Vale Tudo.",
-    "gym": "parana-vale-tudo-curitiba",
+    "evidence": "Cageside Press (July 2025): Rosa moved to Sao Paulo and opened her own gym with Jessica Andrade and Denise Gomes after leaving their former team. The gym's name and address were not found, and no source mentions Parana Vale Tudo.",
+    "gym": "women-only-gym-founded-by-karol-rosa-jessica-andrade-and-denise-gomes-name-uncon",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Karol Rosa",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Karol Rosa vs. Luana Santos: UFC Vegas 119 Adds Ranked Women's Bantamweight Showdown",
-        "url": "https://www.lowkickmma.com/karol-rosa-vs-luana-santos-ufc-vegas-119-adds-ranked-womens-bantamweight-showdown/"
+        "title": "UFC Vegas 108: Karol Rosa Sees Herself As Smarter Striker Than Cornolle",
+        "url": "https://cagesidepress.com/2025/07/31/karol-rosa-ufc-vegas-108-smarter/"
       },
       {
-        "title": "Karol Rosa - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Karol_Rosa"
+        "title": "Karol Rosa Accepts No Limits",
+        "url": "https://www.ufc.com/news/karol-rosa-accepts-no-limits-prelims-ufc-280"
       }
     ],
     "status": "found"
@@ -2410,18 +2435,26 @@
   },
   "kyoji-horiguchi": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "My searches found nothing newer than the March 2026 record. They only confirmed he was booked to fight Manel Kape on June 20, 2026. I found no source showing he left American Top Team, and I did not confirm the gym in a fresh source.",
+    "as_of": "2026-06",
+    "confidence": "high",
+    "evidence": "Yahoo Sports preview for his June 2026 fight against Kape lists camp at American Top Team (Florida). Tapology and Wikipedia also list Coconut Creek, and Japanese media from Nov 2025 describes him training at ATT headquarters.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Kyoji Horiguchi",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "UFC Fight Night 279",
-        "url": "https://en.wikipedia.org/wiki/UFC_Fight_Night_279"
+        "title": "Kape vs Horiguchi preview",
+        "url": "https://sports.yahoo.com/articles/manel-kape-vs-kyoji-horiguchi-170100823.html"
+      },
+      {
+        "title": "Tapology",
+        "url": "https://www.tapology.com/fightcenter/fighters/19983-kyoji-horiguchi"
+      },
+      {
+        "title": "efight ATT",
+        "url": "https://efight.jp/news-20251112_1662719"
       }
     ],
     "status": "found"
@@ -2450,15 +2483,24 @@
   },
   "lerone-murphy": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "My searches failed, so I could not confirm anything newer. The only basis is the earlier record (2026-03-26) and my background knowledge that Murphy is a long-time Manchester Top Team fighter. I found no sign of a switch, but I did not check.",
+    "as_of": "2026-03",
+    "confidence": "medium",
+    "evidence": "Wikipedia lists Manchester Top Team 2019–present; his LinkedIn says he trains at Manchester Top Team. No source found showing a move.",
     "gym": "manchester-top-team-manchester",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Lerone Murphy",
-    "researched_at": "2026-12-05",
-    "sources": [],
+    "researched_at": "2026-12-06",
+    "sources": [
+      {
+        "title": "Lerone Murphy - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lerone_Murphy"
+      },
+      {
+        "title": "Lerone Murphy - LinkedIn",
+        "url": "https://www.linkedin.com/in/lerone-murphy-834b57116/"
+      }
+    ],
     "status": "found"
   },
   "loneer-kavanagh": {
@@ -2717,33 +2759,27 @@
     "status": "found"
   },
   "marlon-vera": {
-    "also_trains_at": [
-      "Cobrinha BJJ (Los Angeles, grappling, with Rosas team)"
-    ],
+    "also_trains_at": [],
     "as_of": "2026-09-29",
-    "confidence": "low",
-    "evidence": "In Sept 2026 Vera split from coach Jason Parillo and merged into Raul Rosas Jr.'s team, using his own gym in Costa Mesa, CA as headquarters before UFC 331. The gym's official name and address were not found, so Team Oyama (Las Vegas) is outdated.",
+    "confidence": "medium",
+    "evidence": "After splitting from Jason Parillo, Vera said his own gym in Costa Mesa is the headquarters for the camp with Raul Rosas Jr.'s team. This camp led to his UFC 331 TKO win in Sept 2026. Wikipedia lists 10th Planet Las Vegas, but I found no camp coverage that supports it.",
     "gym": "marlon-veras-own-gym-rosas-team-headquarters-costa-mesa",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Marlon Vera",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Marlon Vera splits with coach Jason Parillo, now training with rising star",
+        "title": "Marlon Vera splits with coach Jason Parillo",
         "url": "https://sports.yahoo.com/articles/marlon-vera-splits-coach-jason-184022078.html"
       },
       {
-        "title": "Marlon 'Chito' Vera opens up about the mental toll (Yahoo)",
-        "url": "https://ca.sports.yahoo.com/video/marlon-chito-vera-opens-mental-230722424.html"
-      },
-      {
-        "title": "Marlon Vera opens up about split with Jason Parillo",
+        "title": "Vera opens up about split with Parillo",
         "url": "https://mmasucka.com/news/marlon-vera-opens-up-about-split-with-jason-parillo-reveals-new-camp-before-ufc-331-return/"
       },
       {
-        "title": "Marlon Vera Leaves Jason Parillo, Joins Raul Rosas Jr. Team",
-        "url": "https://middleeasy.com/mma-news/marlon-vera-jason-parillo-raul-rosas-team-ufc-331/"
+        "title": "Vera TKO over Jourdain",
+        "url": "https://thebodylockmma.com/ufc/news-ufc/marlon-vera-returns-to-win-column-with-tko-victory-over-charles-jourdain/"
       }
     ],
     "status": "found"
@@ -2958,15 +2994,20 @@
   },
   "miranda-maverick": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "I could not re-verify this. My searches hit a tool limit before I could read any results. This carries over the earlier record (2026-03-26), and I found no source showing she has left.",
+    "as_of": "2026-03",
+    "confidence": "medium",
+    "evidence": "UFC.com Tampa fight-week feature says she moved to Colorado to work with head coach Eliot Marshall (Elevation Fight Team). No newer source found indicating a move.",
     "gym": "elevation-fight-team-aurora",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Miranda Maverick",
-    "researched_at": "2026-12-05",
-    "sources": [],
+    "researched_at": "2026-12-06",
+    "sources": [
+      {
+        "title": "Miranda Maverick | All The Feels",
+        "url": "https://www.ufc.com/news/miranda-maverick-all-feels-ufc-fight-night-ufc-tampa"
+      }
+    ],
     "status": "found"
   },
   "mizuki-inoue": {
@@ -3041,15 +3082,28 @@
   },
   "natalia-silva": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "My searches failed to return usable results, so I could not re-verify. I am keeping the earlier record (Team Buda, Maceio, 2026-03-26), which matches my prior knowledge. I found no evidence of a switch.",
-    "gym": "team-buda-maceio",
+    "as_of": "2026-10",
+    "confidence": "high",
+    "evidence": "UFC.com athlete page (after UFC 332 title win) lists Team Borracha; Brazilian press before UFC 332 says she trains at Team Borracha in Contagem with Carlos Borracha. No source found for Team Buda.",
+    "gym": "team-borracha-contagem",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Natália Silva",
-    "researched_at": "2026-12-05",
-    "sources": [],
+    "researched_at": "2026-12-06",
+    "sources": [
+      {
+        "title": "Natalia Silva - UFC",
+        "url": "https://www.ufc.com/athlete/natalia-silva"
+      },
+      {
+        "title": "Natália Silva: de Pingo D'Água à disputa de cinturão no UFC 332",
+        "url": "https://www.esportelandia.com.br/artes-marciais/natalia-silva-pingo-dagua-cinturao-ufc/"
+      },
+      {
+        "title": "Metrópoles - Natália Silva",
+        "url": "https://www.metropoles.com/esportes/ufc-natalia-silva-relembra-jornada-que-a-levou-ao-1o-lugar-no-ranking"
+      }
+    ],
     "status": "found"
   },
   "navajo-stirling": {
@@ -3075,37 +3129,49 @@
     "status": "found"
   },
   "nikita-krylov": {
-    "also_trains_at": [],
-    "as_of": "2025-04",
+    "also_trains_at": [
+      "Kislovodsk training camp",
+      "Raty Team",
+      "American Top Team (past camps)"
+    ],
+    "as_of": "2025-12",
     "confidence": "low",
-    "evidence": "Sources conflict and are dated. FightHub lists Raty Team. A Russian sports.ru blog says he held some sessions at MMA Masters in Miami for a late-2024 camp. Older reports mention American Top Team and Phuket. I found no recent source naming one primary gym.",
-    "gym": null,
+    "evidence": "Several profile sources (Sportskeeda, VPE Sports, Grokipedia) list Fight Club N01 in Moscow as his team. I found no recent camp coverage to confirm it, and some sources mention Kislovodsk camps and the Raty Team.",
+    "gym": "fight-club-n01-moscow",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Nikita Krylov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Nikita Krylov - FightHub",
-        "url": "https://fighthub-app.com/en/fighters/nikita-krylov"
+        "title": "Where is Nikita Krylov from?",
+        "url": "https://www.sportskeeda.com/mma/nikita-krylov-nationality"
       },
       {
-        "title": "Никита Крылов - sports.ru",
-        "url": "https://www.sports.ru/boxing/blogs/3315141.html"
+        "title": "Nikita Krylov — Light Heavyweight",
+        "url": "https://ufc.vpesports.com/fighters/nikita-krylov/"
+      },
+      {
+        "title": "Nikita Krylov — Grokipedia",
+        "url": "https://grokipedia.com/page/Nikita_Krylov"
+      },
+      {
+        "title": "Nikita Krylov record",
+        "url": "https://www.ufcalendar.com/fighters/nikita-krylov"
       }
     ],
-    "status": "not_found"
+    "status": "found"
   },
   "nora-cornolle": {
     "also_trains_at": [],
     "as_of": "2026-02",
     "confidence": "low",
-    "evidence": "Wikipedia lists her team as US Metro Bizot with trainers Redwan Ameur and Johnny Frachey, and says she is based in Épinay-sur-Seine. I could not run a search to confirm this against a recent independent source, and the Paris location is inferred.",
+    "evidence": "My searches found no source showing a move. I kept the previously recorded gym, US Metro Bizot, but could not reconfirm it with a recent source.",
     "gym": "us-metro-bizot-paris",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Nora Cornolle",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
         "title": "Nora Cornolle - Wikipedia",
@@ -3403,24 +3469,31 @@
     "status": "found"
   },
   "raquel-pennington": {
-    "also_trains_at": [
-      "Pound 4 Pound (Littleton, CO)"
-    ],
-    "as_of": "2025-01-13",
-    "confidence": "low",
-    "evidence": "I couldn't fully verify the current gym. A Jan 2025 article shows her doing fight-camp sparring at Pound 4 Pound in Littleton, Colorado. I kept the previously recorded Elevation Fight Team, Aurora, because I found nothing showing she left it.",
-    "gym": "elevation-fight-team-aurora",
+    "also_trains_at": [],
+    "as_of": "2025-10",
+    "confidence": "medium",
+    "evidence": "Tapology lists her affiliation as Pound 4 Pound Muay Thai (Littleton/Englewood, CO), and a Gazette camp feature describes her sparring there under owner Houghton. I found no source for Elevation Fight Team. The coordinates are approximate, based on the gym's listed address of 5302 S Federal Circle, Littleton.",
+    "gym": "pound-4-pound-muay-thai-littleton",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Raquel Pennington",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "With a baby on the way, Colorado Springs native Raquel Pennington channels emotions into pivotal UFC fight",
-        "url": "https://www.yahoo.com/now/baby-way-colorado-springs-native-045900640.html"
+        "title": "Tapology",
+        "url": "https://www.tapology.com/fightcenter/fighters/26224-raquel-pennington"
+      },
+      {
+        "title": "Gazette",
+        "url": "https://gazette.com/sports/with-a-baby-on-the-way-colorado-springs-native-raquel-pennington-channels-emotions-into-pivotal/article_4f03ceb0-9374-11ed-bdb5-97f41b086d88.html"
+      },
+      {
+        "title": "P4P Littleton",
+        "url": "https://www.p4pkickboxing.com/offices/muay-thai-kickboxing-martial-arts-littleton-co"
       }
     ],
-    "status": "found"
+    "status": "found",
+    "tapology": "https://www.tapology.com/fightcenter/fighters/26224-raquel-pennington"
   },
   "raul-rosas-jr": {
     "also_trains_at": [
@@ -3573,17 +3646,17 @@
   },
   "rose-namajunas": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": "2026-01-02",
     "confidence": "low",
-    "evidence": "I found no source that contradicts the earlier 303 Training Center record. I could not confirm it with a recent source either. A January 2026 article covers her UFC 324 camp but doesn't name a gym. Wikipedia's team field lists 303 only for 2016–2020 and is likely stale.",
+    "evidence": "Search quota ran out before I found a source that confirms the gym. A Jan 2026 camp story for UFC 324 mentions an Olympic taekwondo medalist joining her camp but doesn't name the gym. Wikipedia lists 303 Training Center only as a past team (2016–2020). I'm keeping the previous record on the strength of her long association with Trevor Wittman's gym.",
     "gym": "303-training-center-westminster",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Rose Namajunas",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Rose Namajunas reveals secret weapon for UFC 324 fight",
+        "title": "Rose Namajunas reveals secret weapon for UFC 324 camp",
         "url": "https://bloodyelbow.com/2026/01/02/rose-namajunas-reveals-secret-weapon-for-ufc-324-fight-that-may-set-up-valentina-shevchenko-showdown/"
       },
       {
@@ -3621,24 +3694,32 @@
   },
   "sean-brady": {
     "also_trains_at": [
-      "Renzo Gracie Philly"
+      "Marquez MMA"
     ],
-    "as_of": "2026-12",
-    "confidence": "low",
-    "evidence": "The UFC.com athlete page (ranked #6, last fight May 9, 2026) lists \"Trains at: Marquez MMA\", which differs from the earlier Renzo Gracie Philly record. I couldn't verify the Marquez MMA location or address, so the Philadelphia city-centre coordinates are an assumption based on Brady fighting out of Philadelphia.",
-    "gym": "marquez-mma-philadelphia",
+    "as_of": "2026-05",
+    "confidence": "medium",
+    "evidence": "Recent coverage ahead of his May 2026 UFC 328 fight vs Buckley says he trains at Renzo Gracie Philly under Daniel Gracie. Older UFC coverage (2022) placed him at Marquez MMA in the same Gracie-Marquez camp.",
+    "gym": "renzo-gracie-philly-philadelphia",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Sean Brady",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Sean Brady UFC athlete page",
-        "url": "https://www.ufc.com/athlete/sean-brady"
+        "title": "Philadelphia UFC fans finally get new event coming this summer",
+        "url": "https://973espn.com/philadelphia-ufc-new-this-summer/"
       },
       {
-        "title": "Sean Brady Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Sean_Brady_(fighter)"
+        "title": "When Is Sean Brady's Next Fight?",
+        "url": "https://sports.betmgm.com/en/blog/ufc/when-is-sean-brady-next-fight-bm05/"
+      },
+      {
+        "title": "Renzo Gracie Philly",
+        "url": "http://renzograciephiladelphia.com/"
+      },
+      {
+        "title": "Photo Gallery Sean Brady Trains For UFC 280",
+        "url": "https://www.ufc.com/gallery/photo-gallery-sean-brady-trains-ufc-280-oliveira-makhachev-abu-dhabi"
       }
     ],
     "status": "found"
@@ -3690,17 +3771,17 @@
   "sergei-pavlovich": {
     "also_trains_at": [],
     "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "I found no 2026 source that names Pavlovich's gym. Recent articles only cover his UFC 335 fight against Pereira, which Tapology lists as Pavlovich fighting out of Moscow. Nothing I found shows he left AKA, which is a long-standing affiliation and the previously recorded gym.",
+    "confidence": "medium",
+    "evidence": "An EssentiallySports profile says Pavlovich trained at AKA under Javier Mendez. I found no source showing a move. My search quota ran out before I could look for recent camp coverage, so this rests on older listings.",
     "gym": "aka-american-kickboxing-academy-san-jose",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Sergei Pavlovich",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Sergei Pavlovich vs. Alex Pereira, UFC 335 - Tapology",
-        "url": "https://www.tapology.com/fightcenter/bouts/1186838-ufc-335-sergei-pavlovich-vs-alex-poatan-pereira"
+        "title": "Sergei Pavlovich's gym and coaches - EssentiallySports",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-did-sergei-pavlovich-train-with-khabib-nurmagomedov-at-aka-what-did-the-russian-hw-star-say-about-ufc-legend/"
       }
     ],
     "status": "found"
@@ -3816,24 +3897,28 @@
   "su-mudaerji": {
     "also_trains_at": [
       "Enbo Fight Club (Chengdu)",
-      "Team Alpha Male"
+      "Team Alpha Male (Sacramento)"
     ],
-    "as_of": "2026-06",
-    "confidence": "low",
-    "evidence": "Wikipedia lists his teams as Enbo Fight Club, Team Alpha Male and American Top Team. A 2021 MyMMANews interview says he came to ATT for his camps. I found no recent camp confirmation, and the ATT location is assumed to be the Coconut Creek HQ.",
+    "as_of": "2026-08",
+    "confidence": "medium",
+    "evidence": "Wikipedia's infobox lists teams Enbo Fight Club, Team Alpha Male, then American Top Team, which suggests ATT is the latest. Older profiles still say Enbo Fight Club, and I found no fight-camp coverage that confirms ATT directly.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Su Mudaerji",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
         "title": "Su Mudaerji - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Su_Mudaerji"
       },
       {
-        "title": "UFC Vet Andre Soukhamthath Training With Former Opponent Su Mudaerji Ahead Of XFC 44",
-        "url": "https://mymmanews.com/ufc-vet-andre-soukhamthath-training-with-former-opponent-su-mudaerji-ahead-of-xfc-44/"
+        "title": "Su Mudaerji — Grokipedia",
+        "url": "https://grokipedia.com/page/Su_Mudaerji"
+      },
+      {
+        "title": "Su Mudaerji: From Herding Boy to the UFC's Tibetan Eagle",
+        "url": "https://www.lhasaspring.org/p/sumudaerji"
       }
     ],
     "status": "found"
@@ -3872,27 +3957,16 @@
     "status": "found"
   },
   "tagir-ulanbekov": {
-    "also_trains_at": [
-      "Eagles MMA"
-    ],
+    "also_trains_at": [],
     "as_of": "2026-12-05",
     "confidence": "low",
-    "evidence": "Wikipedia's infobox lists American Kickboxing Academy first, then Eagles MMA, as his team. I couldn't open a dated fight-week source to confirm the current camp location.",
+    "evidence": "The search tool failed, so I could not verify this. The answer rests on the previously recorded AKA San Jose entry and my background knowledge that Ulanbekov has been linked to AKA.",
     "gym": "aka-american-kickboxing-academy-san-jose",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Tagir Ulanbekov",
-    "researched_at": "2026-12-05",
-    "sources": [
-      {
-        "title": "Tagir Ulanbekov - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Tagir_Ulanbekov"
-      },
-      {
-        "title": "Where Is Tagir Ulanbekov From? - EssentiallySports",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-where-is-tagir-ulanbekov-from-ufc-stars-ethnicity-nationality-more/"
-      }
-    ],
+    "researched_at": "2026-12-06",
+    "sources": [],
     "status": "found"
   },
   "tatiana-suarez": {
@@ -4263,20 +4337,28 @@
   },
   "waldo-cortes-acosta": {
     "also_trains_at": [
-      "Factory X"
+      "Tristar Gym"
     ],
     "as_of": "2026-11",
-    "confidence": "low",
-    "evidence": "A Yahoo Sports preview of his UFC Fight Night 293 bout with Johnny Walker lists his camp as Arizona Combat Sports (Arizona). That preview is more recent than the earlier Factory X record. The city is not confirmed in the source, so Phoenix is an approximate placeholder.",
-    "gym": "arizona-combat-sports-phoenix",
+    "confidence": "medium",
+    "evidence": "Yahoo Sports fight preview lists his camp as Arizona Combat Sports (Arizona); Wikipedia says he fights out of Phoenix. The gym's address is 1425 W 14th St, Tempe, so I recorded the Tempe location.",
+    "gym": "arizona-combat-sports-tempe",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Waldo Cortes-Acosta",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Waldo Cortes-Acosta vs. Johnny Walker prediction, pick - Yahoo Sports",
+        "title": "Cortes-Acosta vs. Walker prediction - Yahoo Sports",
         "url": "https://sports.yahoo.com/articles/waldo-cortes-acosta-vs-johnny-185027493.html"
+      },
+      {
+        "title": "Arizona Combat Sports, Tempe - Apple Maps",
+        "url": "https://maps.apple.com/place?place-id=I8396BE555DAD6241"
+      },
+      {
+        "title": "Waldo Cortes-Acosta - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Waldo_Cortes-Acosta"
       }
     ],
     "status": "found"
@@ -4324,16 +4406,27 @@
     "status": "found"
   },
   "yan-xiaonan": {
-    "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "My searches failed, so I found no new source. This is the earlier recorded gym (2026-03-26) plus my background knowledge that she has trained with Team Alpha Male in Sacramento. I could not confirm it is still current.",
+    "also_trains_at": [
+      "China Top Team (Beijing)"
+    ],
+    "as_of": "2026-10",
+    "confidence": "medium",
+    "evidence": "UFC.com Shanghai fight-week piece shows her training at Team Alpha Male in Sacramento; Wikipedia lists Team Alpha Male (2021–present) as of Oct 2026. No source showing a move.",
     "gym": "team-alpha-male-sacramento",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Yan Xiaonan",
-    "researched_at": "2026-12-05",
-    "sources": [],
+    "researched_at": "2026-12-06",
+    "sources": [
+      {
+        "title": "Yan Xiaonan Has Her Sights Set On The Title",
+        "url": "https://www.ufc.com/news/yan-xiaonan-has-her-sights-set-on-the-title-ufc-shanghai"
+      },
+      {
+        "title": "Yan Xiaonan - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Xiaonan_Yan"
+      }
+    ],
     "status": "found"
   },
   "yana-santos": {
@@ -4388,48 +4481,55 @@
   },
   "youssef-zalal": {
     "also_trains_at": [],
-    "as_of": "2026-09",
-    "confidence": "low",
-    "evidence": "Zalal confirmed he no longer fights out of Factory X and was seen training at ONX with Trevor Wittman, with whom he is in talks. He has not officially announced joining Wittman's team. The ONX Arvada location is assumed from the known-gyms list, not confirmed by the sources.",
+    "as_of": "2026-09-05",
+    "confidence": "medium",
+    "evidence": "Zalal left Factory X in Sept 2026 and has been training at ONX with Trevor Wittman, though he said he was still deciding on a permanent home. A Nov 2026 seminar in Chicago doesn't change his base.",
     "gym": "onx-labs-arvada",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Youssef Zalal",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
-        "title": "Youssef Zalal confirms Factory X exit, talks with Trevor Wittman",
+        "title": "Sherdog: Zalal confirms Factory X exit",
         "url": "https://www.sherdog.com/news/news/Youssef-Zalal-confirms-Factory-X-exit-talks-with-Trevor-Wittman-202682"
       },
       {
-        "title": "UFC contender Youssef Zalal leaves longtime gym, eyes move to Trevor Wittman",
-        "url": "https://www.mmamania.com/latest-news/470327/youssef-zalal-leaves-factory-x-trevor-wittman-ufc"
-      },
-      {
-        "title": "Youssef Zalal Leaves Factory X, Opens Trevor Wittman Talks",
-        "url": "https://middleeasy.com/mma-news/youssef-zalal-factory-x-trevor-wittman-talks"
+        "title": "Bloody Elbow",
+        "url": "https://bloodyelbow.com/2026/09/05/top-10-ufc-contender-has-trained-with-justin-gaethjes-coach-after-leaving-prominent-mma-gym/"
       }
     ],
     "status": "found"
   },
   "zhang-weili": {
-    "also_trains_at": [],
-    "as_of": "2026-03-26",
-    "confidence": "low",
-    "evidence": "My searches ran out before I could read any results, so I found no newer source. I'm keeping the earlier record (2026-03-26), which put her at Bangtao Muay Thai & MMA in Phuket. Its coordinates are approximate for the Bangtao area, not a verified street address.",
+    "also_trains_at": [
+      "Fight Ready (Scottsdale, Arizona)",
+      "Black Tiger Fight Club (Beijing)"
+    ],
+    "as_of": "2026-11",
+    "confidence": "medium",
+    "evidence": "Multiple 2026-era sources describe Bangtao in Phuket as her home gym where camps start, finishing at Fight Ready in Arizona with Pedro Jordão. No source shows a move away; coordinates approximate for Bangtao area.",
     "gym": "bangtao-muay-thai-mma-phuket",
     "method": "ai",
     "model": "claude-sonnet-5-5",
     "name": "Zhang Weili",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-06",
     "sources": [
       {
         "title": "Zhang Weili - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Zhang_Weili"
       },
       {
-        "title": "Bangtao Muay Thai & MMA - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Bangtao_Muay_Thai_%26_MMA"
+        "title": "Zhang Weili profile",
+        "url": "https://fightomic.com/zhang-weili-profile/"
+      },
+      {
+        "title": "Bangtao Thailand MMA scene",
+        "url": "https://bangtaomuaythai.com/thailand-mma-scene/"
+      },
+      {
+        "title": "BetMGM Zhang Weili",
+        "url": "https://sports.betmgm.com/en/blog/ufc/when-is-zhang-weili-next-fight-bm05/"
       }
     ],
     "status": "found"

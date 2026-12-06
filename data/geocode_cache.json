@@ -99,9 +99,17 @@
     34.74651,
     -92.28963
   ],
+  "littleton, colorado, united states": [
+    39.61332,
+    -105.01665
+  ],
   "london, england, united kingdom": [
     51.50745,
     -0.12777
+  ],
+  "madrid, community of madrid, spain": [
+    40.41678,
+    -3.70351
   ],
   "makhachkala, dagestan, russia": [
     42.98302,
@@ -172,6 +180,10 @@
     -117.16383
   ],
   "sao paulo, sao paulo, brazil": [
+    -23.55065,
+    -46.63338
+  ],
+  "sao paulo, são paulo, brazil": [
     -23.55065,
     -46.63338
   ],

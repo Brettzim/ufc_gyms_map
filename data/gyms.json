@@ -399,6 +399,20 @@
     "precision": "exact",
     "region": null
   },
+  "classic-fight-team-costa-mesa": {
+    "added": "2026-12-06",
+    "ai_checked": "2026-12-06",
+    "aliases": [],
+    "cc": "US",
+    "city": "Costa Mesa",
+    "country": "United States",
+    "lat": 33.6411,
+    "lon": -117.9187,
+    "name": "Classic Fight Team",
+    "osm_checked": "2026-12-06",
+    "precision": "city",
+    "region": "California"
+  },
   "climent-club-alicante": {
     "added": "2026-03-26",
     "address": "Calle Burgos 8, 03015 Alicante",
@@ -552,6 +566,23 @@
     "name": "Fairtex Training Center",
     "osm_checked": "2026-12-05",
     "precision": "exact",
+    "region": null
+  },
+  "fight-club-n01-moscow": {
+    "added": "2026-12-06",
+    "address": "ул. Б. Черкизовская, д. 125, стр. 4, Москва",
+    "address_source": "https://www.tapology.com/gyms/1109-fight-club-no-1",
+    "ai_checked": "2026-12-06",
+    "aliases": [],
+    "cc": "RU",
+    "city": "Moscow",
+    "country": "Russia",
+    "geo_checked": "2026-12-06",
+    "lat": 55.7558,
+    "lon": 37.6173,
+    "name": "Fight Club N01",
+    "osm_checked": "2026-12-06",
+    "precision": "city",
     "region": null
   },
   "fight-house-brasilia": {
@@ -1342,6 +1373,23 @@
     "precision": "approximate",
     "region": "Nevada"
   },
+  "pound-4-pound-muay-thai-littleton": {
+    "added": "2026-12-06",
+    "address": "5302 S Federal Cir, Ste C, Littleton, CO 80123",
+    "address_source": "https://www.wellnessliving.com/explore/locations/martial-arts/us-co-littleton/pound4poundmuaythai/",
+    "ai_checked": "2026-12-06",
+    "aliases": [],
+    "cc": "US",
+    "city": "Littleton",
+    "country": "United States",
+    "geo_checked": "2026-12-06",
+    "lat": 39.61946,
+    "lon": -105.0286,
+    "name": "Pound 4 Pound Muay Thai",
+    "osm_checked": "2026-12-06",
+    "precision": "exact",
+    "region": "Colorado"
+  },
   "range-martial-arts-academy-gloucester": {
     "added": "2026-12-05",
     "address": "Unit 6e, Morelands Trading Estate, Bristol Road, Gloucester GL1 5RZ",
@@ -1448,6 +1496,7 @@
   },
   "rvca-training-center-costa-mesa": {
     "added": "2026-12-06",
+    "ai_checked": "2026-12-06",
     "aliases": [
       "RVCA",
       "RVCA Sport"
@@ -1767,6 +1816,20 @@
     "precision": "exact",
     "region": "Rio de Janeiro"
   },
+  "topuria-team-private-gym-madrid": {
+    "added": "2026-12-06",
+    "ai_checked": "2026-12-06",
+    "aliases": [],
+    "cc": "ES",
+    "city": "Madrid",
+    "country": "Spain",
+    "lat": 40.4168,
+    "lon": -3.7038,
+    "name": "Topuria Team (private gym)",
+    "osm_checked": "2026-12-06",
+    "precision": "city",
+    "region": "Community of Madrid"
+  },
   "tristar-gym-montreal": {
     "added": "2026-03-26",
     "address": "5275 Rue Ferrier, Montreal, QC H4P 1L7",
@@ -1920,6 +1983,20 @@
     "osm_checked": "2026-12-05",
     "precision": "exact",
     "region": "British Columbia"
+  },
+  "women-only-gym-founded-by-karol-rosa-jessica-andrade-and-denise-gomes-name-uncon": {
+    "added": "2026-12-06",
+    "ai_checked": "2026-12-06",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Sao Paulo",
+    "country": "Brazil",
+    "lat": -23.5505,
+    "lon": -46.6333,
+    "name": "Women-only gym founded by Karol Rosa, Jessica Andrade and Denise Gomes (name unconfirmed)",
+    "osm_checked": "2026-12-06",
+    "precision": "city",
+    "region": "São Paulo"
   },
   "xtreme-couture-las-vegas": {
     "added": "2026-03-26",
