@@ -52,21 +52,22 @@
       "as_of": "2026-12-06"
     },
     "karol-rosa": {
-      "gym": "gaea-project-sapucaia-do-sul",
-      "sources": [],
-      "evidence": "Correction from the site owner: Rosa trains at Gaea Project in Sapucaia do Sul with Karol Rosa, Jessica Andrade and Denise Gomes. AI research had found the gym the three opened but not its name.",
+      "gym": "gaea-project-sao-caetano-do-sul",
+      "sources": [{"url": "https://www.agazeta.com.br/mais-esportes/capixaba-no-ufc-karol-rosa-abre-academia-de-artes-marciais-voltada-para-mulheres-0526", "title": "A Gazeta (May 2026): Karol Rosa and Denise Gomes open GAEA Project, a martial arts gym for women"}, {"url": "https://africa.espn.com/mma/fighter/bio/_/id/4292349/karol-rosa", "title": "ESPN: Karol Rosa (team: GAEA Project)"}],
+      "evidence": "Rosa co-founded GAEA Project with Denise Gomes after leaving Parana Vale Tudo in 2024; the gym opened in Sao Caetano do Sul (Sao Paulo). Checked with the site owner, 2026-12-06.",
       "as_of": "2026-12-06"
     },
     "jessica-andrade": {
-      "gym": "gaea-project-sapucaia-do-sul",
-      "sources": [],
-      "evidence": "Correction from the site owner: Andrade trains at Gaea Project in Sapucaia do Sul with Karol Rosa, Jessica Andrade and Denise Gomes. AI research had her at Parana Vale Tudo (Curitiba).",
+      "gym": "gaea-project-sao-caetano-do-sul",
+      "confidence": "medium",
+      "sources": [{"url": "https://cagesidepress.com/2025/07/31/karol-rosa-ufc-vegas-108-smarter/", "title": "Cageside Press (Jul 2025): Rosa moved to Sao Paulo and opened a gym with Jessica Andrade and Denise Gomes"}],
+      "evidence": "Cageside Press and a forum report name Andrade as a GAEA co-founder with Rosa and Gomes, and the site owner places her there. UFC.com and ESPN still list Parana Vale Tudo, and the 2026 GAEA coverage names only Rosa and Gomes, so this is medium confidence.",
       "as_of": "2026-12-06"
     },
     "denise-gomes": {
-      "gym": "gaea-project-sapucaia-do-sul",
-      "sources": [],
-      "evidence": "Correction from the site owner: Gomes trains at Gaea Project in Sapucaia do Sul with Karol Rosa, Jessica Andrade and Denise Gomes. AI research had her at a GAEA Project location in Las Vegas.",
+      "gym": "gaea-project-sao-caetano-do-sul",
+      "sources": [{"url": "https://www.ufc.com/athlete/denise-gomes", "title": "UFC.com: Denise Gomes (Trains at: Gaea Project)"}, {"url": "https://www.agazeta.com.br/mais-esportes/capixaba-no-ufc-karol-rosa-abre-academia-de-artes-marciais-voltada-para-mulheres-0526", "title": "A Gazeta (May 2026): Karol Rosa and Denise Gomes open GAEA Project"}],
+      "evidence": "UFC.com lists Gaea Project as her gym, and she co-founded it with Karol Rosa; it opened in Sao Caetano do Sul (Sao Paulo). Checked with the site owner, 2026-12-06.",
       "as_of": "2026-12-06"
     }
   },
@@ -103,18 +104,18 @@
       "aliases": ["RVCA", "RVCA Sport", "RVCA Headquarters"],
       "address_source": "Correction from the site owner (RVCA Headquarters), 2026-12-06; OpenStreetMap places the street, not the number"
     },
-    "gaea-project-sapucaia-do-sul": {
-      "name": "Gaea Project",
-      "city": "Sapucaia do Sul",
-      "region": "Rio Grande do Sul",
+    "gaea-project-sao-caetano-do-sul": {
+      "name": "GAEA Project",
+      "city": "São Caetano do Sul",
+      "region": "São Paulo",
       "country": "Brazil",
       "cc": "BR",
-      "address": "Av. Assis Brasil, 175 - Jardim, Sapucaia do Sul - RS, 93220-050",
-      "lat": -29.82254,
-      "lon": -51.14306,
+      "address": "Rua São Francisco, 604 - Santo Antônio, São Caetano do Sul - SP",
+      "lat": -23.61685,
+      "lon": -46.57881,
       "precision": "street",
-      "aliases": ["GAEA Project"],
-      "address_source": "Correction from the site owner, 2026-12-06; OpenStreetMap places the street (Jardim), not the number"
+      "aliases": ["Gaea Project", "Team GAEA Project"],
+      "address_source": "https://torcidaes.com.br/atletas-do-ufc-karol-rosa-e-denise-gomes-criam-a-gaea-project-e-fortalecem-protagonismo-feminino-nas-lutas/ (via search; OpenStreetMap places the street in Santo Antonio, not the number)"
     }
   }
 }
