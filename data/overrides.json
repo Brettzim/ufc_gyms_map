@@ -19,7 +19,14 @@
       "lon": 0.0
     }
   },
-  "fighters": {},
+  "fighters": {
+    "petr-yan": {
+      "gym": "tiger-muay-thai-phuket",
+      "sources": [{"url": "https://en.wikipedia.org/wiki/Petr_Yan", "title": "Petr Yan - Wikipedia (team: Tiger Muay Thai, Archangel Michael Fight Club, American Top Team)"}],
+      "evidence": "Correction from the site owner: Yan camps at Tiger Muay Thai in Phuket alongside Rafael Fiziev and Valentina Shevchenko. Wikipedia lists Tiger Muay Thai first among his teams. The old pin (Fairtex Pattaya) came from the unsourced original dataset.",
+      "as_of": "2026-12-06"
+    }
+  },
   "gyms": {
     "city-kickboxing-auckland": {
       "address": "1 Gordon Road, Morningside, Auckland 1025",
