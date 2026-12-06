@@ -1446,6 +1446,21 @@
     "precision": "exact",
     "region": null
   },
+  "rvca-training-center-costa-mesa": {
+    "added": "2026-12-06",
+    "aliases": [
+      "RVCA",
+      "RVCA Sport"
+    ],
+    "cc": "US",
+    "city": "Costa Mesa",
+    "country": "United States",
+    "lat": 33.66334,
+    "lon": -117.90332,
+    "name": "RVCA Training Center",
+    "precision": "city",
+    "region": "California"
+  },
   "santo-performance-studio-newport-beach": {
     "added": "2026-12-05",
     "address": "3416 Via Lido, Suite A-B, Newport Beach, CA 92663",

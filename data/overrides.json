@@ -25,6 +25,24 @@
       "sources": [{"url": "https://en.wikipedia.org/wiki/Petr_Yan", "title": "Petr Yan - Wikipedia (team: Tiger Muay Thai, Archangel Michael Fight Club, American Top Team)"}],
       "evidence": "Correction from the site owner: Yan camps at Tiger Muay Thai in Phuket alongside Rafael Fiziev and Valentina Shevchenko. Wikipedia lists Tiger Muay Thai first among his teams. The old pin (Fairtex Pattaya) came from the unsourced original dataset.",
       "as_of": "2026-12-06"
+    },
+    "mauricio-ruffy": {
+      "gym": "freestyle-fighting-gym-freestyle-mma-performance-centre-port-kembla-wollongong",
+      "sources": [],
+      "evidence": "Correction from the site owner: Ruffy trains with Alexander Volkanovski at Freestyle Fighting Gym. The old pin (Chute Boxe Diego Lima) came from the unsourced original dataset.",
+      "as_of": "2026-12-06"
+    },
+    "diego-lopes": {
+      "gym": "lobo-gym-guadalajara",
+      "sources": [{"url": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)", "title": "Diego Lopes - Wikipedia (team: Lobo Gym MMA; trainer: Francisco Grasso)"}],
+      "evidence": "Correction from the site owner: Lopes trains with Alexa Grasso at Lobo Gym. Wikipedia lists Lobo Gym MMA as his team and Francisco Grasso as his trainer. The old pin (Team Oyama) came from the unsourced original dataset.",
+      "as_of": "2026-12-06"
+    },
+    "mackenzie-dern": {
+      "gym": "rvca-training-center-costa-mesa",
+      "sources": [{"url": "https://en.wikipedia.org/wiki/Mackenzie_Dern", "title": "Mackenzie Dern - Wikipedia (team: RVCA; trainer: Jason Parillo)"}],
+      "evidence": "Correction from the site owner: Dern trains at the RVCA Training Center. Wikipedia lists RVCA and her trainer Jason Parillo. The old pin (Black House MMA) came from the unsourced original dataset.",
+      "as_of": "2026-12-06"
     }
   },
   "gyms": {

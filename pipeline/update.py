@@ -216,7 +216,8 @@ def main(argv: list[str] | None = None) -> int:
         from .address import Nominatim, update_addresses
         from .research import MODEL, Usage
         ranked_ids = {e["id"] for es in snapshot["divisions"].values() for e in es}
-        wanted = {fighters[fid]["gym"] for fid in ranked_ids if (fighters.get(fid) or {}).get("gym") in gyms}
+        manual = {fid: p.get("gym") for fid, p in (overrides.get("fighters") or {}).items() if isinstance(p, dict)}
+        wanted = {manual.get(fid) or (fighters.get(fid) or {}).get("gym") for fid in ranked_ids} & set(gyms)
         client = None
         if args.max_addresses > 0 and has_claude_credentials():
             import anthropic
