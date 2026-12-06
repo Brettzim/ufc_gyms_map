@@ -176,7 +176,7 @@ const hashId = (s) => [...s].reduce((h, c) => (Math.imul(31, h) + c.charCodeAt(0
 // Map
 // ═══════════════════════════════════════════════════════════════════════════
 
-const GLIDE = 1.6;
+const GLIDE = 2.5;
 
 function createMap() {
   map = new maplibregl.Map({
