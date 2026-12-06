@@ -50,6 +50,24 @@
       "sources": [],
       "evidence": "Correction from the site owner: Muhammad trains at Valle Flow Striking in Chicago. AI research had kept Roufusport (Milwaukee) as his main gym and listed Valle Flow Striking as a second one.",
       "as_of": "2026-12-06"
+    },
+    "karol-rosa": {
+      "gym": "gaea-project-sapucaia-do-sul",
+      "sources": [],
+      "evidence": "Correction from the site owner: Rosa trains at Gaea Project in Sapucaia do Sul with Karol Rosa, Jessica Andrade and Denise Gomes. AI research had found the gym the three opened but not its name.",
+      "as_of": "2026-12-06"
+    },
+    "jessica-andrade": {
+      "gym": "gaea-project-sapucaia-do-sul",
+      "sources": [],
+      "evidence": "Correction from the site owner: Andrade trains at Gaea Project in Sapucaia do Sul with Karol Rosa, Jessica Andrade and Denise Gomes. AI research had her at Parana Vale Tudo (Curitiba).",
+      "as_of": "2026-12-06"
+    },
+    "denise-gomes": {
+      "gym": "gaea-project-sapucaia-do-sul",
+      "sources": [],
+      "evidence": "Correction from the site owner: Gomes trains at Gaea Project in Sapucaia do Sul with Karol Rosa, Jessica Andrade and Denise Gomes. AI research had her at a GAEA Project location in Las Vegas.",
+      "as_of": "2026-12-06"
     }
   },
   "gyms": {
@@ -78,6 +96,19 @@
       "precision": "street",
       "aliases": ["RVCA", "RVCA Sport", "RVCA Headquarters"],
       "address_source": "Correction from the site owner (RVCA Headquarters), 2026-12-06; OpenStreetMap places the street, not the number"
+    },
+    "gaea-project-sapucaia-do-sul": {
+      "name": "Gaea Project",
+      "city": "Sapucaia do Sul",
+      "region": "Rio Grande do Sul",
+      "country": "Brazil",
+      "cc": "BR",
+      "address": "Av. Assis Brasil, 175 - Jardim, Sapucaia do Sul - RS, 93220-050",
+      "lat": -29.82254,
+      "lon": -51.14306,
+      "precision": "street",
+      "aliases": ["GAEA Project"],
+      "address_source": "Correction from the site owner, 2026-12-06; OpenStreetMap places the street (Jardim), not the number"
     }
   }
 }
