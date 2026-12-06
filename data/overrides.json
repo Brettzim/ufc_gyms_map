@@ -59,6 +59,25 @@
       "lon": 174.73424,
       "precision": "exact",
       "address_source": "Correction from the site owner (Google Maps listing), 2026-12-05"
+    },
+    "valle-flow-striking-chicago": {
+      "name": "Valle Flow Striking",
+      "city": "Bensenville",
+      "region": "Illinois",
+      "address": "540 N York Rd, Bensenville, IL 60106",
+      "lat": 41.97044,
+      "lon": -87.93977,
+      "precision": "exact",
+      "aliases": ["VFS Academy", "Valle Flow Striking (VFS) Academy"],
+      "address_source": "Correction from the site owner, 2026-12-06; pin from OpenStreetMap"
+    },
+    "rvca-training-center-costa-mesa": {
+      "address": "965 W 16th St, Costa Mesa, CA 92627",
+      "lat": 33.63251,
+      "lon": -117.92945,
+      "precision": "street",
+      "aliases": ["RVCA", "RVCA Sport", "RVCA Headquarters"],
+      "address_source": "Correction from the site owner (RVCA Headquarters), 2026-12-06; OpenStreetMap places the street, not the number"
     }
   }
 }
