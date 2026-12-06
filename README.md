@@ -26,12 +26,21 @@ GitHub Actions (weekly, Tuesdays)
        1. Rankings   ufc.com/rankings  ── fallback ──▶ Wikipedia "UFC rankings"
                      merged with Wikipedia for nationality, record, next fight
        2. Diff       new release? → record movers in data/rankings/changes.json
-       3. Research   new or stale fighters → Claude with live web search
-                     → verified sources + geocoded gym → data/fighters.json, data/gyms.json
-       4. Build      site/data/atlas.json  (the one file the site loads)
+       3. Build      site/data/atlas.json  (the one file the site loads)
                      + site/data/history/<YYYY-MM>.json  (the month's first map, for the clock button)
   └─ commit data changes → deploy site/ to GitHub Pages
+
+Claude Code scheduled session (weekly, Tuesday evening US time, on the owner's subscription)
+  └─ python -m pipeline.session queue   → research/brief.md: new or stale fighters (max 15)
+     research each with live web search → research/findings.json
+     python -m pipeline.session apply   → checked and geocoded → data/fighters.json, data/gyms.json
+  └─ push to main → the workflow redeploys the site
 ```
+
+The weekly research runs in a scheduled Claude Code session instead of through the API, so it uses
+the owner's Claude plan rather than per-call billing. Its instructions are in
+[`docs/weekly-research.md`](docs/weekly-research.md). A manual workflow run with `max_research` above
+0 still researches through the API, described next.
 
 ### AI research (`pipeline/research.py`)
 

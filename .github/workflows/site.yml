@@ -59,7 +59,9 @@ jobs:
           ONLY: ${{ inputs.only }}
         run: |
           # A push (site code, overrides, pipeline) only rebuilds the site data: no paid research.
-          if [ "$EVENT" = "push" ]; then export MAX_RESEARCH=0; fi
+          # The weekly run does none either: a Claude Code session on the owner's subscription
+          # researches afterwards (docs/weekly-research.md). A manual run can still use the API.
+          if [ "$EVENT" = "push" ] || [ "$EVENT" = "schedule" ]; then export MAX_RESEARCH=0; fi
 
           # Export only the credentials that are set: an empty ANTHROPIC_API_KEY would
           # still take precedence over federation in the SDK.

@@ -348,7 +348,8 @@ def _name_keys(name: str) -> set[str]:
     return {k for k in keys if k}
 
 
-def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocoder, log=print) -> None:
+def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocoder, log=print,
+                  model: str = MODEL) -> None:
     """Validate a finding and write it into the fighters/gyms registries (in memory)."""
     d = finding.data
     fid = finding.fighter_id
@@ -383,7 +384,7 @@ def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocod
         "as_of": d.get("as_of") or None,
         "researched_at": today(),
         "method": "ai",
-        "model": MODEL,
+        "model": model,
     }
     if tap or prev.get("tapology"):
         record["tapology"] = tap or prev["tapology"]
