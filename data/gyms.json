@@ -1458,6 +1458,7 @@
     "lat": 33.66334,
     "lon": -117.90332,
     "name": "RVCA Training Center",
+    "osm_checked": "2026-12-06",
     "precision": "city",
     "region": "California"
   },
