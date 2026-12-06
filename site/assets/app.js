@@ -674,7 +674,7 @@ function histGymCard(snap, gid) {
   const g = snap.gyms[gid];
   const fids = monthGyms(snap).find((x) => x.id === gid)?.fids || g.f;
   return `<button class="back" type="button" data-hist-back>${BACK}<span>Back to ${monthLabel(state.month)}</span></button>
-    <div class="gym-hero"><h2>${esc(g.name)}</h2><div class="loc">${flag(g.cc)} ${esc(g.city)}${g.country ? ", " + esc(g.country) : ""}</div></div>
+    <div class="gym-hero"><h2>${esc(g.name)}</h2>${gymPlace(g)}</div>
     <div class="section-label"><span>Ranked fighters that month</span><span>${fids.length}</span></div>`
     + fids.map((fid) => histRow(snap, fid, esc(histRank(snap, fid)), null, state.atlas.fighters[fid] ? `data-fighter="${fid}"` : "disabled")).join("");
 }
@@ -740,6 +740,13 @@ function correctionLink(subject) {
   return `<a class="correction" href="${url}" target="_blank" rel="noopener">Spot a mistake? Suggest a correction ↗</a>`;
 }
 
+// The place line and the address (a link to Google Maps), shared by the live and past-month gym cards.
+function gymPlace(g) {
+  const maps = g.address && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${g.name}, ${g.address}`)}`;
+  return `<div class="loc"><span class="flag">${flag(g.cc)}</span>${esc([g.city, g.region, g.country].filter(Boolean).join(", "))}</div>
+      ${g.address ? `<a class="address" href="${esc(maps)}" target="_blank" rel="noopener" title="Open in Google Maps">${PIN}<span>${esc(g.address)}</span></a>` : ""}`;
+}
+
 function gymDetail(gid, focusFid) {
   const g = state.atlas.gyms[gid];
   if (!g) return `<button type="button" class="back" data-back>${BACK}Back</button><p class="empty">Gym not found.</p>`;
@@ -747,12 +754,10 @@ function gymDetail(gid, focusFid) {
     .sort((a, b) => (inDivision(b) - inDivision(a)) || rankVal(bestRank(a).r) - rankVal(bestRank(b).r));
   const inDiv = state.division === "all" ? 0 : all.filter(inDivision).length;
   const champs = all.filter((f) => (idx.ranks[f] || []).some((x) => x.r === "C")).length;
-  const maps = g.address && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${g.name}, ${g.address}`)}`;
   return `<button type="button" class="back" data-back>${BACK}All gyms</button>
     <div class="gym-hero">
       <h2>${esc(g.name)}</h2>
-      <div class="loc"><span class="flag">${flag(g.cc)}</span>${esc([g.city, g.region, g.country].filter(Boolean).join(", "))}</div>
-      ${g.address ? `<a class="address" href="${esc(maps)}" target="_blank" rel="noopener" title="Open in Google Maps">${PIN}<span>${esc(g.address)}</span></a>` : ""}
+      ${gymPlace(g)}
       <div class="pills">
         <span class="pill"><b>${all.length}</b> ranked fighter${all.length > 1 ? "s" : ""}</span>
         ${inDiv ? `<span class="pill"><b>${inDiv}</b> in ${esc(divLabel())}</span>` : ""}

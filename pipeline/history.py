@@ -2,7 +2,7 @@
 
 The first run of each month saves the map as it stands into site/data/history/<YYYY-MM>.json;
 later runs that month leave it alone, so each month keeps its first update. index.json lists
-the months. A snapshot holds only what the map needs: each gym's place and its fighters, each
+the months. A snapshot holds only what the map needs: each gym's place, address and fighters, each
 ranked fighter's divisions and ranks, and the nationality counts behind the heat map.
 """
 
@@ -27,7 +27,7 @@ def snapshot(atlas: dict, month: str) -> dict:
         for r in d["ranks"]:
             ranks.setdefault(r["f"], []).append([d["id"], r["r"]])
     gyms = {
-        gid: {**{k: g[k] for k in ("name", "city", "country", "cc", "lat", "lon") if g.get(k) is not None}, "f": []}
+        gid: {**{k: g[k] for k in ("name", "address", "city", "region", "country", "cc", "lat", "lon") if g.get(k) is not None}, "f": []}
         for gid, g in atlas["gyms"].items()
     }
     fighters = {}
