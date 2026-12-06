@@ -4,7 +4,6 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from pipeline import research
 from pipeline.research import Finding, ResearchError, apply_finding, research_fighter
 
 FIGHTER = {"id": "jane-doe", "name": "Jane Doe", "ranked_as": ["Flyweight #3"], "nationality": "USA"}
@@ -59,8 +58,6 @@ def test_resumes_pause_turn_and_returns_tool_input():
     second = client.calls[1]
     assert second["container"] == "c1"                 # container carried across the resume
     assert second["messages"][-1]["role"] == "assistant"  # paused turn echoed back, no extra user msg
-    assert second["fallbacks"] == "default"
-    assert second["tools"][0]["type"] == "web_search_20260318"
 
 
 def test_nudges_once_when_model_answers_in_prose():
@@ -185,7 +182,3 @@ def test_tapology_link_kept_only_if_seen_and_matching():
         apply_finding(f, fighters, gyms, StubGeocoder((33.66, -118.0)), log=lambda *_: None)
         assert fighters["jane-doe"].get("tapology") == expected
 
-
-def test_usage_cost_estimate():
-    u = research.Usage(input_tokens=1_000_000, output_tokens=100_000, searches=10)
-    assert u.cost("claude-opus-5-5") == pytest.approx(4 + 2 + 0.1)

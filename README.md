@@ -151,10 +151,12 @@ cd site && python -m http.server 8000                # http://localhost:8000
 ## Project layout
 
 ```
-pipeline/   rankings.py (scrape + merge) · research.py (Claude) · geo.py · build.py · update.py (CLI)
+pipeline/   rankings.py (scrape + merge) · research.py (Claude) · address.py · tapology.py · geo.py
+            build.py · history.py (monthly maps) · update.py (CLI)
 data/       fighters.json · gyms.json · overrides.json · rankings/ (latest, changes, history)
 site/       index.html · about.html · assets/ · data/atlas.json · vendor/ (MapLibre, fonts)
-            (vendor/maplibre-gl has one local change: longer pinch-zoom glide; see tests/test_vendor.py)
+            (vendor/maplibre-gl has one local change: a longer pinch-zoom glide. After upgrading MapLibre,
+             find "{deceleration:20,maxSpeed:1400" in maplibre-gl.mjs and change 20 to 14 again.)
 tests/      offline tests with saved copies of both rankings pages
 ```
 

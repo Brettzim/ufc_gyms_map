@@ -1,6 +1,6 @@
 """Turn rankings + research registries into what the website needs.
 
-* `diff_rankings` — what changed between two rankings releases (for the "Movers" tab)
+* `diff_rankings` — what changed between two rankings releases (the arrows in the Rankings tab)
 * `build_atlas`  — the single JSON file the site loads (site/data/atlas.json)
 """
 
@@ -11,7 +11,7 @@ import unicodedata
 from collections import Counter
 from typing import Any
 
-from .common import DIVISIONS, P4P_IDS, country_name, country_numeric, now_iso
+from .common import DIVISIONS, P4P_IDS, country_numeric, now_iso
 from .rankings import rank_num
 
 MAX_RELEASES_KEPT = 12
@@ -121,8 +121,8 @@ def _also_gyms(names: list[str], own: str | None, gyms: dict, on_map: set[str]) 
     return out
 
 
-def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, changes: list[dict],
-                model: str | None = None, tapology: dict | None = None) -> dict[str, Any]:
+def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict,
+                tapology: dict | None = None) -> dict[str, Any]:
     fighters, gyms = _apply_overrides(fighters, gyms, overrides)
     manual_tap = {fid: p["tapology"] for fid, p in (overrides.get("fighters") or {}).items()
                   if isinstance(p, dict) and p.get("tapology")}
@@ -144,9 +144,7 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
             k: v for k, v in {
                 "name": e["name"],
                 "cc": e.get("cc"),
-                "nat": country_name(e.get("cc")) or e.get("nationality"),
                 "record": e.get("record"),
-                "wiki": e.get("wiki"),
                 "ufc": e.get("ufc_url"),
                 "tap": manual_tap.get(fid) or (tapology or {}).get(fid, {}).get("url") or r.get("tapology"),
                 "last": e.get("last_fight"),
@@ -161,7 +159,7 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
             f["also"] = _also_gyms(f["also"], f.get("gym"), gyms, used_gyms)
 
     out_gyms = {
-        gid: {k: v for k in ("name", "city", "region", "country", "cc", "lat", "lon", "precision", "address")
+        gid: {k: v for k in ("name", "city", "region", "country", "cc", "lat", "lon", "address")
               if (v := gyms[gid].get(k)) is not None}
         for gid in sorted(used_gyms)
     }
@@ -179,7 +177,7 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
 
     nat = Counter(f.get("cc") for f in out_fighters.values() if f.get("cc"))
     nationalities = {
-        cc: {"n": n, "name": country_name(cc), "iso": country_numeric(cc)} for cc, n in nat.most_common()
+        cc: {"n": n, "iso": country_numeric(cc)} for cc, n in nat.most_common()
     }
 
     return {
@@ -188,8 +186,6 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
             "released": snapshot.get("released"),
             "released_note": snapshot.get("released_note"),
             "source": snapshot.get("source"),
-            "source_url": snapshot.get("source_url"),
-            "model": model,
             "counts": {
                 "fighters": len(out_fighters),
                 "placed": sum(1 for f in out_fighters.values() if f.get("gym")),
@@ -203,5 +199,4 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, cha
         "fighters": out_fighters,
         "gyms": out_gyms,
         "nationalities": nationalities,
-        "changes": changes,
     }

@@ -270,7 +270,7 @@ def research_fighter(client: Any, fighter: dict, known_gyms_text: str) -> Findin
         _collect_urls(resp.content, finding.seen_urls, finding.tool_errors)
 
         if resp.stop_reason == "refusal":
-            raise ResearchError(f"request declined")
+            raise ResearchError("request declined")
         if resp.stop_reason == "pause_turn":
             # Long server-side tool turn; send it back unchanged and the server resumes.
             messages.append({"role": "assistant", "content": resp.content})
@@ -290,7 +290,7 @@ def research_fighter(client: Any, fighter: dict, known_gyms_text: str) -> Findin
                 raise err
             return finding
         if resp.stop_reason == "max_tokens":
-            raise ResearchError(f"ran out of tokens before answering")
+            raise ResearchError("ran out of tokens before answering")
         if nudged:
             break
         messages.append({"role": "assistant", "content": resp.content})
@@ -319,7 +319,7 @@ def _core_name(name: str) -> str:
 
 def match_existing_gym(name: str, city: str, cc: str | None, gyms: dict[str, dict]) -> str | None:
     """Find a registry gym in the same city that is clearly the same gym."""
-    city_slug, core = slugify(city), _core_name(name)
+    city_slug = slugify(city)
     names = _name_keys(name)
     for gid, g in gyms.items():
         if slugify(g.get("city", "")) != city_slug or (cc and g.get("cc") and g["cc"] != cc):

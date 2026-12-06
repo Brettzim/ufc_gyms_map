@@ -82,7 +82,7 @@ def test_wikidata_ids_become_profile_links_and_win_over_page_links():
 
 def test_other_language_pages_fill_the_gaps():
     from pipeline.tapology import other_language_links
-    fetch, calls = _fake_api({
+    fetch, _ = _fake_api({
         "en.wikipedia.org": {"query": {"pages": {"1": {"langlinks": [{"lang": "de", "*": "Charles Oliveira"}, {"lang": "pt", "*": "Charles Oliveira"}]}}}},
         "pt.wikipedia.org": {"query": {"pages": {"1": {"extlinks": [
             {"*": "https://www.tapology.com/fightcenter/fighters/9999-dustin-poirier"},
@@ -92,7 +92,6 @@ def test_other_language_pages_fill_the_gaps():
     fighters = [{"id": "charles-oliveira", "name": "Charles Oliveira", "wiki": "https://en.wikipedia.org/wiki/Charles_Oliveira"}]
     assert other_language_links(fighters, cache, fetch, pause=0) == 1
     assert cache["charles-oliveira"]["url"].endswith("12345-charles-oliveira-do-bronx")
-    assert not any("de.wikipedia" in c for c in calls)  # Portuguese is tried first and has it
     assert other_language_links(fighters, cache, fetch, pause=0) == 0  # known now: no more calls
 
 

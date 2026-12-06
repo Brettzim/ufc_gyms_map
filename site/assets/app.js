@@ -94,6 +94,7 @@ const groupRadius = (z) => (z < 6 ? 40 : z < 9 ? 34 : 28);  // screen pixels
 const SPREAD_M = 300;                                       // gyms pinned to the same spot are fanned out this far
 let gymPoints = [];
 let groupLevel = null;
+let groupCache = new Map();
 
 function buildGymPoints() {
   const gyms = gymSummaries().map((g) => ({ ...g, x: g.lon, y: g.lat }));
@@ -111,6 +112,7 @@ function buildGymPoints() {
     });
   }
   gymPoints = gyms; // biggest first (gymSummaries sorts them)
+  groupCache = new Map();
 }
 
 function metres(a, b) {
@@ -123,6 +125,11 @@ const levelFor = (zoom) => Math.min(GROUP_MAX_ZOOM, Math.max(0, Math.floor(zoom 
 
 function groupGyms(level) {
   if (level >= GROUP_MAX_ZOOM) return gymPoints.map((g) => [g]);
+  if (!groupCache.has(level)) groupCache.set(level, makeGroups(level));
+  return groupCache.get(level);
+}
+
+function makeGroups(level) {
   const R = groupRadius(level), pxPerRadian = (512 * 2 ** level) / (2 * Math.PI);
   const used = new Set(), groups = [];
   for (const g of gymPoints) {
@@ -728,8 +735,6 @@ function fighterCard(fid, focus) {
   </article>`;
 }
 
-// The fighter's Tapology profile when known; otherwise a Tapology search for their name.
-
 function correctionLink(subject) {
   const url = `${REPO_URL}/issues/new?title=${encodeURIComponent("Correction: " + subject)}&body=${encodeURIComponent("What's wrong, and a source showing the correct gym:\n\n")}`;
   return `<a class="correction" href="${url}" target="_blank" rel="noopener">Spot a mistake? Suggest a correction ↗</a>`;
@@ -737,7 +742,7 @@ function correctionLink(subject) {
 
 function gymDetail(gid, focusFid) {
   const g = state.atlas.gyms[gid];
-  if (!g) return `<button class="back" data-back>${BACK}Back</button><p class="empty">Gym not found.</p>`;
+  if (!g) return `<button type="button" class="back" data-back>${BACK}Back</button><p class="empty">Gym not found.</p>`;
   const all = (idx.gymFighters[gid] || []).slice()
     .sort((a, b) => (inDivision(b) - inDivision(a)) || rankVal(bestRank(a).r) - rankVal(bestRank(b).r));
   const inDiv = state.division === "all" ? 0 : all.filter(inDivision).length;
@@ -760,7 +765,7 @@ function gymDetail(gid, focusFid) {
 
 function fighterOnlyDetail(fid) {
   const f = state.atlas.fighters[fid];
-  if (!f) return `<button class="back" data-back>${BACK}Back</button><p class="empty">Fighter not found.</p>`;
+  if (!f) return `<button type="button" class="back" data-back>${BACK}Back</button><p class="empty">Fighter not found.</p>`;
   return `<button type="button" class="back" data-back>${BACK}Back</button>
     <div class="gym-hero"><h2>${esc(f.name)}</h2><div class="loc">Training gym not confirmed yet</div></div>
     ${fighterCard(fid, false)}
@@ -1071,8 +1076,7 @@ function bindUI() {
     state.tab = b.dataset.tab;
     hist.gym = null;
     state.gym = state.fighter = null;
-    state.query = $("#search").value = "";
-    $("#search-clear").hidden = true;
+    clearQuery();
     pulse?.remove();
     render();
     $("#panel-body").scrollTop = 0;
@@ -1080,9 +1084,15 @@ function bindUI() {
     if (isMobile() && sheet.snap === "peek") sheet.set("half");
   });
   // Results update on the next frame after a keystroke: no fixed delay, and fast typing is coalesced.
-  const search = $("#search");
+  const search = $("#search"), clear = $("#search-clear");
   let frame = 0;
+  const clearQuery = () => {
+    cancelAnimationFrame(frame);
+    search.value = state.query = "";
+    clear.hidden = true;
+  };
   search.addEventListener("input", () => {
+    clear.hidden = !search.value;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
       state.query = search.value;
@@ -1092,7 +1102,7 @@ function bindUI() {
     });
   });
   // While the field has focus it is never hidden (see .panel.searching and .panel.kb in styles.css).
-  const panel = $("#panel"), clear = $("#search-clear"), vv = window.visualViewport;
+  const panel = $("#panel"), vv = window.visualViewport;
   syncSearching = () => {
     const typing = document.activeElement === search, kb = (typing || kbClosing) && isMobile();
     panel.classList.toggle("searching", typing);
@@ -1107,20 +1117,18 @@ function bindUI() {
         sheet.set(target, { recenter: !picking });
         picking = false;
       }
-      if (kb && vv) {
-        panel.style.setProperty("--kb-top", vv.offsetTop + "px");
-        panel.style.setProperty("--kb-h", vv.height + "px");
-      }
+      if (kb && vv) pinAboveKeyboard();
       slidePanel(before, kb ? 260 : 380);
       syncMapPill();
     }
     panel.classList.toggle("kb-closing", kb && kbClosing);
     clear.hidden = !search.value;
-    if (kb && vv) {
-      // Pin the panel to the visible area above the on-screen keyboard, wherever the browser scrolled it.
-      panel.style.setProperty("--kb-top", vv.offsetTop + "px");
-      panel.style.setProperty("--kb-h", vv.height + "px");
-    }
+    if (kb && vv) pinAboveKeyboard();
+  };
+  const pinAboveKeyboard = () => {
+    // Pin the panel to the visible area above the on-screen keyboard, wherever the browser scrolled it.
+    panel.style.setProperty("--kb-top", vv.offsetTop + "px");
+    panel.style.setProperty("--kb-h", vv.height + "px");
   };
   search.addEventListener("focus", syncSearching);
   search.addEventListener("blur", onSearchBlur);
@@ -1128,34 +1136,28 @@ function bindUI() {
   const cancel = $("#search-cancel");
   cancel.addEventListener("pointerdown", (e) => e.preventDefault()); // decide the exit before the field blurs
   cancel.addEventListener("click", () => {
-    cancelAnimationFrame(frame);
-    search.value = state.query = "";
-    clear.hidden = true;
+    clearQuery();
     render();
     exitTo = sheet.beforeSearch || "half";
     if (document.activeElement === search) search.blur(); else onSearchBlur();
   });
-  search.addEventListener("input", () => { clear.hidden = !search.value; });
   vv?.addEventListener("resize", syncSearching);
   vv?.addEventListener("scroll", syncSearching);
 
   // × clears the search and keeps typing (the keyboard stays up).
   clear.addEventListener("pointerdown", (e) => e.preventDefault()); // don't steal focus from the field
   clear.addEventListener("click", () => {
-    cancelAnimationFrame(frame);
-    search.value = state.query = "";
-    clear.hidden = true;
+    clearQuery();
     render();
     $("#panel-body").scrollTop = 0;
     if (document.activeElement !== search) search.focus();
   });
-  $("#search").addEventListener("keydown", (e) => {
+  search.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const first = $("#view-list [data-fighter], #view-list [data-gym]");
-      if (first) openResult(first); else e.target.blur();
+      if (first) openResult(first); else search.blur();
     } else if (e.key === "Escape") {
-      e.target.value = state.query = "";
-      $("#search-clear").hidden = true;
+      clearQuery();
       render();
     }
   });
@@ -1226,8 +1228,8 @@ function bindUI() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !$("#history-menu").hidden) { historyMenu(false); $("#btn-history").focus(); return; }
-    if (e.key === "Escape" && (state.gym || state.fighter) && document.activeElement !== $("#search")) clearSelection();
-    if (e.key === "/" && document.activeElement !== $("#search")) { e.preventDefault(); $("#search").focus(); }
+    if (e.key === "Escape" && (state.gym || state.fighter) && document.activeElement !== search) clearSelection();
+    if (e.key === "/" && document.activeElement !== search) { e.preventDefault(); search.focus(); }
   });
   window.addEventListener("popstate", () => readHash());
 }

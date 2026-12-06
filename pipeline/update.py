@@ -23,7 +23,7 @@ from .common import (
 )
 from .geo import Geocoder
 from .history import save_month
-from .rankings import _get, fetch_rankings, fingerprint, rank_num
+from .rankings import _get, fetch_rankings, rank_num
 from .tapology import other_language_links, update_links, wikidata_links
 
 REFRESH_DAYS = int(os.environ.get("GYM_REFRESH_DAYS", "120"))   # re-verify AI findings this often
@@ -232,8 +232,7 @@ def main(argv: list[str] | None = None) -> int:
         summary.append(line)
 
     # 3. Site data --------------------------------------------------------------
-    from .research import MODEL
-    atlas = build_atlas(snapshot, fighters, gyms, overrides, changes, model=MODEL, tapology=tapology)
+    atlas = build_atlas(snapshot, fighters, gyms, overrides, tapology=tapology)
     old = read_json(ATLAS_PATH, None)
     if old and {**old, "meta": {**old["meta"], "generated_at": None}} == {**atlas, "meta": {**atlas["meta"], "generated_at": None}}:
         print("[site] data unchanged")  # keep the old timestamp so nothing gets committed
