@@ -32,13 +32,15 @@ const CROWN = `<svg class="crown" viewBox="0 0 24 24" aria-label="Champion"><pat
 const PIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
 const BACK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>`;
 
-const state = { atlas: null, division: "all", tab: "gyms", query: "", gym: null, fighter: null, nat: true };
+const state = { atlas: null, division: "all", tab: "gyms", query: "", gym: null, fighter: null, month: null };
 const idx = { ranks: {}, p4p: {}, divName: {}, gymFighters: {} };
 let map, pulse, spinning = false;
-// History tab: saved weekly maps (site/data/history), loaded on demand.
-const hist = { index: null, weeks: {}, pending: {}, timer: 0, gym: null };
-state.week = null;
-const historyOn = () => state.tab === "history" && !state.gym && !state.fighter && !state.query && Boolean(hist.weeks[state.week]);
+// Past months (site/data/history: the map at the first update of each month), picked with the
+// clock button and loaded on demand. state.month is "YYYY-MM", or null for the live map.
+const hist = { index: null, months: {}, pending: {}, gym: null };
+const histSnap = () => (state.month && hist.months[state.month]) || null;
+const historyOn = () => Boolean(histSnap()) && !state.gym && !state.fighter && !state.query;
+const monthLabel = (m) => `${m.slice(5, 7)}/${m.slice(0, 4)}`;
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Data
@@ -59,7 +61,7 @@ const inDivision = (fid) => state.division === "all" || (idx.ranks[fid] || []).s
 const isChamp = (fid) => (idx.ranks[fid] || []).some((x) => x.r === "C" && (state.division === "all" || x.div === state.division));
 
 function gymSummaries() {
-  if (historyOn()) return weekGyms(hist.weeks[state.week]);
+  if (historyOn()) return monthGyms(histSnap());
   const out = [];
   for (const [gid, g] of Object.entries(state.atlas.gyms)) {
     const fids = (idx.gymFighters[gid] || []).filter(inDivision);
@@ -69,8 +71,8 @@ function gymSummaries() {
   return out.sort((a, b) => b.count - a.count || b.champs - a.champs || a.name.localeCompare(b.name));
 }
 
-// A saved week's gyms, in the same shape as gymSummaries().
-function weekGyms(snap) {
+// A saved month's gyms, in the same shape as gymSummaries().
+function monthGyms(snap) {
   const inDiv = (fid) => state.division === "all" || (snap.fighters[fid]?.d || []).some(([d]) => d === state.division);
   const champ = (fid) => (snap.fighters[fid]?.d || []).some(([d, r]) => r === "C" && (state.division === "all" || d === state.division));
   const out = [];
@@ -374,16 +376,16 @@ function refreshGyms() {
   map.getSource("gyms").setData(gymGeoJSON(groupLevel));
 }
 
-// Show the live map, or the saved week the History tab is on.
+// Show the live map, or the saved month picked with the clock button.
 let mapShows = "";
 function syncMap() {
-  const key = (historyOn() ? state.week : "live") + ":" + state.division;
+  const key = (historyOn() ? state.month : "live") + ":" + state.division;
   if (key === mapShows || !map?.getSource("gyms")) return;
   const natChanged = key.split(":")[0] !== mapShows.split(":")[0];
   mapShows = key;
   refreshGyms();
   if (natChanged && countryFC && map.getSource("countries")) {
-    natCounts(historyOn() ? hist.weeks[state.week].nat : liveNat());
+    natCounts(historyOn() ? histSnap().nat : liveNat());
     map.getSource("countries").setData(countryFC);
   }
 }
@@ -438,12 +440,19 @@ function startSpin() {
 // Panel rendering
 // ═══════════════════════════════════════════════════════════════════════════
 
+let headerShows = "";
 function renderHeader() {
-  const m = state.atlas.meta;
-  $("#live-badge span").textContent = m.released ? fmtDate(m.released, { month: "short", day: "numeric" }) : "Live";
-  $("#live-badge").title = `Rankings released ${fmtDate(m.released)}${m.released_note ? " " + m.released_note : ""}`;
+  const m = state.atlas.meta, snap = historyOn() ? histSnap() : null;
+  headerShows = snap ? state.month : "live";
+  const badge = $("#live-badge");
+  badge.classList.toggle("past", Boolean(snap));
+  $("#live-badge span").textContent = snap ? monthLabel(state.month) : m.released ? fmtDate(m.released, { month: "short", day: "numeric" }) : "Live";
+  badge.title = snap
+    ? `The map at the start of ${fmtDate(state.month, { month: "long", year: "numeric" })}`
+    : `Rankings released ${fmtDate(m.released)}${m.released_note ? " " + m.released_note : ""}`;
   $("#foot-source").textContent = `Rankings: ${m.source === "ufc.com" ? "UFC.com" : "Wikipedia"} · ${fmtDate(m.released)}`;
-  const counts = { fighters: m.counts.fighters, gyms: m.counts.gyms, countries: m.counts.countries };
+  const c = snap ? snap.counts : m.counts;
+  const counts = { fighters: c.fighters, gyms: c.gyms, countries: c.countries };
   document.querySelectorAll("[data-count]").forEach((el) => countUp(el, counts[el.dataset.count]));
 }
 
@@ -491,6 +500,8 @@ function enter(el, key) {
 
 function render() {
   renderTabs();
+  $("#btn-history").setAttribute("aria-pressed", Boolean(state.month));
+  if ((historyOn() ? state.month : "live") !== headerShows) renderHeader();
   document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.div === state.division));
   const list = $("#view-list"), detail = $("#view-detail");
   $("#panel").classList.toggle("detail-mode", Boolean(state.gym || state.fighter));
@@ -504,11 +515,9 @@ function render() {
   }
   detail.hidden = true;
   list.hidden = false;
-  list.innerHTML = state.query ? searchView() : state.tab === "gyms" ? gymsView() : state.tab === "fighters" ? rankingsView()
-    : state.tab === "history" ? historyView() : moversView();
-  enter(list, state.query ? "search" : `list:${state.tab}:${state.division}`);
+  list.innerHTML = state.query ? searchView() : historyOn() ? histView() : state.tab === "gyms" ? gymsView() : rankingsView();
+  enter(list, state.query ? "search" : `list:${state.tab}:${state.division}:${historyOn() ? state.month + ":" + hist.gym : "live"}`);
   syncMap();
-  if (state.tab === "history" && !state.query && hist.index?.length) showWeek(state.week);
 }
 
 const divLabel = () => (state.division === "all" ? "All divisions" : idx.divName[state.division]);
@@ -564,210 +573,114 @@ function rankingsView() {
   return html;
 }
 
-const MOVER_GROUPS = [
-  ["champion", "New champions", "♛"], ["new", "Entered the rankings", "+"],
-  ["up", "Moved up", "▲"], ["down", "Moved down", "▼"], ["out", "Dropped out", "−"],
-];
-
-function moversView() {
-  const releases = state.atlas.changes || [];
-  if (!releases.length) return `<p class="empty">No ranking changes recorded yet.</p>`;
-  return releases.slice(0, 4).map((rel, i) => {
-    const items = rel.items.filter((it) => state.division === "all" || it.division === state.division);
-    const head = `<div class="release-head"><b>${i === 0 ? "Latest rankings" : "Earlier release"} · ${fmtDate(rel.released || rel.detected_at)}</b>
-      <p>${rel.note ? esc(rel.note.replace(/^after/, "After")) + " · " : ""}${items.length} change${items.length === 1 ? "" : "s"}${state.division !== "all" ? " in " + esc(divLabel()) : ""}</p></div>`;
-    if (!items.length) return head + `<p class="empty">No movement in this division.</p>`;
-    return head + MOVER_GROUPS.map(([type, label, icon]) => {
-      const group = items.filter((it) => it.type === type);
-      if (!group.length) return "";
-      return `<div class="section-label"><span>${label}</span><span>${group.length}</span></div>` + group.map((it) => {
-        const f = state.atlas.fighters[it.fighter];
-        const name = f?.name || it.name || it.fighter;
-        const detail = type === "champion" ? "Champion"
-          : type === "new" ? `Debuts at #${it.to}`
-          : type === "out" ? `Was #${it.from}`
-          : `#${it.from} → #${it.to}`;
-        return `<button type="button" class="mover" ${f ? `data-fighter="${it.fighter}"` : "disabled"}>
-          <span class="mover-ico ${type}">${icon}</span>
-          <span class="row-main"><span class="row-title"><span class="flag">${flag(f?.cc)}</span><span>${esc(name)}</span></span>
-          <span class="row-sub">${esc(idx.divName[it.division])}</span></span>
-          <span class="mv ${type === "up" ? "up" : type === "down" || type === "out" ? "down" : ""}">${detail}</span>
-        </button>`;
-      }).join("");
-    }).join("");
-  }).join("");
-}
-
-// ── History tab ───────────────────────────────────────────────────────────
+// ── Past months (clock button) ────────────────────────────────────────────
 function loadJSON(url) {
   return (hist.pending[url] ||= fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 }
-async function loadWeek(week) {
-  if (!hist.weeks[week]) hist.weeks[week] = await loadJSON(`data/history/${week}.json`);
-  return hist.weeks[week];
+async function loadIndex() {
+  if (!hist.index) hist.index = (await loadJSON("data/history/index.json")) || [];
+  return hist.index;
+}
+async function loadMonth(month) {
+  if (!hist.months[month]) hist.months[month] = await loadJSON(`data/history/${month}.json`);
+  return hist.months[month];
 }
 
-const ICON = {
-  prev: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>`,
-  next: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>`,
-  play: `<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>`,
-  pause: `<svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>`,
-};
-
-function historyView() {
-  if (!hist.index) {
-    loadJSON("data/history/index.json").then((index) => { hist.index = index || []; if (state.tab === "history") render(); });
-    return `<p class="empty">Loading saved weeks…</p>`;
-  }
-  const weeks = hist.index;
-  if (!weeks.length) return `<p class="empty">No weeks saved yet. The map is saved every Tuesday after the rankings update.</p>`;
-  if (!weeks.some((w) => w.week === state.week)) state.week = weeks.at(-1).week;
-  const n = weeks.length;
-  return `<div class="hist">
-      <div class="hist-nav">
-        <button type="button" data-hist-step="-1" aria-label="Previous week">${ICON.prev}</button>
-        <div class="hist-week" id="hist-week"></div>
-        <button type="button" data-hist-step="1" aria-label="Next week">${ICON.next}</button>
-      </div>
-      <div class="hist-scrub">
-        <button type="button" class="hist-play" data-hist-play aria-label="Play through the weeks" ${n < 2 ? "disabled" : ""}>${ICON.play}</button>
-        <input type="range" id="hist-range" min="0" max="${n - 1}" step="1" value="0" aria-label="Week" ${n < 2 ? "disabled" : ""}>
-      </div>
-      <div class="hist-ticks"><span>${esc(fmtDate(weeks[0].week, { month: "short", day: "numeric" }))}</span><span>${n > 1 ? esc(fmtDate(weeks.at(-1).week, { month: "short", day: "numeric" })) : ""}</span></div>
-      <div class="hist-stats" id="hist-stats"></div>
-    </div>
-    <div id="hist-body"></div>`;
+// Put a saved month on the map (null: back to live).
+async function setMonth(month, { push = true } = {}) {
+  if (month && !(await loadMonth(month))) month = null;
+  state.month = month;
+  hist.gym = null;
+  state.gym = state.fighter = null;
+  pulse?.remove();
+  render();
+  $("#panel-body").scrollTop = 0;
+  writeHash(push);
 }
 
-// Fill in the parts of the History view that change with the week (the controls stay put, so the
-// slider keeps working while it is dragged).
-async function showWeek(week) {
-  const weeks = hist.index || [];
-  const i = weeks.findIndex((w) => w.week === week);
-  if (i < 0) return;
-  state.week = week;
-  writeHash(false);
-  const label = $("#hist-week");
-  if (!label) return;
-  const w = weeks[i];
-  label.innerHTML = `<b>Week of ${esc(fmtDate(w.week, { month: "short", day: "numeric", year: "numeric" }))}</b>
-    <span>${i === weeks.length - 1 ? "Latest" : `${weeks.length - 1 - i} week${weeks.length - 1 - i === 1 ? "" : "s"} ago`}${w.released ? ` · rankings of ${esc(fmtDate(w.released, { month: "short", day: "numeric" }))}` : ""}</span>`;
-  $("[data-hist-step='-1']").disabled = i === 0;
-  $("[data-hist-step='1']").disabled = i === weeks.length - 1;
-  const range = $("#hist-range");
-  if (+range.value !== i) range.value = i;
-
-  const [snap, prev] = await Promise.all([loadWeek(week), i > 0 ? loadWeek(weeks[i - 1].week) : null]);
-  if (state.week !== week || !$("#hist-body")) return; // moved on meanwhile
-  if (!snap) { $("#hist-body").innerHTML = `<p class="empty">This week's map couldn't be loaded.</p>`; return; }
-  syncMap();
-  $("#hist-stats").innerHTML = histStats(snap, prev);
-  $("#hist-body").innerHTML = hist.gym && snap.gyms[hist.gym] ? histGymCard(snap, hist.gym) : histChanges(snap, prev, i);
-}
-
-function placements(snap) {
-  const out = {};
-  for (const [gid, g] of Object.entries(snap.gyms)) for (const fid of g.f) {
-    if (state.division === "all" || (snap.fighters[fid]?.d || []).some(([d]) => d === state.division)) out[fid] = gid;
-  }
-  return out;
-}
-
-function histStats(snap, prev) {
-  const count = (s) => {
-    const p = placements(s);
-    const gyms = new Set(Object.values(p));
-    return [Object.keys(p).length, gyms.size, new Set([...gyms].map((g) => s.gyms[g].cc).filter(Boolean)).size];
+function historyMenu(open) {
+  const menu = $("#history-menu"), btn = $("#btn-history");
+  btn.setAttribute("aria-expanded", open);
+  if (!open) { menu.hidden = true; return; }
+  const item = (m, label, sub = "") => `<button type="button" role="menuitemradio" aria-checked="${state.month === m}" data-month="${m || ""}">
+      <b>${label}</b>${sub ? `<span>${sub}</span>` : ""}</button>`;
+  const fill = () => {
+    const months = (hist.index || []).slice().reverse();
+    menu.innerHTML = `<div class="hm-head">Rankings map</div>`
+      + item(null, "Live", "Latest rankings")
+      + (hist.index ? months.map((m) => item(m.month, monthLabel(m.month))).join("") : `<p class="hm-note">Loading…</p>`)
+      + (hist.index && !months.length ? `<p class="hm-note">No months saved yet.</p>` : "")
+      + `<p class="hm-note">Saved with the first update of each month.</p>`;
   };
-  const now = count(snap), before = prev ? count(prev) : null;
-  const delta = (k) => {
-    if (!before || now[k] === before[k]) return "";
-    const d = now[k] - before[k];
-    return `<i class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : "−"}${Math.abs(d)}</i>`;
-  };
-  return ["Fighters placed", "Gyms", "Countries"].map((label, k) => `<div><b>${now[k]}${delta(k)}</b><span>${label}</span></div>`).join("");
+  fill();
+  menu.hidden = false;
+  if (!hist.index) loadIndex().then(() => !menu.hidden && fill());
+}
+
+function histView() {
+  const snap = histSnap();
+  const banner = `<div class="hist-banner"><span>Map from <b>${monthLabel(state.month)}</b></span><button type="button" data-live>Back to live</button></div>`;
+  if (hist.gym && snap.gyms[hist.gym]) return banner + histGymCard(snap, hist.gym);
+  return banner + (state.tab === "gyms" ? histGymsView(snap) : histRankingsView(snap));
+}
+
+function histGymsView(snap) {
+  const gyms = monthGyms(snap);
+  if (!gyms.length) return `<p class="empty">No mapped gyms for this division that month.</p>`;
+  const placed = gyms.reduce((s, g) => s + g.count, 0);
+  return `<div class="section-label"><span>${esc(divLabel())}</span><span>${gyms.length} gyms · ${placed} fighters</span></div>`
+    + gyms.map((g, i) => gymRow(g, i, gyms[0].count).replace(`data-gym="${g.id}"`, `data-hgym="${g.id}"`)).join("");
+}
+
+function histRankingsView(snap) {
+  const gymOf = {};
+  for (const [gid, g] of Object.entries(snap.gyms)) for (const fid of g.f) gymOf[fid] = gid;
+  const divs = state.division === "all" ? state.atlas.divisions : state.atlas.divisions.filter((d) => d.id === state.division);
+  const html = divs.map((d) => {
+    const rows = Object.entries(snap.fighters)
+      .flatMap(([fid, f]) => (f.d || []).filter(([id]) => id === d.id).map(([, r]) => ({ fid, r })))
+      .sort((a, b) => rankVal(a.r) - rankVal(b.r));
+    if (!rows.length) return "";
+    return `<div class="section-label"><span>${esc(d.name)}</span><span>${rows.length} ranked</span></div>`
+      + rows.map(({ fid, r }) => histRow(snap, fid, gymOf[fid]
+        ? `<span class="gym-tag">${esc(snap.gyms[gymOf[fid]].name)}</span>`
+        : `<span class="gym-tag none">Gym not confirmed then</span>`, gymOf[fid], undefined, r)).join("");
+  }).join("");
+  return html || `<p class="empty">No rankings saved for this division that month.</p>`;
 }
 
 const histRank = (snap, fid) => (snap.fighters[fid]?.d || [])
   .filter(([d]) => !d.endsWith("p4p")).map(([d, r]) => `${idx.divName[d] || d} ${r === "C" ? "Champion" : "#" + r}`).join(" · ");
 
-function histRow(snap, fid, sub, gid, attrs = gid ? `data-hgym="${gid}"` : "disabled") {
+function histRow(snap, fid, sub, gid, attrs = gid ? `data-hgym="${gid}"` : "disabled", rank) {
   const f = snap.fighters[fid] || {};
-  const best = (f.d || []).filter(([d]) => !d.endsWith("p4p")).map(([, r]) => r).sort((x, y) => rankVal(x) - rankVal(y))[0];
+  const best = rank ?? (f.d || []).filter(([d]) => !d.endsWith("p4p")).map(([, r]) => r).sort((x, y) => rankVal(x) - rankVal(y))[0];
   return `<button type="button" class="row" ${attrs}>
     <span class="rank ${best === "C" ? "c" : ""}">${best ? (best === "C" ? "C" : best) : "–"}</span>
     <span class="row-main"><span class="row-title"><span class="flag">${flag(f.cc)}</span><span>${esc(f.name || fid)}</span></span>
-    <span class="row-sub hist-move">${sub}</span></span>
+    <span class="row-sub">${sub}</span></span>
     <span class="row-side"></span>
   </button>`;
 }
 
-function histChanges(snap, prev, i) {
-  const gymName = (s, gid) => esc(s.gyms[gid]?.name || gid);
-  let html = "";
-  if (prev) {
-    const now = placements(snap), before = placements(prev);
-    const moved = Object.keys(now).filter((fid) => before[fid] && before[fid] !== now[fid]);
-    const added = Object.keys(now).filter((fid) => !before[fid]);
-    const gone = Object.keys(before).filter((fid) => !now[fid]);
-    const section = (label, ids, sub, gid) => ids.length
-      ? `<div class="section-label"><span>${label}</span><span>${ids.length}</span></div>` + ids.map((fid) => histRow(ids === gone ? prev : snap, fid, sub(fid), gid(fid))).join("")
-      : "";
-    html += section("Changed gyms", moved, (fid) => `${gymName(prev, before[fid])} → <b>${gymName(snap, now[fid])}</b>`, (fid) => now[fid]);
-    html += section("New on the map", added, (fid) => `<b>${gymName(snap, now[fid])}</b> · ${esc(histRank(snap, fid))}`, (fid) => now[fid]);
-    html += section("Off the map", gone, (fid) => `Was at ${gymName(prev, before[fid])}${snap.fighters[fid] ? " · gym no longer known" : " · left the rankings"}`, () => null);
-    if (!html) html = `<p class="hist-note">No fighter changed gyms from the week before${state.division !== "all" ? " in " + esc(divLabel()) : ""}.</p>`;
-  } else {
-    html = `<p class="hist-note">${i === 0 && (hist.index || []).length === 1
-      ? "This is the first saved week. The map is saved every Tuesday after the rankings update, so you can step back through the weeks here and watch fighters move between gyms."
-      : "The first saved week."}</p>`;
-  }
-  const gyms = weekGyms(snap);
-  if (gyms.length) {
-    html += `<div class="section-label"><span>Gyms that week · ${esc(divLabel())}</span><span>${gyms.length}</span></div>`
-      + gyms.map((g, k) => gymRow(g, k, gyms[0].count).replace(`data-gym="${g.id}"`, `data-hgym="${g.id}"`)).join("");
-  }
-  return html;
-}
-
 function histGymCard(snap, gid) {
   const g = snap.gyms[gid];
-  const fids = weekGyms(snap).find((x) => x.id === gid)?.fids || g.f;
-  return `<button class="back" type="button" data-hist-back>${BACK}<span>Back to the week</span></button>
+  const fids = monthGyms(snap).find((x) => x.id === gid)?.fids || g.f;
+  return `<button class="back" type="button" data-hist-back>${BACK}<span>Back to ${monthLabel(state.month)}</span></button>
     <div class="gym-hero"><h2>${esc(g.name)}</h2><div class="loc">${flag(g.cc)} ${esc(g.city)}${g.country ? ", " + esc(g.country) : ""}</div></div>
-    <div class="section-label"><span>Ranked fighters that week</span><span>${fids.length}</span></div>`
+    <div class="section-label"><span>Ranked fighters that month</span><span>${fids.length}</span></div>`
     + fids.map((fid) => histRow(snap, fid, esc(histRank(snap, fid)), null, state.atlas.fighters[fid] ? `data-fighter="${fid}"` : "disabled")).join("");
 }
 
-// A gym on the history map or list: show who trained there that week.
+// A gym on a past month's map or list: show who trained there that month.
 function openHistGym(gid) {
   hist.gym = gid;
   spinning = false;
   const p = gymPoints.find((g) => g.id === gid);
   if (p && map) flyCamera({ center: [p.x, p.y], zoom: Math.max(map.getZoom(), 6), padding: mapPadding() });
+  render();
   $("#panel-body").scrollTop = 0;
-  showWeek(state.week);
   if (isMobile() && sheet.snap === "peek") sheet.set("half", { recenter: false });
-}
-
-function histGo(delta) {
-  const weeks = hist.index || [];
-  const i = weeks.findIndex((w) => w.week === state.week) + delta;
-  if (i < 0 || i >= weeks.length) return false;
-  hist.gym = null;
-  showWeek(weeks[i].week);
-  return true;
-}
-
-function histPlay(on = !hist.timer) {
-  clearInterval(hist.timer);
-  hist.timer = 0;
-  const btn = $("[data-hist-play]");
-  if (btn) { btn.innerHTML = on ? ICON.pause : ICON.play; btn.setAttribute("aria-label", on ? "Pause" : "Play through the weeks"); }
-  if (!on) return;
-  const weeks = hist.index || [];
-  if (weeks.findIndex((w) => w.week === state.week) >= weeks.length - 1) showWeek(weeks[0].week); // start over
-  hist.timer = setInterval(() => { if (!histGo(1) || state.tab !== "history") histPlay(false); }, 1500);
 }
 
 function searchView() {
@@ -951,7 +864,7 @@ function writeHash(push) {
   if (state.fighter) p.set("fighter", state.fighter);
   if (state.division !== "all") p.set("division", state.division);
   if (state.tab !== "gyms") p.set("view", state.tab);
-  if (state.tab === "history" && state.week && !state.gym && !state.fighter) p.set("week", state.week);
+  if (state.month) p.set("month", state.month);
   const hash = p.toString() ? "#" + p : location.pathname + location.search;
   if (("#" + p) === location.hash) return;
   push ? history.pushState(null, "", hash) : history.replaceState(null, "", hash);
@@ -961,8 +874,18 @@ function readHash({ fly = true } = {}) {
   const p = new URLSearchParams(location.hash.slice(1));
   const div = p.get("division");
   state.division = div && idx.divName[div] ? div : "all";
-  state.tab = ["gyms", "fighters", "movers", "history"].includes(p.get("view")) ? p.get("view") : "gyms";
-  if (p.get("week")) state.week = p.get("week");
+  state.tab = p.get("view") === "fighters" ? "fighters" : "gyms";
+  const month = /^\d{4}-\d{2}$/.test(p.get("month") || "") ? p.get("month") : null;
+  if (month !== state.month) {
+    state.month = month;
+    hist.gym = null;
+    // Shown once its file is in (until then the live map stays up).
+    if (month && !hist.months[month]) loadMonth(month).then((snap) => {
+      if (state.month !== month) return;
+      if (!snap) { state.month = null; writeHash(false); }
+      render();
+    });
+  }
   refreshGyms();
   const gym = p.get("gym"), fighter = p.get("fighter");
   if (gym && state.atlas.gyms[gym]) selectGym(gym, fighter, { fly });
@@ -1146,7 +1069,7 @@ function bindUI() {
     const b = e.target.closest("[data-tab]");
     if (!b) return;
     state.tab = b.dataset.tab;
-    if (state.tab !== "history") { histPlay(false); hist.gym = null; }
+    hist.gym = null;
     state.gym = state.fighter = null;
     state.query = $("#search").value = "";
     $("#search-clear").hidden = true;
@@ -1274,10 +1197,8 @@ function bindUI() {
     // Picking a result while typing: put the keyboard away, then move the map.
     const typed = document.activeElement === search && e.target.closest(RESULT);
     if (typed) return openResult(typed);
-    const step = e.target.closest("[data-hist-step]");
-    if (step) { histPlay(false); return histGo(+step.dataset.histStep); }
-    if (e.target.closest("[data-hist-play]")) return histPlay();
-    if (e.target.closest("[data-hist-back]")) { hist.gym = null; return showWeek(state.week); }
+    if (e.target.closest("[data-live]")) return setMonth(null);
+    if (e.target.closest("[data-hist-back]")) { hist.gym = null; render(); return; }
     const hg = e.target.closest("[data-hgym]");
     if (hg) return openHistGym(hg.dataset.hgym);
     const back = e.target.closest("[data-back]");
@@ -1287,25 +1208,24 @@ function bindUI() {
     const f = e.target.closest("[data-fighter]");
     if (f) return selectFighter(f.dataset.fighter, { push: true });
   });
-  $("#panel-body").addEventListener("input", (e) => {
-    if (e.target.id !== "hist-range") return;
-    histPlay(false);
-    hist.gym = null;
-    const w = (hist.index || [])[+e.target.value];
-    if (w) showWeek(w.week);
-  });
   $("#btn-reset").addEventListener("click", () => { clearSelection(); flyHome(); });
   $("#legend").addEventListener("click", (e) => {
     const el = e.currentTarget;
     el.setAttribute("aria-expanded", el.getAttribute("aria-expanded") !== "true");
   });
-  $("#btn-layers").addEventListener("click", (e) => {
-    state.nat = !state.nat;
-    e.currentTarget.setAttribute("aria-pressed", state.nat);
-    for (const id of ["nat-fill", "nat-line"]) map.setLayoutProperty(id, "visibility", state.nat ? "visible" : "none");
-    $("#legend").classList.toggle("no-nat", !state.nat);
+  // Clock button: a menu of the saved months.
+  $("#btn-history").addEventListener("click", () => historyMenu($("#history-menu").hidden));
+  $("#history-menu").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-month]");
+    if (!b) return;
+    historyMenu(false);
+    if ((b.dataset.month || null) !== state.month) setMonth(b.dataset.month || null);
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (!$("#history-menu").hidden && !e.target.closest("#history-menu, #btn-history")) historyMenu(false);
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("#history-menu").hidden) { historyMenu(false); $("#btn-history").focus(); return; }
     if (e.key === "Escape" && (state.gym || state.fighter) && document.activeElement !== $("#search")) clearSelection();
     if (e.key === "/" && document.activeElement !== $("#search")) { e.preventDefault(); $("#search").focus(); }
   });

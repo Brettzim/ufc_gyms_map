@@ -1,14 +1,14 @@
-"""Weekly snapshots of the map, for the site's History tab.
+"""Monthly snapshots of the map, for the site's history picker (the clock button).
 
-Each run saves the map as it stands into site/data/history/<monday>.json, one file per week
-(a later run in the same week replaces that week's file), and lists the weeks in index.json.
-A snapshot holds only what the map needs: each gym's place and its fighters, each ranked
-fighter's divisions and ranks, and the nationality counts behind the heat map.
+The first run of each month saves the map as it stands into site/data/history/<YYYY-MM>.json;
+later runs that month leave it alone, so each month keeps its first update. index.json lists
+the months. A snapshot holds only what the map needs: each gym's place and its fighters, each
+ranked fighter's divisions and ranks, and the nationality counts behind the heat map.
 """
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from .common import read_json, write_json
@@ -16,12 +16,12 @@ from .common import read_json, write_json
 HISTORY_SITE_DIR = Path(__file__).resolve().parent.parent / "site" / "data" / "history"
 
 
-def week_of(day: date) -> str:
-    """The Monday that starts `day`'s week, e.g. "2026-11-30"."""
-    return (day - timedelta(days=day.weekday())).isoformat()
+def month_of(day: date) -> str:
+    """The month `day` falls in, e.g. "2026-12"."""
+    return day.strftime("%Y-%m")
 
 
-def snapshot(atlas: dict, week: str) -> dict:
+def snapshot(atlas: dict, month: str) -> dict:
     ranks: dict[str, list] = {}
     for d in atlas["divisions"]:
         for r in d["ranks"]:
@@ -36,7 +36,7 @@ def snapshot(atlas: dict, week: str) -> dict:
         if f.get("gym") in gyms:
             gyms[f["gym"]]["f"].append(fid)
     return {
-        "week": week,
+        "month": month,
         "released": atlas["meta"].get("released"),
         "counts": atlas["meta"]["counts"],
         "gyms": gyms,
@@ -45,18 +45,18 @@ def snapshot(atlas: dict, week: str) -> dict:
     }
 
 
-def save_week(atlas: dict, day: date | None = None, directory: Path = HISTORY_SITE_DIR) -> bool:
-    """Write this week's snapshot and refresh the index. Returns True if anything changed."""
-    week = week_of(day or date.today())
-    snap = snapshot(atlas, week)
-    path = directory / f"{week}.json"
-    old = read_json(path, None)
-    changed = old != snap
-    if changed:
-        write_json(path, snap, compact=True)
+def save_month(atlas: dict, day: date | None = None, directory: Path = HISTORY_SITE_DIR) -> bool:
+    """Save this month's snapshot if the month has none yet, and refresh the index.
+    Returns True if anything changed."""
+    month = month_of(day or date.today())
+    path = directory / f"{month}.json"
+    changed = False
+    if not path.exists():
+        write_json(path, snapshot(atlas, month), compact=True)
+        changed = True
     index = [
-        {"week": s["week"], "released": s.get("released"), **s["counts"]}
-        for s in (read_json(p, None) for p in sorted(directory.glob("????-??-??.json")))
+        {"month": s["month"], "released": s.get("released"), **s["counts"]}
+        for s in (read_json(p, None) for p in sorted(directory.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json")))
         if s
     ]
     if read_json(directory / "index.json", None) != index:

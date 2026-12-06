@@ -1,9 +1,9 @@
-"""Weekly map snapshots for the History tab."""
+"""Monthly map snapshots for the history picker."""
 
 from datetime import date
 
 from pipeline.common import read_json
-from pipeline.history import save_week, week_of
+from pipeline.history import month_of, save_month
 
 
 def atlas(gym_of_a="g1", released="2026-11-24"):
@@ -17,19 +17,26 @@ def atlas(gym_of_a="g1", released="2026-11-24"):
     }
 
 
-def test_week_starts_on_monday():
-    assert week_of(date(2026, 12, 1)) == "2026-11-30"   # a Tuesday run
-    assert week_of(date(2026, 11, 30)) == "2026-11-30"
+def test_month_of():
+    assert month_of(date(2026, 12, 1)) == "2026-12"
+    assert month_of(date(2027, 1, 31)) == "2027-01"
 
 
-def test_one_file_per_week_and_an_index(tmp_path):
-    assert save_week(atlas(), date(2026, 12, 1), tmp_path)
-    assert not save_week(atlas(), date(2026, 12, 3), tmp_path)          # same week, same map: nothing to do
-    assert save_week(atlas(gym_of_a="g2"), date(2026, 12, 4), tmp_path)  # same week, new data: replaced
-    assert save_week(atlas(), date(2026, 12, 8), tmp_path)               # next week: a new file
+def test_the_first_update_of_each_month_is_kept(tmp_path):
+    assert save_month(atlas(), date(2026, 12, 1), tmp_path)
+    assert not save_month(atlas(gym_of_a="g2"), date(2026, 12, 8), tmp_path)  # same month: the first update stays
+    assert save_month(atlas(gym_of_a="g2"), date(2027, 1, 5), tmp_path)       # next month: a new file
 
-    week = read_json(tmp_path / "2026-11-30.json", None)
-    assert week["gyms"]["g2"]["f"] == ["a"] and week["gyms"]["g1"]["f"] == []
-    assert week["fighters"]["a"] == {"name": "A", "cc": "BR", "d": [["lightweight", "C"]]}
-    assert week["nat"] == {"076": 1, "840": 1}
-    assert [w["week"] for w in read_json(tmp_path / "index.json", None)] == ["2026-11-30", "2026-12-07"]
+    dec = read_json(tmp_path / "2026-12.json", None)
+    assert dec["month"] == "2026-12"
+    assert dec["gyms"]["g1"]["f"] == ["a"] and dec["gyms"]["g2"]["f"] == []
+    assert dec["fighters"]["a"] == {"name": "A", "cc": "BR", "d": [["lightweight", "C"]]}
+    assert dec["nat"] == {"076": 1, "840": 1}
+    assert read_json(tmp_path / "2027-01.json", None)["gyms"]["g2"]["f"] == ["a"]
+    assert [m["month"] for m in read_json(tmp_path / "index.json", None)] == ["2026-12", "2027-01"]
+
+
+def test_index_ignores_other_files(tmp_path):
+    (tmp_path / "2026-11-30.json").write_text("{}")
+    save_month(atlas(), date(2026, 12, 1), tmp_path)
+    assert [m["month"] for m in read_json(tmp_path / "index.json", None)] == ["2026-12"]
