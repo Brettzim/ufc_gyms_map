@@ -30,7 +30,7 @@ MODEL_LABEL = "claude-code-session"
 SCHEMA = RECORD_TOOL["input_schema"]
 
 
-def write_brief(queue: list[dict], gyms: dict, out: Path = OUT_DIR) -> None:
+def write_brief(queue: list[dict], gyms: dict, overrides: dict, out: Path = OUT_DIR) -> None:
     out.mkdir(exist_ok=True)
     fields = []
     for name in SCHEMA["required"]:
@@ -51,7 +51,7 @@ def write_brief(queue: list[dict], gyms: dict, out: Path = OUT_DIR) -> None:
     ]
     for f in queue:
         parts += [f"### `{f['id']}`", "", "```", fighter_prompt(f), "```", ""]
-    parts += ["## Known gyms", "", "```", known_gyms_block(gyms), "```", ""]
+    parts += ["## Known gyms", "", "```", known_gyms_block(gyms, overrides), "```", ""]
     (out / "brief.md").write_text("\n".join(parts), encoding="utf-8")
     write_json(out / "queue.json", queue)
 
@@ -96,8 +96,9 @@ def main(argv: list[str] | None = None) -> int:
 
     fighters, gyms = read_json(FIGHTERS_PATH, {}), read_json(GYMS_PATH, {})
     if args.cmd == "queue":
-        queue = research_queue(read_json(RANKINGS_PATH, None), fighters, gyms, read_json(OVERRIDES_PATH, {}), args.only)
-        write_brief(queue[: args.limit], gyms)
+        overrides = read_json(OVERRIDES_PATH, {})
+        queue = research_queue(read_json(RANKINGS_PATH, None), fighters, gyms, overrides, args.only)
+        write_brief(queue[: args.limit], gyms, overrides)
         print(f"[session] {min(len(queue), args.limit)} fighter(s) to research ({len(queue)} due); see research/brief.md")
         return 0
 

@@ -92,13 +92,13 @@ def research_queue(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, 
     return [q[3] for q in queue]
 
 
-def run_research(queue: list[dict], fighters: dict, gyms: dict, workers: int, log=print):
+def run_research(queue: list[dict], fighters: dict, gyms: dict, overrides: dict, workers: int, log=print):
     import anthropic  # imported lazily so the rest of the pipeline works without it
 
     from .research import MODEL, ResearchError, Usage, apply_finding, known_gyms_block, research_fighter
 
     client = anthropic.Anthropic(max_retries=4)
-    known = known_gyms_block(gyms)
+    known = known_gyms_block(gyms, overrides)
     geocoder = Geocoder()
     total = Usage()
     failures: list[str] = []
@@ -204,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
             summary.append(f"Research skipped (no Claude API credentials); {len(queue)} fighter(s) waiting")
         else:
             batch = queue[: args.max_research]
-            usage, failures = run_research(batch, fighters, gyms, args.workers)
+            usage, failures = run_research(batch, fighters, gyms, overrides, args.workers)
             write_json(FIGHTERS_PATH, fighters)
             write_json(GYMS_PATH, gyms)
             summary.append(f"Researched {len(batch) - len(failures)} fighter(s), ~${usage.cost():.2f}; "

@@ -678,19 +678,21 @@
     "precision": "exact",
     "region": "New South Wales"
   },
-  "gaea-project-las-vegas": {
-    "added": "2026-12-05",
-    "ai_checked": "2026-12-05",
-    "aliases": [],
-    "cc": "US",
-    "city": "Las Vegas",
-    "country": "United States",
-    "lat": 36.1699,
-    "lon": -115.1398,
+  "gaea-project-sao-caetano-do-sul": {
+    "added": "2026-12-06",
+    "address": "Rua São Francisco, 604 - Santo Antônio, São Caetano do Sul - SP",
+    "aliases": [
+      "Gaea Project",
+      "Team GAEA Project"
+    ],
+    "cc": "BR",
+    "city": "São Caetano do Sul",
+    "country": "Brazil",
+    "lat": -23.61685,
+    "lon": -46.57881,
     "name": "GAEA Project",
-    "osm_checked": "2026-12-05",
-    "precision": "city",
-    "region": "Nevada"
+    "precision": "street",
+    "region": "São Paulo"
   },
   "glover-teixeira-mma-danbury": {
     "added": "2026-03-26",
@@ -1983,20 +1985,6 @@
     "osm_checked": "2026-12-05",
     "precision": "exact",
     "region": "British Columbia"
-  },
-  "women-only-gym-founded-by-karol-rosa-jessica-andrade-and-denise-gomes-name-uncon": {
-    "added": "2026-12-06",
-    "ai_checked": "2026-12-06",
-    "aliases": [],
-    "cc": "BR",
-    "city": "Sao Paulo",
-    "country": "Brazil",
-    "lat": -23.5505,
-    "lon": -46.6333,
-    "name": "Women-only gym founded by Karol Rosa, Jessica Andrade and Denise Gomes (name unconfirmed)",
-    "osm_checked": "2026-12-06",
-    "precision": "city",
-    "region": "São Paulo"
   },
   "xtreme-couture-las-vegas": {
     "added": "2026-03-26",

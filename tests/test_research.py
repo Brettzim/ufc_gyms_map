@@ -4,7 +4,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from pipeline.research import Finding, ResearchError, apply_finding, research_fighter
+from pipeline.research import Finding, ResearchError, apply_finding, known_gyms_block, research_fighter
 
 FIGHTER = {"id": "jane-doe", "name": "Jane Doe", "ranked_as": ["Flyweight #3"], "nationality": "USA"}
 
@@ -182,3 +182,13 @@ def test_tapology_link_kept_only_if_seen_and_matching():
         apply_finding(f, fighters, gyms, StubGeocoder((33.66, -118.0)), log=lambda *_: None)
         assert fighters["jane-doe"].get("tapology") == expected
 
+
+
+def test_known_gyms_include_the_owners_manual_fixes():
+    gyms = {"old-name": {"name": "Old Name", "city": "Port Kembla", "country": "Australia"}}
+    overrides = {"gyms": {"_example": {}, "old-name": {"name": "Freestyle MMA"},
+                          "new-gym": {"name": "GAEA Project", "city": "São Caetano do Sul", "country": "Brazil"}}}
+    block = known_gyms_block(gyms, overrides)
+    assert "old-name | Freestyle MMA | Port Kembla, Australia" in block
+    assert "new-gym | GAEA Project | São Caetano do Sul, Brazil" in block
+    assert "Old Name" not in block and "_example" not in block

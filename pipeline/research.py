@@ -188,7 +188,10 @@ class Finding:
 # Talking to Claude
 # ══════════════════════════════════════════════════════════════════════════════
 
-def known_gyms_block(gyms: dict[str, dict]) -> str:
+def known_gyms_block(gyms: dict[str, dict], overrides: dict | None = None) -> str:
+    """The gym list Claude picks known_gym_id from, with the owner's manual gym fixes applied."""
+    patches = {k: v for k, v in ((overrides or {}).get("gyms") or {}).items() if not k.startswith("_")}
+    gyms = {gid: {**gyms.get(gid, {}), **patches.get(gid, {})} for gid in {*gyms, *patches}}
     lines = [f"{gid} | {g['name']} | {g['city']}, {g.get('country', '')}" for gid, g in sorted(gyms.items())]
     return "Known gyms (id | name | location):\n" + ("\n".join(lines) if lines else "(none yet)")
 
