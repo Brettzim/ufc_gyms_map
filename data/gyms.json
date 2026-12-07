@@ -688,10 +688,11 @@
     "cc": "BR",
     "city": "São Caetano do Sul",
     "country": "Brazil",
-    "lat": -23.61685,
-    "lon": -46.57881,
+    "geo_checked": "2026-12-07",
+    "lat": -23.61696,
+    "lon": -46.57554,
     "name": "GAEA Project",
-    "precision": "street",
+    "precision": "exact",
     "region": "São Paulo"
   },
   "glover-teixeira-mma-danbury": {
