@@ -200,7 +200,10 @@ function createMap() {
     attributionControl: { compact: true },
     dragRotate: false,
     touchPitch: false,
-    fadeDuration: 150,
+    // Labels are re-placed (and checked against the globe's horizon) only once the last fade has
+    // run, so with any fade the gym numbers linger on the far side of a fast-spinning globe.
+    // 0 re-places them every frame and hides them at once.
+    fadeDuration: 0,
   });
   map.touchZoomRotate.disableRotation();
   // Glide after a flick: how far the map keeps moving once you let go. MapLibre's default is 1;
