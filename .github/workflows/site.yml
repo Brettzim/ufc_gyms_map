@@ -109,6 +109,13 @@ jobs:
           git commit -m "Update rankings and gym data"
           git push
 
+      # Upload the site here, not in the deploy job: GitHub can take a moment to list a new
+      # artifact, and a deploy straight after its upload sometimes finds none. It also lets a
+      # re-run of a failed deploy reuse this upload instead of adding a second one.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
   deploy:
     needs: update
     if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
@@ -120,12 +127,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}   # the tip of the branch, including the data commit above
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deployment
         uses: actions/deploy-pages@v4
