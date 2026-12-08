@@ -1,4 +1,4 @@
-// Fight Camp Atlas — map + panel. No build step: plain ES modules.
+// MMA Gym Atlas — map + panel. No build step: plain ES modules.
 import * as maplibregl from "../vendor/maplibre-gl/maplibre-gl.mjs";
 import { fillAd } from "./ads.js";
 
@@ -508,7 +508,15 @@ function enter(el, key) {
   el.classList.add("enter");
 }
 
+// The tab title follows the open gym or fighter, so history entries and shared links read well.
+const HOME_TITLE = document.title;
+function pageTitle() {
+  const name = (state.fighter && state.atlas.fighters[state.fighter]?.name) || (state.gym && state.atlas.gyms[state.gym]?.name);
+  return name ? `${name} — MMA Gym Atlas` : HOME_TITLE;
+}
+
 function render() {
+  document.title = pageTitle();
   renderTabs();
   $("#btn-history").setAttribute("aria-pressed", Boolean(state.month));
   if ((historyOn() ? state.month : "live") !== headerShows) renderHeader();

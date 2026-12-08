@@ -18,3 +18,8 @@ __pycache__/
 
 # Working files of the weekly research session (docs/weekly-research.md)
 research/
+
+# Built by pipeline/pages.py on every update run and deployed with the site
+site/gyms/
+site/fighters/
+site/sitemap.xml

@@ -1,10 +1,10 @@
-# Fight Camp Atlas
+# MMA Gym Atlas
 
 An interactive map of where the UFC's champions and top-15 ranked fighters train. It updates itself when the UFC publishes new rankings, and it uses AI to research each new fighter's gym.
 
 **Live site:** https://fightcampfinder.org
 
-![Fight Camp Atlas](site/og-image.png)
+![MMA Gym Atlas](site/og-image.png)
 
 ## Features
 
@@ -17,6 +17,7 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 - Shareable links: the URL tracks the selected gym, fighter, division, tab and month.
 - Works on phones with a draggable bottom sheet, and on desktop with a sidebar.
 - A static site with no build step and no API keys in the browser.
+- Search-friendly: a plain HTML page for every gym (`/gyms/<id>/`) and ranked fighter (`/fighters/<id>/`), each linking back to the map, plus directory pages, `sitemap.xml`, `robots.txt`, structured data (schema.org `ExerciseGym`, `Person`, `BreadcrumbList`) and share previews.
 
 ## How it works
 
@@ -28,6 +29,7 @@ GitHub Actions (weekly, Tuesdays)
        2. Diff       new release? → record movers in data/rankings/changes.json
        3. Build      site/data/atlas.json  (the one file the site loads)
                      + site/data/history/<YYYY-MM>.json  (the month's first map, for the clock button)
+                     + site/gyms/, site/fighters/, site/sitemap.xml  (pages for search engines, not committed)
   └─ commit data changes → deploy site/ to GitHub Pages
 
 Claude Code scheduled session (weekly, Tuesday evening US time, on the owner's subscription)
@@ -154,6 +156,7 @@ python -m pipeline.update --max-research 0           # rankings + site data, no 
 ANTHROPIC_API_KEY=… python -m pipeline.update --max-research 5
 python -m pipeline.update --only "Ilia Topuria"      # re-research specific fighters
 
+python -m pipeline.pages                             # the gym and fighter pages (update also builds them)
 cd site && python -m http.server 8000                # http://localhost:8000
 ```
 
@@ -161,9 +164,10 @@ cd site && python -m http.server 8000                # http://localhost:8000
 
 ```
 pipeline/   rankings.py (scrape + merge) · research.py (Claude) · address.py · tapology.py · geo.py
-            build.py · history.py (monthly maps) · update.py (CLI)
+            build.py · history.py (monthly maps) · pages.py (gym and fighter pages) · update.py (CLI)
 data/       fighters.json · gyms.json · overrides.json · rankings/ (latest, changes, history)
-site/       index.html · about.html · assets/ · data/atlas.json · vendor/ (MapLibre, fonts)
+site/       index.html · about.html · privacy.html · assets/ · data/atlas.json · vendor/ (MapLibre, fonts)
+            robots.txt · manifest.webmanifest · icons · og-image.png (the share preview)
             (vendor/maplibre-gl has one local change: a longer pinch-zoom glide. After upgrading MapLibre,
              find "{deceleration:20,maxSpeed:1400" in maplibre-gl.mjs and change 20 to 14 again.)
 tests/      offline tests with saved copies of both rankings pages

@@ -1,0 +1,15 @@
+{
+  "name": "MMA Gym Atlas",
+  "short_name": "Gym Atlas",
+  "description": "Where the UFC's champions and top-15 ranked fighters train: an interactive world map of MMA gyms.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#08090b",
+  "theme_color": "#08090b",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

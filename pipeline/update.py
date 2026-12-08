@@ -23,6 +23,7 @@ from .common import (
 )
 from .geo import Geocoder
 from .history import save_month
+from .pages import write_pages
 from .rankings import _get, fetch_rankings, rank_num
 from .tapology import other_language_links, update_links, wikidata_links
 
@@ -241,6 +242,7 @@ def main(argv: list[str] | None = None) -> int:
         write_json(ATLAS_PATH, atlas, compact=True)
     if save_month(atlas):
         print("[history] saved this month's map")
+    print(f"[pages] {write_pages(atlas)} gym and fighter pages and sitemap.xml written")
     c = atlas["meta"]["counts"]
     line = f"Site data: {c['placed']}/{c['fighters']} fighters placed at {c['gyms']} gyms in {c['countries']} countries"
     print(f"[site] {line}")
