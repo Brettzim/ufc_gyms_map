@@ -1,5 +1,89 @@
 [
   {
+    "bootstrap": false,
+    "detected_at": "2026-12-09T07:43:45+00:00",
+    "items": [
+      {
+        "division": "middleweight",
+        "fighter": "roman-kopylov",
+        "to": "10",
+        "type": "new"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "melissa-croden",
+        "to": "15",
+        "type": "new"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "christian-leroy-duncan",
+        "from": "10",
+        "to": "9",
+        "type": "up"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "nora-cornolle",
+        "from": "13",
+        "to": "12",
+        "type": "up"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "alice-pereira",
+        "from": "14",
+        "to": "13",
+        "type": "up"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "chelsea-chandler",
+        "from": "15",
+        "to": "14",
+        "type": "up"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "israel-adesanya",
+        "from": "9",
+        "to": "13",
+        "type": "down"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "bo-nickal",
+        "from": "13",
+        "to": "14",
+        "type": "down"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "sharabutdin-magomedov",
+        "from": "14",
+        "to": "15",
+        "type": "down"
+      },
+      {
+        "division": "middleweight",
+        "fighter": "jared-cannonier",
+        "from": "15",
+        "name": "Jared Cannonier",
+        "type": "out"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "macy-chiasson",
+        "from": "12",
+        "name": "Macy Chiasson",
+        "type": "out"
+      }
+    ],
+    "note": "after UFC Fight Night: Adesanya vs. Kopylov",
+    "released": "2026-12-08",
+    "source": "ufc.com"
+  },
+  {
     "bootstrap": true,
     "detected_at": "2026-12-05T03:39:09+00:00",
     "items": [

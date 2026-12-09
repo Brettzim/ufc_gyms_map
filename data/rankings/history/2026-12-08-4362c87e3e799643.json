@@ -1,0 +1,3424 @@
+{
+  "divisions": {
+    "bantamweight": [
+      {
+        "cc": "RU",
+        "id": "petr-yan",
+        "movement": 0,
+        "name": "Petr Yan",
+        "nationality": "Russia",
+        "rank": "C",
+        "record": "21–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/petr-yan",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Petr_Yan"
+      },
+      {
+        "cc": "GE",
+        "id": "merab-dvalishvili",
+        "movement": 0,
+        "name": "Merab Dvalishvili",
+        "nationality": "Georgia (country)",
+        "rank": "1",
+        "record": "21–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/merab-dvalishvili",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Merab_Dvalishvili"
+      },
+      {
+        "cc": "US",
+        "id": "sean-omalley",
+        "last_fight": {
+          "event": "UFC Freedom 250",
+          "opponent": "Aiemann Zahabi",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Sean O'Malley",
+        "nationality": "United States",
+        "rank": "2",
+        "record": "20–3 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/sean-omalley",
+        "wiki": "https://en.wikipedia.org/wiki/Sean_O'Malley_(fighter)"
+      },
+      {
+        "cc": "CN",
+        "id": "song-yadong",
+        "last_fight": {
+          "event": "UFC Fight Night 286",
+          "opponent": "Umar Nurmagomedov",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Song Yadong",
+        "nationality": "China",
+        "rank": "3",
+        "record": "24–9–1 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/song-yadong",
+        "wiki": "https://en.wikipedia.org/wiki/Song_Yadong"
+      },
+      {
+        "cc": "RU",
+        "id": "umar-nurmagomedov",
+        "last_fight": {
+          "event": "UFC Fight Night 286",
+          "opponent": "Song Yadong",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Umar Nurmagomedov",
+        "nationality": "Russia",
+        "rank": "4",
+        "record": "20–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/umar-nurmagomedov",
+        "wiki": "https://en.wikipedia.org/wiki/Umar_Nurmagomedov"
+      },
+      {
+        "cc": "US",
+        "id": "mario-bautista",
+        "last_fight": {
+          "event": "UFC 329",
+          "opponent": "Cory Sandhagen",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Mario Bautista",
+        "nationality": "United States",
+        "rank": "5",
+        "record": "18–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/mario-bautista",
+        "wiki": "https://en.wikipedia.org/wiki/Mario_Bautista"
+      },
+      {
+        "cc": "US",
+        "id": "cory-sandhagen",
+        "last_fight": {
+          "event": "UFC 329",
+          "opponent": "Mario Bautista",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Cory Sandhagen",
+        "nationality": "United States",
+        "rank": "6",
+        "record": "18–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/cory-sandhagen",
+        "wiki": "https://en.wikipedia.org/wiki/Cory_Sandhagen"
+      },
+      {
+        "cc": "US",
+        "id": "payton-talbott",
+        "last_fight": {
+          "event": "UFC 332",
+          "opponent": "Deiveson Figueiredo",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Payton Talbott",
+        "nationality": "United States",
+        "rank": "7",
+        "record": "12–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/payton-talbott",
+        "wiki": "https://en.wikipedia.org/wiki/Payton_Talbott"
+      },
+      {
+        "cc": "MX",
+        "id": "david-martinez",
+        "last_fight": {
+          "event": "UFC Fight Night 288",
+          "opponent": "Dan Ige",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "David Martínez",
+        "nationality": "Mexico",
+        "rank": "8",
+        "record": "15–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/david-martinez",
+        "wiki": "https://en.wikipedia.org/wiki/David_Martínez_(fighter)"
+      },
+      {
+        "cc": "CA",
+        "id": "aiemann-zahabi",
+        "last_fight": {
+          "event": "UFC Freedom 250",
+          "opponent": "Sean O'Malley",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Aiemann Zahabi",
+        "nationality": "Canada",
+        "rank": "9",
+        "record": "14–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/aiemann-zahabi",
+        "wiki": "https://en.wikipedia.org/wiki/Aiemann_Zahabi"
+      },
+      {
+        "cc": "MX",
+        "id": "raul-rosas-jr",
+        "last_fight": {
+          "event": "UFC Fight Night 289",
+          "opponent": "Raoni Barcelos",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Raul Rosas Jr.",
+        "nationality": "Mexico",
+        "rank": "10",
+        "record": "13–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/raul-rosas-jr",
+        "wiki": "https://en.wikipedia.org/wiki/Raul_Rosas_Jr."
+      },
+      {
+        "cc": "EC",
+        "id": "marlon-vera",
+        "last_fight": {
+          "event": "UFC 331",
+          "opponent": "Charles Jourdain",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Marlon Vera",
+        "nationality": "Ecuador",
+        "rank": "11",
+        "record": "24–12–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/marlon-vera",
+        "wiki": "https://en.wikipedia.org/wiki/Marlon_Vera"
+      },
+      {
+        "cc": "US",
+        "id": "marcus-mcghee",
+        "last_fight": {
+          "event": "UFC 332",
+          "opponent": "Anthony Romero",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Marcus McGhee",
+        "nationality": "United States",
+        "rank": "12",
+        "record": "12–2",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/marcus-mcghee",
+        "wiki": "https://en.wikipedia.org/wiki/Marcus_McGhee"
+      },
+      {
+        "cc": "BR",
+        "id": "deiveson-figueiredo",
+        "last_fight": {
+          "event": "UFC 332",
+          "opponent": "Payton Talbott",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Deiveson Figueiredo",
+        "nationality": "Brazil",
+        "rank": "12",
+        "record": "25–8–1",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/deiveson-figueiredo",
+        "wiki": "https://en.wikipedia.org/wiki/Deiveson_Figueiredo"
+      },
+      {
+        "cc": "BR",
+        "id": "raoni-barcelos",
+        "last_fight": {
+          "event": "UFC Fight Night 289",
+          "opponent": "Raul Rosas Jr.",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Raoni Barcelos",
+        "nationality": "Brazil",
+        "rank": "14",
+        "record": "22–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/raoni-barcelos",
+        "wiki": "https://en.wikipedia.org/wiki/Raoni_Barcelos"
+      },
+      {
+        "cc": "US",
+        "id": "bryce-mitchell",
+        "last_fight": {
+          "event": "UFC Fight Night 278",
+          "opponent": "Santiago Luna",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Bryce Mitchell",
+        "nationality": "United States",
+        "rank": "15",
+        "record": "19–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/bryce-mitchell",
+        "wiki": "https://en.wikipedia.org/wiki/Bryce_Mitchell"
+      }
+    ],
+    "featherweight": [
+      {
+        "cc": "AU",
+        "id": "alexander-volkanovski",
+        "movement": 0,
+        "name": "Alexander Volkanovski",
+        "nationality": "Australia",
+        "rank": "C",
+        "record": "29–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alexander-volkanovski",
+        "weight_class": "Featherweight",
+        "wiki": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+      },
+      {
+        "cc": "RU",
+        "id": "movsar-evloev",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Alexander Volkanovski",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Movsar Evloev",
+        "nationality": "Russia",
+        "rank": "1",
+        "record": "20–1",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/movsar-evloev",
+        "wiki": "https://en.wikipedia.org/wiki/Movsar_Evloev"
+      },
+      {
+        "cc": "BR",
+        "id": "diego-lopes",
+        "last_fight": {
+          "event": "UFC Freedom 250",
+          "opponent": "Steve Garcia",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Diego Lopes",
+        "nationality": "Brazil",
+        "next_fight": {
+          "event": "UFC 335",
+          "opponent": "Charles Oliveira"
+        },
+        "rank": "1",
+        "record": "28–8",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/athlete/diego-lopes",
+        "wiki": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
+      },
+      {
+        "cc": "GB",
+        "id": "lerone-murphy",
+        "last_fight": {
+          "event": "UFC Fight Night 270",
+          "opponent": "Movsar Evloev",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Lerone Murphy",
+        "nationality": "England",
+        "rank": "3",
+        "record": "17–1–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/lerone-murphy",
+        "wiki": "https://en.wikipedia.org/wiki/Lerone_Murphy"
+      },
+      {
+        "cc": "BR",
+        "id": "jean-silva",
+        "last_fight": {
+          "event": "UFC Fight Night 288",
+          "opponent": "Jose Delgado",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Jean Silva",
+        "nationality": "Brazil",
+        "rank": "4",
+        "record": "18–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/jean-silva",
+        "wiki": "https://en.wikipedia.org/wiki/Jean_Silva"
+      },
+      {
+        "cc": "AR",
+        "id": "kevin-vallejos",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Aljamain Sterling",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Kevin Vallejos",
+        "nationality": "Argentina",
+        "rank": "5",
+        "record": "19–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/kevin-vallejos",
+        "wiki": "https://en.wikipedia.org/wiki/Kevin_Vallejos"
+      },
+      {
+        "cc": "US",
+        "id": "aljamain-sterling",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Kevin Vallejos",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Aljamain Sterling",
+        "nationality": "United States",
+        "rank": "6",
+        "record": "26–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/aljamain-sterling",
+        "wiki": "https://en.wikipedia.org/wiki/Aljamain_Sterling"
+      },
+      {
+        "cc": "GB",
+        "id": "arnold-allen",
+        "last_fight": {
+          "event": "UFC Fight Night 276",
+          "opponent": "Melquizael Costa",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Arnold Allen",
+        "nationality": "England",
+        "next_fight": {
+          "event": "(September 18, 2026) – Undisclosed injury",
+          "opponent": null
+        },
+        "rank": "7",
+        "record": "21–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/arnold-allen",
+        "wiki": "https://en.wikipedia.org/wiki/Arnold_Allen"
+      },
+      {
+        "cc": "MX",
+        "id": "yair-rodriguez",
+        "last_fight": {
+          "event": "UFC 314",
+          "opponent": "Patrício Pitbull",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Yair Rodríguez",
+        "nationality": "Mexico",
+        "next_fight": {
+          "event": "UFC Fight Night 296",
+          "opponent": "Steve Garcia"
+        },
+        "rank": "8",
+        "record": "20–5 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/yair-rodriguez",
+        "wiki": "https://en.wikipedia.org/wiki/Yair_Rodríguez"
+      },
+      {
+        "cc": "MA",
+        "id": "youssef-zalal",
+        "last_fight": {
+          "event": "UFC Fight Night 274",
+          "opponent": "Aljamain Sterling",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Youssef Zalal",
+        "nationality": "Morocco",
+        "rank": "9",
+        "record": "18–6–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/youssef-zalal",
+        "wiki": "https://en.wikipedia.org/wiki/Youssef_Zalal"
+      },
+      {
+        "cc": "US",
+        "id": "steve-garcia",
+        "last_fight": {
+          "event": "UFC Freedom 250",
+          "opponent": "Diego Lopes",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Steve Garcia",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "UFC Fight Night 296",
+          "opponent": "Yair Rodríguez"
+        },
+        "rank": "10",
+        "record": "19–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/steve-garcia",
+        "wiki": "https://en.wikipedia.org/wiki/Steve_Garcia"
+      },
+      {
+        "cc": "US",
+        "id": "aaron-pico",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Losene Keita",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Aaron Pico",
+        "nationality": "United States",
+        "rank": "11",
+        "record": "15–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/aaron-pico",
+        "wiki": "https://en.wikipedia.org/wiki/Aaron_Pico"
+      },
+      {
+        "cc": "BR",
+        "id": "patricio-pitbull",
+        "last_fight": {
+          "event": "UFC 331",
+          "opponent": "Choi Doo-ho",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Patrício Pitbull",
+        "nationality": "Brazil",
+        "rank": "12",
+        "record": "38–9",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/patricio-freire",
+        "wiki": "https://en.wikipedia.org/wiki/Patrício_Pitbull"
+      },
+      {
+        "cc": "US",
+        "id": "pat-sabatini",
+        "last_fight": {
+          "event": "UFC 328",
+          "opponent": "William Gomis",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Pat Sabatini",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "UFC Fight Night 297",
+          "opponent": "Vinicius Oliveira"
+        },
+        "rank": "13",
+        "record": "22–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/pat-sabatini",
+        "wiki": "https://en.wikipedia.org/wiki/Pat_Sabatini"
+      },
+      {
+        "cc": "UG",
+        "id": "david-onama",
+        "last_fight": {
+          "event": "UFC Fight Night 263",
+          "opponent": "Steve Garcia",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "David Onama",
+        "nationality": "Uganda",
+        "rank": "14",
+        "record": "14–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/david-onama",
+        "wiki": "https://en.wikipedia.org/wiki/David_Onama"
+      },
+      {
+        "cc": "US",
+        "id": "josh-emmett",
+        "last_fight": {
+          "event": "UFC Fight Night 269",
+          "opponent": "Kevin Vallejos",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Josh Emmett",
+        "nationality": "United States",
+        "rank": "15",
+        "record": "19–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/josh-emmett",
+        "wiki": "https://en.wikipedia.org/wiki/Josh_Emmett"
+      }
+    ],
+    "flyweight": [
+      {
+        "cc": "MM",
+        "id": "joshua-van",
+        "movement": 0,
+        "name": "Joshua Van",
+        "nationality": "Myanmar",
+        "rank": "C",
+        "record": "18–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/joshua-van",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Joshua_Van"
+      },
+      {
+        "cc": "BR",
+        "id": "alexandre-pantoja",
+        "movement": 0,
+        "name": "Alexandre Pantoja",
+        "nationality": "Brazil",
+        "rank": "1",
+        "record": "30–7",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alexandre-pantoja",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Alexandre_Pantoja"
+      },
+      {
+        "cc": "PT",
+        "id": "manel-kape",
+        "last_fight": {
+          "event": "UFC Fight Night 279",
+          "opponent": "Kyoji Horiguchi",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Manel Kape",
+        "nationality": "Portugal",
+        "next_fight": {
+          "event": "UFC 336",
+          "opponent": "Joshua Van"
+        },
+        "rank": "1",
+        "record": "23–7",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/manel-kape",
+        "wiki": "https://en.wikipedia.org/wiki/Manel_Kape"
+      },
+      {
+        "cc": "US",
+        "id": "brandon-royval",
+        "last_fight": {
+          "event": "UFC 329",
+          "opponent": "Lone'er Kavanagh",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Brandon Royval",
+        "nationality": "United States",
+        "rank": "3",
+        "record": "18–9",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/brandon-royval",
+        "wiki": "https://en.wikipedia.org/wiki/Brandon_Royval"
+      },
+      {
+        "cc": "JP",
+        "id": "tatsuro-taira",
+        "last_fight": {
+          "event": "UFC 328",
+          "opponent": "Joshua Van",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Tatsuro Taira",
+        "nationality": "Japan",
+        "rank": "4",
+        "record": "18–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tatsuro-taira",
+        "wiki": "https://en.wikipedia.org/wiki/Tatsuro_Taira"
+      },
+      {
+        "cc": "JP",
+        "id": "kyoji-horiguchi",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Asu Almabayev",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Kyoji Horiguchi",
+        "nationality": "Japan",
+        "rank": "5",
+        "record": "37–6 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/kyoji-horiguchi",
+        "wiki": "https://en.wikipedia.org/wiki/Kyoji_Horiguchi"
+      },
+      {
+        "cc": "GB",
+        "id": "loneer-kavanagh",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Ramazan Temirov",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Lone'er Kavanagh",
+        "nationality": "England",
+        "rank": "6",
+        "record": "11–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/loneer-kavanagh",
+        "wiki": "https://en.wikipedia.org/wiki/Lone'er_Kavanagh"
+      },
+      {
+        "cc": "KZ",
+        "id": "asu-almabayev",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Kyoji Horiguchi",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Asu Almabayev",
+        "nationality": "Kazakhstan",
+        "rank": "7",
+        "record": "24–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/asu-almabayev",
+        "wiki": "https://en.wikipedia.org/wiki/Asu_Almabayev"
+      },
+      {
+        "cc": "MX",
+        "id": "brandon-moreno",
+        "last_fight": {
+          "event": "UFC Fight Night 288",
+          "opponent": "Joseph Morales",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Brandon Moreno",
+        "nationality": "Mexico",
+        "next_fight": {
+          "event": "UFC 335",
+          "opponent": "Charles Johnson"
+        },
+        "rank": "8",
+        "record": "24–10–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/athlete/brandon-moreno",
+        "wiki": "https://en.wikipedia.org/wiki/Brandon_Moreno"
+      },
+      {
+        "cc": "IQ",
+        "id": "amir-albazi",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Alessandro Costa",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Amir Albazi",
+        "nationality": "Iraq",
+        "rank": "9",
+        "record": "18–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/amir-albazi",
+        "wiki": "https://en.wikipedia.org/wiki/Amir_Albazi"
+      },
+      {
+        "cc": "UZ",
+        "id": "ramazan-temirov",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Lone'er Kavanagh",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Ramazan Temirov",
+        "nationality": "Uzbekistan",
+        "rank": "10",
+        "record": "20–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ramazan-temirov",
+        "wiki": "https://en.wikipedia.org/wiki/Ramazan_Temirov"
+      },
+      {
+        "cc": "US",
+        "id": "tim-elliott",
+        "last_fight": {
+          "event": "UFC Fight Night 288",
+          "opponent": "Édgar Cháirez",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Tim Elliott",
+        "nationality": "United States",
+        "rank": "11",
+        "record": "22–14–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tim-elliott",
+        "wiki": "https://en.wikipedia.org/wiki/Tim_Elliott"
+      },
+      {
+        "cc": "AU",
+        "id": "steve-erceg",
+        "last_fight": {
+          "event": "UFC Fight Night 282",
+          "opponent": "Ramazan Temirov",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Steve Erceg",
+        "nationality": "Australia",
+        "rank": "12",
+        "record": "14–5",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/steve-erceg",
+        "wiki": "https://en.wikipedia.org/wiki/Steve_Erceg"
+      },
+      {
+        "cc": "CN",
+        "id": "su-mudaerji",
+        "last_fight": {
+          "event": "UFC Fight Night 286",
+          "opponent": "Alex Perez",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Su Mudaerji",
+        "nationality": "China",
+        "rank": "12",
+        "record": "20–7 (1 NC)",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/su-mudaerji",
+        "wiki": "https://en.wikipedia.org/wiki/Su_Mudaerji"
+      },
+      {
+        "cc": "US",
+        "id": "charles-johnson",
+        "last_fight": {
+          "event": "UFC 330",
+          "opponent": "Eduardo Henrique",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Charles Johnson",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "UFC 335",
+          "opponent": "Brandon Moreno"
+        },
+        "rank": "14",
+        "record": "20–9",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/athlete/charles-johnson",
+        "wiki": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)"
+      },
+      {
+        "cc": "RU",
+        "id": "tagir-ulanbekov",
+        "last_fight": {
+          "event": "UFC Fight Night 265",
+          "opponent": "Kyoji Horiguchi",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Tagir Ulanbekov",
+        "nationality": "Russia",
+        "rank": "15",
+        "record": "17–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tagir-ulanbekov",
+        "wiki": "https://en.wikipedia.org/wiki/Tagir_Ulanbekov"
+      }
+    ],
+    "heavyweight": [
+      {
+        "cc": "FR",
+        "id": "ciryl-gane",
+        "movement": 0,
+        "name": "Ciryl Gane",
+        "nationality": "France",
+        "rank": "C",
+        "record": "15–2 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ciryl-gane",
+        "weight_class": "Heavyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+      },
+      {
+        "cc": "GB",
+        "id": "tom-aspinall",
+        "movement": 0,
+        "name": "Tom Aspinall",
+        "nationality": "England",
+        "rank": "1",
+        "record": "15–3 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tom-aspinall",
+        "weight_class": "Heavyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Tom_Aspinall"
+      },
+      {
+        "cc": "RU",
+        "id": "alexander-volkov",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Rizvan Kuniev",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Alexander Volkov",
+        "nationality": "Russia",
+        "rank": "2",
+        "record": "41–11",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alexander-volkov",
+        "wiki": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)"
+      },
+      {
+        "cc": "RU",
+        "id": "sergei-pavlovich",
+        "last_fight": {
+          "event": "UFC Fight Night 277",
+          "opponent": "Tallison Teixeira",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Sergei Pavlovich",
+        "nationality": "Russia",
+        "next_fight": {
+          "event": "UFC 335",
+          "opponent": "Alex Pereira"
+        },
+        "rank": "3",
+        "record": "21–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/athlete/sergei-pavlovich",
+        "wiki": "https://en.wikipedia.org/wiki/Sergei_Pavlovich"
+      },
+      {
+        "cc": "US",
+        "id": "josh-hokit",
+        "last_fight": {
+          "event": "UFC 334",
+          "opponent": "Ciryl Gane",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Josh Hokit",
+        "nationality": "United States",
+        "rank": "4",
+        "record": "10–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/josh-hokit",
+        "wiki": "https://en.wikipedia.org/wiki/Josh_Hokit"
+      },
+      {
+        "cc": "US",
+        "id": "curtis-blaydes",
+        "last_fight": {
+          "event": "UFC Fight Night 288",
+          "opponent": "Waldo Cortes-Acosta",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Curtis Blaydes",
+        "nationality": "United States",
+        "rank": "5",
+        "record": "20–6 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/curtis-blaydes",
+        "wiki": "https://en.wikipedia.org/wiki/Curtis_Blaydes"
+      },
+      {
+        "cc": "BR",
+        "id": "johnny-walker",
+        "last_fight": {
+          "event": "UFC Fight Night 293",
+          "opponent": "Waldo Cortes-Acosta",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Johnny Walker",
+        "nationality": "Brazil",
+        "rank": "6",
+        "record": "24–10 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/johnny-walker",
+        "wiki": "https://en.wikipedia.org/wiki/Johnny_Walker_(fighter)"
+      },
+      {
+        "cc": "RU",
+        "id": "rizvan-kuniev",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Alexander Volkov",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Rizvan Kuniev",
+        "nationality": "Russia",
+        "rank": "7",
+        "record": "14–4–1 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/rizvan-kuniev",
+        "wiki": "https://en.wikipedia.org/wiki/Rizvan_Kuniev"
+      },
+      {
+        "cc": "DO",
+        "id": "waldo-cortes-acosta",
+        "last_fight": {
+          "event": "UFC Fight Night 293",
+          "opponent": "Johnny Walker",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Waldo Cortes-Acosta",
+        "nationality": "Dominican Republic",
+        "rank": "8",
+        "record": "17–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/waldo-cortes-acosta",
+        "wiki": "https://en.wikipedia.org/wiki/Waldo_Cortes-Acosta"
+      },
+      {
+        "cc": "BR",
+        "id": "vitor-petrino",
+        "last_fight": {
+          "event": "UFC Fight Night 285",
+          "opponent": "Serghei Spivac",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Vitor Petrino",
+        "nationality": "Brazil",
+        "rank": "9",
+        "record": "15–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/vitor-petrino",
+        "wiki": "https://en.wikipedia.org/wiki/Vitor_Petrino"
+      },
+      {
+        "cc": "MD",
+        "id": "serghei-spivac",
+        "last_fight": {
+          "event": "UFC Fight Night 285",
+          "opponent": "Vitor Petrino",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Serghei Spivac",
+        "nationality": "Moldova",
+        "next_fight": {
+          "event": "(November 29, 2026) – Bout scrapped",
+          "opponent": null
+        },
+        "rank": "10",
+        "record": "18–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/serghei-spivac",
+        "wiki": "https://en.wikipedia.org/wiki/Serghei_Spivac"
+      },
+      {
+        "cc": "HR",
+        "id": "ante-delija",
+        "last_fight": {
+          "event": "UFC Fight Night 267",
+          "opponent": "Serghei Spivac",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Ante Delija",
+        "nationality": "Croatia",
+        "next_fight": {
+          "event": "(July 17, 2026) – Undisclosed injury",
+          "opponent": null
+        },
+        "rank": "11",
+        "record": "26–8",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ante-delija",
+        "wiki": "https://en.wikipedia.org/wiki/Ante_Delija"
+      },
+      {
+        "cc": "BR",
+        "id": "valter-walker",
+        "last_fight": {
+          "event": "UFC Fight Night 282",
+          "opponent": "Thomas Petersen",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Valter Walker",
+        "nationality": "Brazil",
+        "rank": "12",
+        "record": "16–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/valter-walker",
+        "wiki": "https://en.wikipedia.org/wiki/Valter_Walker"
+      },
+      {
+        "cc": "US",
+        "id": "tyrell-fortune",
+        "last_fight": {
+          "event": "UFC Fight Night 282",
+          "opponent": "Rizvan Kuniev",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Tyrell Fortune",
+        "nationality": "United States",
+        "rank": "13",
+        "record": "18–4 (2 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tyrell-fortune",
+        "wiki": "https://en.wikipedia.org/wiki/Tyrell_Fortune"
+      },
+      {
+        "cc": "US",
+        "id": "derrick-lewis",
+        "last_fight": {
+          "event": "UFC Freedom 250",
+          "opponent": "Josh Hokit",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Derrick Lewis",
+        "nationality": "United States",
+        "rank": "14",
+        "record": "29–14 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/derrick-lewis",
+        "wiki": "https://en.wikipedia.org/wiki/Derrick_Lewis"
+      },
+      {
+        "cc": "RS",
+        "id": "aleksandar-rakic",
+        "last_fight": {
+          "event": "UFC Fight Night 283",
+          "opponent": "Marcin Tybura",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Aleksandar Rakić",
+        "nationality": "Serbia",
+        "rank": "15",
+        "record": "15–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/aleksandar-rakic",
+        "wiki": "https://en.wikipedia.org/wiki/Aleksandar_Rakić"
+      }
+    ],
+    "light-heavyweight": [
+      {
+        "cc": "NZ",
+        "id": "carlos-ulberg",
+        "movement": 0,
+        "name": "Carlos Ulberg",
+        "nationality": "New Zealand",
+        "rank": "C",
+        "record": "15–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/carlos-ulberg",
+        "weight_class": "Light heavyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Carlos_Ulberg"
+      },
+      {
+        "cc": "RU",
+        "id": "magomed-ankalaev",
+        "last_fight": {
+          "event": "UFC Fight Night 282",
+          "opponent": "Bogdan Guskov",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Magomed Ankalaev",
+        "nationality": "Russia",
+        "rank": "1",
+        "record": "21–2–1 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/magomed-ankalaev",
+        "wiki": "https://en.wikipedia.org/wiki/Magomed_Ankalaev"
+      },
+      {
+        "cc": "NZ",
+        "id": "navajo-stirling",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Jiří Procházka",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Navajo Stirling",
+        "nationality": "New Zealand",
+        "rank": "2",
+        "record": "12–0",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/navajo-stirling",
+        "wiki": "https://en.wikipedia.org/wiki/Navajo_Stirling"
+      },
+      {
+        "cc": "CZ",
+        "id": "jiri-prochazka",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Navajo Stirling",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Jiří Procházka",
+        "nationality": "Czech Republic",
+        "rank": "3",
+        "record": "32–7–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/jiri-prochazka",
+        "wiki": "https://en.wikipedia.org/wiki/Jiří_Procházka"
+      },
+      {
+        "cc": "BR",
+        "id": "alex-pereira",
+        "movement": 0,
+        "name": "Alex Pereira",
+        "nationality": "Brazil",
+        "rank": "4",
+        "record": "13–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/athlete/alex-pereira",
+        "weight_class": "Heavyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Alex_Pereira"
+      },
+      {
+        "cc": "US",
+        "id": "khalil-rountree-jr",
+        "last_fight": {
+          "event": "UFC 320",
+          "opponent": "Jiří Procházka",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Khalil Rountree Jr.",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "(July 13, 2026) – Undisclosed injury",
+          "opponent": null
+        },
+        "rank": "5",
+        "record": "14–7 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/khalil-rountree-jr",
+        "wiki": "https://en.wikipedia.org/wiki/Khalil_Rountree_Jr."
+      },
+      {
+        "cc": "US",
+        "id": "dominick-reyes",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Azamat Murzakanov",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Dominick Reyes",
+        "nationality": "United States",
+        "rank": "6",
+        "record": "17–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/dominick-reyes",
+        "wiki": "https://en.wikipedia.org/wiki/Dominick_Reyes"
+      },
+      {
+        "cc": "BR",
+        "id": "paulo-costa",
+        "last_fight": {
+          "event": "UFC 327",
+          "opponent": "Azamat Murzakanov",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Paulo Costa",
+        "nationality": "Brazil",
+        "rank": "7",
+        "record": "16–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/paulo-costa",
+        "wiki": "https://en.wikipedia.org/wiki/Paulo_Costa"
+      },
+      {
+        "cc": "UZ",
+        "id": "bogdan-guskov",
+        "last_fight": {
+          "event": "UFC Fight Night 282",
+          "opponent": "Magomed Ankalaev",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Bogdan Guskov",
+        "nationality": "Uzbekistan",
+        "next_fight": {
+          "event": "UFC Fight Night 298",
+          "opponent": "Robert Whittaker"
+        },
+        "rank": "8",
+        "record": "18–4–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/bogdan-guskov",
+        "wiki": "https://en.wikipedia.org/wiki/Bogdan_Guskov"
+      },
+      {
+        "cc": "RU",
+        "id": "azamat-murzakanov",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Dominick Reyes",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Azamat Murzakanov",
+        "nationality": "Russia",
+        "rank": "9",
+        "record": "16–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/azamat-murzakanov",
+        "wiki": "https://en.wikipedia.org/wiki/Azamat_Murzakanov"
+      },
+      {
+        "cc": "AU",
+        "id": "robert-whittaker",
+        "last_fight": {
+          "event": "UFC 329",
+          "opponent": "Nikita Krylov",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Robert Whittaker",
+        "nationality": "Australia",
+        "next_fight": {
+          "event": "UFC Fight Night 298",
+          "opponent": "Bogdan Guskov"
+        },
+        "rank": "10",
+        "record": "27–9",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/robert-whittaker",
+        "wiki": "https://en.wikipedia.org/wiki/Robert_Whittaker_(fighter)"
+      },
+      {
+        "cc": "PL",
+        "id": "jan-b-achowicz",
+        "last_fight": {
+          "event": "UFC Fight Night 283",
+          "opponent": "Navajo Stirling",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Jan Błachowicz",
+        "nationality": "Poland",
+        "rank": "11",
+        "record": "29–12–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/jan-blachowicz",
+        "wiki": "https://en.wikipedia.org/wiki/Jan_Błachowicz"
+      },
+      {
+        "cc": "TR",
+        "id": "abdul-rakhman-yakhyaev",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Nikita Krylov",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Abdul-Rakhman Yakhyaev",
+        "nationality": "Turkey",
+        "rank": "12",
+        "record": "11–0",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/abdulrakhman-yakhyaev",
+        "wiki": "https://en.wikipedia.org/wiki/Abdul-Rakhman_Yakhyaev"
+      },
+      {
+        "cc": "US",
+        "id": "alonzo-menifield",
+        "last_fight": {
+          "event": "UFC 331",
+          "opponent": "Iwo Baraniewski",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Alonzo Menifield",
+        "nationality": "United States",
+        "rank": "13",
+        "record": "19–6–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alonzo-menifield",
+        "wiki": "https://en.wikipedia.org/wiki/Alonzo_Menifield"
+      },
+      {
+        "cc": "NL",
+        "id": "reinier-de-ridder",
+        "last_fight": {
+          "event": "UFC Fight Night 285",
+          "opponent": "Roman Dolidze",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Reinier de Ridder",
+        "nationality": "Netherlands",
+        "rank": "14",
+        "record": "22–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/reinier-de-ridder",
+        "wiki": "https://en.wikipedia.org/wiki/Reinier_de_Ridder"
+      },
+      {
+        "cc": "RU",
+        "id": "nikita-krylov",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Abdul-Rakhman Yakhyaev",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Nikita Krylov",
+        "nationality": "Russia",
+        "rank": "15",
+        "record": "31–13",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/nikita-krylov",
+        "wiki": "https://en.wikipedia.org/wiki/Nikita_Krylov"
+      }
+    ],
+    "lightweight": [
+      {
+        "cc": "US",
+        "id": "justin-gaethje",
+        "movement": 0,
+        "name": "Justin Gaethje",
+        "nationality": "United States",
+        "rank": "C",
+        "record": "28–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/justin-gaethje",
+        "weight_class": "Lightweight",
+        "wiki": "https://en.wikipedia.org/wiki/Justin_Gaethje"
+      },
+      {
+        "cc": "GE",
+        "id": "ilia-topuria",
+        "movement": 0,
+        "name": "Ilia Topuria",
+        "nationality": "Georgia (country)",
+        "rank": "1",
+        "record": "17–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ilia-topuria",
+        "weight_class": "Lightweight",
+        "wiki": "https://en.wikipedia.org/wiki/Ilia_Topuria"
+      },
+      {
+        "cc": "AM",
+        "id": "arman-tsarukyan",
+        "movement": 0,
+        "name": "Arman Tsarukyan",
+        "nationality": "Armenia",
+        "rank": "2",
+        "record": "24–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/arman-tsarukyan",
+        "weight_class": "Lightweight",
+        "wiki": "https://en.wikipedia.org/wiki/Arman_Tsarukyan"
+      },
+      {
+        "cc": "BR",
+        "id": "charles-oliveira",
+        "last_fight": {
+          "event": "UFC 326",
+          "opponent": "Max Holloway",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Charles Oliveira",
+        "nationality": "Brazil",
+        "next_fight": {
+          "event": "UFC 335",
+          "opponent": "Diego Lopes"
+        },
+        "rank": "3",
+        "record": "37–11 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/athlete/charles-oliveira",
+        "wiki": "https://en.wikipedia.org/wiki/Charles_Oliveira"
+      },
+      {
+        "cc": "US",
+        "id": "max-holloway",
+        "last_fight": {
+          "event": "UFC 329",
+          "opponent": "Conor McGregor",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Max Holloway",
+        "nationality": "United States",
+        "rank": "4",
+        "record": "28–9",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/max-holloway",
+        "wiki": "https://en.wikipedia.org/wiki/Max_Holloway"
+      },
+      {
+        "cc": "GB",
+        "id": "paddy-pimblett",
+        "last_fight": {
+          "event": "UFC 329",
+          "opponent": "Benoît Saint Denis",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Paddy Pimblett",
+        "nationality": "England",
+        "rank": "5",
+        "record": "24–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/paddy-pimblett",
+        "wiki": "https://en.wikipedia.org/wiki/Paddy_Pimblett"
+      },
+      {
+        "cc": "FR",
+        "id": "benoit-saint-denis",
+        "last_fight": {
+          "event": "UFC 329",
+          "opponent": "Paddy Pimblett",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Benoît Saint Denis",
+        "nationality": "France",
+        "next_fight": {
+          "event": "UFC Fight Night 298",
+          "opponent": "Quillan Salkilld"
+        },
+        "rank": "6",
+        "record": "17–4 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/benoit-saint-denis",
+        "wiki": "https://en.wikipedia.org/wiki/Benoît_Saint_Denis"
+      },
+      {
+        "cc": "AU",
+        "id": "quillan-salkilld",
+        "last_fight": {
+          "event": "UFC Fight Night 284",
+          "opponent": "Mateusz Gamrot",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Quillan Salkilld",
+        "nationality": "Australia",
+        "next_fight": {
+          "event": "UFC Fight Night 298",
+          "opponent": "Benoît Saint Denis"
+        },
+        "rank": "7",
+        "record": "13–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/quillan-salkilld",
+        "wiki": "https://en.wikipedia.org/wiki/Quillan_Salkilld"
+      },
+      {
+        "cc": "BR",
+        "id": "mauricio-ruffy",
+        "last_fight": {
+          "event": "UFC 331",
+          "opponent": "Arman Tsarukyan",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Maurício Ruffy",
+        "nationality": "Brazil",
+        "rank": "8",
+        "record": "14–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/mauricio-ruffy",
+        "wiki": "https://en.wikipedia.org/wiki/Maurício_Ruffy"
+      },
+      {
+        "cc": "FR",
+        "id": "salahdine-parnasse",
+        "last_fight": {
+          "event": "UFC Fight Night 287",
+          "opponent": "Dan Hooker",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Salahdine Parnasse",
+        "nationality": "France",
+        "rank": "9",
+        "record": "24–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/salahdine-parnasse",
+        "wiki": "https://en.wikipedia.org/wiki/Salahdine_Parnasse"
+      },
+      {
+        "cc": "PL",
+        "id": "mateusz-gamrot",
+        "last_fight": {
+          "event": "UFC Fight Night 284",
+          "opponent": "Quillan Salkilld",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Mateusz Gamrot",
+        "nationality": "Poland",
+        "rank": "10",
+        "record": "26–5 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/mateusz-gamrot",
+        "wiki": "https://en.wikipedia.org/wiki/Mateusz_Gamrot"
+      },
+      {
+        "cc": "AZ",
+        "id": "rafael-fiziev",
+        "last_fight": {
+          "event": "UFC Fight Night 280",
+          "opponent": "Manuel Torres",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Rafael Fiziev",
+        "nationality": "Azerbaijan",
+        "next_fight": {
+          "event": "UFC Fight Night 300",
+          "opponent": "Esteban Ribovics"
+        },
+        "rank": "11",
+        "record": "14–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/rafael-fiziev",
+        "wiki": "https://en.wikipedia.org/wiki/Rafael_Fiziev"
+      },
+      {
+        "cc": "AU",
+        "id": "tom-nolan",
+        "last_fight": {
+          "event": "UFC Fight Night 292",
+          "opponent": "Renato Moicano",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Tom Nolan",
+        "nationality": "Australia",
+        "rank": "12",
+        "record": "12–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tom-nolan",
+        "wiki": "https://en.wikipedia.org/wiki/Tom_Nolan_(fighter)"
+      },
+      {
+        "cc": "BR",
+        "id": "renato-moicano",
+        "last_fight": {
+          "event": "UFC Fight Night 292",
+          "opponent": "Tom Nolan",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Renato Moicano",
+        "nationality": "Brazil",
+        "rank": "13",
+        "record": "21–8–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/renato-moicano",
+        "wiki": "https://en.wikipedia.org/wiki/Renato_Moicano"
+      },
+      {
+        "cc": "NZ",
+        "id": "dan-hooker",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Brian Ortega",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Dan Hooker",
+        "nationality": "New Zealand",
+        "rank": "14",
+        "record": "25–15",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/dan-hooker",
+        "wiki": "https://en.wikipedia.org/wiki/Dan_Hooker"
+      },
+      {
+        "cc": "US",
+        "id": "grant-dawson",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Nurullo Aliev",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Grant Dawson",
+        "nationality": "United States",
+        "rank": "15",
+        "record": "25–3–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/grant-dawson",
+        "wiki": "https://en.wikipedia.org/wiki/Grant_Dawson"
+      }
+    ],
+    "mens-p4p": [
+      {
+        "cc": "RU",
+        "id": "islam-makhachev",
+        "movement": 0,
+        "name": "Islam Makhachev",
+        "nationality": "Russia",
+        "rank": "1",
+        "record": "29–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/islam-makhachev",
+        "weight_class": "Welterweight",
+        "wiki": "https://en.wikipedia.org/wiki/Islam_Makhachev"
+      },
+      {
+        "cc": "AU",
+        "id": "alexander-volkanovski",
+        "movement": 0,
+        "name": "Alexander Volkanovski",
+        "nationality": "Australia",
+        "rank": "2",
+        "record": "29–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alexander-volkanovski",
+        "weight_class": "Featherweight",
+        "wiki": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
+      },
+      {
+        "cc": "RU",
+        "id": "petr-yan",
+        "movement": 0,
+        "name": "Petr Yan",
+        "nationality": "Russia",
+        "rank": "3",
+        "record": "21–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/petr-yan",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Petr_Yan"
+      },
+      {
+        "cc": "US",
+        "id": "justin-gaethje",
+        "movement": 0,
+        "name": "Justin Gaethje",
+        "nationality": "United States",
+        "rank": "4",
+        "record": "28–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/justin-gaethje",
+        "weight_class": "Lightweight",
+        "wiki": "https://en.wikipedia.org/wiki/Justin_Gaethje"
+      },
+      {
+        "cc": "GE",
+        "id": "ilia-topuria",
+        "movement": 0,
+        "name": "Ilia Topuria",
+        "nationality": "Georgia (country)",
+        "rank": "5",
+        "record": "17–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ilia-topuria",
+        "weight_class": "Lightweight",
+        "wiki": "https://en.wikipedia.org/wiki/Ilia_Topuria"
+      },
+      {
+        "cc": "MM",
+        "id": "joshua-van",
+        "movement": 0,
+        "name": "Joshua Van",
+        "nationality": "Myanmar",
+        "rank": "6",
+        "record": "18–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/joshua-van",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Joshua_Van"
+      },
+      {
+        "cc": "US",
+        "id": "sean-strickland",
+        "movement": 0,
+        "name": "Sean Strickland",
+        "nationality": "United States",
+        "rank": "7",
+        "record": "31–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/sean-strickland",
+        "weight_class": "Middleweight",
+        "wiki": "https://en.wikipedia.org/wiki/Sean_Strickland"
+      },
+      {
+        "cc": "FR",
+        "id": "ciryl-gane",
+        "movement": 0,
+        "name": "Ciryl Gane",
+        "nationality": "France",
+        "rank": "8",
+        "record": "15–2 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ciryl-gane",
+        "weight_class": "Heavyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Ciryl_Gane"
+      },
+      {
+        "cc": "GB",
+        "id": "tom-aspinall",
+        "movement": 0,
+        "name": "Tom Aspinall",
+        "nationality": "England",
+        "rank": "9",
+        "record": "15–3 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tom-aspinall",
+        "weight_class": "Heavyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Tom_Aspinall"
+      },
+      {
+        "cc": "GE",
+        "id": "merab-dvalishvili",
+        "movement": 0,
+        "name": "Merab Dvalishvili",
+        "nationality": "Georgia (country)",
+        "rank": "10",
+        "record": "21–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/merab-dvalishvili",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Merab_Dvalishvili"
+      },
+      {
+        "cc": "BR",
+        "id": "alex-pereira",
+        "movement": 0,
+        "name": "Alex Pereira",
+        "nationality": "Brazil",
+        "rank": "11",
+        "record": "13–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/athlete/alex-pereira",
+        "weight_class": "Heavyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Alex_Pereira"
+      },
+      {
+        "cc": "AE",
+        "id": "khamzat-chimaev",
+        "movement": 0,
+        "name": "Khamzat Chimaev",
+        "nationality": "United Arab Emirates",
+        "rank": "12",
+        "record": "15–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/khamzat-chimaev",
+        "weight_class": "Middleweight",
+        "wiki": "https://en.wikipedia.org/wiki/Khamzat_Chimaev"
+      },
+      {
+        "cc": "AM",
+        "id": "arman-tsarukyan",
+        "movement": 0,
+        "name": "Arman Tsarukyan",
+        "nationality": "Armenia",
+        "rank": "13",
+        "record": "24–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/arman-tsarukyan",
+        "weight_class": "Lightweight",
+        "wiki": "https://en.wikipedia.org/wiki/Arman_Tsarukyan"
+      },
+      {
+        "cc": "BR",
+        "id": "alexandre-pantoja",
+        "movement": 0,
+        "name": "Alexandre Pantoja",
+        "nationality": "Brazil",
+        "rank": "14",
+        "record": "30–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alexandre-pantoja",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Alexandre_Pantoja"
+      },
+      {
+        "cc": "NZ",
+        "id": "carlos-ulberg",
+        "movement": 0,
+        "name": "Carlos Ulberg",
+        "nationality": "New Zealand",
+        "rank": "15",
+        "record": "15–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/carlos-ulberg",
+        "weight_class": "Light heavyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Carlos_Ulberg"
+      }
+    ],
+    "middleweight": [
+      {
+        "cc": "US",
+        "id": "sean-strickland",
+        "movement": 0,
+        "name": "Sean Strickland",
+        "nationality": "United States",
+        "rank": "C",
+        "record": "31–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/sean-strickland",
+        "weight_class": "Middleweight",
+        "wiki": "https://en.wikipedia.org/wiki/Sean_Strickland"
+      },
+      {
+        "cc": "AE",
+        "id": "khamzat-chimaev",
+        "movement": 0,
+        "name": "Khamzat Chimaev",
+        "nationality": "United Arab Emirates",
+        "rank": "1",
+        "record": "15–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/khamzat-chimaev",
+        "weight_class": "Middleweight",
+        "wiki": "https://en.wikipedia.org/wiki/Khamzat_Chimaev"
+      },
+      {
+        "cc": "ZA",
+        "id": "dricus-du-plessis",
+        "last_fight": {
+          "event": "UFC Fight Night 281",
+          "opponent": "Kamaru Usman",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Dricus du Plessis",
+        "nationality": "South Africa",
+        "rank": "2",
+        "record": "24–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/dricus-du-plessis",
+        "wiki": "https://en.wikipedia.org/wiki/Dricus_du_Plessis"
+      },
+      {
+        "cc": "FR",
+        "id": "nassourdine-imavov",
+        "last_fight": {
+          "event": "UFC Fight Night 258",
+          "opponent": "Caio Borralho",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Nassourdine Imavov",
+        "nationality": "France",
+        "next_fight": {
+          "event": "UFC 337",
+          "opponent": "Sean Strickland"
+        },
+        "rank": "3",
+        "record": "17–4 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/nassourdine-imavov",
+        "wiki": "https://en.wikipedia.org/wiki/Nassourdine_Imavov"
+      },
+      {
+        "cc": "US",
+        "id": "brendan-allen",
+        "last_fight": {
+          "event": "UFC Fight Night 290",
+          "opponent": "Christian Leroy Duncan",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Brendan Allen",
+        "nationality": "United States",
+        "rank": "4",
+        "record": "28–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/brendan-allen",
+        "wiki": "https://en.wikipedia.org/wiki/Brendan_Allen"
+      },
+      {
+        "cc": "BR",
+        "id": "caio-borralho",
+        "last_fight": {
+          "event": "UFC 334",
+          "opponent": "Yousri Belgaroui",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Caio Borralho",
+        "nationality": "Brazil",
+        "rank": "5",
+        "record": "19–2 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/caio-borralho",
+        "wiki": "https://en.wikipedia.org/wiki/Caio_Borralho"
+      },
+      {
+        "cc": "US",
+        "id": "joe-pyfer",
+        "last_fight": {
+          "event": "UFC Fight Night 271",
+          "opponent": "Israel Adesanya",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Joe Pyfer",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "UFC Fight Night 299",
+          "opponent": "Bo Nickal"
+        },
+        "rank": "6",
+        "record": "16–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/joe-pyfer",
+        "wiki": "https://en.wikipedia.org/wiki/Joe_Pyfer"
+      },
+      {
+        "cc": "BR",
+        "id": "gregory-rodrigues",
+        "last_fight": {
+          "event": "UFC Fight Night 285",
+          "opponent": "Anthony Hernandez",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Gregory Rodrigues",
+        "nationality": "Brazil",
+        "rank": "7",
+        "record": "20–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/gregory-rodrigues",
+        "wiki": "https://en.wikipedia.org/wiki/Gregory_Rodrigues"
+      },
+      {
+        "cc": "US",
+        "id": "anthony-hernandez",
+        "last_fight": {
+          "event": "UFC Fight Night 285",
+          "opponent": "Gregory Rodrigues",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Anthony Hernandez",
+        "nationality": "United States",
+        "rank": "8",
+        "record": "15–4 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/anthony-hernandez",
+        "wiki": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
+      },
+      {
+        "cc": "GB",
+        "id": "christian-leroy-duncan",
+        "last_fight": {
+          "event": "UFC Fight Night 290",
+          "opponent": "Brendan Allen",
+          "result": "Loss"
+        },
+        "movement": 1,
+        "name": "Christian Leroy Duncan",
+        "nationality": "England",
+        "rank": "9",
+        "record": "15–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/christian-leroy-duncan",
+        "wiki": "https://en.wikipedia.org/wiki/Christian_Leroy_Duncan"
+      },
+      {
+        "cc": "RU",
+        "id": "roman-kopylov",
+        "last_fight": {
+          "event": "UFC Fight Night 295",
+          "opponent": "Israel Adesanya",
+          "result": "Win"
+        },
+        "movement": "new",
+        "name": "Roman Kopylov",
+        "nationality": "Russia",
+        "rank": "10",
+        "record": "17–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/roman-kopylov",
+        "wiki": "https://en.wikipedia.org/wiki/Roman_Kopylov"
+      },
+      {
+        "cc": "RU",
+        "id": "ikram-aliskerov",
+        "last_fight": {
+          "event": "UFC Fight Night 294",
+          "opponent": "Jared Cannonier",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Ikram Aliskerov",
+        "nationality": "Russia",
+        "rank": "11",
+        "record": "19–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ikram-aliskerov",
+        "wiki": "https://en.wikipedia.org/wiki/Ikram_Aliskerov"
+      },
+      {
+        "cc": "DE",
+        "id": "abusupiyan-magomedov",
+        "last_fight": {
+          "event": "UFC 333",
+          "opponent": "Cameron Rowston",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Abusupiyan Magomedov",
+        "nationality": "Germany",
+        "rank": "12",
+        "record": "30–7–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/abus-magomedov",
+        "wiki": "https://en.wikipedia.org/wiki/Abusupiyan_Magomedov"
+      },
+      {
+        "cc": "NG",
+        "id": "israel-adesanya",
+        "last_fight": {
+          "event": "UFC Fight Night 295",
+          "opponent": "Roman Kopylov",
+          "result": "Loss"
+        },
+        "movement": -4,
+        "name": "Israel Adesanya",
+        "nationality": "Nigeria",
+        "rank": "13",
+        "record": "24–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/israel-adesanya",
+        "wiki": "https://en.wikipedia.org/wiki/Israel_Adesanya"
+      },
+      {
+        "cc": "US",
+        "id": "bo-nickal",
+        "last_fight": {
+          "event": "UFC Freedom 250",
+          "opponent": "Kyle Daukaus",
+          "result": "Win"
+        },
+        "movement": -1,
+        "name": "Bo Nickal",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "UFC Fight Night 299",
+          "opponent": "Joe Pyfer"
+        },
+        "rank": "14",
+        "record": "9–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/bo-nickal",
+        "wiki": "https://en.wikipedia.org/wiki/Bo_Nickal"
+      },
+      {
+        "cc": "RU",
+        "id": "sharabutdin-magomedov",
+        "last_fight": {
+          "event": "UFC Fight Night 280",
+          "opponent": "Michel Pereira",
+          "result": "Win"
+        },
+        "movement": -1,
+        "name": "Sharabutdin Magomedov",
+        "nationality": "Russia",
+        "next_fight": {
+          "event": "(December 2, 2026) – Undisclosed health issues",
+          "opponent": null
+        },
+        "rank": "15",
+        "record": "18–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/shara-magomedov",
+        "wiki": "https://en.wikipedia.org/wiki/Sharabutdin_Magomedov"
+      }
+    ],
+    "welterweight": [
+      {
+        "cc": "RU",
+        "id": "islam-makhachev",
+        "movement": 0,
+        "name": "Islam Makhachev",
+        "nationality": "Russia",
+        "rank": "C",
+        "record": "29–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/islam-makhachev",
+        "weight_class": "Welterweight",
+        "wiki": "https://en.wikipedia.org/wiki/Islam_Makhachev"
+      },
+      {
+        "cc": "IE",
+        "id": "ian-machado-garry",
+        "last_fight": {
+          "event": "UFC Fight Night 295",
+          "opponent": "Yaroslav Amosov",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Ian Machado Garry",
+        "nationality": "Republic of Ireland",
+        "rank": "1",
+        "record": "18–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ian-machado-garry",
+        "wiki": "https://en.wikipedia.org/wiki/Ian_Machado_Garry"
+      },
+      {
+        "cc": "BR",
+        "id": "carlos-prates",
+        "last_fight": {
+          "event": "UFC Fight Night 275",
+          "opponent": "Jack Della Maddalena",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Carlos Prates",
+        "nationality": "Brazil",
+        "next_fight": {
+          "event": "UFC 336",
+          "opponent": "Michael Morales"
+        },
+        "rank": "2",
+        "record": "24–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/carlos-prates",
+        "wiki": "https://en.wikipedia.org/wiki/Carlos_Prates"
+      },
+      {
+        "cc": "EC",
+        "id": "michael-morales",
+        "last_fight": {
+          "event": "UFC 322",
+          "opponent": "Sean Brady",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Michael Morales",
+        "nationality": "Ecuador",
+        "next_fight": {
+          "event": "UFC 336",
+          "opponent": "Carlos Prates"
+        },
+        "rank": "3",
+        "record": "19–0",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/michael-morales",
+        "wiki": "https://en.wikipedia.org/wiki/Michael_Morales_(fighter)"
+      },
+      {
+        "cc": "AU",
+        "id": "jack-della-maddalena",
+        "last_fight": {
+          "event": "UFC Fight Night 275",
+          "opponent": "Carlos Prates",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Jack Della Maddalena",
+        "nationality": "Australia",
+        "rank": "4",
+        "record": "18–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/jack-della-maddalena",
+        "wiki": "https://en.wikipedia.org/wiki/Jack_Della_Maddalena"
+      },
+      {
+        "cc": "BR",
+        "id": "gabriel-bonfim",
+        "last_fight": {
+          "event": "UFC Fight Night 278",
+          "opponent": "Belal Muhammad",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Gabriel Bonfim",
+        "nationality": "Brazil",
+        "next_fight": {
+          "event": "UFC Fight Night 297",
+          "opponent": "Sean Brady"
+        },
+        "rank": "5",
+        "record": "20–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/gabriel-bonfim",
+        "wiki": "https://en.wikipedia.org/wiki/Gabriel_Bonfim"
+      },
+      {
+        "cc": "US",
+        "id": "sean-brady",
+        "last_fight": {
+          "event": "UFC 328",
+          "opponent": "Joaquin Buckley",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Sean Brady",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "UFC Fight Night 297",
+          "opponent": "Gabriel Bonfim"
+        },
+        "rank": "6",
+        "record": "19–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/sean-brady",
+        "wiki": "https://en.wikipedia.org/wiki/Sean_Brady_(fighter)"
+      },
+      {
+        "cc": "US",
+        "id": "belal-muhammad",
+        "last_fight": {
+          "event": "UFC Fight Night 278",
+          "opponent": "Gabriel Bonfim",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Belal Muhammad",
+        "nationality": "United States",
+        "rank": "7",
+        "record": "24–6 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/belal-muhammad",
+        "wiki": "https://en.wikipedia.org/wiki/Belal_Muhammad"
+      },
+      {
+        "cc": "GB",
+        "id": "leon-edwards",
+        "last_fight": {
+          "event": "UFC 322",
+          "opponent": "Carlos Prates",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Leon Edwards",
+        "nationality": "England",
+        "rank": "8",
+        "record": "22–6 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/leon-edwards",
+        "wiki": "https://en.wikipedia.org/wiki/Leon_Edwards"
+      },
+      {
+        "cc": "CA",
+        "id": "mike-malott",
+        "last_fight": {
+          "event": "UFC Fight Night 291",
+          "opponent": "Joaquin Buckley",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Mike Malott",
+        "nationality": "Canada",
+        "rank": "9",
+        "record": "15–2–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/mike-malott",
+        "wiki": "https://en.wikipedia.org/wiki/Mike_Malott"
+      },
+      {
+        "cc": "NG",
+        "id": "kamaru-usman",
+        "last_fight": {
+          "event": "UFC Fight Night 281",
+          "opponent": "Dricus du Plessis",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Kamaru Usman",
+        "nationality": "Nigeria",
+        "rank": "10",
+        "record": "21–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/kamaru-usman",
+        "wiki": "https://en.wikipedia.org/wiki/Kamaru_Usman"
+      },
+      {
+        "cc": "RS",
+        "id": "uros-medic",
+        "last_fight": {
+          "event": "UFC 334",
+          "opponent": "Kevin Holland",
+          "result": "Draw"
+        },
+        "movement": 0,
+        "name": "Uroš Medić",
+        "nationality": "Serbia",
+        "rank": "11",
+        "record": "14–3–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/uros-medic",
+        "wiki": "https://en.wikipedia.org/wiki/Uroš_Medić"
+      },
+      {
+        "cc": "UA",
+        "id": "yaroslav-amosov",
+        "last_fight": {
+          "event": "UFC Fight Night 295",
+          "opponent": "Ian Machado Garry",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Yaroslav Amosov",
+        "nationality": "Ukraine",
+        "rank": "12",
+        "record": "30–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/yaroslav-amosov",
+        "wiki": "https://en.wikipedia.org/wiki/Yaroslav_Amosov"
+      },
+      {
+        "cc": "US",
+        "id": "joaquin-buckley",
+        "last_fight": {
+          "event": "UFC Fight Night 291",
+          "opponent": "Mike Malott",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Joaquin Buckley",
+        "nationality": "United States",
+        "rank": "13",
+        "record": "21–9",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/joaquin-buckley",
+        "wiki": "https://en.wikipedia.org/wiki/Joaquin_Buckley"
+      },
+      {
+        "cc": "US",
+        "id": "kevin-holland",
+        "last_fight": {
+          "event": "UFC 334",
+          "opponent": "Uroš Medić",
+          "result": "Draw"
+        },
+        "movement": 0,
+        "name": "Kevin Holland",
+        "nationality": "United States",
+        "rank": "14",
+        "record": "29–15–1 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/kevin-holland",
+        "wiki": "https://en.wikipedia.org/wiki/Kevin_Holland"
+      },
+      {
+        "cc": "US",
+        "id": "daniel-rodriguez",
+        "last_fight": {
+          "event": "UFC Fight Night 283",
+          "opponent": "Uroš Medić",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Daniel Rodriguez",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "UFC Fight Night 296",
+          "opponent": "Roberto Soldić"
+        },
+        "rank": "15",
+        "record": "20–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/daniel-rodriguez",
+        "wiki": "https://en.wikipedia.org/wiki/Daniel_Rodriguez_(fighter)"
+      }
+    ],
+    "womens-bantamweight": [
+      {
+        "cc": "US",
+        "id": "kayla-harrison",
+        "movement": 0,
+        "name": "Kayla Harrison",
+        "nationality": "United States",
+        "rank": "C",
+        "record": "20–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/kayla-harrison",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Kayla_Harrison"
+      },
+      {
+        "cc": "BR",
+        "id": "amanda-nunes",
+        "movement": 0,
+        "name": "Amanda Nunes",
+        "nationality": "Brazil",
+        "rank": "1",
+        "record": "23–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/amanda-nunes",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Amanda_Nunes"
+      },
+      {
+        "cc": "US",
+        "id": "julianna-pena",
+        "movement": 0,
+        "name": "Julianna Peña",
+        "nationality": "United States",
+        "rank": "2",
+        "record": "12–6",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/julianna-pena",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Julianna_Peña"
+      },
+      {
+        "cc": "PA",
+        "id": "joselyne-edwards",
+        "movement": 0,
+        "name": "Joselyne Edwards",
+        "nationality": "Panama",
+        "rank": "2",
+        "record": "18–6",
+        "tied": true,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/joselyne-edwards",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Joselyne_Edwards"
+      },
+      {
+        "cc": "AR",
+        "id": "ailin-perez",
+        "last_fight": {
+          "event": "UFC Fight Night 289",
+          "opponent": "Norma Dumont",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Ailín Pérez",
+        "nationality": "Argentina",
+        "rank": "4",
+        "record": "14–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/ailin-perez",
+        "wiki": "https://en.wikipedia.org/wiki/Ailín_Pérez"
+      },
+      {
+        "cc": "BR",
+        "id": "luana-santos",
+        "last_fight": {
+          "event": "UFC Fight Night 292",
+          "opponent": "Yana Santos",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Luana Santos",
+        "nationality": "Brazil",
+        "rank": "5",
+        "record": "12–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/luana-santos",
+        "wiki": "https://en.wikipedia.org/wiki/Luana_Santos"
+      },
+      {
+        "cc": "RU",
+        "id": "yana-santos",
+        "last_fight": {
+          "event": "UFC Fight Night 292",
+          "opponent": "Luana Santos",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Yana Santos",
+        "nationality": "Russia",
+        "rank": "6",
+        "record": "17–9 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/yana-santos",
+        "wiki": "https://en.wikipedia.org/wiki/Yana_Santos"
+      },
+      {
+        "cc": "BR",
+        "id": "beatriz-mesquita",
+        "last_fight": {
+          "event": "UFC 334",
+          "opponent": "Macy Chiasson",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Beatriz Mesquita",
+        "nationality": "Brazil",
+        "rank": "7",
+        "record": "9–0",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/bia-mesquita",
+        "wiki": "https://en.wikipedia.org/wiki/Beatriz_Mesquita"
+      },
+      {
+        "cc": "US",
+        "id": "raquel-pennington",
+        "last_fight": {
+          "event": "UFC 307",
+          "opponent": "Julianna Peña",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Raquel Pennington",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "(August 7, 2025) – Undisclosed injury",
+          "opponent": null
+        },
+        "rank": "8",
+        "record": "16–9",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/raquel-pennington",
+        "wiki": "https://en.wikipedia.org/wiki/Raquel_Pennington"
+      },
+      {
+        "cc": "PT",
+        "id": "jacqueline-cavalcanti",
+        "last_fight": {
+          "event": "UFC Fight Night 276",
+          "opponent": "Ketlen Vieira",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Jacqueline Cavalcanti",
+        "nationality": "Portugal",
+        "next_fight": {
+          "event": "UFC 335",
+          "opponent": "Michelle Montague"
+        },
+        "rank": "9",
+        "record": "10–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/jacqueline-cavalcanti",
+        "wiki": "https://en.wikipedia.org/wiki/Jacqueline_Cavalcanti"
+      },
+      {
+        "cc": "BR",
+        "id": "karol-rosa",
+        "last_fight": {
+          "event": "UFC Fight Night 279",
+          "opponent": "Luana Santos",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Karol Rosa",
+        "nationality": "Brazil",
+        "rank": "10",
+        "record": "19–8",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/karol-rosa",
+        "wiki": "https://en.wikipedia.org/wiki/Karol_Rosa"
+      },
+      {
+        "cc": "NZ",
+        "id": "michelle-montague",
+        "last_fight": {
+          "event": "UFC Fight Night 274",
+          "opponent": "Mayra Bueno Silva",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Michelle Montague",
+        "nationality": "New Zealand",
+        "next_fight": {
+          "event": "UFC 335",
+          "opponent": "Jacqueline Cavalcanti"
+        },
+        "rank": "11",
+        "record": "8–0",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/michelle-montague"
+      },
+      {
+        "cc": "FR",
+        "id": "nora-cornolle",
+        "last_fight": {
+          "event": "UFC Fight Night 287",
+          "opponent": "Klaudia Syguła",
+          "result": "Win"
+        },
+        "movement": 1,
+        "name": "Nora Cornolle",
+        "nationality": "France",
+        "rank": "12",
+        "record": "10–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/nora-cornolle",
+        "wiki": "https://en.wikipedia.org/wiki/Nora_Cornolle"
+      },
+      {
+        "cc": "BR",
+        "id": "alice-pereira",
+        "last_fight": {
+          "event": "UFC Fight Night 290",
+          "opponent": "Darya Zheleznyakova",
+          "result": "Win"
+        },
+        "movement": 1,
+        "name": "Alice Pereira",
+        "nationality": "Brazil",
+        "rank": "13",
+        "record": "8–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alice-pereira"
+      },
+      {
+        "cc": "US",
+        "id": "chelsea-chandler",
+        "last_fight": {
+          "event": "UFC Fight Night 291",
+          "opponent": "Melissa Croden",
+          "result": "Win"
+        },
+        "movement": 1,
+        "name": "Chelsea Chandler",
+        "nationality": "United States",
+        "rank": "14",
+        "record": "8–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/chelsea-chandler",
+        "wiki": "https://en.wikipedia.org/wiki/Chelsea_Chandler"
+      },
+      {
+        "cc": "CA",
+        "id": "melissa-croden",
+        "last_fight": {
+          "event": "UFC Fight Night 291",
+          "opponent": "Chelsea Chandler",
+          "result": "Loss"
+        },
+        "movement": "new",
+        "name": "Melissa Croden",
+        "nationality": "Canada",
+        "rank": "15",
+        "record": "8–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/melissa-croden"
+      }
+    ],
+    "womens-flyweight": [
+      {
+        "cc": "BR",
+        "id": "natalia-silva",
+        "movement": 0,
+        "name": "Natália Silva",
+        "nationality": "Brazil",
+        "rank": "C",
+        "record": "21–5–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/natalia-silva",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Natália_Silva_(fighter)"
+      },
+      {
+        "cc": "KG",
+        "id": "valentina-shevchenko",
+        "movement": 0,
+        "name": "Valentina Shevchenko",
+        "nationality": "Kyrgyzstan",
+        "rank": "1",
+        "record": "26–4–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/valentina-shevchenko",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Valentina_Shevchenko"
+      },
+      {
+        "cc": "MX",
+        "id": "alexa-grasso",
+        "movement": 0,
+        "name": "Alexa Grasso",
+        "nationality": "Mexico",
+        "rank": "2",
+        "record": "18–5–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alexa-grasso",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Alexa_Grasso"
+      },
+      {
+        "cc": "FR",
+        "id": "manon-fiorot",
+        "movement": 0,
+        "name": "Manon Fiorot",
+        "nationality": "France",
+        "rank": "3",
+        "record": "13–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/manon-fiorot",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Manon_Fiorot"
+      },
+      {
+        "cc": "CA",
+        "id": "jasmine-jasudavicius",
+        "movement": 0,
+        "name": "Jasmine Jasudavicius",
+        "nationality": "Canada",
+        "rank": "4",
+        "record": "16–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/jasmine-jasudavicius",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Jasmine_Jasudavicius"
+      },
+      {
+        "cc": "US",
+        "id": "erin-blanchfield",
+        "movement": 0,
+        "name": "Erin Blanchfield",
+        "nationality": "United States",
+        "rank": "5",
+        "record": "14–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/erin-blanchfield",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Erin_Blanchfield"
+      },
+      {
+        "cc": "US",
+        "id": "rose-namajunas",
+        "movement": 0,
+        "name": "Rose Namajunas",
+        "nationality": "United States",
+        "rank": "6",
+        "record": "14–8",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/rose-namajunas",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Rose_Namajunas"
+      },
+      {
+        "cc": "US",
+        "id": "maycee-barber",
+        "last_fight": {
+          "event": "UFC Fight Night 271",
+          "opponent": "Alexa Grasso",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Maycee Barber",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "(November 6, 2026) – Undisclosed withdrawal",
+          "opponent": null
+        },
+        "rank": "7",
+        "record": "15–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/maycee-barber",
+        "wiki": "https://en.wikipedia.org/wiki/Maycee_Barber"
+      },
+      {
+        "cc": "CN",
+        "id": "wang-cong",
+        "last_fight": {
+          "event": "UFC 332",
+          "opponent": "Natália Silva",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Wang Cong",
+        "nationality": "China",
+        "rank": "8",
+        "record": "10–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/wang-cong",
+        "wiki": "https://en.wikipedia.org/wiki/Wang_Cong"
+      },
+      {
+        "cc": "US",
+        "id": "tracy-cortez",
+        "last_fight": {
+          "event": "UFC 329",
+          "opponent": "Wang Cong",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Tracy Cortez",
+        "nationality": "United States",
+        "rank": "9",
+        "record": "12–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tracy-cortez",
+        "wiki": "https://en.wikipedia.org/wiki/Tracy_Cortez"
+      },
+      {
+        "cc": "US",
+        "id": "miranda-maverick",
+        "last_fight": {
+          "event": "UFC on ESPN 69",
+          "opponent": "Rose Namajunas",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Miranda Maverick",
+        "nationality": "United States",
+        "rank": "10",
+        "record": "15–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/miranda-maverick",
+        "wiki": "https://en.wikipedia.org/wiki/Miranda_Maverick"
+      },
+      {
+        "cc": "BR",
+        "id": "karine-silva",
+        "last_fight": {
+          "event": "UFC Fight Night 293",
+          "opponent": "Gabriella Fernandes",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Karine Silva",
+        "nationality": "Brazil",
+        "rank": "11",
+        "record": "20–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/karine-silva",
+        "wiki": "https://en.wikipedia.org/wiki/Karine_Silva"
+      },
+      {
+        "cc": "AU",
+        "id": "casey-oneill",
+        "last_fight": {
+          "event": "UFC 331",
+          "opponent": "Eduarda Moura",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Casey O'Neill",
+        "nationality": "Australia",
+        "rank": "12",
+        "record": "12–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/casey-oneill",
+        "wiki": "https://en.wikipedia.org/wiki/Casey_O'Neill"
+      },
+      {
+        "cc": "BR",
+        "id": "eduarda-moura",
+        "last_fight": {
+          "event": "UFC 331",
+          "opponent": "Casey O'Neill",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Eduarda Moura",
+        "nationality": "Brazil",
+        "rank": "13",
+        "record": "12–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/eduarda-moura"
+      },
+      {
+        "cc": "MX",
+        "id": "regina-tarin",
+        "last_fight": {
+          "event": "UFC Fight Night 288",
+          "opponent": "JJ Aldrich",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Regina Tarín",
+        "nationality": "Mexico",
+        "rank": "14",
+        "record": "9–0",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/regina-malpica-rivera"
+      },
+      {
+        "cc": "BR",
+        "id": "gabriella-fernandes",
+        "last_fight": {
+          "event": "UFC Fight Night 293",
+          "opponent": "Karine Silva",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Gabriella Fernandes",
+        "nationality": "Brazil",
+        "rank": "15",
+        "record": "11–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/gabriella-fernandes"
+      }
+    ],
+    "womens-p4p": [
+      {
+        "cc": "US",
+        "id": "kayla-harrison",
+        "movement": 0,
+        "name": "Kayla Harrison",
+        "nationality": "United States",
+        "rank": "1",
+        "record": "20–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/kayla-harrison",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Kayla_Harrison"
+      },
+      {
+        "cc": "KG",
+        "id": "valentina-shevchenko",
+        "movement": 0,
+        "name": "Valentina Shevchenko",
+        "nationality": "Kyrgyzstan",
+        "rank": "2",
+        "record": "26–4–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/valentina-shevchenko",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Valentina_Shevchenko"
+      },
+      {
+        "cc": "CN",
+        "id": "zhang-weili",
+        "movement": 0,
+        "name": "Zhang Weili",
+        "nationality": "China",
+        "rank": "3",
+        "record": "26–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/zhang-weili",
+        "weight_class": "Flyweight Strawweight",
+        "wiki": "https://en.wikipedia.org/wiki/Zhang_Weili"
+      },
+      {
+        "cc": "BR",
+        "id": "natalia-silva",
+        "movement": 0,
+        "name": "Natália Silva",
+        "nationality": "Brazil",
+        "rank": "4",
+        "record": "21–5–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/natalia-silva",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Natália_Silva_(fighter)"
+      },
+      {
+        "cc": "BR",
+        "id": "mackenzie-dern",
+        "movement": 0,
+        "name": "Mackenzie Dern",
+        "nationality": "Brazil",
+        "rank": "5",
+        "record": "17–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/mackenzie-dern",
+        "weight_class": "Strawweight",
+        "wiki": "https://en.wikipedia.org/wiki/Mackenzie_Dern"
+      },
+      {
+        "cc": "MX",
+        "id": "alexa-grasso",
+        "movement": 0,
+        "name": "Alexa Grasso",
+        "nationality": "Mexico",
+        "rank": "6",
+        "record": "18–5–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alexa-grasso",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Alexa_Grasso"
+      },
+      {
+        "cc": "BR",
+        "id": "amanda-nunes",
+        "movement": 0,
+        "name": "Amanda Nunes",
+        "nationality": "Brazil",
+        "rank": "7",
+        "record": "23–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/amanda-nunes",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Amanda_Nunes"
+      },
+      {
+        "cc": "FR",
+        "id": "manon-fiorot",
+        "movement": 0,
+        "name": "Manon Fiorot",
+        "nationality": "France",
+        "rank": "8",
+        "record": "13–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/manon-fiorot",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Manon_Fiorot"
+      },
+      {
+        "cc": "US",
+        "id": "tatiana-suarez",
+        "movement": 0,
+        "name": "Tatiana Suarez",
+        "nationality": "United States",
+        "rank": "9",
+        "record": "13–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tatiana-suarez",
+        "weight_class": "Strawweight",
+        "wiki": "https://en.wikipedia.org/wiki/Tatiana_Suarez"
+      },
+      {
+        "cc": "CA",
+        "id": "jasmine-jasudavicius",
+        "movement": 0,
+        "name": "Jasmine Jasudavicius",
+        "nationality": "Canada",
+        "rank": "10",
+        "record": "16–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/jasmine-jasudavicius",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Jasmine_Jasudavicius"
+      },
+      {
+        "cc": "US",
+        "id": "erin-blanchfield",
+        "movement": 0,
+        "name": "Erin Blanchfield",
+        "nationality": "United States",
+        "rank": "11",
+        "record": "14–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/erin-blanchfield",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Erin_Blanchfield"
+      },
+      {
+        "cc": "US",
+        "id": "julianna-pena",
+        "movement": 0,
+        "name": "Julianna Peña",
+        "nationality": "United States",
+        "rank": "12",
+        "record": "12–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/julianna-pena",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Julianna_Peña"
+      },
+      {
+        "cc": "US",
+        "id": "rose-namajunas",
+        "movement": 0,
+        "name": "Rose Namajunas",
+        "nationality": "United States",
+        "rank": "13",
+        "record": "14–8",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/rose-namajunas",
+        "weight_class": "Flyweight",
+        "wiki": "https://en.wikipedia.org/wiki/Rose_Namajunas"
+      },
+      {
+        "cc": "BR",
+        "id": "denise-gomes",
+        "movement": 0,
+        "name": "Denise Gomes",
+        "nationality": "Brazil",
+        "rank": "14",
+        "record": "13–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/denise-gomes",
+        "weight_class": "Strawweight",
+        "wiki": "https://en.wikipedia.org/wiki/Denise_Gomes"
+      },
+      {
+        "cc": "PA",
+        "id": "joselyne-edwards",
+        "movement": 0,
+        "name": "Joselyne Edwards",
+        "nationality": "Panama",
+        "rank": "15",
+        "record": "18–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/joselyne-edwards",
+        "weight_class": "Bantamweight",
+        "wiki": "https://en.wikipedia.org/wiki/Joselyne_Edwards"
+      }
+    ],
+    "womens-strawweight": [
+      {
+        "cc": "BR",
+        "id": "mackenzie-dern",
+        "movement": 0,
+        "name": "Mackenzie Dern",
+        "nationality": "Brazil",
+        "rank": "C",
+        "record": "17–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/mackenzie-dern",
+        "weight_class": "Strawweight",
+        "wiki": "https://en.wikipedia.org/wiki/Mackenzie_Dern"
+      },
+      {
+        "cc": "CN",
+        "id": "zhang-weili",
+        "movement": 0,
+        "name": "Zhang Weili",
+        "nationality": "China",
+        "rank": "1",
+        "record": "26–4",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/zhang-weili",
+        "weight_class": "Flyweight Strawweight",
+        "wiki": "https://en.wikipedia.org/wiki/Zhang_Weili"
+      },
+      {
+        "cc": "US",
+        "id": "tatiana-suarez",
+        "movement": 0,
+        "name": "Tatiana Suarez",
+        "nationality": "United States",
+        "rank": "2",
+        "record": "13–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tatiana-suarez",
+        "weight_class": "Strawweight",
+        "wiki": "https://en.wikipedia.org/wiki/Tatiana_Suarez"
+      },
+      {
+        "cc": "BR",
+        "id": "denise-gomes",
+        "movement": 0,
+        "name": "Denise Gomes",
+        "nationality": "Brazil",
+        "rank": "3",
+        "record": "13–3",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/denise-gomes",
+        "weight_class": "Strawweight",
+        "wiki": "https://en.wikipedia.org/wiki/Denise_Gomes"
+      },
+      {
+        "cc": "CA",
+        "id": "gillian-robertson",
+        "last_fight": {
+          "event": "UFC 330",
+          "opponent": "Mackenzie Dern",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Gillian Robertson",
+        "nationality": "Canada",
+        "rank": "4",
+        "record": "17–9",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/gillian-robertson",
+        "wiki": "https://en.wikipedia.org/wiki/Gillian_Robertson"
+      },
+      {
+        "cc": "US",
+        "id": "fatima-kline",
+        "last_fight": {
+          "event": "UFC Fight Night 281",
+          "opponent": "Tabatha Ricci",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Fatima Kline",
+        "nationality": "United States",
+        "rank": "5",
+        "record": "10–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/fatima-kline",
+        "wiki": "https://en.wikipedia.org/wiki/Fatima_Kline"
+      },
+      {
+        "cc": "CN",
+        "id": "yan-xiaonan",
+        "last_fight": {
+          "event": "UFC Fight Night 286",
+          "opponent": "Denise Gomes",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Yan Xiaonan",
+        "nationality": "China",
+        "rank": "6",
+        "record": "18–6 (1 NC)",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/yan-xiaonan",
+        "wiki": "https://en.wikipedia.org/wiki/Yan_Xiaonan"
+      },
+      {
+        "cc": "MX",
+        "id": "loopy-godinez",
+        "last_fight": {
+          "event": "UFC Fight Night 290",
+          "opponent": "Ketlen Souza",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Loopy Godínez",
+        "nationality": "Mexico",
+        "rank": "7",
+        "record": "15–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/loopy-godinez",
+        "wiki": "https://en.wikipedia.org/wiki/Loopy_Godínez"
+      },
+      {
+        "cc": "BR",
+        "id": "alexia-thainara",
+        "last_fight": {
+          "event": "UFC Fight Night 284",
+          "opponent": "Amanda Lemos",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Alexia Thainara",
+        "nationality": "Brazil",
+        "rank": "8",
+        "record": "15–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/alexia-thainara"
+      },
+      {
+        "cc": "BR",
+        "id": "tabatha-ricci",
+        "last_fight": {
+          "event": "UFC Fight Night 281",
+          "opponent": "Fatima Kline",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Tabatha Ricci",
+        "nationality": "Brazil",
+        "rank": "9",
+        "record": "12–5",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/tabatha-ricci",
+        "wiki": "https://en.wikipedia.org/wiki/Tabatha_Ricci"
+      },
+      {
+        "cc": "BR",
+        "id": "amanda-lemos",
+        "last_fight": {
+          "event": "UFC Fight Night 284",
+          "opponent": "Alexia Thainara",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Amanda Lemos",
+        "nationality": "Brazil",
+        "rank": "10",
+        "record": "15–7–1",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/amanda-lemos",
+        "wiki": "https://en.wikipedia.org/wiki/Amanda_Lemos"
+      },
+      {
+        "cc": "BR",
+        "id": "jessica-andrade",
+        "last_fight": {
+          "event": "UFC 319",
+          "opponent": "Loopy Godínez",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Jéssica Andrade",
+        "nationality": "Brazil",
+        "rank": "11",
+        "record": "26–15",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/jessica-andrade",
+        "wiki": "https://en.wikipedia.org/wiki/Jéssica_Andrade"
+      },
+      {
+        "cc": "BR",
+        "id": "amanda-ribas",
+        "last_fight": {
+          "event": "UFC on ABC 9",
+          "opponent": "Tabatha Ricci",
+          "result": "Loss"
+        },
+        "movement": 0,
+        "name": "Amanda Ribas",
+        "nationality": "Brazil",
+        "next_fight": {
+          "event": "(June 17, 2026) – Dizziness",
+          "opponent": null
+        },
+        "rank": "12",
+        "record": "13–7",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/amanda-ribas",
+        "wiki": "https://en.wikipedia.org/wiki/Amanda_Ribas"
+      },
+      {
+        "cc": "VE",
+        "id": "piera-rodriguez",
+        "last_fight": {
+          "event": "UFC Fight Night 292",
+          "opponent": "Talita Alencar",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Piera Rodríguez",
+        "nationality": "Venezuela",
+        "rank": "13",
+        "record": "13–2",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/piera-rodriguez",
+        "wiki": "https://en.wikipedia.org/wiki/Piera_Rodríguez"
+      },
+      {
+        "cc": "US",
+        "id": "angela-hill",
+        "last_fight": {
+          "event": "UFC Fight Night 277",
+          "opponent": "Xiong Jingnan",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Angela Hill",
+        "nationality": "United States",
+        "next_fight": {
+          "event": "UFC 335",
+          "opponent": "Shanelle Dyer"
+        },
+        "rank": "14",
+        "record": "19–16",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/angela-hill",
+        "wiki": "https://en.wikipedia.org/wiki/Angela_Hill"
+      },
+      {
+        "cc": "JP",
+        "id": "mizuki-inoue",
+        "last_fight": {
+          "event": "UFC 321",
+          "opponent": "Jaqueline Amorim",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Mizuki Inoue",
+        "nationality": "Japan",
+        "rank": "15",
+        "record": "16–6",
+        "tied": false,
+        "ufc_url": "https://www.ufc.com/index%2Ephp/athlete/mizuki-inoue",
+        "wiki": "https://en.wikipedia.org/wiki/Mizuki_Inoue"
+      }
+    ]
+  },
+  "enriched_from": "wikipedia",
+  "fetched_at": "2026-12-09T07:43:45+00:00",
+  "fingerprint": "4362c87e3e799643",
+  "released": "2026-12-08",
+  "released_note": "after UFC Fight Night: Adesanya vs. Kopylov",
+  "source": "ufc.com",
+  "source_url": "https://www.ufc.com/rankings"
+}
