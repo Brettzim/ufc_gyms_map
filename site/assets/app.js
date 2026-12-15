@@ -1,6 +1,7 @@
 // MMA Gym Atlas — map + panel. No build step: plain ES modules.
 import * as maplibregl from "../vendor/maplibre-gl/maplibre-gl.mjs";
-import { fillAd } from "./ads.js";
+import { fillAd, loadMonetization } from "./ads.js";
+import { linkFor, offersHtml } from "./monetization.js";
 
 // OpenFreeMap: free vector tiles from OpenStreetMap, commercial use allowed. Recoloured in restyleBasemap().
 const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
@@ -529,12 +530,14 @@ function render() {
     detail.innerHTML = state.gym ? gymDetail(state.gym, state.fighter) : fighterOnlyDetail(state.fighter);
     enter(detail, `detail:${state.gym}:${state.fighter}`);
     if (state.fighter) requestAnimationFrame(() => detail.querySelector(".fcard.focus")?.scrollIntoView({ block: "nearest" }));
+    syncRankingsAd();
     return;
   }
   detail.hidden = true;
   list.hidden = false;
   list.innerHTML = state.query ? searchView() : historyOn() ? histView() : state.tab === "gyms" ? gymsView() : rankingsView();
   enter(list, state.query ? "search" : `list:${state.tab}:${state.division}:${historyOn() ? state.month + ":" + hist.gym : "live"}`);
+  syncRankingsAd();
   syncMap();
 }
 
@@ -729,6 +732,10 @@ function fighterCard(fid, focus) {
     : `Record <b>${esc(f.record)}</b>`);
   if (f.next) meta.push(`Next <b>${esc(f.next.event)}</b>${f.next.opponent ? " vs " + esc(f.next.opponent) : ""}`);
   else if (f.last) meta.push(`Last <b>${esc(f.last.result || "")}</b> ${f.last.opponent ? "vs " + esc(f.last.opponent) : ""}`);
+  const offers = f.next?.event ? offersHtml([
+    linkFor("watch", { event: f.next.event, opponent: f.next.opponent || "", fighter: f.name }),
+    linkFor("tickets", { event: f.next.event, opponent: f.next.opponent || "", fighter: f.name }),
+  ]) : "";
   // A gym that is on the map links to its pin; others stay plain text.
   const also = (a) => typeof a === "string" ? esc(a)
     : a.gym && state.atlas.gyms[a.gym] ? `<button type="button" class="also-link" data-gym="${esc(a.gym)}" title="Show ${esc(state.atlas.gyms[a.gym].name)} on the map">${esc(a.name)}</button>`
@@ -743,6 +750,7 @@ function fighterCard(fid, focus) {
       ${mvBadge(best.m)}
     </div>
     ${meta.length ? `<div class="fcard-meta">${meta.map((m) => `<span>${m}</span>`).join("")}</div>` : ""}
+    ${offers}
   </article>`;
 }
 
@@ -774,6 +782,7 @@ function gymDetail(gid, focusFid) {
         ${inDiv ? `<span class="pill"><b>${inDiv}</b> in ${esc(divLabel())}</span>` : ""}
         ${champs ? `<span class="pill gold">${CROWN}<b>${champs}</b> champion${champs > 1 ? "s" : ""}</span>` : ""}
       </div>
+      ${offersHtml([linkFor("gear", { gym: g.name })])}
     </div>
     ${all.map((fid) => fighterCard(fid, fid === focusFid)).join("")}
     ${correctionLink(g.name)}`;
@@ -1254,23 +1263,59 @@ function bindUI() {
 // Boot
 // ═══════════════════════════════════════════════════════════════════════════
 
-// One ad space in the panel: pinned above the footer on tall desktop screens, at the end of the
-// scrolling content on phones and short screens. Stays hidden until AdSense is configured (assets/ads.js).
+// Sidebar ad: desktop only, above the footer (or at the end of the sidebar scroll on a short window).
+// Phones use a bottom sheet over the map, so this unit is not mounted there.
+// The rankings unit is filled the first time that tab is actually on screen, so it isn't pushed
+// while hidden. Both stay empty until monetization.json has a slot ID and adsense.enabled.
+function syncRankingsAd() {
+  const box = $("#ad-rankings");
+  if (!box || box.dataset.off === "1") return;
+  const show = state.tab === "fighters" && !state.gym && !state.fighter && !state.query && !state.month;
+  if (!show) { box.hidden = true; return; }
+  box.hidden = false;
+  if (box.dataset.filled === "1") return;
+  box.dataset.filled = "1";
+  if (!fillAd(box, "rankings", { width: 320, height: 100 })) {
+    box.dataset.off = "1";
+    box.hidden = true;
+  }
+}
+
 function initAds() {
-  const box = document.createElement("aside");
-  box.id = "ad-panel";
-  box.hidden = true;
-  box.setAttribute("aria-label", "Advertisement");
-  const place = () => {
-    if (inlineAdQuery.matches) $("#panel-body").appendChild(box);
-    else $("#panel").insertBefore(box, $(".panel-foot"));
+  const panel = document.createElement("aside");
+  panel.id = "ad-panel";
+  panel.hidden = true;
+  panel.setAttribute("aria-label", "Advertisement");
+  const placePanel = () => {
+    if (panel.dataset.off === "1" || mobileQuery.matches) {
+      panel.hidden = true;
+      return;
+    }
+    if (panel.dataset.filled !== "1") {
+      if (!fillAd(panel, "panel", { width: 320, height: 100 })) {
+        panel.dataset.off = "1";
+        panel.hidden = true;
+        return;
+      }
+      panel.dataset.filled = "1";
+    }
+    panel.hidden = false;
+    if (inlineAdQuery.matches) $("#panel-body").insertBefore(panel, $(".body-foot"));
+    else $("#panel").insertBefore(panel, $(".panel-foot"));
   };
-  place();
-  if (!fillAd(box, "panel", { width: 320, height: 100 })) return;
-  inlineAdQuery.addEventListener("change", place);
+  placePanel();
+  mobileQuery.addEventListener("change", placePanel);
+  inlineAdQuery.addEventListener("change", placePanel);
+
+  const rankings = document.createElement("aside");
+  rankings.id = "ad-rankings";
+  rankings.hidden = true;
+  rankings.setAttribute("aria-label", "Advertisement");
+  $("#panel-body").insertBefore(rankings, $(".body-foot"));
 }
 
 async function boot() {
+  const moneyP = loadMonetization();
   const atlasP = fetch("data/atlas.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const topoP = fetch("data/countries-110m.json").then((r) => r.json());
   let atlas;
@@ -1281,6 +1326,7 @@ async function boot() {
     throw err;
   }
   state.atlas = atlas;
+  await moneyP;
   indexAtlas(atlas);
   renderHeader();
   renderDivisions();

@@ -36,4 +36,5 @@ a manual run with `max_research` above 0 still uses the API.
 
 - Change only `data/` and `site/data/` (through the commands above). Don't edit code, the workflow,
   or `data/overrides.json`: the owner's manual corrections always win and are never researched.
+- Do not edit `site/data/monetization.json`. That file is the owner's ad and affiliate configuration.
 - If something goes wrong partway, push nothing and say what happened.
