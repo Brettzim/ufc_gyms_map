@@ -363,16 +363,58 @@ function simulate() {
   if (!press?.dragging) simAlpha *= 0.93;
   if (simAlpha < 0.004) simAlpha = 0;
 }
-function loop(now) {
+// The camera floats like the globe map: a flicked pan keeps gliding, a pinch keeps zooming a little
+// after the fingers lift, and wheel zoom eases to where it's heading. All of it is time-based, so it
+// feels the same at any frame rate.
+const K_MIN = 0.25, K_MAX = 6, LK_MIN = Math.log(K_MIN), LK_MAX = Math.log(K_MAX);
+const clampK = (k) => Math.max(K_MIN, Math.min(K_MAX, k));
+let inertia = null, zoomAnim = null, lastT = 0;
+
+// Zoom to k while keeping the world point under the screen point (sx, sy) where it is.
+function zoomAround(sx, sy, k) {
+  const [wx, wy] = toWorld(sx, sy);
+  cam.k = clampK(k);
+  cam.x = wx - (sx - W / 2) / cam.k;
+  cam.y = wy - (sy - H / 2) / cam.k;
+}
+function zoomTo(sx, sy, lk) {
+  camTo = null; inertia = null;
+  lk = Math.max(LK_MIN, Math.min(LK_MAX, lk));
+  if (reduced) { zoomAround(sx, sy, Math.exp(lk)); draw(performance.now()); return; }
+  zoomAnim = { lk, sx, sy };
+  kick();
+}
+
+function moveCamera(dt) {
   if (camTo) {
-    const e = 0.1;
+    const e = 1 - Math.exp(-dt / 150);
     cam.x += (camTo.x - cam.x) * e; cam.y += (camTo.y - cam.y) * e; cam.k += (camTo.k - cam.k) * e;
     if (Math.abs(camTo.x - cam.x) < 0.3 && Math.abs(camTo.y - cam.y) < 0.3 && Math.abs(camTo.k - cam.k) < 0.002) { cam = { ...camTo }; camTo = null; }
   }
+  if (zoomAnim) {
+    const lk = Math.log(cam.k), next = lk + (zoomAnim.lk - lk) * (1 - Math.exp(-dt / 110));
+    zoomAround(zoomAnim.sx, zoomAnim.sy, Math.exp(Math.abs(zoomAnim.lk - next) < 0.0008 ? zoomAnim.lk : next));
+    if (Math.abs(zoomAnim.lk - Math.log(cam.k)) < 0.0008) zoomAnim = null;
+  }
+  if (inertia) {
+    const m = inertia;
+    cam.x -= (m.vx * dt) / cam.k; cam.y -= (m.vy * dt) / cam.k;
+    if (m.vlk) zoomAround(m.sx, m.sy, cam.k * Math.exp(m.vlk * dt));
+    const f = Math.exp(-dt / 330);
+    m.vx *= f; m.vy *= f; m.vlk *= f;
+    if (Math.hypot(m.vx, m.vy) < 0.01 && Math.abs(m.vlk) < 0.00003) inertia = null;
+  }
+}
+
+function loop(now) {
+  const dt = lastT ? Math.min(now - lastT, 50) : 16;
+  lastT = now;
+  moveCamera(dt);
   if (simAlpha) simulate();
   draw(now);
-  const busy = camTo || simAlpha || hold || (dim !== 0 && dim !== 1);
+  const busy = camTo || zoomAnim || inertia || simAlpha || hold || (dim !== 0 && dim !== 1);
   frameReq = !document.hidden && (!reduced || busy) ? requestAnimationFrame(loop) : 0;
+  if (!frameReq) lastT = 0;
 }
 const kick = () => { if (!frameReq) frameReq = requestAnimationFrame(loop); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
@@ -427,6 +469,23 @@ function reveal(list) {
 
 const pointers = new Map();
 let pan = null, pinch = null, press = null, hold = null, moved = 0, consumed = false;
+let samples = [], pinchEnd = null, lastTap = null;
+
+// The last ~100 ms of a gesture (screen focus point and zoom), to measure how fast it was going.
+function sample(x, y) {
+  const t = performance.now();
+  samples.push({ t, x, y, lk: Math.log(cam.k) });
+  while (samples.length > 2 && t - samples[0].t > 100) samples.shift();
+}
+function velocity() {
+  const a = samples[0], b = samples[samples.length - 1], t = performance.now();
+  if (!a || a === b || t - b.t > 60) return null;
+  const dt = Math.max(b.t - a.t, 8);
+  let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
+  const sp = Math.hypot(vx, vy), cap = 2.2;
+  if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+  return { vx, vy, vlk: Math.max(-0.0015, Math.min(0.0015, (b.lk - a.lk) / dt)), sx: b.x, sy: b.y };
+}
 
 function nodeAt(sx, sy) {
   let best = null, bd = Infinity;
@@ -457,20 +516,22 @@ canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 canvas.addEventListener("pointerdown", (e) => {
   canvas.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  camTo = null;
+  camTo = null; inertia = null; zoomAnim = null;
   if (pointers.size === 1) {
-    moved = 0; consumed = false;
+    moved = 0; consumed = false; samples = []; pinchEnd = null;
     const n = nodeAt(e.clientX, e.clientY);
     if (n) {
       const [wx, wy] = toWorld(e.clientX, e.clientY);
       press = { n, ox: n.hx - wx, oy: n.hy - wy, dragging: false };
       if (state.selected && state.selected !== n.id) startHold(state.selected, n);
-    } else pan = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
+    } else { pan = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; sample(e.clientX, e.clientY); }
   } else if (pointers.size === 2) {
     cancelHold();
-    press = null; pan = null;
+    if (press?.dragging) canvas.classList.remove("dragging");
+    press = null; pan = null; samples = [];
     const [a, b] = [...pointers.values()];
     pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: cam.k, mid: toWorld((a.x + b.x) / 2, (a.y + b.y) / 2) };
+    sample((a.x + b.x) / 2, (a.y + b.y) / 2);
   }
 });
 canvas.addEventListener("pointermove", (e) => {
@@ -484,9 +545,10 @@ canvas.addEventListener("pointermove", (e) => {
   p.x = e.clientX; p.y = e.clientY;
   if (pinch && pointers.size === 2) {
     const [a, b] = [...pointers.values()];
-    const k = Math.max(0.25, Math.min(6, pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
+    const k = clampK(pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d);
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
     cam.k = k; cam.x = pinch.mid[0] - (mx - W / 2) / k; cam.y = pinch.mid[1] - (my - H / 2) / k;
+    sample(mx, my);
   } else if (press) {
     if (!press.dragging && moved > 8) { press.dragging = true; cancelHold(); canvas.classList.add("dragging"); }
     if (press.dragging) {
@@ -499,6 +561,7 @@ canvas.addEventListener("pointermove", (e) => {
     canvas.classList.add("dragging");
     cam.x = pan.cx - (e.clientX - pan.x) / cam.k;
     cam.y = pan.cy - (e.clientY - pan.y) / cam.k;
+    sample(e.clientX, e.clientY);
   }
   if (reduced) draw(performance.now());
   kick();
@@ -507,29 +570,48 @@ const up = (e) => {
   const wasTap = pointers.size === 1 && moved < 8 && !pinch && !consumed;
   const pressed = press;
   pointers.delete(e.pointerId);
-  if (pointers.size < 2) pinch = null;
-  if (pointers.size === 0) { pan = null; press = null; canvas.classList.remove("dragging"); }
+  if (pinch && pointers.size === 1) {
+    // a pinch ending: remember how it was moving, and carry on panning with the finger that's left
+    pinchEnd = { t: performance.now(), v: velocity() };
+    pinch = null;
+    const [rest] = [...pointers.values()];
+    pan = { x: rest.x, y: rest.y, cx: cam.x, cy: cam.y };
+    samples = [];
+    sample(rest.x, rest.y);
+  }
+  if (pointers.size === 0) {
+    // let go: keep gliding (and zooming, if this was a pinch) and slow down, like the globe
+    const v = pinchEnd && performance.now() - pinchEnd.t < 150 ? pinchEnd.v : pan && moved >= 8 ? velocity() : null;
+    if (v && !reduced && e.type !== "pointercancel") { inertia = { ...v, vlk: pinchEnd ? v.vlk : 0 }; }
+    pan = null; press = null; pinch = null; pinchEnd = null; samples = [];
+    canvas.classList.remove("dragging");
+  }
   cancelHold();
   kick();
   if (!wasTap || e.type === "pointercancel") return;
   const n = pressed?.n || nodeAt(e.clientX, e.clientY);
-  if (n) return select(n.id);
+  if (n) { lastTap = null; return select(n.id); }
   if (ghostAt(e.clientX, e.clientY)) return;
+  // double tap on empty space zooms in there
+  const now = performance.now();
+  if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+    lastTap = null;
+    return zoomTo(e.clientX, e.clientY, Math.log(cam.k) + Math.log(2));
+  }
+  lastTap = { t: now, x: e.clientX, y: e.clientY };
   if (state.selected) select(null);
 };
 canvas.addEventListener("pointerup", up);
 canvas.addEventListener("pointercancel", up);
 canvas.addEventListener("wheel", (e) => {
   e.preventDefault();
-  camTo = null;
-  const before = toWorld(e.clientX, e.clientY);
-  cam.k = Math.max(0.25, Math.min(6, cam.k * Math.exp(-e.deltaY * 0.0015)));
-  const after = toWorld(e.clientX, e.clientY);
-  cam.x += before[0] - after[0]; cam.y += before[1] - after[1];
-  if (reduced) draw(performance.now()); else kick();
+  // trackpad pinches arrive as ctrl+wheel with small steps; mouse wheels in bigger notches
+  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? H : 1;
+  const delta = -e.deltaY * unit * (e.ctrlKey ? 0.01 : 0.0016);
+  zoomTo(e.clientX, e.clientY, (zoomAnim ? zoomAnim.lk : Math.log(cam.k)) + delta);
 }, { passive: false });
 
-const zoomBy = (f) => { camTo = { ...(camTo || cam), k: Math.max(0.25, Math.min(6, (camTo || cam).k * f)) }; kick(); };
+const zoomBy = (f) => zoomTo(W / 2, H / 2, (zoomAnim ? zoomAnim.lk : Math.log(cam.k)) + Math.log(f));
 $("#zoom-in").addEventListener("click", () => zoomBy(1.5));
 $("#zoom-out").addEventListener("click", () => zoomBy(1 / 1.5));
 $("#zoom-fit").addEventListener("click", () => fit(nodes.filter(visible)));
