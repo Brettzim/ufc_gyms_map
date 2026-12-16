@@ -81,6 +81,18 @@
     "precision": "exact",
     "region": "Phuket"
   },
+  "alavanca-calgary": {
+    "added": "2026-12-16",
+    "aliases": [],
+    "cc": "CA",
+    "city": "Calgary",
+    "country": "Canada",
+    "lat": 51.0447,
+    "lon": -114.0719,
+    "name": "Alavanca",
+    "precision": "city",
+    "region": "Alberta"
+  },
   "alliance-mma-san-diego": {
     "added": "2026-12-05",
     "ai_checked": "2026-12-05",
@@ -1409,6 +1421,18 @@
     "osm_checked": "2026-12-05",
     "precision": "postcode",
     "region": "Gloucestershire"
+  },
+  "ratiborets-rat-team-yekaterinburg": {
+    "added": "2026-12-16",
+    "aliases": [],
+    "cc": "RU",
+    "city": "Yekaterinburg",
+    "country": "Russia",
+    "lat": 56.8389,
+    "lon": 60.6057,
+    "name": "Ratiborets (Rat' Team)",
+    "precision": "city",
+    "region": "Sverdlovsk Oblast"
   },
   "reno-academy-of-combat-reno": {
     "added": "2026-12-05",

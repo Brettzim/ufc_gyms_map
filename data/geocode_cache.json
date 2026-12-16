@@ -23,6 +23,10 @@
     -15.79399,
     -47.8828
   ],
+  "calgary, alberta, canada": [
+    51.04561,
+    -114.05754
+  ],
   "centennial, colorado, united states": [
     39.57916,
     -104.87692
@@ -239,5 +243,9 @@
   "wigan, england, united kingdom": [
     53.54621,
     -2.63191
+  ],
+  "yekaterinburg, sverdlovsk oblast, russia": [
+    56.83821,
+    60.60079
   ]
 }

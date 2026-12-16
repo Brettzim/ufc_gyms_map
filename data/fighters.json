@@ -2881,6 +2881,40 @@
     ],
     "status": "found"
   },
+  "melissa-croden": {
+    "also_trains_at": [
+      "Dunamis (Calgary)",
+      "Rocky Mountain Brazilian Jiu-Jitsu (Calgary)",
+      "Xtreme Couture (Las Vegas)"
+    ],
+    "as_of": "2026-10-16",
+    "confidence": "medium",
+    "evidence": "Ahead of UFC Edmonton (Oct 2026) she said her home gyms are in Calgary: Alavanca, Rocky Mountain BJJ and Dunamis, with camp stints at Xtreme Couture and the UFC PI in Las Vegas; ESPN lists her team as Alavanca. Her earlier gyms (Ravenhouse MMA, Champions Creed) are listed as former.",
+    "gym": "alavanca-calgary",
+    "method": "ai",
+    "model": "claude-code-session",
+    "name": "Melissa Croden",
+    "researched_at": "2026-12-16",
+    "sources": [
+      {
+        "title": "UFC Edmonton: Melissa Croden on big pressure being ranked",
+        "url": "https://www.lowkickmma.com/ufc-edmonton-melissa-croden-on-big-pressure-being-ranked-amid-rapid-rise-treating-chelsea-chandler-as-the-1-contender/"
+      },
+      {
+        "title": "Melissa Croden - ESPN",
+        "url": "https://www.espn.co.uk/mma/fighter/_/id/4947922/melissa-croden"
+      },
+      {
+        "title": "Melissa Croden - UFCalendar",
+        "url": "https://www.ufcalendar.com/fighters/melissa-croden"
+      },
+      {
+        "title": "Melissa Croden looks to give Canada a third LFA queen at LFA 157",
+        "url": "https://www.lfa.com/?p=7287"
+      }
+    ],
+    "status": "found"
+  },
   "merab-dvalishvili": {
     "also_trains_at": [
       "Syndicate MMA (Las Vegas)"
@@ -3640,6 +3674,40 @@
       {
         "title": "Robert Whittaker Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Robert_Whittaker_(fighter)"
+      }
+    ],
+    "status": "found"
+  },
+  "roman-kopylov": {
+    "also_trains_at": [],
+    "as_of": "2026-10",
+    "confidence": "low",
+    "evidence": "Wikipedia lists his team as Ratiborets and a Russian reference lists his club as 'Rat' (coach Yuri Marchenko); the team is headed by his manager Alexander Skaredin, whose Ratiborets/Rat' promotion is based in Yekaterinburg (Sverdlovsk Oblast). No recent source names the training location directly; for UFC 332 (Oct 2026) he was reported sparring with Paulo Costa.",
+    "gym": "ratiborets-rat-team-yekaterinburg",
+    "method": "ai",
+    "model": "claude-code-session",
+    "name": "Roman Kopylov",
+    "researched_at": "2026-12-16",
+    "sources": [
+      {
+        "title": "Roman Kopylov - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Roman_Kopylov"
+      },
+      {
+        "title": "Копылов, Роман Юрьевич - Знание.Россия",
+        "url": "https://znanierussia.ru/articles/%D0%9A%D0%BE%D0%BF%D1%8B%D0%BB%D0%BE%D0%B2,_%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD_%D0%AE%D1%80%D1%8C%D0%B5%D0%B2%D0%B8%D1%87"
+      },
+      {
+        "title": "Скаредин: схватка Исмаилова и Копылова - отличная идея",
+        "url": "https://bookmaker-ratings.ru/news/skaredin-shvatka-ismailova-i-kopy-lova-otlichnaya-ideya/"
+      },
+      {
+        "title": "Кострома и Академия боевых искусств провели взвешивание (Ratiborets tournament)",
+        "url": "https://news.sportbox.ru/Vidy_sporta/edinoborstva/spbnews_NI527646_Kostroma_i_Akademija_bojevyh_iskusstv_proveli_vzveshivanije"
+      },
+      {
+        "title": "Roman Kopylov trains with Paulo Costa ahead of UFC 332",
+        "url": "https://agentmma.com/news/90263-roman-kopylov-trains-with-paulo-costa-ahead-of-ufc-332-bout-vs-ateba-gautier"
       }
     ],
     "status": "found"
