@@ -638,12 +638,25 @@ function sheetHeights() {
   const mid = Math.min(full, vs ? Math.ceil(vs.offsetTop + vs.offsetHeight + 12 + safe) : full);
   return { peek: Math.min(Math.round(76 + safe), mid), mid, full };
 }
+// While the on-screen keyboard is up, only part of the page is visible (and iOS slides the page up to
+// keep the focused box in view), so the card sits just above the keyboard and fits in what's left.
+function visibleArea() {
+  const vv = window.visualViewport;
+  const top = vv ? vv.offsetTop : 0, height = vv ? vv.height : innerHeight;
+  return { top, height, keyboard: Math.max(0, Math.round(innerHeight - top - height)) };
+}
 function applySheet() {
   if (panel.hidden) return;
-  if (!phone()) { panel.style.height = ""; panel.dataset.sheet = "full"; return; }
-  panel.style.height = sheetHeights()[sheetState] + "px";
+  if (!phone()) { panel.style.height = panel.style.bottom = ""; panel.dataset.sheet = "full"; return; }
+  const v = visibleArea();
+  let h = sheetHeights()[sheetState];
+  if (v.keyboard > 1) h = Math.min(h, v.height - 8);
+  panel.style.bottom = v.keyboard > 1 ? `${v.keyboard}px` : "";
+  panel.style.height = `${h}px`;
   panel.dataset.sheet = sheetState;
 }
+window.visualViewport?.addEventListener("resize", applySheet);
+window.visualViewport?.addEventListener("scroll", applySheet);
 function setSheet(s) { if (sheetState !== s) { sheetState = s; applySheet(); } }
 
 // want: the height to open at ("mid" or "full"), or "keep" to stay as it is. A tucked-away card stays
@@ -725,8 +738,13 @@ function fighterPanel(id) {
 function showFighter(id, want = "mid") {
   openPanel(fighterPanel(id), want);
   searchBox($("#qv"), $("#qv-results"), (other) => runMath(id, other), id);
-  // typing a name needs room for the matches below the box
-  $("#qv").addEventListener("focus", () => { if (phone()) setSheet("full"); });
+  // Typing a name: open the card fully and bring the box to its top, so the matches have room below it.
+  const qv = $("#qv"), body = panel.querySelector(".wp-body");
+  const toTop = () => { if (phone()) body.scrollTop = Math.max(0, qv.parentElement.offsetTop - 46); };
+  qv.addEventListener("focus", () => { if (phone()) { setSheet("full"); toTop(); setTimeout(toTop, 350); } });
+  qv.addEventListener("input", toTop);
+  // when the keyboard goes away, put the page back where it was
+  qv.addEventListener("blur", () => setTimeout(() => { if (document.activeElement?.tagName !== "INPUT") { scrollTo(0, 0); applySheet(); } }, 250));
 }
 
 function select(id) {
@@ -827,7 +845,6 @@ function searchBox(input, list, onPick, skip = null) {
     active = 0;
     list.innerHTML = hits.map((n, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}"><i style="background:${n.color}"></i>${flag(n.cc)} ${esc(n.name)}<span>${esc(n.ranks.find((r) => !r.p4p)?.short || "")} ${n.champ ? "C" : "#" + (n.ranks.find((r) => !r.p4p)?.r || "")}</span></li>`).join("");
     list.hidden = !hits.length;
-    if (hits.length && list.classList.contains("inline")) list.scrollIntoView({ block: "nearest" });
   };
   const pick = (i) => { const n = hits[i]; if (!n) return; list.hidden = true; input.value = n.name; input.blur(); onPick(n.id); };
   input.addEventListener("input", show);
