@@ -14,7 +14,7 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 - Two tabs, **Gyms** and **Rankings**. The rankings show each fighter's movement since the last release (▲ ▼ NEW).
 - Past months: the map is saved with the first update of each month, and the clock button on the map lists the saved months (MM/YYYY). Picking one shows that month's map, gyms and rankings.
 - Fighter cards link the fighter's name to their UFC.com profile and their record to their Tapology page. A "Suggest a correction" link opens a prefilled GitHub issue.
-- **The Fight Web** (`/fight-web/`): every fight between the ranked fighters as a glowing network, clustered by weight class, with sparks running from winner to loser. Tap a fighter for their fights; **MMA Math** finds the shortest chain of wins from any fighter to any other (through unranked opponents too), and a random-matchup button. Records come from each fighter's Wikipedia page, since UFC.com refuses automated requests for athlete pages.
+- **The Fight Web** (`/fight-web/`): every fight between the ranked fighters as a glowing network, clustered by weight class, with sparks running from winner to loser. Tap a fighter for their fights, drag fighters around, and press and hold a second fighter for 2 seconds for **MMA Math**: the shortest chain of wins from the first to the second (through unranked opponents too). A dice button picks a random matchup. Records come from each fighter's Wikipedia page, since UFC.com refuses automated requests for athlete pages.
 - Shareable links: the URL tracks the selected gym, fighter, division, tab and month.
 - Works on phones with a draggable bottom sheet, and on desktop with a sidebar.
 - A static site with no build step and no API keys in the browser.

@@ -5,6 +5,9 @@
 // sparks run along it from the winner to the loser. "MMA Math" finds the shortest chain of wins
 // from one fighter to another through everyone in their records, ranked or not.
 //
+// Tap a fighter to light up their fights; then press and hold another fighter for two seconds for
+// MMA Math. Fighters can be dragged around, and their fights pull the rest of the web along.
+//
 // The layout is a small force simulation (no library): fighters repel, fights pull them together,
 // and each weight class has a home on a ring, so divisions form clusters joined by the fighters
 // who moved between them.
@@ -23,7 +26,7 @@ const WIN = "#ff7a4d", LOSS = "#6aa8ff", GOLD = "#f6c453";
 const RING = ["heavyweight", "light-heavyweight", "middleweight", "welterweight", "lightweight", "featherweight",
   "bantamweight", "flyweight", "womens-strawweight", "womens-flyweight", "womens-bantamweight"];
 
-const state = { mode: "explore", division: "all", selected: null, path: null, a: null, b: null, showAll: false };
+const state = { division: "all", selected: null, path: null, a: null, b: null, showAll: false };
 let atlas, fightsData, nodes = [], byId = {}, edges = [], fightsOf = {}, nameOf = {}, winsGraph = {};
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -160,6 +163,9 @@ function glow(color) {
 
 const toScreen = (x, y) => [(x - cam.x) * cam.k + W / 2, (y - cam.y) * cam.k + H / 2];
 const toWorld = (sx, sy) => [(sx - W / 2) / cam.k + cam.x, (sy - H / 2) / cam.k + cam.y];
+const lerp = (a, b, f) => a + (b - a) * f;
+const last = (id) => (nameOf[id] || "").split(" ").slice(-1)[0];
+const radius = (n) => n.r * Math.max(0.75, Math.min(cam.k, 2.2));
 
 function visible(n) { return state.division === "all" || n.div === state.division || n.ranks.some((r) => r.d === state.division); }
 
@@ -172,15 +178,26 @@ function focusSet() {
   return s;
 }
 
+// The focus fades in and out instead of snapping: `dim` eases between 0 (everyone lit) and 1
+// (only the focus lit), and `shown` keeps the last focus while it fades out.
+let dim = 0, shown = { lit: null, sel: null, path: null };
+
 function draw(now) {
   const t = now / 1000;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
   const lit = focusSet();
+  if (lit) shown = { lit, sel: state.path ? null : state.selected, path: state.path };
+  const goal = lit ? 1 : 0;
+  dim = reduced || Math.abs(goal - dim) < 0.01 ? goal : dim + (goal - dim) * 0.13;
+  if (!lit && dim === 0) shown = { lit: null, sel: null, path: null };
+  const L = shown.lit, S = shown.sel;
+
   const breathe = reduced ? 0 : 1;
   for (const n of nodes) {
-    n.dx = n.hx + Math.sin(t * 0.6 + n.seed) * 1.6 * breathe;
-    n.dy = n.hy + Math.cos(t * 0.5 + n.seed * 1.3) * 1.6 * breathe;
+    const still = n === press?.n && press.dragging;
+    n.dx = n.hx + (still ? 0 : Math.sin(t * 0.6 + n.seed) * 1.6 * breathe);
+    n.dy = n.hy + (still ? 0 : Math.cos(t * 0.5 + n.seed * 1.3) * 1.6 * breathe);
     [n.sx, n.sy] = toScreen(n.dx, n.dy);
   }
   const k = cam.k;
@@ -189,17 +206,17 @@ function draw(now) {
   ctx.lineCap = "round";
   for (const e of edges) {
     const on = visible(e.s) && visible(e.t);
-    const sel = state.selected && (e.s.id === state.selected || e.t.id === state.selected) && !state.path;
-    const dim = (lit && !sel) || !on;
-    if (dim && (!on || lit)) { ctx.globalAlpha = on ? 0.035 : 0.015; } else ctx.globalAlpha = sel ? 0.85 : 0.16;
+    const sel = S && (e.s.id === S || e.t.id === S);
+    const base = on ? 0.16 : 0.015;
+    ctx.globalAlpha = !L ? base : sel ? lerp(base, 0.85, dim) : lerp(base, on ? 0.035 : 0.015, dim);
     let color = "#9aa3b2";
     if (sel) {
-      const other = e.s.id === state.selected ? e.t.id : e.s.id;
-      const won = e.fights.filter((f) => f.w === state.selected).length, lost = e.fights.filter((f) => f.w === other).length;
+      const other = e.s.id === S ? e.t.id : e.s.id;
+      const won = e.fights.filter((f) => f.w === S).length, lost = e.fights.filter((f) => f.w === other).length;
       color = won && !lost ? WIN : lost && !won ? LOSS : "#d9dde4";
     }
     ctx.strokeStyle = color;
-    ctx.lineWidth = sel ? 1.6 : Math.min(0.6 + e.fights.length * 0.35, 1.8);
+    ctx.lineWidth = sel ? lerp(1, 1.6, dim) : Math.min(0.6 + e.fights.length * 0.35, 1.8);
     ctx.beginPath(); ctx.moveTo(e.s.sx, e.s.sy); ctx.lineTo(e.t.sx, e.t.sy); ctx.stroke();
   }
 
@@ -207,29 +224,33 @@ function draw(now) {
   if (!reduced) {
     for (const e of edges) {
       if (!(visible(e.s) && visible(e.t))) continue;
-      const sel = state.selected && (e.s.id === state.selected || e.t.id === state.selected) && !state.path;
-      if (lit && !sel) continue;
+      const sel = S && (e.s.id === S || e.t.id === S);
+      const fade = !L ? 1 : sel ? 1 : 1 - dim;
+      if (fade < 0.02) continue;
       for (const f of e.fights) {
         if (!f.w) continue;
         const [a, b] = f.w === e.s.id ? [e.s, e.t] : [e.t, e.s];
         const p = (t * 0.32 + f.seed) % 1;
         const x = a.sx + (b.sx - a.sx) * p, y = a.sy + (b.sy - a.sy) * p;
-        const size = (sel ? 16 : 9) * Math.min(1.4, Math.max(0.7, k));
-        ctx.globalAlpha = (sel ? 1 : 0.7) * Math.sin(p * Math.PI);
-        ctx.drawImage(glow(sel ? (f.w === state.selected ? WIN : LOSS) : a.color), x - size / 2, y - size / 2, size, size);
+        const size = (sel ? lerp(9, 16, dim) : 9) * Math.min(1.4, Math.max(0.7, k));
+        ctx.globalAlpha = (sel ? lerp(0.7, 1, dim) : 0.7) * Math.sin(p * Math.PI) * fade;
+        ctx.drawImage(glow(sel && dim > 0.5 ? (f.w === S ? WIN : LOSS) : a.color), x - size / 2, y - size / 2, size, size);
       }
     }
   }
 
   // the MMA Math chain
-  if (state.path) drawPath(t);
+  if (shown.path) drawPath(shown.path, t);
+
+  // a held fighter: the challenge line and the ring filling up
+  if (hold) drawHold(now);
 
   // fighters
   for (const n of nodes) {
-    const on = visible(n), isLit = !lit || lit.has(n.id);
-    const r = n.r * Math.max(0.75, Math.min(k, 2.2));
-    ctx.globalAlpha = !on ? 0.06 : isLit ? 1 : 0.14;
-    const g = r * (n.id === state.selected ? 7 : 4.2);
+    const on = visible(n), isLit = !L || L.has(n.id);
+    const r = radius(n);
+    ctx.globalAlpha = !on ? 0.06 : isLit ? 1 : lerp(1, 0.14, dim);
+    const g = r * (n.id === S ? lerp(4.2, 7, dim) : 4.2);
     ctx.drawImage(glow(n.color), n.sx - g / 2, n.sy - g / 2, g, g);
     ctx.fillStyle = n.color;
     ctx.beginPath(); ctx.arc(n.sx, n.sy, r, 0, 6.283); ctx.fill();
@@ -247,16 +268,17 @@ function draw(now) {
   }
 
   // names
-  ctx.globalAlpha = 1;
   ctx.textAlign = "center"; ctx.textBaseline = "top";
   ctx.lineJoin = "round";
   for (const n of nodes) {
-    const isLit = lit && lit.has(n.id);
-    const show = visible(n) && (isLit || n.id === hover?.id || (!lit && (k > 1.45 || (n.champ && k > 0.55))));
-    if (!show) continue;
+    if (!visible(n)) continue;
+    const isLit = L && L.has(n.id), always = k > 1.45 || (n.champ && k > 0.55);
+    const a = n.id === hover?.id || n.id === hold?.n.id ? 1 : isLit ? Math.max(dim, always ? 1 : 0) : always ? 1 - dim : 0;
+    if (a < 0.02) continue;
+    ctx.globalAlpha = a;
     const big = n.id === state.selected || n.champ;
     ctx.font = `${big ? 700 : 600} ${big ? 12.5 : 11}px Inter, system-ui, sans-serif`;
-    const r = n.r * Math.max(0.75, Math.min(k, 2.2));
+    const r = radius(n);
     const label = n.name.split(" ").length > 2 && k < 1.2 && !big ? n.name.split(" ").slice(-1)[0] : n.name;
     ctx.strokeStyle = "rgba(8,9,11,.92)"; ctx.lineWidth = 4;
     ctx.strokeText(label, n.sx, n.sy + r + 6);
@@ -267,8 +289,8 @@ function draw(now) {
 }
 
 // The path: ranked fighters where they sit, unranked ones as ghosts placed between their neighbours.
-function pathPoints() {
-  const ids = state.path.ids, pts = ids.map((id) => (byId[id] ? { id, x: byId[id].sx, y: byId[id].sy, ghost: false } : null));
+function pathPoints(path) {
+  const ids = path.ids, pts = ids.map((id) => (byId[id] ? { id, x: byId[id].sx, y: byId[id].sy, ghost: false } : null));
   for (let i = 0; i < pts.length; i++) {
     if (pts[i]) continue;
     let p = i - 1; while (p >= 0 && !pts[p]) p--;
@@ -280,22 +302,22 @@ function pathPoints() {
   return pts;
 }
 
-function drawPath(t) {
-  const pts = pathPoints();
-  state.path.pts = pts;
+function drawPath(path, t) {
+  const pts = pathPoints(path);
+  path.pts = pts;
   ctx.lineCap = "round"; ctx.lineJoin = "round";
-  ctx.globalAlpha = 0.25; ctx.strokeStyle = WIN; ctx.lineWidth = 9;
+  ctx.globalAlpha = 0.25 * dim; ctx.strokeStyle = WIN; ctx.lineWidth = 9;
   ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke();
-  ctx.globalAlpha = 0.95; ctx.lineWidth = 2.2;
+  ctx.globalAlpha = 0.95 * dim; ctx.lineWidth = 2.2;
   ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke();
   // a spark travelling the whole chain, winner to loser, hop by hop
   if (pts.length > 1) {
     const hops = pts.length - 1, p = reduced ? 0.5 : (t * 0.45) % hops, i = Math.floor(p), f = p - i;
     const x = pts[i].x + (pts[i + 1].x - pts[i].x) * f, y = pts[i].y + (pts[i + 1].y - pts[i].y) * f;
-    ctx.globalAlpha = 1; ctx.drawImage(glow("#ffd2bf"), x - 14, y - 14, 28, 28);
+    ctx.globalAlpha = dim; ctx.drawImage(glow("#ffd2bf"), x - 14, y - 14, 28, 28);
   }
   for (const p of pts.filter((q) => q.ghost)) {
-    ctx.globalAlpha = 1; ctx.setLineDash([3, 3]); ctx.strokeStyle = "#c9ced6"; ctx.lineWidth = 1.4;
+    ctx.globalAlpha = dim; ctx.setLineDash([3, 3]); ctx.strokeStyle = "#c9ced6"; ctx.lineWidth = 1.4;
     ctx.fillStyle = "rgba(12,14,18,.95)";
     ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
     ctx.font = "600 11px Inter, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "top";
@@ -304,48 +326,113 @@ function drawPath(t) {
   }
 }
 
-let frameReq = 0;
+// Holding a second fighter: a line reaches out from the first one and a ring fills for two seconds.
+const HOLD_MS = 2000, HOLD_SHOW = 150;
+function drawHold(now) {
+  const el = now - hold.t0;
+  if (el < HOLD_SHOW) return;
+  const p = Math.min(1, (el - HOLD_SHOW) / (HOLD_MS - HOLD_SHOW)), a = byId[hold.from], b = hold.n;
+  const r = radius(b);
+  ctx.globalAlpha = 0.25 + 0.6 * p; ctx.strokeStyle = WIN; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+  ctx.lineDashOffset = -now / 40;
+  ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(a.sx + (b.sx - a.sx) * p, a.sy + (b.sy - a.sy) * p); ctx.stroke();
+  ctx.setLineDash([]); ctx.lineDashOffset = 0;
+  const g = r * (5 + 6 * p);
+  ctx.globalAlpha = 0.5 + 0.5 * p; ctx.drawImage(glow(WIN), b.sx - g / 2, b.sy - g / 2, g, g);
+  ctx.globalAlpha = 0.25; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.arc(b.sx, b.sy, r + 10, 0, 6.283); ctx.stroke();
+  ctx.globalAlpha = 1; ctx.strokeStyle = WIN; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.arc(b.sx, b.sy, r + 10, -Math.PI / 2, -Math.PI / 2 + p * 6.283); ctx.stroke();
+  ctx.font = "700 12px Inter, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+  const label = `Can ${last(hold.from)} beat ${last(b.id)}?`;
+  ctx.strokeStyle = "rgba(8,9,11,.92)"; ctx.lineWidth = 4; ctx.strokeText(label, b.sx, b.sy - r - 16);
+  ctx.fillStyle = "#ffd2bf"; ctx.fillText(label, b.sx, b.sy - r - 16);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Animation loop: camera glide, physics while a fighter is dragged, the focus fade
+// ═══════════════════════════════════════════════════════════════════════════
+
+let frameReq = 0, simAlpha = 0;
+function simulate() {
+  tick(simAlpha);
+  for (const n of nodes) {
+    if (n.fx != null) { n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; }
+    n.hx = n.x; n.hy = n.y;
+  }
+  if (!press?.dragging) simAlpha *= 0.93;
+  if (simAlpha < 0.004) simAlpha = 0;
+}
 function loop(now) {
   if (camTo) {
-    const e = 0.14;
+    const e = 0.1;
     cam.x += (camTo.x - cam.x) * e; cam.y += (camTo.y - cam.y) * e; cam.k += (camTo.k - cam.k) * e;
     if (Math.abs(camTo.x - cam.x) < 0.3 && Math.abs(camTo.y - cam.y) < 0.3 && Math.abs(camTo.k - cam.k) < 0.002) { cam = { ...camTo }; camTo = null; }
   }
+  if (simAlpha) simulate();
   draw(now);
-  frameReq = !document.hidden && (!reduced || camTo) ? requestAnimationFrame(loop) : 0;
+  const busy = camTo || simAlpha || hold || (dim !== 0 && dim !== 1);
+  frameReq = !document.hidden && (!reduced || busy) ? requestAnimationFrame(loop) : 0;
 }
 const kick = () => { if (!frameReq) frameReq = requestAnimationFrame(loop); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
 
-// Frame a set of fighters, leaving room for the header and the panel.
+// The space the header and the panel leave free on screen.
+function freeArea() {
+  const desktop = W >= 860, hr = $("#web-head").getBoundingClientRect(), pr = panel.hidden ? null : panel.getBoundingClientRect();
+  return {
+    hr, pr,
+    x0: desktop ? hr.right + 16 : 0, x1: desktop && pr ? pr.left - 16 : W,
+    y0: desktop ? 0 : hr.bottom + 8, y1: !desktop && pr ? pr.top - 8 : H,
+  };
+}
+
+// Frame a set of fighters (the "show everyone" button and the weight-class chips).
 function fit(list, instant = false) {
   if (!list.length) return;
   const xs = list.map((n) => n.hx), ys = list.map((n) => n.hy);
   const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-  const desktop = W >= 860, panel = !$("#web-panel").hidden;
-  const head = desktop ? 0 : $("#web-head").getBoundingClientRect().bottom;
-  const left = desktop ? 372 : 0, right = desktop && panel ? 392 : 0, bottom = !desktop && panel ? H * 0.46 : 0;
-  const availW = Math.max(W - left - right - 60, 120), availH = Math.max(H - head - bottom - 90, 120);
+  const f = freeArea();
+  const availW = Math.max(f.x1 - f.x0 - 60, 120), availH = Math.max(f.y1 - f.y0 - 90, 120);
   const k = Math.max(0.25, Math.min(availW / Math.max(maxX - minX, 60), availH / Math.max(maxY - minY, 60), 3));
-  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-  // shift the centre so the frame sits in the free area
-  const target = { k, x: cx - ((left - right) / 2) / k, y: cy - ((head - bottom) / 2) / k };
+  const target = { k, x: (minX + maxX) / 2 - ((f.x0 + f.x1) / 2 - W / 2) / k, y: (minY + maxY) / 2 - ((f.y0 + f.y1) / 2 - H / 2) / k };
   if (instant || reduced) { cam = target; camTo = null; draw(performance.now()); } else camTo = target;
   kick();
 }
 
+// Keep fighters in view without cutting in: if any of them is off screen or under the header or the
+// panel, glide just enough to show them. It pans, zooms out only when they don't fit, never zooms in.
+function reveal(list) {
+  list = list.filter(Boolean);
+  if (!list.length) return;
+  const f = freeArea(), base = camTo || cam, pad = 30;
+  const inside = (r, x, y) => r && x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;
+  const hidden = (n) => {
+    const x = (n.hx - base.x) * base.k + W / 2, y = (n.hy - base.y) * base.k + H / 2;
+    return x < pad || y < pad || x > W - pad || y > H - pad || inside(f.hr, x, y) || inside(f.pr, x, y);
+  };
+  if (!list.some(hidden)) return;
+  const xs = list.map((n) => n.hx), ys = list.map((n) => n.hy);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const aw = Math.max(f.x1 - f.x0 - 80, 100), ah = Math.max(f.y1 - f.y0 - 80, 100);
+  const k = Math.max(0.25, Math.min(base.k, aw / Math.max(maxX - minX, 1), ah / Math.max(maxY - minY, 1)));
+  const target = { k, x: (minX + maxX) / 2 - ((f.x0 + f.x1) / 2 - W / 2) / k, y: (minY + maxY) / 2 - ((f.y0 + f.y1) / 2 - H / 2) / k };
+  if (reduced) { cam = target; camTo = null; } else camTo = target;
+  kick();
+}
+
 // ═══════════════════════════════════════════════════════════════════════════
-// Interaction: pan, zoom, pinch, tap
+// Interaction: pan, zoom, pinch, tap, drag a fighter, hold a fighter for MMA Math
 // ═══════════════════════════════════════════════════════════════════════════
 
 const pointers = new Map();
-let drag = null, pinch = null, moved = 0;
+let pan = null, pinch = null, press = null, hold = null, moved = 0, consumed = false;
 
 function nodeAt(sx, sy) {
   let best = null, bd = Infinity;
   for (const n of nodes) {
     if (!visible(n)) continue;
-    const d = Math.hypot(n.sx - sx, n.sy - sy), r = n.r * Math.max(0.75, Math.min(cam.k, 2.2)) + 9;
+    const d = Math.hypot(n.sx - sx, n.sy - sy), r = radius(n) + 9;
     if (d < r && d < bd) { best = n; bd = d; }
   }
   return best;
@@ -354,15 +441,36 @@ function ghostAt(sx, sy) {
   return state.path?.pts?.find((p) => p.ghost && Math.hypot(p.x - sx, p.y - sy) < 14) || null;
 }
 
+function startHold(from, n) {
+  hold = { from, n, t0: performance.now(), timer: setTimeout(() => {
+    const h = hold;
+    hold = null; press = null; consumed = true;
+    canvas.classList.remove("dragging");
+    navigator.vibrate?.(18);
+    runMath(h.from, h.n.id);
+  }, HOLD_MS) };
+  kick();
+}
+function cancelHold() { if (hold) { clearTimeout(hold.timer); hold = null; kick(); } }
+
+canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 canvas.addEventListener("pointerdown", (e) => {
   canvas.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  moved = 0; camTo = null;
-  if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
-  if (pointers.size === 2) {
+  camTo = null;
+  if (pointers.size === 1) {
+    moved = 0; consumed = false;
+    const n = nodeAt(e.clientX, e.clientY);
+    if (n) {
+      const [wx, wy] = toWorld(e.clientX, e.clientY);
+      press = { n, ox: n.hx - wx, oy: n.hy - wy, dragging: false };
+      if (state.selected && state.selected !== n.id) startHold(state.selected, n);
+    } else pan = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y };
+  } else if (pointers.size === 2) {
+    cancelHold();
+    press = null; pan = null;
     const [a, b] = [...pointers.values()];
     pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: cam.k, mid: toWorld((a.x + b.x) / 2, (a.y + b.y) / 2) };
-    drag = null;
   }
 });
 canvas.addEventListener("pointermove", (e) => {
@@ -379,24 +487,35 @@ canvas.addEventListener("pointermove", (e) => {
     const k = Math.max(0.25, Math.min(6, pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
     cam.k = k; cam.x = pinch.mid[0] - (mx - W / 2) / k; cam.y = pinch.mid[1] - (my - H / 2) / k;
-  } else if (drag) {
+  } else if (press) {
+    if (!press.dragging && moved > 8) { press.dragging = true; cancelHold(); canvas.classList.add("dragging"); }
+    if (press.dragging) {
+      // drag the fighter: it stays where it's dropped, and its fights pull the others along
+      const [wx, wy] = toWorld(e.clientX, e.clientY), n = press.n;
+      n.fx = n.x = wx + press.ox; n.fy = n.y = wy + press.oy;
+      simAlpha = 0.3;
+    }
+  } else if (pan) {
     canvas.classList.add("dragging");
-    cam.x = drag.cx - (e.clientX - drag.x) / cam.k;
-    cam.y = drag.cy - (e.clientY - drag.y) / cam.k;
+    cam.x = pan.cx - (e.clientX - pan.x) / cam.k;
+    cam.y = pan.cy - (e.clientY - pan.y) / cam.k;
   }
-  if (reduced) draw(performance.now()); else kick();
+  if (reduced) draw(performance.now());
+  kick();
 });
 const up = (e) => {
-  const wasTap = pointers.size === 1 && moved < 8 && !pinch;
+  const wasTap = pointers.size === 1 && moved < 8 && !pinch && !consumed;
+  const pressed = press;
   pointers.delete(e.pointerId);
-  canvas.classList.remove("dragging");
   if (pointers.size < 2) pinch = null;
-  if (pointers.size === 0) drag = null;
+  if (pointers.size === 0) { pan = null; press = null; canvas.classList.remove("dragging"); }
+  cancelHold();
+  kick();
   if (!wasTap || e.type === "pointercancel") return;
-  const n = nodeAt(e.clientX, e.clientY);
-  if (n) return state.mode === "math" ? mathPick(n.id) : select(n.id);
+  const n = pressed?.n || nodeAt(e.clientX, e.clientY);
+  if (n) return select(n.id);
   if (ghostAt(e.clientX, e.clientY)) return;
-  if (state.mode === "explore" && state.selected) select(null);
+  if (state.selected) select(null);
 };
 canvas.addEventListener("pointerup", up);
 canvas.addEventListener("pointercancel", up);
@@ -439,7 +558,7 @@ function fighterPanel(id) {
   const n = byId[id], rows = fightsOf[id] || [];
   const ranked = rows.filter((x) => byId[x.opp]);
   const tally = (list) => ["W", "L", "D"].map((r) => list.filter((x) => x.res === r).length);
-  const [w, l, d] = tally(ranked);
+  const [w, l, d] = tally(ranked), opps = new Set(ranked.map((x) => x.opp)).size;
   const gym = atlas.gyms[n.f.gym];
   const list = (state.showAll ? rows : ranked).map((x) => `<li>
       <span class="res ${esc(x.res)}">${esc(x.res)}</span>
@@ -451,37 +570,45 @@ function fighterPanel(id) {
     ${gym ? `<p class="wp-sub">Trains at <a href="../#gym=${esc(n.f.gym)}&fighter=${esc(id)}">${esc(gym.name)}</a></p>` : ""}
     <div class="wp-tally">
       <span>vs ranked fighters <b>${w}–${l}${d ? `–${d}` : ""}</b></span>
-      <span>${ranked.length ? `<b>${new Set(ranked.map((x) => x.opp)).size}</b> ranked opponents` : "no ranked opponents yet"}</span>
+      <span>${ranked.length ? `<b>${opps}</b> ranked opponent${opps === 1 ? "" : "s"}` : "no ranked opponents yet"}</span>
     </div>
+    <p class="wp-hint"><i aria-hidden="true"></i><span><b>MMA Math:</b> press and hold any other fighter for 2 seconds to see if ${esc(last(id))} beats them.</span></p>
     <div class="wp-label">${state.showAll ? `All ${rows.length} pro fights` : "Fights with ranked fighters"}</div>
     ${list ? `<ul class="wp-fights">${list}</ul>` : `<p class="wp-empty">${rows.length ? "None of their fights so far were against someone ranked now." : "No fight record found for this fighter yet."}</p>`}
     ${rows.length > ranked.length ? `<button type="button" class="wp-more" data-all>${state.showAll ? "Only ranked opponents" : `Show all ${rows.length} pro fights`}</button>` : ""}
-    <div class="wp-actions">
-      <button type="button" data-math-from="${esc(id)}">MMA Math from ${esc(n.name.split(" ").slice(-1)[0])}</button>
-      ${gym ? `<a class="ghost" href="../#gym=${esc(n.f.gym)}&fighter=${esc(id)}">Gym on the map</a>` : ""}
-    </div>`;
+    <div class="wp-vs">
+      <label for="qv">Or type a name: can ${esc(last(id))} beat…</label>
+      <div class="web-search">
+        <input id="qv" type="search" placeholder="Another fighter" autocomplete="off" enterkeyhint="go">
+        <ul class="web-results inline" id="qv-results" role="listbox" hidden></ul>
+      </div>
+    </div>
+    ${gym ? `<div class="wp-actions"><a class="ghost" href="../#gym=${esc(n.f.gym)}&fighter=${esc(id)}">Gym on the map</a></div>` : ""}`;
 }
 
-function select(id, { frame = true } = {}) {
+function showFighter(id) {
+  openPanel(fighterPanel(id));
+  searchBox($("#qv"), $("#qv-results"), (other) => runMath(id, other), id);
+}
+
+function select(id) {
   state.selected = id;
+  state.path = null; state.a = state.b = null;
   state.showAll = false;
   if (!id) { closePanel(); setHash(); kick(); return; }
-  openPanel(fighterPanel(id));
+  showFighter(id);
+  reveal([byId[id]]);
   setHash();
-  if (frame) {
-    const n = byId[id], near = [n, ...edges.filter((e) => e.s === n || e.t === n).map((e) => (e.s === n ? e.t : e.s))];
-    fit(near.length > 1 ? near : [n]);
-  }
   kick();
 }
 
 panel.addEventListener("click", (e) => {
-  if (e.target.closest(".wp-close")) { if (state.mode === "math") clearMath(); else select(null); return; }
+  if (e.target.closest(".wp-close")) return select(null);
   const pick = e.target.closest("[data-pick]");
-  if (pick) { if (state.mode === "math") { setMode("explore"); } return select(pick.dataset.pick); }
-  if (e.target.closest("[data-all]")) { state.showAll = !state.showAll; openPanel(fighterPanel(state.selected)); return; }
-  const from = e.target.closest("[data-math-from]");
-  if (from) { setMode("math"); setSide("a", from.dataset.mathFrom); $("#qb").focus(); }
+  if (pick) return select(pick.dataset.pick);
+  if (e.target.closest("[data-all]")) { state.showAll = !state.showAll; showFighter(state.selected); return; }
+  if (e.target.closest("[data-swap]")) return runMath(state.b, state.a);
+  if (e.target.closest("[data-back]")) return select(state.a);
 });
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -508,34 +635,18 @@ function chain(a, b) {
   return null;
 }
 
-function setSide(side, id) {
-  state[side] = id;
-  $(side === "a" ? "#qa" : "#qb").value = id ? nameOf[id] : "";
-  runMath();
-}
-function mathPick(id) {
-  if (!state.a || (state.a && state.b)) { state.b = null; $("#qb").value = ""; setSide("a", id); }
-  else setSide("b", id);
-}
-
-function runMath() {
-  state.selected = null;
-  if (!state.a || !state.b) {
-    state.path = null;
-    if (state.a) {
-      openPanel(`<p class="wp-verdict">${esc(nameOf[state.a])}…</p><p class="wp-empty">Now pick fighter B: tap a dot or search above.</p>`);
-      fit([byId[state.a]]);
-    } else closePanel();
-    setHash(); kick(); return;
-  }
-  const ids = chain(state.a, state.b);
+function runMath(a, b) {
+  if (!byId[a] || !byId[b] || a === b) return;
+  state.selected = state.a = a; state.b = b; state.showAll = false;
+  const back = `<button type="button" class="ghost" data-back>← ${esc(nameOf[a])}'s fights</button>`;
+  const ids = chain(a, b);
   if (!ids) {
     state.path = null;
-    const back = chain(state.b, state.a);
+    const rev = chain(b, a);
     openPanel(`<p class="wp-verdict">No chain of wins</p>
-      <p class="wp-empty">On paper, ${esc(nameOf[state.a])} can't get to ${esc(nameOf[state.b])} through anyone they've beaten.</p>
-      ${back ? `<div class="wp-actions"><button type="button" data-swap>But ${esc(nameOf[state.b])} beats ${esc(nameOf[state.a])} in ${back.length - 1} step${back.length > 2 ? "s" : ""}: show it</button></div>` : ""}`);
-    fit([byId[state.a], byId[state.b]]);
+      <p class="wp-empty">On paper, ${esc(nameOf[a])} can't get to ${esc(nameOf[b])} through anyone they've beaten.</p>
+      <div class="wp-actions">${rev ? `<button type="button" data-swap>But ${esc(nameOf[b])} beats ${esc(nameOf[a])} in ${rev.length - 1} step${rev.length > 2 ? "s" : ""}: show it</button>` : ""}${back}</div>`);
+    reveal([byId[a], byId[b]]);
     setHash(); kick(); return;
   }
   state.path = { ids };
@@ -546,40 +657,37 @@ function runMath() {
     return `<li class="${byId[id] ? "" : "ghost"}"><div class="who">${byId[id] ? `<button type="button" data-pick="${esc(id)}">${flag(byId[id].cc)} ${esc(nameOf[id])}</button>` : `${esc(nameOf[id])} <span class="how">(unranked)</span>`}</div>${how ? `<div class="how">${how}</div>` : ""}</li>`;
   }).join("");
   const n = ids.length - 1;
-  openPanel(`<p class="wp-verdict">${esc(nameOf[state.a])} beats ${esc(nameOf[state.b])}</p>
+  openPanel(`<p class="wp-verdict">${esc(nameOf[a])} beats ${esc(nameOf[b])}</p>
     <p class="wp-sub">…in ${n} step${n > 1 ? "s" : ""} of MMA math. Which, as everyone knows, is how fights work.</p>
     <ul class="wp-chain">${items}</ul>
-    <div class="wp-actions"><button type="button" data-swap>Flip it: can ${esc(nameOf[state.b].split(" ").slice(-1)[0])} beat ${esc(nameOf[state.a].split(" ").slice(-1)[0])}?</button></div>`);
-  fit(ids.filter((id) => byId[id]).map((id) => byId[id]));
+    <div class="wp-actions"><button type="button" data-swap>Flip it: can ${esc(last(b))} beat ${esc(last(a))}?</button>${back}</div>`);
+  reveal(ids.filter((id) => byId[id]).map((id) => byId[id]));
   setHash(); kick();
 }
-panel.addEventListener("click", (e) => { if (e.target.closest("[data-swap]")) swap(); });
 
-function swap() { [state.a, state.b] = [state.b, state.a]; $("#qa").value = state.a ? nameOf[state.a] : ""; $("#qb").value = state.b ? nameOf[state.b] : ""; runMath(); }
-function clearMath() { state.a = state.b = null; state.path = null; $("#qa").value = $("#qb").value = ""; closePanel(); setHash(); kick(); }
-$("#swap").addEventListener("click", swap);
 $("#dice").addEventListener("click", () => {
-  const pool = nodes.filter((n) => fightsOf[n.id]?.length);
-  for (let i = 0; i < 80; i++) {
+  const pool = nodes.filter((n) => fightsOf[n.id]?.length && visible(n));
+  for (let i = 0; i < 120; i++) {
     const a = pool[(Math.random() * pool.length) | 0], b = pool[(Math.random() * pool.length) | 0];
     const ids = a !== b && chain(a.id, b.id);
-    if (ids && ids.length >= 3 && ids.length <= 6) { state.a = a.id; state.b = b.id; $("#qa").value = a.name; $("#qb").value = b.name; return runMath(); }
+    if (ids && ids.length >= 3 && ids.length <= 6) return runMath(a.id, b.id);
   }
 });
 
 // ═══════════════════════════════════════════════════════════════════════════
-// Search boxes, modes, weight classes, help
+// Search, weight classes, help, links
 // ═══════════════════════════════════════════════════════════════════════════
 
 const norm = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-function searchBox(input, list, onPick) {
+function searchBox(input, list, onPick, skip = null) {
   let hits = [], active = 0;
   const show = () => {
     const q = norm(input.value.trim());
-    hits = q ? nodes.filter((n) => norm(n.name).includes(q)).sort((a, b) => norm(a.name).indexOf(q) - norm(b.name).indexOf(q)).slice(0, 8) : [];
+    hits = q ? nodes.filter((n) => n.id !== skip && norm(n.name).includes(q)).sort((a, b) => norm(a.name).indexOf(q) - norm(b.name).indexOf(q)).slice(0, 8) : [];
     active = 0;
     list.innerHTML = hits.map((n, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}"><i style="background:${n.color}"></i>${flag(n.cc)} ${esc(n.name)}<span>${esc(n.ranks.find((r) => !r.p4p)?.short || "")} ${n.champ ? "C" : "#" + (n.ranks.find((r) => !r.p4p)?.r || "")}</span></li>`).join("");
     list.hidden = !hits.length;
+    if (hits.length && list.classList.contains("inline")) list.scrollIntoView({ block: "nearest" });
   };
   const pick = (i) => { const n = hits[i]; if (!n) return; list.hidden = true; input.value = n.name; input.blur(); onPick(n.id); };
   input.addEventListener("input", show);
@@ -594,16 +702,6 @@ function searchBox(input, list, onPick) {
   });
   list.addEventListener("pointerdown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); pick(Number(li.dataset.i)); } });
 }
-
-function setMode(mode) {
-  state.mode = mode;
-  document.querySelectorAll(".web-modes button").forEach((b) => b.setAttribute("aria-selected", b.dataset.mode === mode));
-  $("#web-explore").hidden = mode !== "explore";
-  $("#web-math").hidden = mode !== "math";
-  if (mode === "math") { const keep = state.selected; state.selected = null; if (keep && !state.a) setSide("a", keep); else runMath(); }
-  else { state.path = null; state.a = state.b = null; $("#qa").value = $("#qb").value = ""; closePanel(); setHash(); kick(); }
-}
-document.querySelectorAll(".web-modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
 function divisionChips() {
   const chips = [`<button type="button" data-div="all" aria-pressed="true">All</button>`]
@@ -626,21 +724,17 @@ $("#web-help").addEventListener("click", (e) => {
 
 // #f=<fighter> or #a=<fighter>&b=<fighter>, so a fighter or a chain can be shared.
 function setHash() {
-  const h = state.mode === "math" && (state.a || state.b) ? `#a=${state.a || ""}${state.b ? "&b=" + state.b : ""}` : state.selected ? `#f=${state.selected}` : "";
+  const h = state.a && state.b ? `#a=${state.a}&b=${state.b}` : state.selected ? `#f=${state.selected}` : "";
   history.replaceState(null, "", h || location.pathname);
 }
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
-  if (p.get("a") && byId[p.get("a")]) {
-    setMode("math");
-    state.a = p.get("a"); $("#qa").value = nameOf[state.a];
-    if (byId[p.get("b")]) { state.b = p.get("b"); $("#qb").value = nameOf[state.b]; }
-    runMath();
-    return true;
-  }
-  if (byId[p.get("f")]) { select(p.get("f")); return true; }
+  if (byId[p.get("a")] && byId[p.get("b")]) { runMath(p.get("a"), p.get("b")); return true; }
+  const f = p.get("f") || p.get("a");
+  if (byId[f]) { select(f); return true; }
   return false;
 }
+
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Start
@@ -661,8 +755,6 @@ async function start() {
   layout();
   divisionChips();
   searchBox($("#q"), $("#q-results"), (id) => select(id));
-  searchBox($("#qa"), $("#qa-results"), (id) => setSide("a", id));
-  searchBox($("#qb"), $("#qb-results"), (id) => setSide("b", id));
   addEventListener("resize", resize);
   resize();
   fit(nodes, true);

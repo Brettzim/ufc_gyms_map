@@ -39,41 +39,20 @@
       <button type="button" class="web-help" id="web-help" aria-label="How it works" aria-expanded="false">?</button>
     </div>
 
-    <div class="web-modes" role="tablist" aria-label="Mode">
-      <button type="button" role="tab" data-mode="explore" aria-selected="true">Explore</button>
-      <button type="button" role="tab" data-mode="math" aria-selected="false">MMA Math</button>
-    </div>
-
-    <div class="web-explore" id="web-explore">
+    <div class="web-find">
       <div class="web-search">
         <input id="q" type="search" placeholder="Find a fighter" autocomplete="off" enterkeyhint="search" aria-label="Find a fighter">
         <ul class="web-results" id="q-results" role="listbox" hidden></ul>
       </div>
-    </div>
-
-    <div class="web-math" id="web-math" hidden>
-      <p class="web-math-intro">Can one fighter beat another on paper? Find the chain of wins.</p>
-      <div class="web-search">
-        <input id="qa" type="search" placeholder="Fighter A" autocomplete="off" aria-label="Fighter A">
-        <ul class="web-results" id="qa-results" role="listbox" hidden></ul>
-      </div>
-      <div class="web-beats">beats</div>
-      <div class="web-search">
-        <input id="qb" type="search" placeholder="Fighter B" autocomplete="off" aria-label="Fighter B">
-        <ul class="web-results" id="qb-results" role="listbox" hidden></ul>
-      </div>
-      <div class="web-math-actions">
-        <button type="button" id="swap">⇅ Swap</button>
-        <button type="button" id="dice">🎲 Random matchup</button>
-      </div>
+      <button type="button" id="dice" class="web-dice" title="Random MMA Math matchup" aria-label="Random MMA Math matchup">🎲</button>
     </div>
 
     <nav class="web-divs" id="web-divs" aria-label="Weight class"></nav>
 
     <div class="web-howto" id="web-howto" hidden>
       <p>Each dot is a ranked UFC fighter, coloured by weight class. Bigger dots are ranked higher; a gold ring is a champion.</p>
-      <p>A line joins two fighters who have fought. Sparks run along it from the winner to the loser.</p>
-      <p><b>MMA Math</b> finds the shortest chain of wins from one fighter to another, through anyone they've beaten, ranked or not.</p>
+      <p>A line joins two fighters who have fought. Sparks run along it from the winner to the loser. Drag a fighter to move them.</p>
+      <p><b>MMA Math:</b> tap a fighter, then press and hold another one for 2 seconds. You get the shortest chain of wins from the first to the second, through anyone they've beaten, ranked or not. 🎲 picks a random matchup.</p>
       <p class="web-src">Records from each fighter's Wikipedia page, updated with the rankings.</p>
     </div>
   </header>
@@ -87,6 +66,8 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
     </button>
   </div>
+
+  <p class="web-tip" id="web-tip">Tap a fighter, then <b>hold another for 2s</b> for MMA Math</p>
 
   <div class="web-loading" id="web-loading">Weaving the web…</div>
 
