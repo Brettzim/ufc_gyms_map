@@ -129,6 +129,22 @@ body.web {
 .wp-chain .how { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 .wp-chain .how b { color: #ff9a73; font-weight: 600; }
 .wp-vs { margin-top: 12px; }
+.wp-ask {
+  display: none; width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 11px; text-align: left; cursor: text;
+  border: 1px solid var(--line-strong); background: rgba(0, 0, 0, .35); color: var(--faint); font: 16px "Inter", sans-serif;
+}
+
+/* the phone MMA Math search, pinned to the top of the screen */
+.web-ask {
+  position: fixed; z-index: 6; inset: 0; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(12px + env(safe-area-inset-top)) 12px 12px; box-sizing: border-box;
+  background: rgba(8, 9, 11, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.web-ask[hidden] { display: none; }
+.web-ask-bar { display: flex; align-items: center; gap: 8px; }
+.web-ask-bar .web-search { flex: 1; min-width: 0; }
+#ask-cancel { flex: none; padding: 8px 4px; border: 0; background: none; color: #ffb199; font: 600 15px "Inter", sans-serif; cursor: pointer; }
+.web-ask .web-results { max-height: none; overflow: auto; margin: 0; }
 .wp-verdict { margin: 2px 0 0; font: 700 20px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
 
 /* ── zoom buttons, loading ───────────────────────────────────────────────── */
@@ -152,6 +168,8 @@ body.panel-open .web-zoom { display: none; }
   body.panel-open .web-head { padding: 8px 10px; }
   .web-panel { max-height: 82dvh; }
   .web-panel:not([data-sheet="full"]) .wp-body { overflow: hidden; }
+  .wp-vs input, .wp-vs .web-results { display: none !important; }
+  .wp-ask { display: block; }
 }
 
 /* ── desktop ─────────────────────────────────────────────────────────────── */

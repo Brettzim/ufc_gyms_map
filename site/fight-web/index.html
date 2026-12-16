@@ -44,6 +44,14 @@
 
   <aside class="web-panel" id="web-panel" hidden aria-live="polite"></aside>
 
+  <div class="web-ask" id="web-ask" hidden>
+    <div class="web-ask-bar">
+      <div class="web-search"><input id="qa" type="search" autocomplete="off" enterkeyhint="go"></div>
+      <button type="button" id="ask-cancel">Cancel</button>
+    </div>
+    <ul class="web-results inline" id="qa-results" role="listbox" hidden></ul>
+  </div>
+
   <div class="web-zoom" role="toolbar" aria-label="Zoom">
     <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
     <button type="button" id="zoom-out" aria-label="Zoom out">−</button>

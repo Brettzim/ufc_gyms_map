@@ -638,25 +638,12 @@ function sheetHeights() {
   const mid = Math.min(full, vs ? Math.ceil(vs.offsetTop + vs.offsetHeight + 12 + safe) : full);
   return { peek: Math.min(Math.round(76 + safe), mid), mid, full };
 }
-// While the on-screen keyboard is up, only part of the page is visible (and iOS slides the page up to
-// keep the focused box in view), so the card sits just above the keyboard and fits in what's left.
-function visibleArea() {
-  const vv = window.visualViewport;
-  const top = vv ? vv.offsetTop : 0, height = vv ? vv.height : innerHeight;
-  return { top, height, keyboard: Math.max(0, Math.round(innerHeight - top - height)) };
-}
 function applySheet() {
   if (panel.hidden) return;
-  if (!phone()) { panel.style.height = panel.style.bottom = ""; panel.dataset.sheet = "full"; return; }
-  const v = visibleArea();
-  let h = sheetHeights()[sheetState];
-  if (v.keyboard > 1) h = Math.min(h, v.height - 8);
-  panel.style.bottom = v.keyboard > 1 ? `${v.keyboard}px` : "";
-  panel.style.height = `${h}px`;
+  if (!phone()) { panel.style.height = ""; panel.dataset.sheet = "full"; return; }
+  panel.style.height = `${sheetHeights()[sheetState]}px`;
   panel.dataset.sheet = sheetState;
 }
-window.visualViewport?.addEventListener("resize", applySheet);
-window.visualViewport?.addEventListener("scroll", applySheet);
 function setSheet(s) { if (sheetState !== s) { sheetState = s; applySheet(); } }
 
 // want: the height to open at ("mid" or "full"), or "keep" to stay as it is. A tucked-away card stays
@@ -728,6 +715,7 @@ function fighterPanel(id) {
     <div class="wp-vs web-search">
       <input id="qv" type="search" placeholder="Can ${esc(last(id))} beat…" autocomplete="off" enterkeyhint="go" aria-label="MMA Math: can ${esc(n.name)} beat…">
       <ul class="web-results inline" id="qv-results" role="listbox" hidden></ul>
+      <button type="button" class="wp-ask" data-ask>Can ${esc(last(id))} beat…</button>
     </div>
     <div class="wp-label">${state.showAll ? `All ${rows.length} pro fights` : "Fights with ranked fighters"}</div>
     ${list ? `<ul class="wp-fights">${list}</ul>` : `<p class="wp-empty">${rows.length ? "None of their fights so far were against someone ranked now." : "No fight record found for this fighter yet."}</p>`}
@@ -737,15 +725,32 @@ function fighterPanel(id) {
 
 function showFighter(id, want = "mid") {
   openPanel(fighterPanel(id), want);
-  searchBox($("#qv"), $("#qv-results"), (other) => runMath(id, other), id);
-  // Typing a name: open the card fully and bring the box to its top, so the matches have room below it.
-  const qv = $("#qv"), body = panel.querySelector(".wp-body");
-  const toTop = () => { if (phone()) body.scrollTop = Math.max(0, qv.parentElement.offsetTop - 46); };
-  qv.addEventListener("focus", () => { if (phone()) { setSheet("full"); toTop(); setTimeout(toTop, 350); } });
-  qv.addEventListener("input", toTop);
-  // when the keyboard goes away, put the page back where it was
-  qv.addEventListener("blur", () => setTimeout(() => { if (document.activeElement?.tagName !== "INPUT") { scrollTo(0, 0); applySheet(); } }, 250));
+  searchBox($("#qv"), $("#qv-results"), (other) => runMath(id, other), { skip: id });
 }
+
+// On phones, "Can X beat…" opens a search pinned to the top of the screen. A box low on the screen
+// makes the keyboard slide the whole page up (and the card with it); one at the top never moves.
+const ask = $("#web-ask"), askInput = $("#qa");
+function openAsk() {
+  const id = state.selected;
+  if (!id) return;
+  askInput.value = "";
+  askInput.placeholder = `Can ${last(id)} beat…`;
+  askInput.setAttribute("aria-label", `MMA Math: can ${nameOf[id]} beat…`);
+  $("#qa-results").hidden = true;
+  ask.hidden = false;
+  askInput.focus();
+}
+function closeAsk() {
+  if (ask.hidden) return;
+  ask.hidden = true;
+  askInput.blur();
+  scrollTo(0, 0);
+}
+searchBox(askInput, $("#qa-results"), (other) => { const a = state.selected; closeAsk(); runMath(a, other); },
+  { skip: () => state.selected, keepOpen: true });
+$("#ask-cancel").addEventListener("click", closeAsk);
+askInput.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAsk(); });
 
 function select(id) {
   state.selected = id;
@@ -760,6 +765,7 @@ function select(id) {
 
 panel.addEventListener("click", (e) => {
   if (e.target.closest(".wp-close")) return select(null);
+  if (e.target.closest("[data-ask]")) return openAsk();
   if (sheetClick || e.target.closest(".wp-grab")) { sheetClick = false; return; }
   if (phone() && sheetState === "peek") return setSheet("mid");
   const pick = e.target.closest("[data-pick]");
@@ -837,19 +843,19 @@ $("#dice").addEventListener("click", () => {
 // ═══════════════════════════════════════════════════════════════════════════
 
 const norm = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-function searchBox(input, list, onPick, skip = null) {
+function searchBox(input, list, onPick, { skip = null, keepOpen = false } = {}) {
   let hits = [], active = 0;
   const show = () => {
-    const q = norm(input.value.trim());
-    hits = q ? nodes.filter((n) => n.id !== skip && norm(n.name).includes(q)).sort((a, b) => norm(a.name).indexOf(q) - norm(b.name).indexOf(q)).slice(0, 8) : [];
+    const q = norm(input.value.trim()), not = typeof skip === "function" ? skip() : skip;
+    hits = q ? nodes.filter((n) => n.id !== not && norm(n.name).includes(q)).sort((a, b) => norm(a.name).indexOf(q) - norm(b.name).indexOf(q)).slice(0, 8) : [];
     active = 0;
     list.innerHTML = hits.map((n, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}"><i style="background:${n.color}"></i>${flag(n.cc)} ${esc(n.name)}<span>${esc(n.ranks.find((r) => !r.p4p)?.short || "")} ${n.champ ? "C" : "#" + (n.ranks.find((r) => !r.p4p)?.r || "")}</span></li>`).join("");
     list.hidden = !hits.length;
   };
-  const pick = (i) => { const n = hits[i]; if (!n) return; list.hidden = true; input.value = n.name; input.blur(); onPick(n.id); };
+  const pick = (i) => { const n = hits[i]; if (!n) return; list.hidden = true; input.value = keepOpen ? "" : n.name; input.blur(); onPick(n.id); };
   input.addEventListener("input", show);
   input.addEventListener("focus", () => { input.select(); show(); });
-  input.addEventListener("blur", () => setTimeout(() => { list.hidden = true; }, 150));
+  if (!keepOpen) input.addEventListener("blur", () => setTimeout(() => { list.hidden = true; }, 150));
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
