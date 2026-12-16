@@ -146,6 +146,7 @@ function resize() {
   DPR = Math.min(devicePixelRatio || 1, 2);
   W = innerWidth; H = innerHeight;
   canvas.width = W * DPR; canvas.height = H * DPR;
+  applySheet();
   draw(performance.now());
 }
 
@@ -621,40 +622,72 @@ $("#zoom-fit").addEventListener("click", () => fit(nodes.filter(visible)));
 // ═══════════════════════════════════════════════════════════════════════════
 
 const panel = $("#web-panel");
-function openPanel(html) {
+// On phones the card is a bottom sheet with three heights: "peek" (just the title), "mid" (a fighter's
+// card down to the MMA Math box, where a tap opens it) and "full" (their record too). Drag the handle
+// between them, or tap it. On desktop the card is a sidebar and shows everything.
+let sheetState = "mid", sheet = null, sheetClick = false;
+const phone = () => W < 860;
+
+function sheetHeights() {
+  const body = panel.querySelector(".wp-body"), grab = panel.querySelector(".wp-grab");
+  const safe = Math.max(0, parseFloat(getComputedStyle(body).paddingBottom) - 16);
+  const end = body.lastElementChild;
+  const content = end ? end.offsetTop + end.offsetHeight + parseFloat(getComputedStyle(body).paddingBottom) : grab.offsetHeight;
+  const full = Math.min(Math.ceil(content), Math.round(innerHeight * 0.8));
+  const vs = body.querySelector(".wp-vs");
+  const mid = Math.min(full, vs ? Math.ceil(vs.offsetTop + vs.offsetHeight + 12 + safe) : full);
+  return { peek: Math.min(Math.round(76 + safe), mid), mid, full };
+}
+function applySheet() {
+  if (panel.hidden) return;
+  if (!phone()) { panel.style.height = ""; panel.dataset.sheet = "full"; return; }
+  panel.style.height = sheetHeights()[sheetState] + "px";
+  panel.dataset.sheet = sheetState;
+}
+function setSheet(s) { if (sheetState !== s) { sheetState = s; applySheet(); } }
+
+// want: the height to open at ("mid" or "full"), or "keep" to stay as it is. A tucked-away card stays
+// tucked while you tap around the web.
+function openPanel(html, want = "mid") {
+  const wasOpen = !panel.hidden;
   panel.innerHTML = `<div class="wp-grab" aria-hidden="true"><span></span></div>
     <button type="button" class="wp-close" aria-label="Close">✕</button><div class="wp-body">${html}</div>`;
   panel.hidden = false;
   document.body.classList.add("panel-open");
+  if (!wasOpen) sheetState = want === "keep" ? "mid" : want;
+  else if (want !== "keep" && sheetState !== "peek") sheetState = want;
+  applySheet();
 }
-function closePanel() { panel.hidden = true; panel.classList.remove("peek"); document.body.classList.remove("panel-open"); }
+function closePanel() { panel.hidden = true; panel.style.height = ""; document.body.classList.remove("panel-open"); }
 
-// On phones the card is a bottom sheet: drag its handle down to tuck it away so only its top shows,
-// and drag it back up (or tap it) to bring it back.
-let sheet = null, sheetClick = false;
-const translateY = () => new DOMMatrixReadOnly(getComputedStyle(panel).transform).m42 || 0;
 panel.addEventListener("pointerdown", (e) => {
-  if (W >= 860 || !e.target.closest(".wp-grab")) return;
+  if (!phone() || !e.target.closest(".wp-grab")) return;
   panel.setPointerCapture(e.pointerId);
-  const peek = panel.classList.contains("peek");
   panel.style.transition = "none";
-  panel.classList.add("peek");
-  const max = translateY();
-  panel.classList.toggle("peek", peek);
-  sheet = { y: e.clientY, dy: 0, peek, base: peek ? max : 0, max };
+  sheet = { y: e.clientY, dy: 0, start: panel.offsetHeight, from: sheetState, h: sheetHeights() };
 });
 panel.addEventListener("pointermove", (e) => {
   if (!sheet) return;
   sheet.dy = e.clientY - sheet.y;
-  panel.style.transform = `translateY(${Math.max(0, Math.min(sheet.max, sheet.base + sheet.dy))}px)`;
+  panel.style.height = `${Math.max(sheet.h.peek, Math.min(sheet.h.full, sheet.start - sheet.dy))}px`;
 });
 const sheetUp = () => {
   if (!sheet) return;
-  const { dy, peek } = sheet;
+  const { dy, start, from, h } = sheet;
   sheet = null; sheetClick = true;
   setTimeout(() => { sheetClick = false; }, 400);
-  panel.style.transition = ""; panel.style.transform = "";
-  panel.classList.toggle("peek", Math.abs(dy) < 6 ? !peek : peek ? dy > -40 : dy > 50);
+  panel.style.transition = "";
+  let next = from;
+  if (Math.abs(dy) < 6) {
+    next = from === "peek" ? "mid" : from === "mid" ? "full" : "mid";
+    if (Math.abs(h[next] - h[from]) < 4) next = from === "peek" ? "full" : "peek";
+  } else if (Math.abs(dy) >= 30) {
+    const cur = start - dy, up = dy < 0;
+    const options = ["peek", "mid", "full"].filter((s) => (up ? h[s] > start + 4 : h[s] < start - 4));
+    if (options.length) next = options.reduce((a, b) => (Math.abs(h[b] - cur) < Math.abs(h[a] - cur) ? b : a));
+  }
+  sheetState = next;
+  applySheet();
 };
 panel.addEventListener("pointerup", sheetUp);
 panel.addEventListener("pointercancel", sheetUp);
@@ -670,8 +703,6 @@ const oppHtml = (id) => (byId[id]
 function fighterPanel(id) {
   const n = byId[id], rows = fightsOf[id] || [];
   const ranked = rows.filter((x) => byId[x.opp]);
-  const tally = (list) => ["W", "L", "D"].map((r) => list.filter((x) => x.res === r).length);
-  const [w, l, d] = tally(ranked), opps = new Set(ranked.map((x) => x.opp)).size;
   const gym = atlas.gyms[n.f.gym];
   const list = (state.showAll ? rows : ranked).map((x) => `<li>
       <span class="res ${esc(x.res)}">${esc(x.res)}</span>
@@ -681,10 +712,6 @@ function fighterPanel(id) {
   return `<div class="wp-name"><span>${flag(n.cc)}</span><h2>${esc(n.name)}</h2></div>
     <p class="wp-sub">${esc(rankText(n))}${n.f.record ? ` · ${esc(n.f.record)}` : ""}</p>
     ${gym ? `<p class="wp-sub">Trains at <a href="../#gym=${esc(n.f.gym)}&fighter=${esc(id)}">${esc(gym.name)}</a></p>` : ""}
-    <div class="wp-tally">
-      <span>vs ranked fighters <b>${w}–${l}${d ? `–${d}` : ""}</b></span>
-      <span>${ranked.length ? `<b>${opps}</b> ranked opponent${opps === 1 ? "" : "s"}` : "no ranked opponents yet"}</span>
-    </div>
     <div class="wp-vs web-search">
       <input id="qv" type="search" placeholder="Can ${esc(last(id))} beat…" autocomplete="off" enterkeyhint="go" aria-label="MMA Math: can ${esc(n.name)} beat…">
       <ul class="web-results inline" id="qv-results" role="listbox" hidden></ul>
@@ -695,9 +722,11 @@ function fighterPanel(id) {
     ${gym ? `<div class="wp-actions"><a class="ghost" href="../#gym=${esc(n.f.gym)}&fighter=${esc(id)}">Gym on the map</a></div>` : ""}`;
 }
 
-function showFighter(id) {
-  openPanel(fighterPanel(id));
+function showFighter(id, want = "mid") {
+  openPanel(fighterPanel(id), want);
   searchBox($("#qv"), $("#qv-results"), (other) => runMath(id, other), id);
+  // typing a name needs room for the matches below the box
+  $("#qv").addEventListener("focus", () => { if (phone()) setSheet("full"); });
 }
 
 function select(id) {
@@ -714,10 +743,10 @@ function select(id) {
 panel.addEventListener("click", (e) => {
   if (e.target.closest(".wp-close")) return select(null);
   if (sheetClick || e.target.closest(".wp-grab")) { sheetClick = false; return; }
-  if (panel.classList.contains("peek")) { panel.classList.remove("peek"); return; }
+  if (phone() && sheetState === "peek") return setSheet("mid");
   const pick = e.target.closest("[data-pick]");
   if (pick) return select(pick.dataset.pick);
-  if (e.target.closest("[data-all]")) { state.showAll = !state.showAll; showFighter(state.selected); return; }
+  if (e.target.closest("[data-all]")) { state.showAll = !state.showAll; showFighter(state.selected, "keep"); return; }
   if (e.target.closest("[data-swap]")) return runMath(state.b, state.a);
   if (e.target.closest("[data-back]")) return select(state.a);
 });
@@ -756,7 +785,7 @@ function runMath(a, b) {
     const rev = chain(b, a);
     openPanel(`<p class="wp-verdict">No chain of wins</p>
       <p class="wp-empty">On paper, ${esc(nameOf[a])} can't get to ${esc(nameOf[b])} through anyone they've beaten.</p>
-      <div class="wp-actions">${rev ? `<button type="button" data-swap>But ${esc(nameOf[b])} beats ${esc(nameOf[a])} in ${rev.length - 1} step${rev.length > 2 ? "s" : ""}: show it</button>` : ""}${back}</div>`);
+      <div class="wp-actions">${rev ? `<button type="button" data-swap>But ${esc(nameOf[b])} beats ${esc(nameOf[a])} in ${rev.length - 1} step${rev.length > 2 ? "s" : ""}: show it</button>` : ""}${back}</div>`, "full");
     reveal([byId[a], byId[b]]);
     setHash(); kick(); return;
   }
@@ -771,7 +800,7 @@ function runMath(a, b) {
   openPanel(`<p class="wp-verdict">${esc(nameOf[a])} beats ${esc(nameOf[b])}</p>
     <p class="wp-sub">…in ${n} step${n > 1 ? "s" : ""} of MMA math. Which, as everyone knows, is how fights work.</p>
     <ul class="wp-chain">${items}</ul>
-    <div class="wp-actions"><button type="button" data-swap>Flip it: can ${esc(last(b))} beat ${esc(last(a))}?</button>${back}</div>`);
+    <div class="wp-actions"><button type="button" data-swap>Flip it: can ${esc(last(b))} beat ${esc(last(a))}?</button>${back}</div>`, "full");
   reveal(ids.filter((id) => byId[id]).map((id) => byId[id]));
   setHash(); kick();
 }
