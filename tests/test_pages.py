@@ -23,7 +23,7 @@ def ld(html):
 
 
 def test_every_gym_and_fighter_gets_a_page_and_a_sitemap_entry(tmp_path):
-    assert write_pages(atlas(), tmp_path) == 2 + 2 + 2   # 2 directories, 2 gyms, 2 fighters
+    assert write_pages(atlas(), tmp_path, research={}) == 2 + 2 + 2   # 2 directories, 2 gyms, 2 fighters
 
     fighter = (tmp_path / "fighters/a/index.html").read_text()
     assert "<title>Where Ann &lt;A&gt; trains: Gym g1 — MMA Gym Atlas</title>" in fighter
@@ -41,7 +41,35 @@ def test_every_gym_and_fighter_gets_a_page_and_a_sitemap_entry(tmp_path):
 
 
 def test_a_gym_that_leaves_the_map_loses_its_page(tmp_path):
-    write_pages(atlas(), tmp_path)
-    write_pages(atlas(gyms=("g1",)), tmp_path)
+    write_pages(atlas(), tmp_path, research={})
+    write_pages(atlas(gyms=("g1",)), tmp_path, research={})
     assert not (tmp_path / "gyms/g2").exists()
     assert "/gyms/g2/" not in (tmp_path / "sitemap.xml").read_text()
+
+
+def test_pages_explain_the_research_and_only_content_pages_load_ads(tmp_path):
+    research = {"a": {"status": "found", "method": "ai", "confidence": "medium", "researched_at": "2026-12-05",
+                      "evidence": "UFC.com lists Gym g1. A camp report <confirms> it.",
+                      "sources": [{"title": "UFC.com", "url": "https://www.ufc.com/athlete/a"}, {"title": "bad", "url": "javascript:x"}]},
+                "b": {"status": "found", "method": "legacy", "evidence": "Imported from the original Grok dataset (no web search)."}}
+    data = atlas()
+    data["meta"]["released"] = "2026-12-08"
+    write_pages(data, tmp_path, research=research)
+
+    fighter = (tmp_path / "fighters/a/index.html").read_text()
+    assert "the UFC Lightweight champion and #2 on the Men&#x27;s Pound-for-Pound list" in fighter
+    assert "in the UFC rankings released December 2026, fighting for Brazil." in fighter
+    assert "A camp report &lt;confirms&gt; it." in fighter
+    assert "Last checked December 2026 · Confidence: Medium" in fighter
+    assert 'href="https://www.ufc.com/athlete/a" target="_blank" rel="nofollow noopener"' in fighter and "javascript:" not in fighter
+    assert "adsbygoogle.js" in fighter
+
+    legacy = (tmp_path / "fighters/b/index.html").read_text()
+    assert "Grok" not in legacy and "hasn't yet been re-checked" in legacy
+
+    gym = (tmp_path / "gyms/g1/index.html").read_text()
+    assert "UFC.com lists Gym g1." in gym and 'href="/gyms/g2/"' in gym   # the roster quotes the research; other gyms nearby
+
+    for directory in ("gyms/index.html", "fighters/index.html"):
+        html = (tmp_path / directory).read_text()
+        assert "adsbygoogle.js" not in html and 'name="google-adsense-account"' in html

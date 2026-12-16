@@ -26,3 +26,9 @@ a { color: #ffb199; }
 .note { margin-top: 34px; font-size: 14px; color: var(--muted); }
 footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--faint); }
 footer a { color: var(--muted); text-decoration: none; }
+.roster li { display: block; }
+.roster .who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.roster p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.checked { font-size: 13.5px; color: var(--muted); }
+.sources { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; }
+.sources a { color: var(--muted); }
