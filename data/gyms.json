@@ -90,6 +90,7 @@
     "lat": 51.0447,
     "lon": -114.0719,
     "name": "Alavanca",
+    "osm_checked": "2026-12-16",
     "precision": "city",
     "region": "Alberta"
   },
@@ -1431,6 +1432,7 @@
     "lat": 56.8389,
     "lon": 60.6057,
     "name": "Ratiborets (Rat' Team)",
+    "osm_checked": "2026-12-16",
     "precision": "city",
     "region": "Sverdlovsk Oblast"
   },
