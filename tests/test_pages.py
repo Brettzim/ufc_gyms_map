@@ -79,3 +79,19 @@ def test_the_map_gets_each_fighters_sources(tmp_path):
                 "b": {"status": "found", "method": "legacy", "sources": [{"url": "https://example.com"}]}}
     write_pages(atlas(), tmp_path, research=research)
     assert json.loads((tmp_path / "data/sources.json").read_text()) == {"a": [["UFC.com", "https://www.ufc.com/athlete/a"]]}
+
+
+def test_fighter_pages_show_the_fight_record(tmp_path):
+    fights = {"fights": {"a": [["W", "b", "TKO (punches)", "UFC 300", "2026-04-13"],
+                               ["W", "~zed", "Submission (rear-naked choke)", "UFC 290", "2025-07-08"],
+                               ["L", "~zed", "Decision (split)", "UFC 280", ""]]},
+              "others": {"~zed": "Zed <Z>"}}
+    write_pages(atlas(), tmp_path, research={}, fights=fights, wiki={"a": "https://en.wikipedia.org/wiki/Ann"})
+    page = (tmp_path / "fighters/a/index.html").read_text()
+    assert "<h2>Fight record</h2>" in page and "3 pro fights" in page
+    assert "<b>1</b> by KO/TKO, <b>1</b> by submission, <b>0</b> by decision" in page
+    assert "Against fighters ranked now: <b>1–0</b>" in page
+    assert '<b><a href="/fighters/b/">Bo</a></b>' in page and "<b>Zed &lt;Z&gt;</b>" in page   # ranked opponents link
+    assert "TKO (punches) · UFC 300 · Apr 2026" in page and "Decision (split) · UFC 280</span>" in page
+    assert 'href="https://en.wikipedia.org/wiki/Ann"' in page and 'href="/fight-web/#f=a"' in page
+    assert "Fight record" not in (tmp_path / "fighters/b/index.html").read_text()   # no record, no section

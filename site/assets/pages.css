@@ -37,3 +37,12 @@ footer a { color: var(--muted); text-decoration: none; }
 .checked { font-size: 13.5px; color: var(--muted); }
 .sources { margin-top: 6px; padding-left: 18px; font-size: 13.5px; line-height: 1.7; }
 .sources a { color: var(--muted); }
+.record { list-style: none; padding: 0; margin: 0; }
+.record li { display: grid; grid-template-columns: 30px 1fr; gap: 1px 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.record .res { grid-row: span 2; align-self: center; text-align: center; padding: 4px 0; border-radius: 7px; font-weight: 700; font-size: 12.5px; }
+.record .res.W { background: rgba(255, 106, 61, .16); color: #ff9a73; }
+.record .res.L { background: rgba(106, 168, 255, .14); color: #8fbcff; }
+.record .res.D, .record .res.NC { background: rgba(255, 255, 255, .08); color: var(--muted); }
+.record b, .record b a { color: var(--text); text-decoration: none; font-size: 15px; }
+.record b a:hover { color: #ffb199; }
+.record li > span:last-child { color: var(--muted); font-size: 13.5px; }

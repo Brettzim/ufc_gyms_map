@@ -3,7 +3,9 @@
 The map is a JavaScript app, so its gyms and fighters are invisible to a crawler that doesn't run
 it, and none of them has its own address to rank for searches like "where does Alexander Volkanovski
 train". These pages give each one a plain HTML page built from the same atlas.json the map loads,
-each linking back to that gym or fighter on the map.
+each linking back to that gym or fighter on the map. A fighter's page also carries their fight
+record from the Fight Web's data (site/data/fights.json), with each ranked opponent linked to their
+own page.
 
     python -m pipeline.pages     rebuild them from site/data/atlas.json (pipeline.update also does)
 
@@ -19,7 +21,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from .common import ATLAS_PATH, FIGHTERS_PATH, OVERRIDES_PATH, SITE_DIR, country_name, read_json
+from .common import ATLAS_PATH, DATA_DIR, FIGHTERS_PATH, OVERRIDES_PATH, SITE_DATA_DIR, SITE_DIR, country_name, read_json
 
 SITE_URL = "https://fightcampfinder.org"
 SITE_NAME = "MMA Gym Atlas"
@@ -30,6 +32,8 @@ ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/a
 ADSENSE_ACCOUNT = '<meta name="google-adsense-account" content="ca-pub-3050085117145274">'
 GENERATED = ("gyms", "fighters")  # directories this module owns and rewrites in full
 CONFIDENCE = {"high": "High", "medium": "Medium", "low": "Low"}
+FIGHTS = SITE_DATA_DIR / "fights.json"   # the Fight Web's records (pipeline/fights.py)
+FIGHT_CACHE = DATA_DIR / "fights.json"   # the same, with each fighter's Wikipedia page
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December")
 
@@ -154,6 +158,50 @@ def _sources(r: dict) -> str:
     return f'<ul class="sources">{"".join(items)}</ul>' if items else ""
 
 
+def _how(method: str) -> str:
+    m = (method or "").lower()
+    if "submission" in m:
+        return "sub"
+    if m.startswith(("ko", "tko")) or "knockout" in m:
+        return "ko"
+    if "decision" in m:
+        return "dec"
+    return "other"
+
+
+def _date(day: str) -> str:
+    return f"{MONTHS[int(day[5:7]) - 1][:3]} {day[:4]}" if re.match(r"\d{4}-\d\d", day or "") else ""
+
+
+def _record(fid: str, f: dict, atlas: dict, fights: dict, wiki: str | None) -> str:
+    """Every pro fight from the fighter's Wikipedia record, with a short summary, for their page."""
+    rows = (fights.get("fights") or {}).get(fid) or []
+    if not rows:
+        return ""
+    names = fights.get("others") or {}
+    fighters = atlas["fighters"]
+    wins = [r for r in rows if r[0] == "W"]
+    by = {k: sum(1 for r in wins if _how(r[2]) == k) for k in ("ko", "sub", "dec")}
+    ranked = [r for r in rows if r[1] in fighters]
+    rw, rl = sum(r[0] == "W" for r in ranked), sum(r[0] == "L" for r in ranked)
+    summary = [f"{len(rows)} pro fights"]
+    if wins:
+        summary.append(f"Wins: <b>{by['ko']}</b> by KO/TKO, <b>{by['sub']}</b> by submission, <b>{by['dec']}</b> by decision")
+    if ranked:
+        summary.append(f"Against fighters ranked now: <b>{rw}–{rl}</b>")
+    items = []
+    for res, opp, method, event, day in rows:
+        who = (f'<a href="/fighters/{opp}/">{escape(fighters[opp]["name"])}</a>' if opp in fighters
+               else escape(names.get(opp) or "Unknown"))
+        how = " · ".join(escape(x) for x in (method, event, _date(day)) if x)
+        items.append(f'<li><span class="res {escape(res)}">{escape(res)}</span><b>{who}</b><span>{how}</span></li>')
+    source = f'<a href="{escape(wiki)}" target="_blank" rel="nofollow noopener">Wikipedia</a>' if wiki else "Wikipedia"
+    return f"""<h2>Fight record</h2>
+  <p class="facts">{" · ".join(summary)}</p>
+  <ol class="record">{"".join(items)}</ol>
+  <p class="note">Professional fights, newest first, from {source}. <a href="/fight-web/#f={fid}">See {escape(f["name"])} in the Fight Web</a>, the web of who beat who among the ranked fighters.</p>"""
+
+
 def gym_page(gid: str, g: dict, fids: list[str], atlas: dict, ranks: dict, research: dict, by_gym: dict) -> str:
     fighters = atlas["fighters"]
     names = [fighters[f]["name"] for f in fids]
@@ -196,7 +244,8 @@ def gym_page(gid: str, g: dict, fids: list[str], atlas: dict, ranks: dict, resea
     return _page(f"/gyms/{gid}/", title, description, '<a href="/gyms/">Gyms</a>', body, ld)
 
 
-def fighter_page(fid: str, f: dict, atlas: dict, ranks: dict, by_gym: dict, research: dict) -> str:
+def fighter_page(fid: str, f: dict, atlas: dict, ranks: dict, by_gym: dict, research: dict,
+                 fights: dict | None = None, wiki: str | None = None) -> str:
     gid = f.get("gym")
     g = atlas["gyms"].get(gid) if gid else None
     rank = _rank_text(ranks.get(fid, []))
@@ -261,6 +310,7 @@ def fighter_page(fid: str, f: dict, atlas: dict, ranks: dict, by_gym: dict, rese
   <p><a class="cta" href="/#{f'gym={gid}&amp;' if g else ''}fighter={fid}">Open on the map</a>{" · " + " · ".join(links) if links else ""}</p>
   {sources}
   {f'<h2>Ranked teammates at {escape(g["name"])}</h2><ul class="list">' + "".join(_fighter_li(m, atlas["fighters"][m], ranks.get(m, []), None) for m in mates) + "</ul>" if mates else ""}
+  {_record(fid, f, atlas, fights or {}, wiki)}
   <p class="note"><a href="/about.html">How the data is made</a> ·
     <a href="https://github.com/Brettzim/ufc_gyms_map/issues/new?title={quote('Correction: ' + f['name'])}" rel="nofollow">Suggest a correction</a></p>"""
     person = {"@context": "https://schema.org", "@type": "Person", "name": f["name"], "url": f"{SITE_URL}/fighters/{fid}/",
@@ -341,10 +391,16 @@ def sitemap(atlas: dict) -> str:
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
 
-def write_pages(atlas: dict, site_dir: Path = SITE_DIR, research: dict | None = None) -> int:
-    """Rewrite every generated page from the atlas (and the research behind it). Returns the number of pages written."""
+def write_pages(atlas: dict, site_dir: Path = SITE_DIR, research: dict | None = None,
+                fights: dict | None = None, wiki: dict | None = None) -> int:
+    """Rewrite every generated page from the atlas (and the research and fight records behind it).
+    Returns the number of pages written."""
     if research is None:
         research = load_research()
+    if fights is None:
+        fights = read_json(FIGHTS, {})
+    if wiki is None:
+        wiki = {fid: e.get("wiki") for fid, e in read_json(FIGHT_CACHE, {}).items()}
     ranks = _ranks(atlas)
     by_gym: dict[str, list[str]] = {}
     for fid, f in atlas["fighters"].items():
@@ -361,7 +417,7 @@ def write_pages(atlas: dict, site_dir: Path = SITE_DIR, research: dict | None = 
     for gid, g in atlas["gyms"].items():
         pages[f"gyms/{gid}/index.html"] = gym_page(gid, g, by_gym.get(gid, []), atlas, ranks, research, by_gym)
     for fid, f in atlas["fighters"].items():
-        pages[f"fighters/{fid}/index.html"] = fighter_page(fid, f, atlas, ranks, by_gym, research)
+        pages[f"fighters/{fid}/index.html"] = fighter_page(fid, f, atlas, ranks, by_gym, research, fights, wiki.get(fid))
     for rel, html in pages.items():
         path = site_dir / rel
         path.parent.mkdir(parents=True, exist_ok=True)
