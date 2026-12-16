@@ -26,9 +26,14 @@ a { color: #ffb199; }
 .note { margin-top: 34px; font-size: 14px; color: var(--muted); }
 footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--faint); }
 footer a { color: var(--muted); text-decoration: none; }
-.roster li { display: block; }
-.roster .who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
-.roster p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.research { margin: 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.research summary { cursor: pointer; padding: 10px 16px; font-weight: 600; color: var(--text); list-style: none; }
+.research summary::-webkit-details-marker { display: none; }
+.research summary::after { content: " ▾"; color: var(--muted); }
+.research[open] summary::after { content: " ▴"; }
+.research > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.research > p { font-size: 14.5px; }
+.research > :last-child { margin-bottom: 14px; }
 .checked { font-size: 13.5px; color: var(--muted); }
-.sources { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; }
+.sources { margin-top: 6px; padding-left: 18px; font-size: 13.5px; line-height: 1.7; }
 .sources a { color: var(--muted); }

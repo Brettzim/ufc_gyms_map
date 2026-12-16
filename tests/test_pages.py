@@ -53,12 +53,10 @@ def test_pages_explain_the_research_and_only_content_pages_load_ads(tmp_path):
                       "sources": [{"title": "UFC.com", "url": "https://www.ufc.com/athlete/a"}, {"title": "bad", "url": "javascript:x"}]},
                 "b": {"status": "found", "method": "legacy", "evidence": "Imported from the original Grok dataset (no web search)."}}
     data = atlas()
-    data["meta"]["released"] = "2026-12-08"
     write_pages(data, tmp_path, research=research)
 
     fighter = (tmp_path / "fighters/a/index.html").read_text()
-    assert "the UFC Lightweight champion and #2 on the Men&#x27;s Pound-for-Pound list" in fighter
-    assert "in the UFC rankings released December 2026, fighting for Brazil." in fighter
+    assert "<summary>Sources</summary>" in fighter
     assert "A camp report &lt;confirms&gt; it." in fighter
     assert "Last checked December 2026 · Confidence: Medium" in fighter
     assert 'href="https://www.ufc.com/athlete/a" target="_blank" rel="nofollow noopener"' in fighter and "javascript:" not in fighter
@@ -68,7 +66,7 @@ def test_pages_explain_the_research_and_only_content_pages_load_ads(tmp_path):
     assert "Grok" not in legacy and "hasn't yet been re-checked" in legacy
 
     gym = (tmp_path / "gyms/g1/index.html").read_text()
-    assert "UFC.com lists Gym g1." in gym and 'href="/gyms/g2/"' in gym   # the roster quotes the research; other gyms nearby
+    assert 'href="/gyms/g2/"' in gym   # other gyms in the same country
 
     for directory in ("gyms/index.html", "fighters/index.html"):
         html = (tmp_path / directory).read_text()

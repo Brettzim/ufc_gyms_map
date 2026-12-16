@@ -58,28 +58,6 @@ def _evidence(r: dict | None) -> str:
     return re.sub(r"^Correction from the site owner:\s*", "", text)
 
 
-THE = {"United States", "United Kingdom", "Netherlands", "Philippines", "United Arab Emirates", "Czech Republic",
-       "Dominican Republic", "Republic of Korea"}
-
-
-def _country(name: str) -> str:
-    """'United States' -> 'the United States', for use in a sentence."""
-    return f"the {name}" if name in THE else name
-
-
-def _first_sentences(text: str, limit: int = 240) -> str:
-    out = ""
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
-        if out and len(out) + len(sentence) > limit:
-            break
-        out = f"{out} {sentence}".strip()
-    return out
-
-
-def _join(items: list[str]) -> str:
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
-
-
 def _ranks(atlas: dict) -> dict[str, list[tuple[str, str]]]:
     """fighter id -> [(division name, "Champion" | "#3"), ...], weight classes first, then P4P."""
     out: dict[str, list[tuple[str, str]]] = {}
@@ -166,19 +144,6 @@ def _fighter_li(fid: str, f: dict, ranks: list, gym: dict | None) -> str:
     return f'<li><a href="/fighters/{fid}/"><b>{escape(f["name"])}</b></a><span>{sub}</span></li>'
 
 
-def _rank_phrase(ranks: list[tuple[str, str]]) -> str:
-    """[("Lightweight", "Champion"), ("Men's Pound-for-Pound", "#2")] -> 'the UFC Lightweight champion and #2 on the ...'"""
-    parts = []
-    for div, r in ranks:
-        if r == "Champion":
-            parts.append(f"the UFC {div} champion")
-        elif "Pound" in div:
-            parts.append(f"{r} on the {div} list")
-        else:
-            parts.append(f"ranked {r} at {div}")
-    return _join(parts) if parts else "ranked by the UFC"
-
-
 def _sources(r: dict) -> str:
     items = []
     for src in r.get("sources") or []:
@@ -194,41 +159,16 @@ def gym_page(gid: str, g: dict, fids: list[str], atlas: dict, ranks: dict, resea
     names = [fighters[f]["name"] for f in fids]
     who = ", ".join(names[:4]) + (f" and {len(names) - 4} more" if len(names) > 4 else "")
     n = len(fids)
-    released = _month(atlas["meta"].get("released"))
     title = f"{g['name']}, {g['city']}: UFC fighters who train here — {SITE_NAME}"
     description = (f"{g['name']} in {_place(g)} is the training gym of {n} UFC-ranked fighter{'s' if n > 1 else ''}: "
                    f"{who}." + (f" Address: {g['address']}." if g.get("address") else ""))
     address = (f'<a class="address" href="{escape(_maps_url(g))}" target="_blank" rel="noopener">{escape(g["address"])}</a>'
                if g.get("address") else "")
 
-    # A short summary written from the data: who trains here, which weight classes, where they're from.
-    champs = [fighters[f]["name"] for f in fids if any(r == "Champion" for _, r in ranks.get(f, []))]
-    divisions = sorted({d for f in fids for d, _ in ranks.get(f, []) if "Pound" not in d})
-    nations = sorted({country_name(fighters[f].get("cc")) for f in fids if country_name(fighters[f].get("cc"))})
-    if n == 1:
-        f0 = fids[0]
-        intro = (f"{escape(g['name'])} is the gym of one fighter in the UFC rankings released {released}: "
-                 f'<a href="/fighters/{f0}/">{escape(names[0])}</a>, {escape(_rank_phrase(ranks.get(f0, [])))}.')
-    else:
-        intro = f"{n} fighters in the UFC rankings released {released} train at {escape(g['name'])}"
-        intro += (f", including {'champions' if len(champs) > 1 else 'champion'} {escape(_join(champs))}." if champs else ".")
-        if len(divisions) > 1:
-            intro += f" Between them they are ranked in {len(divisions)} weight classes: {escape(_join(divisions))}."
-        if nations:
-            intro += f" They fight for {escape(_join([_country(c) for c in nations]))}."
-    intro = f"<p>{intro} The gym is in {escape(_place(g))}.</p>"
-
-    roster = []
-    for f in fids:
-        excerpt = _first_sentences(_evidence(research.get(f)))
-        roster.append(f'<li><div class="who"><a href="/fighters/{f}/"><b>{escape(fighters[f]["name"])}</b></a>'
-                      f'<span>{escape(_rank_text(ranks.get(f, [])))}</span></div>'
-                      + (f"<p>{escape(excerpt)}</p>" if excerpt else "") + "</li>")
     visitors = [fid for fid, f in fighters.items() if f.get("gym") != gid and any(a.get("gym") == gid for a in f.get("also", []))]
     visiting = ""
     if visitors:
-        visiting = ("<h2>Also trains here</h2><p>Ranked fighters based at another gym who also train or camp at "
-                    f"{escape(g['name'])}:</p><ul class=\"list\">"
+        visiting = ("<h2>Also trains here</h2><ul class=\"list\">"
                     + "".join(_fighter_li(v, fighters[v], ranks.get(v, []), atlas["gyms"].get(fighters[v].get("gym"))) for v in visitors)
                     + "</ul>")
     nearby = sorted((o for o, og in atlas["gyms"].items() if o != gid and og.get("cc") == g.get("cc") and by_gym.get(o)),
@@ -243,15 +183,13 @@ def gym_page(gid: str, g: dict, fids: list[str], atlas: dict, ranks: dict, resea
   <p class="lead">{escape(_place(g))}</p>
   {address}
   <p><a class="cta" href="/#gym={gid}">Open on the map</a></p>
-  {intro}
   <h2>Ranked fighters who train here ({n})</h2>
-  <ul class="list roster">
-    {"".join(roster)}
+  <ul class="list">
+    {"".join(_fighter_li(f, fighters[f], ranks.get(f, []), None) for f in fids)}
   </ul>
   {visiting}
   {others}
-  <p class="note">Each fighter's gym is researched from fight-camp coverage, interviews and fighter profiles, and
-    the sources are listed on the fighter's page. <a href="/about.html">How the data is made</a> ·
+  <p class="note">Each fighter's sources are on their page. <a href="/about.html">How the data is made</a> ·
     <a href="https://github.com/Brettzim/ufc_gyms_map/issues/new?title={quote('Correction: ' + g['name'])}" rel="nofollow">Suggest a correction</a></p>"""
     ld = [{"@context": "https://schema.org", **_gym_ld(gid, g)},
           _breadcrumbs((SITE_NAME, "/"), ("Gyms", "/gyms/"), (g["name"], f"/gyms/{gid}/"))]
@@ -295,36 +233,33 @@ def fighter_page(fid: str, f: dict, atlas: dict, ranks: dict, by_gym: dict, rese
     else:
         gym_block = '<div class="card"><span class="label">Trains at</span><span>Not confirmed yet</span></div>'
 
-    # A summary from the data, then the research behind the gym: what the sources say, when, and how sure.
+    # The research behind the gym, folded behind a "Sources" button so the page stays short.
     nation = country_name(f.get("cc")) if f.get("cc") else ""
-    intro = (f"{escape(f['name'])} is {escape(_rank_phrase(ranks.get(fid, [])))} in the UFC rankings released "
-             f"{_month(atlas['meta'].get('released'))}" + (f", fighting for {escape(_country(nation))}." if nation else "."))
-    if g:
-        intro += f" {escape(f['name'])}'s gym is {escape(g['name'])} in {escape(_place(g))}"
-        intro += f", home to {len(mates)} other ranked fighter{'s' if len(mates) != 1 else ''}." if mates else "."
     evidence = _evidence(r)
     if evidence:
         day = (r.get("as_of") or r.get("researched_at")) if r.get("method") == "manual" else (r.get("researched_at") or r.get("as_of"))
         checked = " · ".join(x for x in (f"Last checked {_month(day)}" if _month(day) else "",
                                          f"Confidence: {CONFIDENCE[r['confidence']]}" if r.get("confidence") in CONFIDENCE else "") if x)
-        research_block = f"""<h2>How we know</h2>
-  <p>{escape(evidence)}</p>
-  {f'<p class="checked">{checked}</p>' if checked else ""}
-  {_sources(r)}"""
+        sources = f"""<details class="research">
+    <summary>Sources</summary>
+    <p>{escape(evidence)}</p>
+    {f'<p class="checked">{checked}</p>' if checked else ""}
+    {_sources(r)}
+  </details>"""
     elif g:
-        research_block = """<h2>How we know</h2>
-  <p>This gym comes from the atlas's original dataset and hasn't yet been re-checked against current sources.
-    If you know where this fighter trains now, please suggest a correction below.</p>"""
+        sources = """<details class="research">
+    <summary>Sources</summary>
+    <p>This gym comes from the atlas's original dataset and hasn't yet been re-checked against current sources.</p>
+  </details>"""
     else:
-        research_block = ""
+        sources = ""
     body = f"""  <h1>{escape(f['name'])}</h1>
   <p class="lead">{escape(rank)}{f' · {escape(nation)}' if nation else ""}</p>
   {gym_block}
-  <p>{intro}</p>
   {f'<p>Also trains at {" · ".join(also)}</p>' if also else ""}
   {f'<p class="facts">{" · ".join(facts)}</p>' if facts else ""}
   <p><a class="cta" href="/#{f'gym={gid}&amp;' if g else ''}fighter={fid}">Open on the map</a>{" · " + " · ".join(links) if links else ""}</p>
-  {research_block}
+  {sources}
   {f'<h2>Ranked teammates at {escape(g["name"])}</h2><ul class="list">' + "".join(_fighter_li(m, atlas["fighters"][m], ranks.get(m, []), None) for m in mates) + "</ul>" if mates else ""}
   <p class="note"><a href="/about.html">How the data is made</a> ·
     <a href="https://github.com/Brettzim/ufc_gyms_map/issues/new?title={quote('Correction: ' + f['name'])}" rel="nofollow">Suggest a correction</a></p>"""
@@ -352,15 +287,9 @@ def gyms_index(atlas: dict, by_gym: dict) -> str:
             for gid in gids)
         sections.append(f"<h2>{escape(c)}</h2><ul class=\"list\">{items}</ul>")
     n = len(atlas["gyms"])
-    most = max(countries, key=lambda c: (len(countries[c]), c))
-    top = sorted(atlas["gyms"], key=lambda gid: (-len(by_gym.get(gid, [])), atlas["gyms"][gid]["name"]))[:5]
-    top_text = ("The gyms with the most ranked fighters are "
-                + _join([f'<a href="/gyms/{gid}/">{escape(atlas["gyms"][gid]["name"])}</a> ({len(by_gym.get(gid, []))})' for gid in top])
-                + f". {escape(most)} has the most gyms on the list, {len(countries[most])} of them.")
     body = f"""  <h1>MMA gyms of UFC-ranked fighters</h1>
   <p class="lead">All {n} gyms where the UFC's champions and top-15 ranked fighters train, by country.
     <a href="/">See them on the map</a>.</p>
-  <p>{top_text}</p>
   {"".join(sections)}"""
     title = f"MMA gyms of the UFC's ranked fighters, by country — {SITE_NAME}"
     description = f"Every gym where a UFC champion or top-15 ranked fighter trains: {n} gyms in {len(countries)} countries, with addresses and the fighters at each."
