@@ -527,6 +527,7 @@ function render() {
     list.hidden = true;
     detail.hidden = false;
     detail.innerHTML = state.gym ? gymDetail(state.gym, state.fighter) : fighterOnlyDetail(state.fighter);
+    fillSources(detail);
     enter(detail, `detail:${state.gym}:${state.fighter}`);
     if (state.fighter) requestAnimationFrame(() => detail.querySelector(".fcard.focus")?.scrollIntoView({ block: "nearest" }));
     return;
@@ -751,6 +752,31 @@ function correctionLink(subject) {
   return `<a class="correction" href="${url}" target="_blank" rel="noopener">Spot a mistake? Suggest a correction ↗</a>`;
 }
 
+// "Sources": the research links behind each fighter's gym, loaded from data/sources.json when a
+// gym or fighter is opened, and folded under the correction link.
+let sourcesP = null;
+const loadSources = () => (sourcesP ||= fetch("data/sources.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+
+function sourcesBox(fids) {
+  return `<details class="sources" data-src="${fids.join(" ")}" hidden><summary>Sources</summary><div class="src-body"></div></details>`;
+}
+
+function fillSources(root) {
+  const box = root.querySelector("details.sources");
+  if (!box) return;
+  loadSources().then((all) => {
+    if (!box.isConnected) return;
+    const fids = box.dataset.src.split(" ").filter((fid) => all[fid]?.length);
+    if (!fids.length) return;
+    const many = box.dataset.src.split(" ").length > 1;
+    box.querySelector(".src-body").innerHTML = fids.map((fid) => `<div class="src-f">
+        ${many ? `<b>${esc(state.atlas.fighters[fid]?.name || fid)}</b>` : ""}
+        ${all[fid].map(([title, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} ↗</a>`).join("")}
+      </div>`).join("");
+    box.hidden = false;
+  });
+}
+
 // The place line and the address (a link to Google Maps), shared by the live and past-month gym cards.
 function gymPlace(g) {
   const maps = g.address && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${g.name}, ${g.address}`)}`;
@@ -776,7 +802,8 @@ function gymDetail(gid, focusFid) {
       </div>
     </div>
     ${all.map((fid) => fighterCard(fid, fid === focusFid)).join("")}
-    ${correctionLink(g.name)}`;
+    ${correctionLink(g.name)}
+    ${sourcesBox(all)}`;
 }
 
 function fighterOnlyDetail(fid) {
@@ -786,7 +813,8 @@ function fighterOnlyDetail(fid) {
     <div class="gym-hero"><h2>${esc(f.name)}</h2><div class="loc">Training gym not confirmed yet</div></div>
     ${fighterCard(fid, false)}
     <p class="empty">This fighter is new to the rankings or still being researched. The map updates automatically once their gym is verified.</p>
-    ${correctionLink(f.name)}`;
+    ${correctionLink(f.name)}
+    ${sourcesBox([fid])}`;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

@@ -318,6 +318,20 @@ def fighters_index(atlas: dict, ranks: dict) -> str:
     return _page("/fighters/", title, description, '<span>Fighters</span>', body, ld, ads=False)
 
 
+def sources_json(atlas: dict, research: dict) -> dict[str, list[list[str]]]:
+    """Each ranked fighter's research sources as [title, url] pairs, for the map's "Sources" list."""
+    out = {}
+    for fid in sorted(atlas["fighters"]):
+        r = research.get(fid) or {}
+        if r.get("status") != "found" or r.get("method") == "legacy":
+            continue
+        links = [[(src.get("title") or src["url"]).strip(), src["url"].strip()] for src in r.get("sources") or []
+                 if (src.get("url") or "").strip().startswith(("https://", "http://"))]
+        if links:
+            out[fid] = links
+    return out
+
+
 def sitemap(atlas: dict) -> str:
     day = (atlas["meta"].get("generated_at") or "")[:10]
     paths = ["/", "/gyms/", "/fighters/"] + [f"/gyms/{g}/" for g in sorted(atlas["gyms"])] \
@@ -353,6 +367,9 @@ def write_pages(atlas: dict, site_dir: Path = SITE_DIR, research: dict | None = 
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html, encoding="utf-8")
     (site_dir / "sitemap.xml").write_text(sitemap(atlas), encoding="utf-8")
+    (site_dir / "data").mkdir(parents=True, exist_ok=True)
+    (site_dir / "data/sources.json").write_text(
+        json.dumps(sources_json(atlas, research), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return len(pages)
 
 

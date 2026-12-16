@@ -71,3 +71,11 @@ def test_pages_explain_the_research_and_only_content_pages_load_ads(tmp_path):
     for directory in ("gyms/index.html", "fighters/index.html"):
         html = (tmp_path / directory).read_text()
         assert "adsbygoogle.js" not in html and 'name="google-adsense-account"' in html
+
+
+def test_the_map_gets_each_fighters_sources(tmp_path):
+    research = {"a": {"status": "found", "method": "ai", "sources": [{"title": "UFC.com", "url": "https://www.ufc.com/athlete/a"},
+                                                                      {"title": "bad", "url": "javascript:x"}]},
+                "b": {"status": "found", "method": "legacy", "sources": [{"url": "https://example.com"}]}}
+    write_pages(atlas(), tmp_path, research=research)
+    assert json.loads((tmp_path / "data/sources.json").read_text()) == {"a": [["UFC.com", "https://www.ufc.com/athlete/a"]]}
