@@ -5,7 +5,7 @@
 // sparks run along it from the winner to the loser. "MMA Math" finds the shortest chain of wins
 // from one fighter to another through everyone in their records, ranked or not.
 //
-// Tap a fighter to light up their fights; then press and hold another fighter for two seconds for
+// Tap a fighter to light up their fights; then press and hold another fighter for a second for
 // MMA Math. Fighters can be dragged around, and their fights pull the rest of the web along.
 //
 // The layout is a small force simulation (no library): fighters repel, fights pull them together,
@@ -327,7 +327,7 @@ function drawPath(path, t) {
 }
 
 // Holding a second fighter: a line reaches out from the first one and a ring fills for two seconds.
-const HOLD_MS = 2000, HOLD_SHOW = 150;
+const HOLD_MS = 1000, HOLD_SHOW = 120;
 function drawHold(now) {
   const el = now - hold.t0;
   if (el < HOLD_SHOW) return;
@@ -405,7 +405,7 @@ function fit(list, instant = false) {
 function reveal(list) {
   list = list.filter(Boolean);
   if (!list.length) return;
-  const f = freeArea(), base = camTo || cam, pad = 30;
+  const f = freeArea(), base = camTo || cam, pad = 56;
   const inside = (r, x, y) => r && x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad;
   const hidden = (n) => {
     const x = (n.hx - base.x) * base.k + W / 2, y = (n.hy - base.y) * base.k + H / 2;
@@ -540,11 +540,42 @@ $("#zoom-fit").addEventListener("click", () => fit(nodes.filter(visible)));
 
 const panel = $("#web-panel");
 function openPanel(html) {
-  panel.innerHTML = `<button type="button" class="wp-close" aria-label="Close">✕</button>${html}`;
-  panel.hidden = false; panel.scrollTop = 0;
+  panel.innerHTML = `<div class="wp-grab" aria-hidden="true"><span></span></div>
+    <button type="button" class="wp-close" aria-label="Close">✕</button><div class="wp-body">${html}</div>`;
+  panel.hidden = false;
   document.body.classList.add("panel-open");
 }
-function closePanel() { panel.hidden = true; document.body.classList.remove("panel-open"); }
+function closePanel() { panel.hidden = true; panel.classList.remove("peek"); document.body.classList.remove("panel-open"); }
+
+// On phones the card is a bottom sheet: drag its handle down to tuck it away so only its top shows,
+// and drag it back up (or tap it) to bring it back.
+let sheet = null, sheetClick = false;
+const translateY = () => new DOMMatrixReadOnly(getComputedStyle(panel).transform).m42 || 0;
+panel.addEventListener("pointerdown", (e) => {
+  if (W >= 860 || !e.target.closest(".wp-grab")) return;
+  panel.setPointerCapture(e.pointerId);
+  const peek = panel.classList.contains("peek");
+  panel.style.transition = "none";
+  panel.classList.add("peek");
+  const max = translateY();
+  panel.classList.toggle("peek", peek);
+  sheet = { y: e.clientY, dy: 0, peek, base: peek ? max : 0, max };
+});
+panel.addEventListener("pointermove", (e) => {
+  if (!sheet) return;
+  sheet.dy = e.clientY - sheet.y;
+  panel.style.transform = `translateY(${Math.max(0, Math.min(sheet.max, sheet.base + sheet.dy))}px)`;
+});
+const sheetUp = () => {
+  if (!sheet) return;
+  const { dy, peek } = sheet;
+  sheet = null; sheetClick = true;
+  setTimeout(() => { sheetClick = false; }, 400);
+  panel.style.transition = ""; panel.style.transform = "";
+  panel.classList.toggle("peek", Math.abs(dy) < 6 ? !peek : peek ? dy > -40 : dy > 50);
+};
+panel.addEventListener("pointerup", sheetUp);
+panel.addEventListener("pointercancel", sheetUp);
 
 function rankText(n) {
   return n.ranks.map((x) => (x.r === "C" ? `${x.name} Champion` : `${x.name} #${x.r}`)).join(" · ");
@@ -572,17 +603,13 @@ function fighterPanel(id) {
       <span>vs ranked fighters <b>${w}–${l}${d ? `–${d}` : ""}</b></span>
       <span>${ranked.length ? `<b>${opps}</b> ranked opponent${opps === 1 ? "" : "s"}` : "no ranked opponents yet"}</span>
     </div>
-    <p class="wp-hint"><i aria-hidden="true"></i><span><b>MMA Math:</b> press and hold any other fighter for 2 seconds to see if ${esc(last(id))} beats them.</span></p>
+    <div class="wp-vs web-search">
+      <input id="qv" type="search" placeholder="Can ${esc(last(id))} beat…" autocomplete="off" enterkeyhint="go" aria-label="MMA Math: can ${esc(n.name)} beat…">
+      <ul class="web-results inline" id="qv-results" role="listbox" hidden></ul>
+    </div>
     <div class="wp-label">${state.showAll ? `All ${rows.length} pro fights` : "Fights with ranked fighters"}</div>
     ${list ? `<ul class="wp-fights">${list}</ul>` : `<p class="wp-empty">${rows.length ? "None of their fights so far were against someone ranked now." : "No fight record found for this fighter yet."}</p>`}
     ${rows.length > ranked.length ? `<button type="button" class="wp-more" data-all>${state.showAll ? "Only ranked opponents" : `Show all ${rows.length} pro fights`}</button>` : ""}
-    <div class="wp-vs">
-      <label for="qv">Or type a name: can ${esc(last(id))} beat…</label>
-      <div class="web-search">
-        <input id="qv" type="search" placeholder="Another fighter" autocomplete="off" enterkeyhint="go">
-        <ul class="web-results inline" id="qv-results" role="listbox" hidden></ul>
-      </div>
-    </div>
     ${gym ? `<div class="wp-actions"><a class="ghost" href="../#gym=${esc(n.f.gym)}&fighter=${esc(id)}">Gym on the map</a></div>` : ""}`;
 }
 
@@ -604,6 +631,8 @@ function select(id) {
 
 panel.addEventListener("click", (e) => {
   if (e.target.closest(".wp-close")) return select(null);
+  if (sheetClick || e.target.closest(".wp-grab")) { sheetClick = false; return; }
+  if (panel.classList.contains("peek")) { panel.classList.remove("peek"); return; }
   const pick = e.target.closest("[data-pick]");
   if (pick) return select(pick.dataset.pick);
   if (e.target.closest("[data-all]")) { state.showAll = !state.showAll; showFighter(state.selected); return; }
@@ -675,7 +704,7 @@ $("#dice").addEventListener("click", () => {
 });
 
 // ═══════════════════════════════════════════════════════════════════════════
-// Search, weight classes, help, links
+// Search, weight classes, links
 // ═══════════════════════════════════════════════════════════════════════════
 
 const norm = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -716,12 +745,6 @@ function divisionChips() {
   });
 }
 
-$("#web-help").addEventListener("click", (e) => {
-  const open = $("#web-howto").hidden;
-  $("#web-howto").hidden = !open;
-  e.currentTarget.setAttribute("aria-expanded", open);
-});
-
 // #f=<fighter> or #a=<fighter>&b=<fighter>, so a fighter or a chain can be shared.
 function setHash() {
   const h = state.a && state.b ? `#a=${state.a}&b=${state.b}` : state.selected ? `#f=${state.selected}` : "";
@@ -754,7 +777,6 @@ async function start() {
   build();
   layout();
   divisionChips();
-  searchBox($("#q"), $("#q-results"), (id) => select(id));
   addEventListener("resize", resize);
   resize();
   fit(nodes, true);
