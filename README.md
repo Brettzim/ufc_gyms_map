@@ -14,6 +14,7 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 - Two tabs, **Gyms** and **Rankings**. The rankings show each fighter's movement since the last release (▲ ▼ NEW).
 - Past months: the map is saved with the first update of each month, and the clock button on the map lists the saved months (MM/YYYY). Picking one shows that month's map, gyms and rankings.
 - Fighter cards link the fighter's name to their UFC.com profile and their record to their Tapology page. A "Suggest a correction" link opens a prefilled GitHub issue.
+- **The Fight Web** (`/fight-web/`): every fight between the ranked fighters as a glowing network, clustered by weight class, with sparks running from winner to loser. Tap a fighter for their fights; **MMA Math** finds the shortest chain of wins from any fighter to any other (through unranked opponents too), and a random-matchup button. Records come from each fighter's Wikipedia page, since UFC.com refuses automated requests for athlete pages.
 - Shareable links: the URL tracks the selected gym, fighter, division, tab and month.
 - Works on phones with a draggable bottom sheet, and on desktop with a sidebar.
 - A static site with no build step and no API keys in the browser.
@@ -128,8 +129,10 @@ Fighter IDs are the keys in `data/fighters.json`, and gym IDs are the keys in `d
 
 The site has two ad spaces, and both stay hidden until you configure them:
 
-- **Map panel:** a 320×100 unit. On desktop it sits above the sidebar footer. On phones it appears at the end of the bottom sheet's content.
+- **Map panel:** a 320×100 unit. Leave it empty: AdSense turned the site down once for "ads on screens without publisher-content", and the map is such a screen.
 - **About page:** a responsive unit.
+
+The ad script loads only on pages with content of their own (the About page and the gym and fighter pages). The map, the Fight Web, the privacy page and the directories carry only the account tag (`google-adsense-account`).
 
 To preview where the ads will go, add `?ads=preview` to the URL, for example `…/?ads=preview` or `…/about.html?ads=preview`.
 
@@ -138,7 +141,7 @@ Before you apply to AdSense, the site already meets the two basic requirements:
 1. It is served from a domain you own (fightcampfinder.org). Google won't approve a `github.io` address, and `ads.txt` has to be at the root of the domain.
 2. It has a privacy policy, [`site/privacy.html`](site/privacy.html), with the disclosures AdSense requires about advertising cookies. It is linked from the panel footer (on phones, the end of the list) and the About page.
 
-The AdSense verification tag (publisher `ca-pub-3050085117145274`) is in the `<head>` of every page, the publisher ID is set in [`site/assets/ads.js`](site/assets/ads.js), and [`site/ads.txt`](site/ads.txt) is in place.
+The AdSense account tag (publisher `ca-pub-3050085117145274`) is in the `<head>` of every page, the publisher ID is set in [`site/assets/ads.js`](site/assets/ads.js), and [`site/ads.txt`](site/ads.txt) is in place.
 
 Once AdSense approves the site:
 
@@ -157,16 +160,17 @@ ANTHROPIC_API_KEY=… python -m pipeline.update --max-research 5
 python -m pipeline.update --only "Ilia Topuria"      # re-research specific fighters
 
 python -m pipeline.pages                             # the gym and fighter pages (update also builds them)
+python -m pipeline.fights                            # fight records for the Fight Web (update also does)
 cd site && python -m http.server 8000                # http://localhost:8000
 ```
 
 ## Project layout
 
 ```
-pipeline/   rankings.py (scrape + merge) · research.py (Claude) · address.py · tapology.py · geo.py
+pipeline/   rankings.py (scrape + merge) · research.py (Claude) · address.py · tapology.py · fights.py · geo.py
             build.py · history.py (monthly maps) · pages.py (gym and fighter pages) · update.py (CLI)
-data/       fighters.json · gyms.json · overrides.json · rankings/ (latest, changes, history)
-site/       index.html · about.html · privacy.html · assets/ · data/atlas.json · vendor/ (MapLibre, fonts)
+data/       fighters.json · gyms.json · overrides.json · fights.json · rankings/ (latest, changes, history)
+site/       index.html · fight-web/ · about.html · privacy.html · assets/ · data/ (atlas, fights, sources) · vendor/
             robots.txt · manifest.webmanifest · icons · og-image.png (the share preview)
             (vendor/maplibre-gl has one local change: a longer pinch-zoom glide. After upgrading MapLibre,
              find "{deceleration:20,maxSpeed:1400" in maplibre-gl.mjs and change 20 to 14 again.)

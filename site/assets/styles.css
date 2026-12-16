@@ -351,6 +351,8 @@ a { color: inherit; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, .4); transition: background .2s, transform .15s;
 }
 .ctl:hover { background: rgba(30, 33, 40, .92); }
+a.ctl { display: grid; place-items: center; text-decoration: none; }
+.ctl-web svg { stroke: #ffb199; }
 .ctl:active { transform: scale(.94); }
 .ctl svg { width: 20px; height: 20px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ctl[aria-pressed="true"] { border-color: rgba(246, 196, 83, .55); background: rgba(246, 196, 83, .14); }

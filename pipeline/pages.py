@@ -132,7 +132,7 @@ def _page(path: str, title: str, description: str, crumbs: str, body: str, ld: l
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">{SITE_NAME}</a><span aria-hidden="true"> › </span>{crumbs}</nav>
 {body}
-  <footer><a href="/">Map</a> · <a href="/gyms/">All gyms</a> · <a href="/fighters/">Fighters</a> · <a href="/about.html">About &amp; data</a> · <a href="/privacy.html">Privacy</a></footer>
+  <footer><a href="/">Map</a> · <a href="/fight-web/">Fight Web</a> · <a href="/gyms/">All gyms</a> · <a href="/fighters/">Fighters</a> · <a href="/about.html">About &amp; data</a> · <a href="/privacy.html">Privacy</a></footer>
 </main>
 </body>
 </html>
@@ -337,7 +337,7 @@ def sitemap(atlas: dict) -> str:
     paths = ["/", "/gyms/", "/fighters/"] + [f"/gyms/{g}/" for g in sorted(atlas["gyms"])] \
         + [f"/fighters/{f}/" for f in sorted(atlas["fighters"])]
     urls = "".join(f"  <url><loc>{SITE_URL}{p}</loc>{f'<lastmod>{day}</lastmod>' if day else ''}</url>\n" for p in paths)
-    urls += "".join(f"  <url><loc>{SITE_URL}/{p}</loc></url>\n" for p in ("about.html", "privacy.html"))
+    urls += "".join(f"  <url><loc>{SITE_URL}/{p}</loc></url>\n" for p in ("fight-web/", "about.html", "privacy.html"))
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
 

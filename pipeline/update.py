@@ -25,6 +25,7 @@ from .geo import Geocoder
 from .history import save_month
 from .pages import write_pages
 from .rankings import _get, fetch_rankings, rank_num
+from .fights import FIGHTS_PATH, SITE_FIGHTS_PATH, ranked_fighters, site_fights, update_fights
 from .tapology import other_language_links, update_links, wikidata_links
 
 REFRESH_DAYS = int(os.environ.get("GYM_REFRESH_DAYS", "120"))   # re-verify AI findings this often
@@ -195,6 +196,14 @@ def main(argv: list[str] | None = None) -> int:
         n += other_language_links(ranked, tapology, _get)
         write_json(TAPOLOGY_PATH, tapology)
         print(f"[tapology] {sum(1 for v in tapology.values() if v.get('url'))} profile links known (+{n} this run)")
+
+    # Fight records for the Fight Web (each ranked fighter's Wikipedia record table) ---------
+    fight_cache = read_json(FIGHTS_PATH, {})
+    if not args.skip_fetch:
+        n = update_fights(ranked_fighters(snapshot), fight_cache, _get)
+        write_json(FIGHTS_PATH, fight_cache)
+        print(f"[fights] read {n} fight records from Wikipedia")
+    write_json(SITE_FIGHTS_PATH, site_fights(ranked_fighters(snapshot), fight_cache), compact=True)
 
     # 2. Research ---------------------------------------------------------------
     queue = research_queue(snapshot, fighters, gyms, overrides, args.only)

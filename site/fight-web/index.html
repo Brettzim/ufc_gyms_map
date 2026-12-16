@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Fight Web: Who Beat Who Among the UFC's Ranked Fighters — MMA Gym Atlas</title>
+  <meta name="description" content="Every fight between the UFC's champions and top-15 ranked fighters as one web. Tap a fighter to see who they beat, or play MMA math: find the chain of wins from any fighter to any other.">
+  <meta name="theme-color" content="#08090b">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://fightcampfinder.org/fight-web/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MMA Gym Atlas">
+  <meta property="og:title" content="The Fight Web: who beat who among the UFC's ranked fighters">
+  <meta property="og:description" content="Every fight between the UFC's ranked fighters as one web, plus MMA math: the chain of wins from any fighter to any other.">
+  <meta property="og:url" content="https://fightcampfinder.org/fight-web/">
+  <meta property="og:image" content="https://fightcampfinder.org/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Google AdSense: the account tag only. This is an app screen, so it carries no ads. -->
+  <meta name="google-adsense-account" content="ca-pub-3050085117145274">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../data/fights.json" as="fetch" crossorigin>
+  <link rel="preload" href="../data/atlas.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/web.css">
+</head>
+<body class="web">
+  <canvas id="web" aria-label="The fight web: ranked fighters joined by the fights between them"></canvas>
+
+  <header class="web-head" id="web-head">
+    <div class="web-top">
+      <a class="web-back" href="../" aria-label="Back to the gym map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Map</span>
+      </a>
+      <div class="web-title">
+        <h1>The Fight Web</h1>
+        <p id="web-stats">Every fight between the UFC's ranked fighters</p>
+      </div>
+      <button type="button" class="web-help" id="web-help" aria-label="How it works" aria-expanded="false">?</button>
+    </div>
+
+    <div class="web-modes" role="tablist" aria-label="Mode">
+      <button type="button" role="tab" data-mode="explore" aria-selected="true">Explore</button>
+      <button type="button" role="tab" data-mode="math" aria-selected="false">MMA Math</button>
+    </div>
+
+    <div class="web-explore" id="web-explore">
+      <div class="web-search">
+        <input id="q" type="search" placeholder="Find a fighter" autocomplete="off" enterkeyhint="search" aria-label="Find a fighter">
+        <ul class="web-results" id="q-results" role="listbox" hidden></ul>
+      </div>
+    </div>
+
+    <div class="web-math" id="web-math" hidden>
+      <p class="web-math-intro">Can one fighter beat another on paper? Find the chain of wins.</p>
+      <div class="web-search">
+        <input id="qa" type="search" placeholder="Fighter A" autocomplete="off" aria-label="Fighter A">
+        <ul class="web-results" id="qa-results" role="listbox" hidden></ul>
+      </div>
+      <div class="web-beats">beats</div>
+      <div class="web-search">
+        <input id="qb" type="search" placeholder="Fighter B" autocomplete="off" aria-label="Fighter B">
+        <ul class="web-results" id="qb-results" role="listbox" hidden></ul>
+      </div>
+      <div class="web-math-actions">
+        <button type="button" id="swap">⇅ Swap</button>
+        <button type="button" id="dice">🎲 Random matchup</button>
+      </div>
+    </div>
+
+    <nav class="web-divs" id="web-divs" aria-label="Weight class"></nav>
+
+    <div class="web-howto" id="web-howto" hidden>
+      <p>Each dot is a ranked UFC fighter, coloured by weight class. Bigger dots are ranked higher; a gold ring is a champion.</p>
+      <p>A line joins two fighters who have fought. Sparks run along it from the winner to the loser.</p>
+      <p><b>MMA Math</b> finds the shortest chain of wins from one fighter to another, through anyone they've beaten, ranked or not.</p>
+      <p class="web-src">Records from each fighter's Wikipedia page, updated with the rankings.</p>
+    </div>
+  </header>
+
+  <aside class="web-panel" id="web-panel" hidden aria-live="polite"></aside>
+
+  <div class="web-zoom" role="toolbar" aria-label="Zoom">
+    <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+    <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" id="zoom-fit" aria-label="Show everyone">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+
+  <div class="web-loading" id="web-loading">Weaving the web…</div>
+
+  <noscript>
+    <p class="web-noscript">The Fight Web needs JavaScript. <a href="../fighters/">See every ranked fighter and their gym</a>.</p>
+  </noscript>
+
+  <script type="module" src="../assets/web.js"></script>
+</body>
+</html>
