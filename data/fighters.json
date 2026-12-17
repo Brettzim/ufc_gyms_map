@@ -234,50 +234,51 @@
   },
   "alexander-volkov": {
     "also_trains_at": [
-      "Strela Team (Moscow)"
+      "Strela Team (Russia)",
+      "UFC Performance Institute (Las Vegas)"
     ],
-    "as_of": "2026-10-27",
-    "confidence": "medium",
-    "evidence": "The gym's own website lists Volkov as a top heavyweight who trains there. An MMASucka article after UFC 333 (Oct 2026) says he trains at Porrada Training Center with Johnny Walker and Tanner Boser under Ray Sefo. The UFC.com profile lists \"Global Fight Gym\", which I couldn't match to a specific gym. The coordinates are approximate, based on the gym's street address (210 S Decatur Blvd), not a verified map pin. There is no evidence he still trains at AKA San Jose.",
+    "as_of": "2024-12",
+    "confidence": "low",
+    "evidence": "For UFC 310 he split camp between Porrada Training Center and the UFC Performance Institute in Las Vegas; UFC.com lists Global Fight Gym and ESPN lists Strela Team. No 2026 report names his camp gym.",
     "gym": "porrada-training-center-las-vegas",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Alexander Volkov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Johnny Walker praises Alexander Volkov's UFC 333 win with team shoutout",
-        "url": "https://mmasucka.com/news/johnny-walker-praises-alexander-volkovs-ufc-333-win-with-team-shoutout/"
+        "title": "EssentiallySports: Which gym does Alexander Volkov train at?",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-which-gym-does-alexander-volkov-train-at-ufc-stars-coach-team-and-more"
       },
       {
-        "title": "Porrada Training Center",
-        "url": "https://porradatraining.center/"
-      },
-      {
-        "title": "Alexander Volkov UFC athlete page",
+        "title": "UFC.com Alexander Volkov",
         "url": "https://www.ufc.com/athlete/alexander-volkov"
       },
       {
-        "title": "Tapology UFC 333 Volkov vs Kuniev",
-        "url": "https://www.tapology.com/fightcenter/bouts/1168667-ufc-333-alexander-drago-volkov-vs-rizvan-kuniev"
+        "title": "Volkov completes preparations for UFC 328",
+        "url": "https://agentmma.com/news/72839-alexander-volkov-completes-fight-preparations-at-ufc-328"
       }
     ],
     "status": "found"
   },
   "alexandre-pantoja": {
     "also_trains_at": [],
-    "as_of": "2026-01-04",
-    "confidence": "medium",
-    "evidence": "MMA Junkie (Jan 4, 2026) reports Pantoja back to combat training at American Top Team in Coconut Creek after his UFC 323 injury. No newer source found showing a change.",
+    "as_of": "2026-09",
+    "confidence": "high",
+    "evidence": "He trains at American Top Team in Coconut Creek, where he prepared for the UFC 331 rematch with Joshua Van alongside Kayla Harrison and Movsar Evloev.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Alexandre Pantoja",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Alexandre Pantoja back in the gym weeks after UFC 323 arm injury - Yahoo Sports",
-        "url": "https://sports.yahoo.com/articles/alexandre-pantoja-back-gym-weeks-233035265.html"
+        "title": "Cageside Press: Pantoja ready for UFC 331",
+        "url": "https://cagesidepress.com/2026/09/16/alexandre-pantoja-ready-to-conquer-one-more-time-at-ufc-331/"
+      },
+      {
+        "title": "Pantoja claims top spot at ATT",
+        "url": "https://www.lowkickmma.com/alexandre-pantoja-top-spot-att/"
       }
     ],
     "status": "found"
@@ -416,26 +417,22 @@
   },
   "amanda-nunes": {
     "also_trains_at": [],
-    "as_of": "2026-10",
+    "as_of": "2026-05",
     "confidence": "medium",
-    "evidence": "Nunes left American Top Team in 2022 and trains at her own private gym, Lioness Studio, in Sunrise, Fla., where she ran her UFC 324 camp with Priscila Cachoeira and Larissa Pacheco. Latest coverage (Oct 2026) ahead of UFC 334 does not indicate a change. The exact street address was not found.",
+    "evidence": "After leaving American Top Team she runs her camps out of her own gym; she kept training there for the postponed Kayla Harrison fight into May 2026.",
     "gym": "lioness-studio-sunrise",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Amanda Nunes",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Amanda Nunes Unveils Home, New Gym (Sherdog)",
-        "url": "https://www.sherdog.com/news/news/Amanda-Nunes-Unveils-Home-New-Gym-and-Secret-Weapon-Against-Kayla-Harrison-199644"
+        "title": "MMA News: Nunes comeback and ATT split",
+        "url": "https://www.mmanews.com/article/amanda-nunes-ufc-comeback-kayla-harrison-att-split-324"
       },
       {
-        "title": "MMA Mania: Lioness awaiting UFC call from private new gym",
-        "url": "https://www.mmamania.com/2025/6/16/24450305/when-is-amanda-nunes-fighting-kayla-harrison-lioness-awaiting-ufc-call-private-new-gym-att-mma"
-      },
-      {
-        "title": "MMASucka",
-        "url": "https://mmasucka.com/news/kayla-harrison-recalls-the-beginning-of-her-mma-career-amanda-nunes-sparring-session-ufc-return/"
+        "title": "Training at home gym helping Amanda Nunes",
+        "url": "https://sportskeeda.com/mma/news-training-home-helping-amanda-nunes-work-mental-chin-says-laura-sanko"
       }
     ],
     "status": "found"
@@ -965,23 +962,29 @@
     "status": "found"
   },
   "carlos-prates": {
-    "also_trains_at": [],
-    "as_of": "2026-06-04",
+    "also_trains_at": [
+      "Phuket Fight Club (Phuket)"
+    ],
+    "as_of": "2026-06",
     "confidence": "medium",
-    "evidence": "A June 2026 interview has Prates saying he returns to Brazil with his coach to start a camp. That is consistent with the earlier record, but it doesn't name the gym. I found no source showing a move away from Chute Boxe Diego Lima.",
-    "gym": "chute-boxe-diego-lima-sao-paulo",
+    "evidence": "UFC.com lists his gym as The Fighting Nerds; he has also trained in Thailand at Phuket Fight Club. He was preparing for a welterweight title shot after beating Jack Della Maddalena in May 2026.",
+    "gym": "fighting-nerds-sao-paulo",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Carlos Prates",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Carlos Prates reveals he is training to be backup for Islam Makhachev's next title fight",
-        "url": "https://bloodyelbow.com/2026/06/04/carlos-prates-reveals-he-is-training-to-be-backup-for-islam-makhachevs-next-title-fight/"
+        "title": "UFC.com Carlos Prates",
+        "url": "https://www.ufc.com/athlete/carlos-prates"
       },
       {
-        "title": "Carlos Prates - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Carlos_Prates"
+        "title": "Carlos Prates training in Thailand",
+        "url": "https://mmasucka.com/news/carlos-prates-muay-thai-skills-michael-morales-thailand/"
+      },
+      {
+        "title": "Carlos Prates back in training",
+        "url": "https://boxingnews.com/news/carlos-prates-training-ufc-champion"
       }
     ],
     "status": "found"
@@ -1356,18 +1359,27 @@
     "status": "found"
   },
   "diego-lopes": {
-    "also_trains_at": [],
-    "as_of": null,
-    "confidence": "low",
-    "evidence": "Imported from the original Grok dataset (no web search).",
-    "gym": "team-oyama-las-vegas",
-    "last_attempt": "2026-12-05",
-    "last_attempt_note": "Sources conflict. UFC.com still lists \"Brazilian Warriors / Lobo Gym\" (probably stale). Lopes said in Jan 2026 that he set up a private gym for his team but didn't name it. An IBJJF entry listed him under Fredson Paixao BJJ Las Vegas, but that is only an event affiliation. I found no source confirming Team Oyama.",
-    "method": "legacy",
-    "model": "grok-3",
+    "also_trains_at": [
+      "Brazilian Warriors"
+    ],
+    "as_of": "2026-12",
+    "confidence": "medium",
+    "evidence": "UFC.com lists him as training at Brazilian Warriors / Lobo Gym and other profiles list Lobo Gym MMA; he won the BMF title at UFC 335 in December 2026. No source ties him to Team Oyama.",
+    "gym": "lobo-gym-guadalajara",
+    "method": "ai",
+    "model": "claude-code-session",
     "name": "Diego Lopes",
-    "researched_at": "2026-03-26",
-    "sources": [],
+    "researched_at": "2026-12-17",
+    "sources": [
+      {
+        "title": "UFC.com Diego Lopes",
+        "url": "https://www.ufc.com/athlete/diego-lopes"
+      },
+      {
+        "title": "Al Jazeera: Lopes wins BMF title at UFC 335",
+        "url": "https://www.aljazeera.com/sports/2026/12/13/ufc-335-diego-lopes-wins-bmf-title-with-58-second-ko-of-charles-oliveira"
+      }
+    ],
     "status": "found"
   },
   "dominick-reyes": {
@@ -1405,26 +1417,22 @@
   },
   "dricus-du-plessis": {
     "also_trains_at": [],
-    "as_of": "2025-12",
+    "as_of": "2024-08",
     "confidence": "medium",
-    "evidence": "Wikipedia lists Team CIT MMA, Hatfield, Pretoria. ESPN describes him as co-owner of CIT Performance Institute in Pretoria. A post-title-loss article has him back in camp with coach Morne Visser. I found no source showing a move.",
+    "evidence": "He has belonged to one gym since his 2013 debut, training in Hatfield, Pretoria with coach Morne Visser's Team CIT, and has said he will stay there; no source shows a move.",
     "gym": "team-cit-pretoria",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Dricus du Plessis",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Dricus du Plessis - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Dricus_du_Plessis"
+        "title": "EssentiallySports: Does Dricus du Plessis train in South Africa?",
+        "url": "https://essentiallysports.com/ufc-mma-news-does-dricus-du-plessis-train-in-south-africa-gym-coach-teammates-and-all-we-know-about-ufc-mws-camp"
       },
       {
-        "title": "ESPN",
-        "url": "https://www.espn.com/espn/story/_/id/40832901/dricus-du-plessis-defend-ufc-belt-country-israel-adesanya-ufc-305"
-      },
-      {
-        "title": "Briefly.co.za",
-        "url": "https://briefly.co.za/sports/227007-dricus-du-plessis-wrestling-training-ufc-champion-plots-return/"
+        "title": "The Citizen: The man behind Dricus' success",
+        "url": "https://www.magzter.com/hi/stories/newspaper/The-Citizen/THE-MAN-BEHIND-DRICUS-SUCCESS"
       }
     ],
     "status": "found"
@@ -1632,31 +1640,25 @@
     "status": "found"
   },
   "ian-machado-garry": {
-    "also_trains_at": [],
+    "also_trains_at": [
+      "Camp in Gori, Georgia (2026)"
+    ],
     "as_of": "2026-08",
-    "confidence": "medium",
-    "evidence": "Coverage of his UFC 330 camp (mid-2026) says he split camp between England, Ireland and Brazil, including Georgia wrestling work and Demian Maia in Brazil. Outlets still describe him as based mostly at Chute Boxe in Brazil, and ESPN/FightHub still list Chute Boxe Diego Lima.",
+    "confidence": "low",
+    "evidence": "ESPN lists his team as Chute Boxe - Diego Lima; for his August 2026 fight with Makhachev he posted from a camp in Gori, Georgia, and no source names a different home gym.",
     "gym": "chute-boxe-diego-lima-sao-paulo",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Ian Machado Garry",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Why Ian Garry moved to Brazil to train with Demian Maia ahead of UFC 330",
-        "url": "https://sports.yahoo.com/articles/why-ian-garry-moved-brazil-031922595.html"
+        "title": "ESPN Ian Machado Garry",
+        "url": "https://www.espn.com/mma/fighter/_/id/4738092/ian-machado-garry"
       },
       {
-        "title": "Ian Machado Garry profile",
-        "url": "https://fightomic.com/ian-machado-garry-profile/"
-      },
-      {
-        "title": "FightHub profile",
-        "url": "https://fighthub-app.com/en/fighters/ian-machado-garry/"
-      },
-      {
-        "title": "ESPN bio",
-        "url": "https://www.espn.com/mma/fighter/bio/_/id/4738092/ian-machado-garry"
+        "title": "Garry begins camp, eyes 2026 title shot",
+        "url": "https://agentmma.com/news/239-garry-begins-camp-eyes-2026-title-shot"
       }
     ],
     "status": "found"
@@ -1689,30 +1691,26 @@
   },
   "ilia-topuria": {
     "also_trains_at": [],
-    "as_of": "2026-11-26",
+    "as_of": "2026-06",
     "confidence": "medium",
-    "evidence": "He left Climent Club in Alicante in May 2025 and moved camps to his own private gym/team in Madrid (with Aleksandre Topuria, the Ribeiro brothers, Jesús Gallo). Nov 2026 articles still describe the Madrid setup. No street address was found.",
+    "evidence": "He camps in Madrid with his own team; his camp for the June 2026 UFC White House defense against Gaethje was there, though reports say he left his $2 million home gym for a plainer one in the city.",
     "gym": "topuria-team-private-gym-madrid",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Ilia Topuria",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Ilia Topuria's Ex-Coach Holds New Management Team Responsible - Yahoo Sports",
-        "url": "https://sports.yahoo.com/mma/articles/ilia-topuria-ex-coach-holds-041441171.html"
+        "title": "beIN: Topuria trains for UFC White House",
+        "url": "https://www.beinsports.com/en-us/combat_sports/mma/articles/ilia-topuria-trains-like-never-before-for-his-big-night-at-ufc-white-house-2026-04-06"
       },
       {
-        "title": "Topuria's ex-coach blames new team",
-        "url": "https://bloodyelbow.com/2026/11/26/ilia-topurias-ex-coach-blames-the-former-ufc-double-champions-new-team-for-taking-his-hunger/"
+        "title": "Topuria ditches private gym",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-ilia-topuria-shares-gloomy-training-update-after-ditching-two-million-dollars-private-gym-amid-divorce/"
       },
       {
-        "title": "MMA Orbit on X",
-        "url": "https://x.com/mma_orbit/status/1924797100371673122"
-      },
-      {
-        "title": "Ilia Topuria - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Ilia_Topuria"
+        "title": "Topuria's training camp tools",
+        "url": "https://agentmma.com/news/78313-ilia-topuria-uses-neurostimulator-and-ai-assisted-physiotherapy-in-training-camp"
       }
     ],
     "status": "found"
@@ -2084,17 +2082,17 @@
   },
   "joselyne-edwards": {
     "also_trains_at": [],
-    "as_of": "2026-12-05",
-    "confidence": "medium",
-    "evidence": "UFC.com athlete page lists \"Trains at Xtreme Couture - Las Vegas, NV\" and she mentions training partners at Xtreme Couture this camp. The page's date is unclear, so it could be stale.",
+    "as_of": "2026-04",
+    "confidence": "high",
+    "evidence": "UFC.com lists her as training at Xtreme Couture in Las Vegas, current through her April 2026 win over Norma Dumont.",
     "gym": "xtreme-couture-las-vegas",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Joselyne Edwards",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Joselyne Edwards - UFC.com",
+        "title": "UFC.com Joselyne Edwards",
         "url": "https://www.ufc.com/athlete/joselyne-edwards"
       }
     ],
@@ -2391,33 +2389,28 @@
   },
   "khamzat-chimaev": {
     "also_trains_at": [
-      "Akhmat Fight Club (Grozny)",
-      "Abu Dhabi"
+      "Jackson Wink MMA Academy (Albuquerque)"
     ],
-    "as_of": "2026-04-15",
-    "confidence": "medium",
-    "evidence": "Camps for UFC 319 (2025) and UFC 328 (April 2026) were finished at Santo Studio in California with teammates and visiting sparring partners (Pico, Allen, Tsarukyan). He left Allstars in 2023 on moving to the UAE. Coordinates are approximate, placed in Newport Beach near the 847 W 16th St address.",
+    "as_of": "2026-05",
+    "confidence": "high",
+    "evidence": "His camp for the UFC 328 title defense against Sean Strickland (May 2026) ran at Santo Studio in Newport Beach with Arman Tsarukyan, Luke Rockhold and Brendan Allen; in April he also joined Aaron Pico's camp.",
     "gym": "santo-performance-studio-newport-beach",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Khamzat Chimaev",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Yahoo: Chimaev camp footage",
-        "url": "https://sports.yahoo.com/articles/footage-shows-khamzat-chimaev-controlling-175100665.html"
+        "title": "NFL star visits Chimaev's camp ahead of UFC 328",
+        "url": "https://www.thebiglead.com/new-york-giants-star-visits-khamzat-chimaevs-camp-ahead-ufc-328/"
       },
       {
-        "title": "Sherdog: coach on camp",
-        "url": "https://www.sherdog.com/news/news/Coach-Envisions-Lengthy-Title-Reign-Potential-TwoDivision-Bid-for-Khamzat-Chimaev-197801"
+        "title": "Chimaev controls a top-five middleweight in camp",
+        "url": "https://newswav.com/article/new-footage-shows-khamzat-chimaev-controlling-a-top-five-middleweight-durin-A2604_Co4ryc"
       },
       {
-        "title": "Santo Performance Studio",
-        "url": "https://gym.santostudio.com/"
-      },
-      {
-        "title": "EssentiallySports: left Allstars",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-where-does-khamzat-chimaev-train-did-he-leave-all-stars-training-centre-all-we-know-about-the-ufc-stars-coach-gym-and-training-partners/"
+        "title": "Chimaev returns to training after Strickland loss",
+        "url": "https://agentmma.com/news/75781-khamzat-chimaev-returns-to-training-with-night-run-after-strickland-loss"
       }
     ],
     "status": "found"
@@ -2626,23 +2619,30 @@
     "status": "found"
   },
   "magomed-ankalaev": {
-    "also_trains_at": [],
-    "as_of": "2026-11-30",
-    "confidence": "medium",
-    "evidence": "Bloody Elbow (2026-11-30) says Ankalaev trains at Xtreme Couture in Las Vegas when he has US fights, and Ankalaev sparred Ngannou there. EssentiallySports says he works with Eric Nicksick at Xtreme Couture. I found no source placing him at AKA. He also trains in Dagestan with Russian coaches.",
-    "gym": "xtreme-couture-las-vegas",
+    "also_trains_at": [
+      "Xtreme Couture (Las Vegas)",
+      "Fight Club Akhmat (Grozny)"
+    ],
+    "as_of": "2026-07",
+    "confidence": "low",
+    "evidence": "UFC.com currently lists him as training at Atletica Sports; 2025 reports had him working with Eric Nicksick at Xtreme Couture when in the US, and older profiles name Fight Club Akhmat. No 2026 camp report names a gym.",
+    "gym": "atletica-sports-makhachkala",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Magomed Ankalaev",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Ankalaev recalls Ngannou sparring",
-        "url": "https://bloodyelbow.com/2026/11/30/magomed-ankalaev-recalls-francis-ngannou-attempting-to-ko-him-in-sparring-after-one-of-his-ufc-wins/"
+        "title": "UFC.com Magomed Ankalaev",
+        "url": "https://www.ufc.com/athlete/magomed-ankalaev"
       },
       {
-        "title": "Where does Ankalaev train",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-does-magomed-ankalaev-train-with-khabib-nurmagomedov-gym-coach-teammates-and-more/"
+        "title": "EssentiallySports: Ankalaev's gym and teammates",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-does-magomed-ankalaev-train-with-khabib-nurmagomedov-gym-coach-teammates-and-more"
+      },
+      {
+        "title": "The National: Ankalaev before UFC Abu Dhabi (July 2026)",
+        "url": "https://www.thenationalnews.com/sport/combat-sports/2026/07/23/ufc-abu-dhabi-ankalaev-targets-pereira-heavyweight-trilogy-bout-if-he-gets-past-guskov/"
       }
     ],
     "status": "found"
@@ -3130,22 +3130,22 @@
   },
   "navajo-stirling": {
     "also_trains_at": [],
-    "as_of": "2026-11-23",
+    "as_of": "2026-08",
     "confidence": "high",
-    "evidence": "A November 2026 profile lists his gym as City Kickboxing, Auckland, under Eugene Bareman. Another article also says he trains at City Kickboxing in New Zealand.",
+    "evidence": "UFC.com profiles him as City Kickboxing's next threat, and in 2026 he described training there with Robert Whittaker.",
     "gym": "city-kickboxing-auckland",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Navajo Stirling",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Navajo Stirling: 12-0 and two ex-champions knocked out",
-        "url": "https://mensfitnessonline.com.au/navajo-stirling/"
+        "title": "UFC.com: Navajo Stirling, City Kickboxing's next threat",
+        "url": "https://www.ufc.com/news/navajo-stirling-city-kickboxing-next-threat-ufc-vegas-119"
       },
       {
-        "title": "Navajo Stirling Wants Training Camp in Dagestan",
-        "url": "https://mmasucka.com/news/navajo-stirling-calls-for-dagestan-training-stint-with-islam-makhachev/"
+        "title": "Navajo Stirling has more to prove",
+        "url": "https://www.el-balad.com/16895330"
       }
     ],
     "status": "found"
@@ -3796,26 +3796,22 @@
   },
   "sean-omalley": {
     "also_trains_at": [],
-    "as_of": "2026-06",
-    "confidence": "medium",
-    "evidence": "Wikipedia lists The MMA Lab (2014–present) as his team, and a June 2026 gym article names him as one of its UFC champions. I found no source saying he left. A Dec 2026 interview mentions his Arizona gym without naming it.",
+    "as_of": "2026-04",
+    "confidence": "high",
+    "evidence": "He trains at The MMA Lab under John Crouch and Tim Welch (UFC.com: MMA LAB - Glendale, AZ); an April 2026 report says he added Jiri Prochazka's training system to his MMA Lab program.",
     "gym": "mma-lab-glendale",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Sean O'Malley",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Sean O'Malley (fighter) - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Sean_O%27Malley_(fighter)"
+        "title": "UFC.com Sean O'Malley",
+        "url": "https://www.ufc.com/athlete/sean-omalley"
       },
       {
-        "title": "TNT MMA vs The MMA Lab",
-        "url": "https://tntbjj.com/tnt-mma-vs-the-mma-lab/"
-      },
-      {
-        "title": "The MMA Lab - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/The_MMA_Lab"
+        "title": "O'Malley begins training with Prochazka's system",
+        "url": "https://agentmma.com/news/26548-sean-o-malley-begins-training-using-jiri-prochazka-s-system"
       }
     ],
     "status": "found"
@@ -4289,22 +4285,26 @@
   },
   "valentina-shevchenko": {
     "also_trains_at": [],
-    "as_of": "2026-05-09",
+    "as_of": "2025-11",
     "confidence": "medium",
-    "evidence": "Tiger Muay Thai posted on 9 May 2026 welcoming back its sponsored fighter Valentina Shevchenko to camp. Earlier posts from 2024 show her camping there with coach Pavel Fedotov. I found no newer source that names a different gym.",
+    "evidence": "She trains under longtime coach Pavel Fedotov and runs her camps in Phuket at Tiger Muay Thai; no 2026 report names a different gym.",
     "gym": "tiger-muay-thai-phuket",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Valentina Shevchenko",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Welcome back current UFC Women's Flyweight Champion Valentina Shevchenko - Tiger Muay Thai",
-        "url": "https://www.tigermuaythai.com/welcome-back-current-ufc-womens-flyweight-champion-valentina-shevchenko"
+        "title": "Tiger Muay Thai welcomes back Shevchenko and Fedotov",
+        "url": "https://www.tigermuaythai.com/welcomes-back-valentina-shevchenko-and-coach-pavel-fedotov"
       },
       {
-        "title": "Valentina Shevchenko is back in fight camp here at Tiger Muay Thai",
-        "url": "https://www.tigermuaythai.com/valentina-shevchenko-is-back-in-fight-camp-here-at-tiger-muay-thai"
+        "title": "UFC.com: Shevchenko ahead of UFC 322",
+        "url": "https://www.ufc.com/news/valentina-shevchenko-an-entirely-different-approach-vechain-ufc-322"
+      },
+      {
+        "title": "24.kg: Shevchenko plans to reclaim title (2026)",
+        "url": "https://24.kg/en/article/390484"
       }
     ],
     "status": "found"
@@ -4567,33 +4567,25 @@
   },
   "zhang-weili": {
     "also_trains_at": [
-      "Fight Ready (Scottsdale, Arizona)",
-      "Black Tiger Fight Club (Beijing)"
+      "Black Tiger Fight Club (Beijing)",
+      "Fight Ready (Scottsdale)"
     ],
-    "as_of": "2026-11",
+    "as_of": "2025-11",
     "confidence": "medium",
-    "evidence": "Multiple 2026-era sources describe Bangtao in Phuket as her home gym where camps start, finishing at Fight Ready in Arizona with Pedro Jordão. No source shows a move away; coordinates approximate for Bangtao area.",
+    "evidence": "Her camps usually start at Bangtao Muay Thai & MMA in Phuket and finish at Fight Ready in Arizona; she also trains at Black Tiger Fight Club. No 2026 camp report was found.",
     "gym": "bangtao-muay-thai-mma-phuket",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Zhang Weili",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Zhang Weili - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Zhang_Weili"
-      },
-      {
-        "title": "Zhang Weili profile",
-        "url": "https://fightomic.com/zhang-weili-profile/"
-      },
-      {
-        "title": "Bangtao Thailand MMA scene",
-        "url": "https://bangtaomuaythai.com/thailand-mma-scene/"
-      },
-      {
-        "title": "BetMGM Zhang Weili",
+        "title": "When is Zhang Weili's next fight?",
         "url": "https://sports.betmgm.com/en/blog/ufc/when-is-zhang-weili-next-fight-bm05/"
+      },
+      {
+        "title": "Who does Zhang Weili train with?",
+        "url": "https://sportskeeda.com/mma/news-who-zhang-weili-train-with-all-chinese-star-s-training-partners"
       }
     ],
     "status": "found"
