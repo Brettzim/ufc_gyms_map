@@ -156,19 +156,29 @@
     "status": "found"
   },
   "alex-pereira": {
-    "also_trains_at": [],
-    "as_of": "2026-12-01",
-    "confidence": "high",
-    "evidence": "Dec 2026 article quotes Pereira saying he did his entire camp for the Pavlovich fight in Connecticut at Glover's gym. An April 2026 Yahoo piece also refers to teammates at his gym.",
+    "also_trains_at": [
+      "Fighting Nerds (Sao Paulo)"
+    ],
+    "as_of": "2026-06",
+    "confidence": "medium",
+    "evidence": "His 2026 heavyweight camp was run by Glover Teixeira and Plinio Cruz, based around Teixeira's farm and gym; he has also trained with the Fighting Nerds.",
     "gym": "glover-teixeira-mma-danbury",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Alex Pereira",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Alex Pereira Reveals He Spent Nearly Three Months Recovering Before the Sergei Pavlovich Fight Camp",
-        "url": "https://mmasucka.com/news/alex-pereira-reveals-he-spent-nearly-three-months-recovering-before-the-sergei-pavlovich-fight-camp/"
+        "title": "Pereira reveals major training changes",
+        "url": "https://heavy.com/sports/ufc/alex-pereira-major-training-changes-sergei-pavlovich/"
+      },
+      {
+        "title": "Pereira trains with the Fighting Nerds",
+        "url": "https://www.si.com/fannation/mma/news/alex-pereira-trains-ufc-fighting-nerds-return-fight"
+      },
+      {
+        "title": "Pereira trains with Antonio Plazibat",
+        "url": "https://agentmma.com/news/93227-alex-pereira-trains-with-antonio-plazibat-ahead-of-pavlovich-fight"
       }
     ],
     "status": "found"
@@ -188,18 +198,22 @@
   },
   "alexa-grasso": {
     "also_trains_at": [],
-    "as_of": "2026-04",
-    "confidence": "medium",
-    "evidence": "A 2026 profile says she trains at her family's Lobo Gym MMA in Guadalajara. I found no source showing a move.",
+    "as_of": "2026-03",
+    "confidence": "high",
+    "evidence": "She trains at her family's Lobo Gym in Guadalajara under her father Francisco Grasso; UFC.com lists Lobo Gym MMA, current through her March 2026 win over Maycee Barber.",
     "gym": "lobo-gym-guadalajara",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Alexa Grasso",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Alexa Grasso - Baiduwiki",
-        "url": "https://baike.baidu.com/en/item/Alexa%20Grasso/6065785"
+        "title": "UFC.com Alexa Grasso",
+        "url": "https://www.ufc.com/athlete/alexa-grasso"
+      },
+      {
+        "title": "Who does Alexa Grasso train with?",
+        "url": "https://essentiallysports.com/ufc-mma-news-who-does-alexa-grasso-train-with-ufc-champs-gym-coach-teammates-and-more"
       }
     ],
     "status": "found"
@@ -580,29 +594,29 @@
   },
   "arman-tsarukyan": {
     "also_trains_at": [
-      "Tsaghkadzor Olympic Sports Complex (Armenia, altitude camp)",
-      "Tiger Muay Thai (Phuket)"
+      "Tsaghkadzor Olympic training center (Armenia)",
+      "The Treigning Lab (California)"
     ],
-    "as_of": "2026-08-26",
-    "confidence": "medium",
-    "evidence": "Coverage describes Tsarukyan as training with Khabib and Javier Mendez at AKA. His Aug 2026 camp for Ruffy began at an altitude facility in Armenia, so AKA remains the base but this is partly a judgement call. Wikipedia lists a different team (Lion Heart/ATT), which looks stale.",
+    "as_of": "2026-08",
+    "confidence": "low",
+    "evidence": "His 2026 camp for Mauricio Ruffy at UFC 331 ran at the Tsaghkadzor Olympic training center in Armenia with Giorgio Petrosyan brought in, and earlier in 2026 he trained with Khamzat Chimaev in California. No source names a new home team, so his AKA base under Javier Mendez is kept as a judgement call.",
     "gym": "aka-american-kickboxing-academy-san-jose",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Arman Tsarukyan",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Khabib says... Tsarukyan",
-        "url": "https://middleeasy.com/mma-news/khabib-nurmagomedov-says-i-dont-see-topuria-having-a-chance-against-arman-tsarukyan-in-ufc-lightweight-title-fight/"
-      },
-      {
-        "title": "Tsarukyan camp in Armenia",
+        "title": "Tsarukyan's camp in the mountains for UFC 331",
         "url": "https://mmasucka.com/news/arman-tsarukyan-talks-grueling-first-week-of-training-camp-in-mountains-for-mauricio-ruffy-ufc-331/"
       },
       {
-        "title": "Tsarukyan backs Khabib",
-        "url": "https://web.matrixnews.in/news/bbphgsq3bkbnm/tsarukyan-backs-khabib-as-a-future-great-mma-coach"
+        "title": "Tsarukyan trains with Giorgio Petrosyan",
+        "url": "https://agentmma.com/news/89388-tsarukyan-trains-with-kickboxing-legend-giorgio-petrosyan-ahead-of-ruffy-bout"
+      },
+      {
+        "title": "Tsarukyan on training with Chimaev",
+        "url": "https://newswav.com/article/arman-tsarukyan-reveals-shocking-training-detail-about-ufc-champion-khamzat-A2604_4rRfto"
       }
     ],
     "status": "found"
@@ -865,33 +879,26 @@
   },
   "brandon-royval": {
     "also_trains_at": [],
-    "as_of": "2026-11",
+    "as_of": "2026-07",
     "confidence": "medium",
-    "evidence": "UFC.com athlete page (indexed ~23 days ago) lists \"Trains at: Tiger Beetle Martial Arts\"; Royval told media in Aug 2024 he had officially left Factory X. Gym at 11211 E Arapahoe Rd, Centennial CO (owned by Cory Sandhagen). Coordinates approximate, not geocoded from address.",
+    "evidence": "UFC.com, updated after his July 2026 win over Lone'er Kavanagh, lists him as training at Tiger Beetle Martial Arts; older profiles name Factory X.",
     "gym": "tiger-beetle-martial-arts-centennial",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Brandon Royval",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
         "title": "UFC.com Brandon Royval",
         "url": "https://www.ufc.com/athlete/brandon-royval"
       },
       {
-        "title": "James Lynch: Royval left Factory X",
-        "url": "https://x.com/LynchOnSports/status/1824490761548624009"
-      },
-      {
-        "title": "Tapology Tiger Beetle Martial Arts",
-        "url": "https://www.tapology.com/gyms/15323-tiger-beetle-martial-arts"
-      },
-      {
-        "title": "Blueprint MMA dossier",
-        "url": "https://blueprintmma.com/fighters/brandonroyval"
+        "title": "Tapology Brandon Royval",
+        "url": "https://www.tapology.com/fightcenter/fighters/25031-brandon-royval"
       }
     ],
-    "status": "found"
+    "status": "found",
+    "tapology": "https://www.tapology.com/fightcenter/fighters/25031-brandon-royval"
   },
   "brendan-allen": {
     "also_trains_at": [],
@@ -1054,19 +1061,30 @@
     "status": "found"
   },
   "charles-oliveira": {
-    "also_trains_at": [],
-    "as_of": "2026-07-27",
+    "also_trains_at": [
+      "Bangtao Muay Thai & MMA (Phuket)",
+      "Macaco Gold Team"
+    ],
+    "as_of": "2026-03",
     "confidence": "medium",
-    "evidence": "A July 2026 Bloody Elbow article about Ian Machado Garry's UFC 330 camp describes a Chute Boxe academy in Brazil where Garry works with Oliveira. I could not run a further search to confirm Oliveira's own camp, so I am keeping the previously recorded gym.",
+    "evidence": "He sharpens his striking at Diego Lima's Chute Boxe in Sao Paulo, where his team welcomed him back after his UFC 326 BMF win in March 2026; UFC.com lists Bronx's Gold Team and he has visited Bangtao in Phuket.",
     "gym": "chute-boxe-diego-lima-sao-paulo",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Charles Oliveira",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Islam Makhachev sends shot at Charles Oliveira for his role in Ian Machado Garry's UFC 330 camp",
-        "url": "https://bloodyelbow.com/2026/07/27/islam-makhachev-sends-shot-at-charles-oliveira-for-his-role-in-ian-machado-garrys-ufc-330-camp/"
+        "title": "Charles Oliveira's gym: Chute Boxe Diego Lima",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-all-about-charles-oliveiras-gym-chute-boxing-coach-diego-lima-and-his-training-partners/"
+      },
+      {
+        "title": "Oliveira's welcome at the gym after UFC 326",
+        "url": "https://www.bjpenn.com/mma-news/charles-oliveira/video-charles-oliveira-heroes-welcome-gym-after-ufc-326/"
+      },
+      {
+        "title": "Oliveira at Bangtao gym",
+        "url": "https://mail.thephuketnews.com/ufc-legend-oliveira-lights-up-bang-tao-gym-95538.php"
       }
     ],
     "status": "found"
@@ -1316,26 +1334,22 @@
   },
   "denise-gomes": {
     "also_trains_at": [],
-    "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "The UFC.com athlete page (updated after her Aug 2026 win over Yan Xiaonan) lists \"Trains at: Gaea Project\". Tapology and Sherdog also list GAEA Project, and she fights out of Las Vegas. Sherdog describes GAEA as a new women-run team she joined in 2024. ESPN and Wikipedia still show the older Parana Vale Tudo affiliation.",
+    "as_of": "2026-08",
+    "confidence": "medium",
+    "evidence": "UFC.com, updated after her August 2026 win over Yan Xiaonan, lists her with GAEA Project, the women's team Sherdog says she joined in 2024; other profiles still show older teams.",
     "gym": "gaea-project-sao-caetano-do-sul",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Denise Gomes",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
         "title": "UFC.com Denise Gomes",
         "url": "https://www.ufc.com/athlete/denise-gomes"
       },
       {
-        "title": "Tapology Denise Gomes",
-        "url": "https://www.tapology.com/fightcenter/fighters/165655-denise-gomes"
-      },
-      {
-        "title": "Sherdog: A Leap of Faith for Denise Gomes",
-        "url": "https://www.sherdog.com/news/articles/A-Leap-of-Faith-for-Denise-Gomes-195418"
+        "title": "Sherdog: A leap of faith for Denise Gomes",
+        "url": "https://sherdog.com/news/articles/A-Leap-of-Faith-for-Denise-Gomes-195418"
       }
     ],
     "status": "found"
@@ -1976,30 +1990,27 @@
     "status": "found"
   },
   "jiri-prochazka": {
-    "also_trains_at": [
-      "Bangtao Muay Thai & MMA",
-      "Xtreme Couture"
-    ],
-    "as_of": "2026-11",
+    "also_trains_at": [],
+    "as_of": "2026-10",
     "confidence": "high",
-    "evidence": "Tapology (updated after his 2026-11-21 fight) lists affiliation as Jetsaam Gym Brno with head coach Martin Karaivanov. His official site says he trains at Jetsaam Gym in Brno.",
+    "evidence": "UFC.com lists Jetsaam Gym, his gym in Brno since he began MMA; he started a new camp there in 2026 after the Ulberg loss.",
     "gym": "jetsaam-gym-brno-brno",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Jiří Procházka",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Tapology - Jiří Procházka",
-        "url": "https://www.tapology.com/fightcenter/fighters/34779-jiri-prochazka"
+        "title": "UFC.com Jiri Prochazka",
+        "url": "https://www.ufc.com/athlete/jiri-prochazka"
       },
       {
-        "title": "Jiří BJP Procházka official website",
-        "url": "https://jiribjp.com/about/"
+        "title": "Prochazka announces camp start",
+        "url": "https://boxingnews.com/news/prochazka-announces-camp-start-ulberg-loss/"
       },
       {
-        "title": "The Team Behind Jiri Prochazka",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-where-does-jiri-prochazka-train-ex-ufc-champ-coach-gym-teammates-and-more/"
+        "title": "Where does Jiri Prochazka train?",
+        "url": "https://www.sportskeeda.com/mma/where-does-jiri-prochazka-train"
       }
     ],
     "status": "found"
@@ -2175,23 +2186,29 @@
     "status": "found"
   },
   "julianna-pena": {
-    "also_trains_at": [],
+    "also_trains_at": [
+      "Valle Flow Striking (Chicago area)"
+    ],
     "as_of": "2025-06",
     "confidence": "medium",
-    "evidence": "Bloody Elbow (June 2025) says Peña still trains at the Skijitsu gym in Spokane, where she started as an amateur in 2008, even after her knee injury there. I found no source confirming Chicago Fight Team as her current gym, so the earlier record looks unsupported.",
+    "evidence": "Bloody Elbow (June 2025) says she still trains at Skijitsu in Spokane, where she started in 2008; she also works with striking coach Mike Valle. She has no MMA fight booked in 2026.",
     "gym": "skijitsu-spokane",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Julianna Peña",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Dana White furious after UFC 316 champion suffered gym injury",
-        "url": "https://bloodyelbow.com/2025/06/05/sounds-like-assault-dana-white-was-furious-after-ufc-316-champion-suffered-catastrophic-gym-injury/"
+        "title": "Bloody Elbow: Pena's gym injury",
+        "url": "https://bloodyelbow.com/2025/06/05/sounds-like-assault-dana-white-was-furious-after-ufc-316-champion-suffered-catastrophic-gym-injury"
       },
       {
-        "title": "Julianna Pena suffered several injuries before UFC 316",
-        "url": "https://www.mmamania.com/2025/6/18/24451638/julianna-pena-reveals-several-injuries-led-severe-handicap-against-kayla-harrison-ufc-316-mma"
+        "title": "Julianna Pena's coach and gym",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-julianna-pena-coach-gym-where-does-the-ufc-champ-train/"
+      },
+      {
+        "title": "Where is Julianna Pena going?",
+        "url": "https://mmasucka.com/opinion/where-is-julianna-pena-going-over-her-quiet-absence-from-the-ufc/"
       }
     ],
     "status": "found"
@@ -2467,20 +2484,20 @@
     "also_trains_at": [],
     "as_of": "2026-03",
     "confidence": "medium",
-    "evidence": "Wikipedia lists Manchester Top Team 2019–present; his LinkedIn says he trains at Manchester Top Team. No source found showing a move.",
+    "evidence": "Wikipedia lists Manchester Top Team since 2019 after his start at All Powers, and his coaches are Carl Prince, Aaron Wilkinson and Andrew Lofthouse; no source shows a move before his March 2026 fight with Evloev.",
     "gym": "manchester-top-team-manchester",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Lerone Murphy",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
         "title": "Lerone Murphy - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Lerone_Murphy"
+        "url": "https://www.Wikipedia.org/wiki/Lerone_Murphy"
       },
       {
-        "title": "Lerone Murphy - LinkedIn",
-        "url": "https://www.linkedin.com/in/lerone-murphy-834b57116/"
+        "title": "Where does Lerone Murphy train?",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-where-does-lerone-murphy-train-gym-coach-teammates-and-more/"
       }
     ],
     "status": "found"
@@ -2677,24 +2694,28 @@
   },
   "manon-fiorot": {
     "also_trains_at": [
-      "MMA Factory, Paris"
+      "Brazilian Top Team (Montreal)"
     ],
-    "as_of": "2025-10-21",
+    "as_of": "2025-10",
     "confidence": "medium",
-    "evidence": "Oct 2025 UFC.com and Cageside Press: Fiorot moved her camp to Tristar Gym in Montreal under Firas Zahabi's team for UFC Vancouver and said she intends to continue there. I found no newer source confirming a change or a return to Paris.",
+    "evidence": "She moved her camp from France to Tristar Gym in Montreal under Firas Zahabi for UFC Vancouver (October 2025) and credited the move for her 74-second win; ESPN still lists her old French team, Boxing Squad.",
     "gym": "tristar-gym-montreal",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Manon Fiorot",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Manon Fiorot Addresses Camp Change, UFC Vancouver Stoppage",
-        "url": "https://cagesidepress.com/2025/10/21/manon-fiorot-ufc-vancouver-stoppage/"
+        "title": "Cageside Press: Fiorot addresses camp change",
+        "url": "https://cagesidepress.com/2025/10/21/manon-fiorot-ufc-vancouver-stoppage"
       },
       {
-        "title": "Manon Fiorot Is Focused On Herself",
+        "title": "UFC.com: Fiorot focused on herself",
         "url": "https://www.ufc.com/news/manon-fiorot-is-focused-on-herself-ufc-vancouver"
+      },
+      {
+        "title": "Fiorot credits Tristar move",
+        "url": "https://www.yardbarker.com/mma/articles/manon_fiorot_crushes_jasmine_jasudavicius_in_74_seconds_credits_tristar_move_for_revival/s1_17391_42927079"
       }
     ],
     "status": "found"
@@ -2941,26 +2962,26 @@
   },
   "michael-morales": {
     "also_trains_at": [],
-    "as_of": "2026-11",
+    "as_of": "2026-04",
     "confidence": "high",
-    "evidence": "Morales moved to Entram Gym in Tijuana in 2021 and still trains there under Raúl Arvizu. His late-October 2026 Instagram camp photos for UFC 336 were tagged in Tijuana.",
+    "evidence": "He trains at Raul Arvizu's Entram Gym in Tijuana; ESPN lists Entram and his coach Arvizu discussed his 2026 preparation.",
     "gym": "entram-gym-tijuana",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Michael Morales",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Michael Morales profile",
-        "url": "https://fightomic.com/michael-morales-profile/"
+        "title": "Entram Gym - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Entram_Gym"
       },
       {
-        "title": "Morales 13 weeks before UFC 336",
-        "url": "https://middleeasy.com/mma-news/michael-morales-220-pound-scale-photo-13-weeks-ufc336/"
+        "title": "ESPN Michael Morales",
+        "url": "https://www.espn.com/mma/fighter/news/_/id/4869426"
       },
       {
-        "title": "BetMGM Morales team",
-        "url": "https://sports.betmgm.com/en/blog/ufc/when-is-michael-morales-next-fight-bm05/"
+        "title": "Raul Arvizu, Morales' coach",
+        "url": "https://www.extra.ec/noticia/deportes/raul-arvizu-entrenador-de-michael-morales-es-hora-de-tomar-riesgos-el-esta-listo-140392.html"
       }
     ],
     "status": "found"
@@ -3090,22 +3111,22 @@
   },
   "nassourdine-imavov": {
     "also_trains_at": [],
-    "as_of": "2026-03",
-    "confidence": "medium",
-    "evidence": "Imavov left MMA Factory at the end of 2023 and joined Venum Training Camp under Nicolas Ott (Wikipedia, Black Belt Mag citing UFC.com). I found no source showing a later move.",
+    "as_of": "2026-05",
+    "confidence": "high",
+    "evidence": "He left MMA Factory at the end of 2023 for Nicolas Ott's Venum Training Camp in Paris, where his camps are built; 2026 footage shows him training there.",
     "gym": "venum-training-camp-paris",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Nassourdine Imavov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Nassourdine Imavov - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Nassourdine_Imavov"
+        "title": "Imavov changes gym and coach",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-tragedy-forces-nassourdine-imavov-to-change-his-gym-and-coach"
       },
       {
-        "title": "Black Belt Mag: Imavov eyes middleweight title contention",
-        "url": "https://www.blackbeltmag.com/nassourdine-imavov-eyes-middleweight-title-contention-in-upcoming-fight-this-saturday"
+        "title": "Imavov training for 2026",
+        "url": "https://www.si.com/fannation/mma/news/nassourdine-imavov-training-fight-ufc-champion-khamzat-chimaev-2026"
       }
     ],
     "status": "found"
@@ -3894,22 +3915,22 @@
   },
   "song-yadong": {
     "also_trains_at": [],
-    "as_of": "2026-08-26",
+    "as_of": "2026-08",
     "confidence": "medium",
-    "evidence": "UFC.com shows Song training in Sacramento; Sherdog (Aug 2026) describes a trip to Georgia for wrestling before his camp for UFC Shanghai, with no sign of a team change. I did not find a source that explicitly names the gym for the latest camp, so the previous record is kept.",
+    "evidence": "He has lived and trained near Sacramento at Team Alpha Male since 2018, and ESPN lists Team Alpha Male; no source shows a move before his August 2026 fight with Umar Nurmagomedov.",
     "gym": "team-alpha-male-sacramento",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Song Yadong",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Song Yadong | Peaking At The Right Time",
-        "url": "https://www.ufc.com/news/song-yadong-peaking-right-time"
+        "title": "Sixth Tone: Song Yadong",
+        "url": "https://www.sixthtone.com/news/1011201/song-yadong:-the-man-fighting-to-make-ufc-history"
       },
       {
-        "title": "Yadong Song went to Georgia to prepare for Umar Nurmagomedov's wrestling",
-        "url": "https://www.sherdog.com/news/news/Yadong-Song-went-to-Georgia-to-prepare-for-Umar-Nurmagomedovs-wrestling-202538"
+        "title": "ESPN Song Yadong",
+        "url": "https://www.espn.com/mma/fighter/_/id/3151289"
       }
     ],
     "status": "found"
@@ -4040,27 +4061,29 @@
     "status": "found"
   },
   "tatiana-suarez": {
-    "also_trains_at": [],
-    "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "UFC.com athlete page (updated recently) lists \"Trains at Millennia MMA - Rancho Cucamonga, CA\"; ESPN lists the same team. No sign of a move.",
+    "also_trains_at": [
+      "Xtreme Couture (Las Vegas)"
+    ],
+    "as_of": "2026-04",
+    "confidence": "medium",
+    "evidence": "UFC.com lists her as training at Millennia MMA in Rancho Cucamonga ahead of UFC 327; for an earlier fight she also trained at Xtreme Couture and the UFC Performance Institute.",
     "gym": "millennia-mma-rancho-cucamonga",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Tatiana Suarez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
         "title": "UFC.com Tatiana Suarez",
         "url": "https://www.ufc.com/athlete/tatiana-suarez"
       },
       {
-        "title": "Waged War Tatiana Suarez",
-        "url": "https://wagedwar.com/ufc-athlete/tatiana-suarez/"
+        "title": "UFC.com: Suarez ahead of UFC 327",
+        "url": "https://www.ufc.com/news/tatiana-suarez-wants-leave-no-doubt-ufc-327-strawweight"
       },
       {
-        "title": "ESPN Tatiana Suarez",
-        "url": "https://africa.espn.com/mma/fighter/news/_/id/4020435/tatiana-suarez"
+        "title": "Yahoo: Tatiana Suarez's return",
+        "url": "https://sports.yahoo.com/the-hardest-worker-in-the-room-tatiana-suarezs-love-of-competition-fueling-her-return-to-ufc-000552298.html"
       }
     ],
     "status": "found"
@@ -4225,32 +4248,28 @@
   },
   "umar-nurmagomedov": {
     "also_trains_at": [
-      "Eagles MMA (Makhachkala)"
+      "Nurmagomedov School (Dagestan)"
     ],
-    "as_of": "2026-08-31",
-    "confidence": "medium",
-    "evidence": "Aug 2026 coverage of his UFC Shanghai loss says Umar has trained under Javier Mendez at AKA, and Mendez discussed his camp. A Nov 2026 article shows him back in training but doesn't name the gym. He reportedly also splits time with Eagles MMA in Dagestan.",
+    "as_of": "2026-11",
+    "confidence": "low",
+    "evidence": "He trains under Khabib Nurmagomedov and Javier Mendez; UFC.com lists the Nurmagomedov School as his gym. He was back in training after his August 2026 loss to Song Yadong, but no source names where.",
     "gym": "aka-american-kickboxing-academy-san-jose",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Umar Nurmagomedov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Umar Nurmagomedov coach 'was in shock' watching vicious UFC Shanghai KO",
-        "url": "https://bloodyelbow.com/2026/08/31/umar-nurmagomedov-coach-was-in-shock-watching-vicious-ufc-shanghai-ko/"
+        "title": "UFC.com Umar Nurmagomedov",
+        "url": "https://www.ufc.com/athlete/umar-nurmagomedov"
       },
       {
-        "title": "Javier Mendez Explains Umar Nurmagomedov's KO Loss",
-        "url": "https://middleeasy.com/mma-news/javier-mendez-umar-nurmagomedov-ko-usman-cage-entry/"
+        "title": "Who trains Umar Nurmagomedov?",
+        "url": "https://sportskeeda.com/mma/who-train-umar-nurmagomedov"
       },
       {
-        "title": "Javier Mendez - MMA Fight Bible",
-        "url": "https://www.mmafightbible.com/coaches/javier-mendez"
-      },
-      {
-        "title": "Umar Nurmagomedov returns to the gym",
-        "url": "https://bloodyelbow.com/2026/11/22/umar-nurmagomedov-returns-to-the-gym-after-alleged-involvement-in-merab-dvalishvili-brawl/"
+        "title": "Umar returns to training after Song Yadong loss",
+        "url": "https://www.lowkickmma.com/umar-nurmagomedov-training-song-yadong-loss/"
       }
     ],
     "status": "found"
