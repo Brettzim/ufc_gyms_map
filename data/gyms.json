@@ -164,6 +164,18 @@
     "precision": "legacy",
     "region": null
   },
+  "archangel-michael-yekaterinburg": {
+    "added": "2026-12-17",
+    "aliases": [],
+    "cc": "RU",
+    "city": "Yekaterinburg",
+    "country": "Russia",
+    "lat": 56.83821,
+    "lon": 60.60079,
+    "name": "Archangel Michael",
+    "precision": "city",
+    "region": "Sverdlovsk Oblast"
+  },
   "arizona-combat-sports-phoenix": {
     "added": "2026-12-05",
     "ai_checked": "2026-12-05",
@@ -680,7 +692,9 @@
     "address": "156 Shellharbour Rd, Port Kembla NSW 2505",
     "address_source": "https://magicpin.com/australia/Kemblawarra/Kemblawarra/Fitness/Freestyle-Mma-Performance-Centre/store/2b77b49",
     "ai_checked": "2026-12-05",
-    "aliases": [],
+    "aliases": [
+      "Freestyle MMA"
+    ],
     "cc": "AU",
     "city": "Port Kembla (Wollongong)",
     "country": "Australia",
