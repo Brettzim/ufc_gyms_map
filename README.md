@@ -33,9 +33,11 @@ GitHub Actions (weekly, Tuesdays)
                      + site/gyms/, site/fighters/, site/sitemap.xml  (pages for search engines, not committed)
   └─ commit data changes → deploy site/ to GitHub Pages
 
-Claude Code scheduled session (weekly, Tuesday evening US time, on the owner's subscription)
-  └─ follows gym-research.md: new or stale fighters (max 15), researched with live web search,
-     checked and geocoded → data/fighters.json, data/gyms.json
+Claude Code scheduled session (monthly, on the owner's subscription)
+  └─ follows gym-research.md: every ranked fighter, researched with live web search
+     → research/fighter_gyms_<YYYYMM>.csv (one row per fighter, kept in the repo)
+  └─ python -m pipeline.update stores the newest monthly file, checked and geocoded
+     → data/fighters.json, data/gyms.json
   └─ push to main → the workflow redeploys the site
 ```
 
@@ -43,12 +45,14 @@ Claude Code scheduled session (weekly, Tuesday evening US time, on the owner's s
 
 Training camps aren't published anywhere official, so this is the step that needs AI. It runs as a
 Claude Code session on the owner's Claude plan, not through the API, so there is no per-call bill.
-Everything about it is in one file, [`gym-research.md`](gym-research.md): the steps, which fighters
-are researched, the research rules and the answer format. The weekly scheduled task only says to
-follow that file. A full re-run (every ranked fighter) works the same way and ends with a review
-file (`research/review.csv`) for the owner before anything is published.
+Everything about it is in one file, [`gym-research.md`](gym-research.md): the steps, the research
+rules and the answer format. The monthly scheduled task only says to follow that file. Each run
+researches every ranked fighter and writes that month's `research/fighter_gyms_<YYYYMM>.csv`, so the
+monthly files are a history of where the ranked fighters trained. A run that waits for the owner's
+review sends `research/review.csv` (each fighter's gym now next to the one before) first.
 
-Every answer is checked before it's used (`pipeline/research.py`):
+Every row is checked before it's used (`pipeline/gym_csv.py`, `pipeline/research.py`), and a row
+is stored once (editing a row stores it again):
 
 | Check | What happens when it fails |
 |---|---|
@@ -60,8 +64,8 @@ Every answer is checked before it's used (`pipeline/research.py`):
 
 1. **Enable GitHub Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. **Run it:** Actions → *Update data & deploy site* → Run workflow. After that it runs every Tuesday on its own.
-3. **Gym research:** set up a weekly Claude Code scheduled task on the repository whose prompt is
-   "Follow gym-research.md". For the first run, ask a session for a full re-run as described there.
+3. **Gym research:** set up a monthly Claude Code scheduled task on the repository whose prompt is
+   "Follow gym-research.md".
 
 You can also run the workflow by hand at any time, for example if the UFC publishes rankings on a day other than Tuesday. It makes no AI calls.
 
@@ -116,7 +120,8 @@ pip install -r requirements.txt
 
 python -m pytest -q                                  # offline tests (saved pages)
 python -m pipeline.update                            # rankings, fight records, addresses + site data
-python -m pipeline.session queue --only "Ilia Topuria"   # research brief for specific fighters (gym-research.md)
+python -m pipeline.session brief                     # rankings + research brief (gym-research.md)
+python -m pipeline.session brief --only "Ilia Topuria"   # brief for specific fighters
 
 python -m pipeline.pages                             # the gym and fighter pages (update also builds them)
 python -m pipeline.fights                            # fight records for the Fight Web (update also does)

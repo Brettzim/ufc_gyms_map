@@ -1,8 +1,9 @@
 """Checking and storing gym research findings.
 
 The research itself is done by a Claude Code session on the owner's subscription, following
-gym-research.md (no API calls). The session writes one finding per fighter; `apply_finding`
-then checks it before trusting it:
+gym-research.md (no API calls). The session writes one row per fighter to the month's
+research/fighter_gyms_YYYYMM.csv (pipeline/gym_csv.py reads it); `apply_finding` then checks each
+finding before trusting it:
 
 * every source URL must be one the session says it saw (sources without a URL are dropped);
 * the gym coordinates must fall within ~40 km of the city it names, checked
@@ -27,13 +28,13 @@ MODEL_LABEL = "claude-code-session"   # stored as the record's "model"
 _STR = {"type": "string"}
 ANSWER_SCHEMA: dict[str, Any] = {
     "required": [
-        "status", "gym_name", "known_gym_id", "city", "region", "country",
+        "status", "gym_name", "known_gym_id", "address", "city", "region", "country",
         "latitude", "longitude", "coordinate_precision", "also_trains_at",
         "confidence", "as_of", "evidence", "sources", "previous_gym_status", "tapology_url",
     ],
     "properties": {
         "status": {"type": "string", "enum": ["found", "not_found"]},
-        "gym_name": _STR, "known_gym_id": _STR, "city": _STR, "region": _STR, "country": _STR,
+        "gym_name": _STR, "known_gym_id": _STR, "address": _STR, "city": _STR, "region": _STR, "country": _STR,
         "latitude": {"type": "number"}, "longitude": {"type": "number"},
         "coordinate_precision": {"type": "string", "enum": ["exact", "approximate", "city"]},
         "also_trains_at": {"type": "array"},
@@ -43,6 +44,17 @@ ANSWER_SCHEMA: dict[str, Any] = {
         "tapology_url": _STR,
     },
 }
+
+
+def check(d: dict) -> list[str]:
+    """What is wrong with one finding (empty if nothing)."""
+    problems = [f"missing {k}" for k in ANSWER_SCHEMA["required"] if k not in d]
+    for k, spec in ANSWER_SCHEMA["properties"].items():
+        if k in d and "enum" in spec and d[k] not in spec["enum"]:
+            problems.append(f"{k} must be one of {spec['enum']}")
+    if d.get("status") == "found" and not (d.get("gym_name") and d.get("city") and d.get("country")):
+        problems.append("a found gym needs gym_name, city and country")
+    return problems
 
 
 @dataclass
@@ -214,6 +226,11 @@ def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocod
                 notes.append(note)
         if gid in gyms:
             record["gym"] = gid
+            address = (d.get("address") or "").strip()
+            if address and not gyms[gid].get("address"):
+                # Placed on the map from this address by the next full update run (pipeline/address.py).
+                gyms[gid]["address"] = address
+                gyms[gid]["address_source"] = "research"
 
     if notes:
         record["notes"] = "; ".join(notes)

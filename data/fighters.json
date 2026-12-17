@@ -10,6 +10,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Aaron Pico",
+    "research_row": "fighter_gyms_202612.csv:79049581327d",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -30,6 +31,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Abdul-Rakhman Yakhyaev",
+    "research_row": "fighter_gyms_202612.csv:4d5ac0ad5ec4",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -56,6 +58,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Abusupiyan Magomedov",
+    "research_row": "fighter_gyms_202612.csv:92f5fd43b017",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -83,6 +86,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Aiemann Zahabi",
+    "research_row": "fighter_gyms_202612.csv:8704abb7d8dc",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -103,6 +107,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ailín Pérez",
+    "research_row": "fighter_gyms_202612.csv:7907aeccd15f",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -140,6 +145,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alex Pereira",
+    "research_row": "fighter_gyms_202612.csv:66ac1aac1c5c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -166,6 +172,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alex Perez",
+    "research_row": "fighter_gyms_202612.csv:9219395654e1",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -184,6 +191,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alexa Grasso",
+    "research_row": "fighter_gyms_202612.csv:a1f15128b534",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -208,6 +216,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alexander Volkanovski",
+    "research_row": "fighter_gyms_202612.csv:5df0c5ae3b19",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -237,6 +246,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alexander Volkov",
+    "research_row": "fighter_gyms_202612.csv:5795edf94ef5",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -263,6 +273,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alexandre Pantoja",
+    "research_row": "fighter_gyms_202612.csv:443a64d6e2ba",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -285,6 +296,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alexia Thainara",
+    "research_row": "fighter_gyms_202612.csv:26bed7352f43",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -309,6 +321,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alice Pereira",
+    "research_row": "fighter_gyms_202612.csv:dc25cde0d460",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -327,6 +340,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Aljamain Sterling",
+    "research_row": "fighter_gyms_202612.csv:27c0a8f5bdbe",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -349,6 +363,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alonzo Menifield",
+    "research_row": "fighter_gyms_202612.csv:0d51389abad8",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -373,6 +388,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Amanda Lemos",
+    "research_row": "fighter_gyms_202612.csv:aceb208a31b5",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -399,6 +415,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Amanda Nunes",
+    "research_row": "fighter_gyms_202612.csv:2a061f325f98",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -423,6 +440,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Amanda Ribas",
+    "research_row": "fighter_gyms_202612.csv:80ef2d6558f7",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -445,6 +463,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Amir Albazi",
+    "research_row": "fighter_gyms_202612.csv:d3ac7855dc18",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -463,6 +482,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Angela Hill",
+    "research_row": "fighter_gyms_202612.csv:cb78f153313c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -491,6 +511,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ante Delija",
+    "research_row": "fighter_gyms_202612.csv:14040feccc4e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -511,6 +532,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Anthony Hernandez",
+    "research_row": "fighter_gyms_202612.csv:b922f350a262",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -540,6 +562,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Arman Tsarukyan",
+    "research_row": "fighter_gyms_202612.csv:c7a250cd35e6",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -568,6 +591,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Arnold Allen",
+    "research_row": "fighter_gyms_202612.csv:0e4d670c140e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -596,6 +620,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Asu Almabayev",
+    "research_row": "fighter_gyms_202612.csv:60b652c1b1ae",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -614,6 +639,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Azamat Murzakanov",
+    "research_row": "fighter_gyms_202612.csv:6617ae236421",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -636,6 +662,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Beatriz Mesquita",
+    "research_row": "fighter_gyms_202612.csv:c91a888a81f5",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -664,6 +691,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Belal Muhammad",
+    "research_row": "fighter_gyms_202612.csv:089ecd13ead1",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -688,6 +716,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Benoît Saint Denis",
+    "research_row": "fighter_gyms_202612.csv:8541429c542b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -710,6 +739,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Bo Nickal",
+    "research_row": "fighter_gyms_202612.csv:009a5309f644",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -742,6 +772,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Bogdan Guskov",
+    "research_row": "fighter_gyms_202612.csv:cb2ad0f39434",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -770,6 +801,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Brandon Moreno",
+    "research_row": "fighter_gyms_202612.csv:268640dca23e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -792,6 +824,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Brandon Royval",
+    "research_row": "fighter_gyms_202612.csv:372a87ee6ec7",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -815,6 +848,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Brendan Allen",
+    "research_row": "fighter_gyms_202612.csv:36ef084ec8e1",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -839,6 +873,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Bryce Mitchell",
+    "research_row": "fighter_gyms_202612.csv:ebb548bef277",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -865,6 +900,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Caio Borralho",
+    "research_row": "fighter_gyms_202612.csv:54748632ca02",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -889,6 +925,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Carlos Prates",
+    "research_row": "fighter_gyms_202612.csv:f6721d072404",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -915,6 +952,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Carlos Ulberg",
+    "research_row": "fighter_gyms_202612.csv:ad8de3d5f4ca",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -937,6 +975,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Casey O'Neill",
+    "research_row": "fighter_gyms_202612.csv:8f42af671de9",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -980,6 +1019,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Charles Oliveira",
+    "research_row": "fighter_gyms_202612.csv:40277f749f1f",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1006,6 +1046,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Chelsea Chandler",
+    "research_row": "fighter_gyms_202612.csv:d4f028f6930a",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1034,6 +1075,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Christian Leroy Duncan",
+    "research_row": "fighter_gyms_202612.csv:dec886ee0f24",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1056,6 +1098,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ciryl Gane",
+    "research_row": "fighter_gyms_202612.csv:50f439496bdb",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1085,6 +1128,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Cory Sandhagen",
+    "research_row": "fighter_gyms_202612.csv:aa1f0a6250d8",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1113,6 +1157,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Curtis Blaydes",
+    "research_row": "fighter_gyms_202612.csv:abfe215ec121",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1141,6 +1186,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Dan Hooker",
+    "research_row": "fighter_gyms_202612.csv:4d4f4b65c06e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1167,6 +1213,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Daniel Rodriguez",
+    "research_row": "fighter_gyms_202612.csv:c6d96d937bfa",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1189,6 +1236,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "David Martínez",
+    "research_row": "fighter_gyms_202612.csv:9f285875dd8f",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1211,6 +1259,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "David Onama",
+    "research_row": "fighter_gyms_202612.csv:2ec2d3f9a721",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1237,6 +1286,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Deiveson Figueiredo",
+    "research_row": "fighter_gyms_202612.csv:988465e01ec1",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1259,6 +1309,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Denise Gomes",
+    "research_row": "fighter_gyms_202612.csv:7f21b89b82b1",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1281,6 +1332,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Derrick Lewis",
+    "research_row": "fighter_gyms_202612.csv:377362b76980",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1309,6 +1361,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Diego Lopes",
+    "research_row": "fighter_gyms_202612.csv:db3be7772fa0",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1331,6 +1384,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Dominick Reyes",
+    "research_row": "fighter_gyms_202612.csv:e6cf1070aa54",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1357,6 +1411,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Dricus du Plessis",
+    "research_row": "fighter_gyms_202612.csv:342c03137ed8",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1379,6 +1434,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Eduarda Moura",
+    "research_row": "fighter_gyms_202612.csv:a4b55bf9387b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1412,6 +1468,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Erin Blanchfield",
+    "research_row": "fighter_gyms_202612.csv:025b8d38b697",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1440,6 +1497,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Fatima Kline",
+    "research_row": "fighter_gyms_202612.csv:afc7af070272",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1462,6 +1520,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Gabriel Bonfim",
+    "research_row": "fighter_gyms_202612.csv:b3669de125cc",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1488,6 +1547,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Gabriella Fernandes",
+    "research_row": "fighter_gyms_202612.csv:8965f54f31f8",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1516,6 +1576,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Gillian Robertson",
+    "research_row": "fighter_gyms_202612.csv:0cf378df8b04",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1564,6 +1625,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Gregory Rodrigues",
+    "research_row": "fighter_gyms_202612.csv:2530ebfcbf7b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1592,6 +1654,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ian Machado Garry",
+    "research_row": "fighter_gyms_202612.csv:7df8d14e16ba",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1616,6 +1679,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ikram Aliskerov",
+    "research_row": "fighter_gyms_202612.csv:7460fe8899d4",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1642,6 +1706,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ilia Topuria",
+    "research_row": "fighter_gyms_202612.csv:619d773cee75",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1684,6 +1749,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Islam Makhachev",
+    "research_row": "fighter_gyms_202612.csv:7825468d36eb",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1711,6 +1777,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Israel Adesanya",
+    "research_row": "fighter_gyms_202612.csv:55cd7b976874",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1731,6 +1798,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Jack Della Maddalena",
+    "research_row": "fighter_gyms_202612.csv:6dfbce8d6f04",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1757,6 +1825,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Jacqueline Cavalcanti",
+    "research_row": "fighter_gyms_202612.csv:614a9ba3ddc5",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1790,6 +1859,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Jan Błachowicz",
+    "research_row": "fighter_gyms_202612.csv:a7e034c7a179",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1838,6 +1908,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Jasmine Jasudavicius",
+    "research_row": "fighter_gyms_202612.csv:902bb3766250",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1860,6 +1931,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Jean Silva",
+    "research_row": "fighter_gyms_202612.csv:35b39f34d1e2",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1886,6 +1958,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Jéssica Andrade",
+    "research_row": "fighter_gyms_202612.csv:d92bccda44b7",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1912,6 +1985,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Jiří Procházka",
+    "research_row": "fighter_gyms_202612.csv:d3ca72d552dd",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1940,6 +2014,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Joaquin Buckley",
+    "research_row": "fighter_gyms_202612.csv:73f2e81bce8b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1968,6 +2043,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Joe Pyfer",
+    "research_row": "fighter_gyms_202612.csv:1d5a95744ae4",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -1986,6 +2062,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Johnny Walker",
+    "research_row": "fighter_gyms_202612.csv:742ed689171c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2004,6 +2081,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Joselyne Edwards",
+    "research_row": "fighter_gyms_202612.csv:37e4d22af45e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2022,6 +2100,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Josh Emmett",
+    "research_row": "fighter_gyms_202612.csv:8f0ff2b0af34",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2048,6 +2127,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Josh Hokit",
+    "research_row": "fighter_gyms_202612.csv:a76a7ad264e5",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2076,6 +2156,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Joshua Van",
+    "research_row": "fighter_gyms_202612.csv:03b710e2031d",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2104,6 +2185,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Julianna Peña",
+    "research_row": "fighter_gyms_202612.csv:87360f6edf55",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2130,6 +2212,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Justin Gaethje",
+    "research_row": "fighter_gyms_202612.csv:35de624e16eb",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2152,6 +2235,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Kamaru Usman",
+    "research_row": "fighter_gyms_202612.csv:9c3354a19ce1",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2178,6 +2262,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Karine Silva",
+    "research_row": "fighter_gyms_202612.csv:fdb22105fb90",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2196,6 +2281,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Karol Rosa",
+    "research_row": "fighter_gyms_202612.csv:a68115d939de",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2214,6 +2300,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Kayla Harrison",
+    "research_row": "fighter_gyms_202612.csv:91a980f572e3",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2249,6 +2336,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Kevin Holland",
+    "research_row": "fighter_gyms_202612.csv:877ce537a6c4",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2282,6 +2370,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Kevin Vallejos",
+    "research_row": "fighter_gyms_202612.csv:fda8d5545bb7",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2308,6 +2397,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Khalil Rountree Jr.",
+    "research_row": "fighter_gyms_202612.csv:2634f8ed5512",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2332,6 +2422,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Khamzat Chimaev",
+    "research_row": "fighter_gyms_202612.csv:4d331b47777c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2358,6 +2449,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Kyoji Horiguchi",
+    "research_row": "fighter_gyms_202612.csv:7d4a6bb600d7",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2384,6 +2476,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Leon Edwards",
+    "research_row": "fighter_gyms_202612.csv:91d7568a734b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2410,6 +2503,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Lerone Murphy",
+    "research_row": "fighter_gyms_202612.csv:f2db8b5a00ec",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2432,6 +2526,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Lone'er Kavanagh",
+    "research_row": "fighter_gyms_202612.csv:e2aa91e3f578",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2456,6 +2551,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Loopy Godínez",
+    "research_row": "fighter_gyms_202612.csv:1f415e0ac4e7",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2480,6 +2576,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Luana Santos",
+    "research_row": "fighter_gyms_202612.csv:5fd1a0261bc6",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2506,6 +2603,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Mackenzie Dern",
+    "research_row": "fighter_gyms_202612.csv:ec00e274ecb3",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2555,6 +2653,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Magomed Ankalaev",
+    "research_row": "fighter_gyms_202612.csv:4a49388a8dee",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2583,6 +2682,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Manel Kape",
+    "research_row": "fighter_gyms_202612.csv:25121a4e0542",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2611,6 +2711,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Manon Fiorot",
+    "research_row": "fighter_gyms_202612.csv:1d1c67f59b78",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2650,6 +2751,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Marcus McGhee",
+    "research_row": "fighter_gyms_202612.csv:61737ef3f605",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2668,6 +2770,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Mario Bautista",
+    "research_row": "fighter_gyms_202612.csv:679e34fa6b5e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2694,6 +2797,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Marlon Vera",
+    "research_row": "fighter_gyms_202612.csv:f13ca27e29b2",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2716,6 +2820,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Mateusz Gamrot",
+    "research_row": "fighter_gyms_202612.csv:df674b17b0d5",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2736,6 +2841,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Maurício Ruffy",
+    "research_row": "fighter_gyms_202612.csv:c9efdc97828d",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2764,6 +2870,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Max Holloway",
+    "research_row": "fighter_gyms_202612.csv:d3100057d8ae",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2788,6 +2895,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Maycee Barber",
+    "research_row": "fighter_gyms_202612.csv:a73cb79335a0",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2814,6 +2922,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Melissa Croden",
+    "research_row": "fighter_gyms_202612.csv:fde2e5b6d8af",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2848,6 +2957,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Merab Dvalishvili",
+    "research_row": "fighter_gyms_202612.csv:2b0ed186981b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2874,6 +2984,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Michael Morales",
+    "research_row": "fighter_gyms_202612.csv:120b9cd7e19d",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2902,6 +3013,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Michelle Montague",
+    "research_row": "fighter_gyms_202612.csv:33430dd7dc0b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2924,6 +3036,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Mike Malott",
+    "research_row": "fighter_gyms_202612.csv:388455f52152",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2945,6 +3058,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Miranda Maverick",
+    "research_row": "fighter_gyms_202612.csv:a61ca622673f",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2967,6 +3081,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Mizuki Inoue",
+    "research_row": "fighter_gyms_202612.csv:db093fe99ea2",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -2997,6 +3112,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Movsar Evloev",
+    "research_row": "fighter_gyms_202612.csv:a2974cb7c73e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3019,6 +3135,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Nassourdine Imavov",
+    "research_row": "fighter_gyms_202612.csv:8d206685542a",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3041,6 +3158,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Natália Silva",
+    "research_row": "fighter_gyms_202612.csv:3ae97ebfe8b2",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3059,6 +3177,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Navajo Stirling",
+    "research_row": "fighter_gyms_202612.csv:4b41a3ae6d70",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3081,6 +3200,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Nikita Krylov",
+    "research_row": "fighter_gyms_202612.csv:9122f32fe8f8",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3117,6 +3237,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Nora Cornolle",
+    "research_row": "fighter_gyms_202612.csv:2c867b8125f6",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3148,6 +3269,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Paddy Pimblett",
+    "research_row": "fighter_gyms_202612.csv:af163e81cf81",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3176,6 +3298,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Pat Sabatini",
+    "research_row": "fighter_gyms_202612.csv:da75aec2de14",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3194,6 +3317,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Patrício Pitbull",
+    "research_row": "fighter_gyms_202612.csv:8d155a8d282b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3220,6 +3344,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Paulo Costa",
+    "research_row": "fighter_gyms_202612.csv:33db50391fea",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3242,6 +3367,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Payton Talbott",
+    "research_row": "fighter_gyms_202612.csv:6629e0deb8a0",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3263,6 +3389,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Petr Yan",
+    "research_row": "fighter_gyms_202612.csv:9c2a6925623c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3289,6 +3416,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Piera Rodríguez",
+    "research_row": "fighter_gyms_202612.csv:577ff7036426",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3309,6 +3437,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Quillan Salkilld",
+    "research_row": "fighter_gyms_202612.csv:203f8706a11e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3339,6 +3468,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Rafael Fiziev",
+    "research_row": "fighter_gyms_202612.csv:09b4a232f52c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3357,6 +3487,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ramazan Temirov",
+    "research_row": "fighter_gyms_202612.csv:1e7bccfc4c6d",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3375,6 +3506,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Raoni Barcelos",
+    "research_row": "fighter_gyms_202612.csv:cdf000f691fd",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3407,6 +3539,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Raquel Pennington",
+    "research_row": "fighter_gyms_202612.csv:cfdcfd66ca38",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3426,6 +3559,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Raul Rosas Jr.",
+    "research_row": "fighter_gyms_202612.csv:bf78dce3fcd6",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3444,6 +3578,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Regina Tarín",
+    "research_row": "fighter_gyms_202612.csv:10b5ad03bade",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3470,6 +3605,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Reinier de Ridder",
+    "research_row": "fighter_gyms_202612.csv:1a89c36942a2",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3492,6 +3628,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Renato Moicano",
+    "research_row": "fighter_gyms_202612.csv:e7b7b02d17b2",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3520,6 +3657,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Rizvan Kuniev",
+    "research_row": "fighter_gyms_202612.csv:e4174325f9a1",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3544,6 +3682,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Robert Whittaker",
+    "research_row": "fighter_gyms_202612.csv:4e7e27edbaaa",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3570,6 +3709,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Roman Kopylov",
+    "research_row": "fighter_gyms_202612.csv:2b2f396e377b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3592,6 +3732,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Rose Namajunas",
+    "research_row": "fighter_gyms_202612.csv:fd28c34af3f6",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3618,6 +3759,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Salahdine Parnasse",
+    "research_row": "fighter_gyms_202612.csv:441502f5dcbb",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3638,6 +3780,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Sean Brady",
+    "research_row": "fighter_gyms_202612.csv:ffee49dafec1",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3660,6 +3803,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Sean O'Malley",
+    "research_row": "fighter_gyms_202612.csv:b10510e168b2",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3682,6 +3826,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Sean Strickland",
+    "research_row": "fighter_gyms_202612.csv:e2b24f856865",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3704,6 +3849,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Sergei Pavlovich",
+    "research_row": "fighter_gyms_202612.csv:8b8795c9cda9",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3730,6 +3876,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Serghei Spivac",
+    "research_row": "fighter_gyms_202612.csv:03780e9477ab",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3758,6 +3905,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Sharabutdin Magomedov",
+    "research_row": "fighter_gyms_202612.csv:9640a9a2d51c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3784,6 +3932,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Song Yadong",
+    "research_row": "fighter_gyms_202612.csv:9ff0e869cfb8",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3806,6 +3955,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Steve Erceg",
+    "research_row": "fighter_gyms_202612.csv:3fded74023cf",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3824,6 +3974,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Steve Garcia",
+    "research_row": "fighter_gyms_202612.csv:77050b987899",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3873,6 +4024,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Sumudaerji",
+    "research_row": "fighter_gyms_202612.csv:ba1f53aa6b70",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3897,6 +4049,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tabatha Ricci",
+    "research_row": "fighter_gyms_202612.csv:732a7badbb8d",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3917,6 +4070,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tagir Ulanbekov",
+    "research_row": "fighter_gyms_202612.csv:d0d69092b67b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3941,6 +4095,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tatiana Suarez",
+    "research_row": "fighter_gyms_202612.csv:64a5ce10929b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3967,6 +4122,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tatsuro Taira",
+    "research_row": "fighter_gyms_202612.csv:de46c612c271",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -3993,6 +4149,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tim Elliott",
+    "research_row": "fighter_gyms_202612.csv:2c22e25da5d4",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4011,6 +4168,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tom Aspinall",
+    "research_row": "fighter_gyms_202612.csv:3ffeffc1355e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4037,6 +4195,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tom Nolan",
+    "research_row": "fighter_gyms_202612.csv:7a02788c017a",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4055,6 +4214,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tracy Cortez",
+    "research_row": "fighter_gyms_202612.csv:790f43f69a73",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4077,6 +4237,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tyrell Fortune",
+    "research_row": "fighter_gyms_202612.csv:af2460b15e2e",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4109,6 +4270,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Umar Nurmagomedov",
+    "research_row": "fighter_gyms_202612.csv:00c10cf5af98",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4135,6 +4297,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Uroš Medić",
+    "research_row": "fighter_gyms_202612.csv:13bccb75c2cc",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4153,6 +4316,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Valentina Shevchenko",
+    "research_row": "fighter_gyms_202612.csv:59b00ca8c4bd",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4179,6 +4343,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Valter Walker",
+    "research_row": "fighter_gyms_202612.csv:5470760f6f84",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4210,6 +4375,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Vitor Petrino",
+    "research_row": "fighter_gyms_202612.csv:def2cc27d32c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4243,6 +4409,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Waldo Cortes-Acosta",
+    "research_row": "fighter_gyms_202612.csv:64d40e6cec19",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4271,6 +4438,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Wang Cong",
+    "research_row": "fighter_gyms_202612.csv:1e4fe3b5d88b",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4299,6 +4467,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Yair Rodríguez",
+    "research_row": "fighter_gyms_202612.csv:a92bb4d2f535",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4319,6 +4488,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Yan Xiaonan",
+    "research_row": "fighter_gyms_202612.csv:f7ccc8b002e6",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4337,6 +4507,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Yana Santos",
+    "research_row": "fighter_gyms_202612.csv:f2ebbfdc2f60",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4363,6 +4534,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Yaroslav Amosov",
+    "research_row": "fighter_gyms_202612.csv:2d2ec9310c24",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4381,6 +4553,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Youssef Zalal",
+    "research_row": "fighter_gyms_202612.csv:807ecaee943c",
     "researched_at": "2026-12-17",
     "sources": [
       {
@@ -4410,6 +4583,7 @@
     "method": "ai",
     "model": "claude-code-session",
     "name": "Zhang Weili",
+    "research_row": "fighter_gyms_202612.csv:c1bf148c2dd9",
     "researched_at": "2026-12-17",
     "sources": [
       {

@@ -3,8 +3,8 @@
     python -m pipeline.update               # normal run (what the GitHub workflow does)
     python -m pipeline.update --skip-fetch  # rebuild the site data from what is already stored
 
-It makes no AI calls. Gym research is done by a Claude Code session following gym-research.md;
-this run only reports how many fighters are due for it.
+It makes no AI calls. Gym research is done by a Claude Code session following gym-research.md,
+which writes research/fighter_gyms_YYYYMM.csv; this run stores the rows of the newest such file.
 """
 
 from __future__ import annotations
@@ -12,31 +12,19 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from datetime import date
 
 from .build import build_atlas, diff_rankings, record_release
 from .common import (
-    ATLAS_PATH, CHANGES_PATH, TAPOLOGY_PATH, DIVISIONS, FIGHTERS_PATH, GYMS_PATH, HISTORY_DIR, OVERRIDES_PATH,
-    P4P_IDS, RANKINGS_PATH, read_json, slugify, today, write_json,
+    ATLAS_PATH, CHANGES_PATH, TAPOLOGY_PATH, FIGHTERS_PATH, GYMS_PATH, HISTORY_DIR, OVERRIDES_PATH,
+    RANKINGS_PATH, read_json, today, write_json,
 )
+from .geo import Geocoder
+from .gym_csv import apply_file, latest_file
 from .history import save_month
 from .pages import write_pages
-from .rankings import _get, fetch_rankings, rank_num
+from .rankings import _get, fetch_rankings
 from .fights import FIGHTS_PATH, SITE_FIGHTS_PATH, ranked_fighters, site_fights, update_fights
 from .tapology import other_language_links, update_links, wikidata_links
-
-REFRESH_DAYS = int(os.environ.get("GYM_REFRESH_DAYS", "120"))   # re-verify research findings this often
-RETRY_NOT_FOUND_DAYS = 21
-DIV_NAMES = {d["id"]: d["name"] for d in DIVISIONS} | P4P_IDS
-
-
-def _age_days(iso: str | None) -> int:
-    if not iso:
-        return 10_000
-    try:
-        return (date.today() - date.fromisoformat(iso[:10])).days
-    except ValueError:
-        return 10_000
 
 
 def accept_snapshot(prev: dict | None, new: dict) -> bool:
@@ -50,45 +38,41 @@ def accept_snapshot(prev: dict | None, new: dict) -> bool:
     return True
 
 
-def research_queue(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, only: list[str]) -> list[dict]:
-    entries: dict[str, dict] = {}
-    for div, ranked in snapshot["divisions"].items():
-        for e in ranked:
-            item = entries.setdefault(e["id"], {**e, "ranked_as": [], "best": 99})
-            label = f"{DIV_NAMES.get(div, div)} {'champion' if e['rank'] == 'C' else '#' + e['rank']}"
-            item["ranked_as"].append(label)
-            if not div.endswith("p4p"):
-                item["best"] = min(item["best"], rank_num(e["rank"]))
+def refresh_rankings(source: str, prev: dict | None, changes: list) -> tuple[dict, list, str | None]:
+    """Fetch the current rankings and store them if they changed. Returns (snapshot, changes, message)."""
+    snapshot = fetch_rankings(source)
+    if not accept_snapshot(prev, snapshot):
+        prev["checked_at"] = today()
+        return prev, changes, None
+    items = diff_rankings(prev, snapshot)
+    changes = record_release(changes, snapshot, items, bootstrap=prev is None)
+    write_json(RANKINGS_PATH, snapshot)
+    write_json(HISTORY_DIR / f"{snapshot.get('released') or today()}-{snapshot['fingerprint']}.json", snapshot)
+    write_json(CHANGES_PATH, changes)
+    return snapshot, changes, f"New rankings detected (released {snapshot.get('released')}, {len(items)} changes)"
 
-    manual = set((overrides.get("fighters") or {}).keys())
-    wanted = {slugify(n) for n in only}
-    queue = []
-    for fid, item in entries.items():
-        rec = fighters.get(fid)
-        if wanted:
-            if fid not in wanted:
-                continue
-            priority = 0
-        elif fid in manual:
-            continue
-        elif rec is None or (rec.get("gym") and rec["gym"] not in gyms):
-            priority = 0                                    # new to the rankings
-        elif rec.get("method") == "legacy":
-            if _age_days(rec.get("last_attempt")) < RETRY_NOT_FOUND_DAYS:
-                continue                                    # recently tried, inconclusive
-            priority = 2                                    # old Grok data, never verified
-        elif rec.get("status") != "found" and _age_days(rec.get("researched_at")) >= RETRY_NOT_FOUND_DAYS:
-            priority = 1
-        elif _age_days(rec.get("researched_at")) >= REFRESH_DAYS:
-            priority = 3
-        else:
-            continue
-        if rec and rec.get("gym") in gyms:
-            item["previous_gym"] = f"{gyms[rec['gym']]['name']}, {gyms[rec['gym']]['city']}"
-            item["previous_date"] = rec.get("as_of") or rec.get("researched_at")
-        queue.append((priority, item["best"], _age_days(rec.get("researched_at")) * -1 if rec else 0, item))
-    queue.sort(key=lambda q: q[:3])
-    return [q[3] for q in queue]
+
+def store_research(snapshot: dict, fighters: dict, gyms: dict, summary: list[str]) -> None:
+    """Store the rows of the newest research/fighter_gyms_YYYYMM.csv (gym-research.md)."""
+    path = latest_file()
+    if path is None:
+        print("[research] no research/fighter_gyms_YYYYMM.csv yet (see gym-research.md)")
+        return
+    names = {e["id"]: e["name"] for es in snapshot["divisions"].values() for e in es}
+    geocoder = Geocoder()
+    stored, unchanged, rejected = apply_file(path, names, fighters, gyms, geocoder)
+    geocoder.save()
+    if stored:
+        write_json(FIGHTERS_PATH, fighters)
+        write_json(GYMS_PATH, gyms)
+    rows = stored + unchanged + len(rejected)
+    missing = len(set(names) - {fid for fid, r in fighters.items() if (r.get("research_row") or "").startswith(path.name)})
+    line = (f"Gym research ({path.name}): {rows} row(s), {stored} stored now, {unchanged} already stored, "
+            f"{len(rejected)} rejected; {missing} ranked fighter(s) without a row")
+    print(f"[research] {line}")
+    for r in rejected:
+        print(f"    ! rejected {r}")
+    summary.append(line)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -109,20 +93,10 @@ def main(argv: list[str] | None = None) -> int:
         snapshot = prev
     else:
         print("[rankings] fetching")
-        snapshot = fetch_rankings(args.source)
-        if accept_snapshot(prev, snapshot):
-            items = diff_rankings(prev, snapshot)
-            changes = record_release(changes, snapshot, items, bootstrap=prev is None)
-            write_json(RANKINGS_PATH, snapshot)
-            write_json(HISTORY_DIR / f"{snapshot.get('released') or today()}-{snapshot['fingerprint']}.json", snapshot)
-            write_json(CHANGES_PATH, changes)
-            msg = f"New rankings detected (released {snapshot.get('released')}, {len(items)} changes)"
-            print(f"[rankings] {msg}")
+        snapshot, changes, msg = refresh_rankings(args.source, prev, changes)
+        print(f"[rankings] {msg or 'no change since last run'}")
+        if msg:
             summary.append(msg)
-        else:
-            print("[rankings] no change since last run")
-            snapshot = prev
-            snapshot["checked_at"] = today()
 
     # Tapology profile links (Wikidata's Tapology ID, then Wikipedia pages in any language) ---
     tapology = read_json(TAPOLOGY_PATH, {})
@@ -142,11 +116,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[fights] read {n} fight records from Wikipedia")
     write_json(SITE_FIGHTS_PATH, site_fights(ranked_fighters(snapshot), fight_cache), compact=True)
 
-    # 2. Research is done by a Claude Code session (gym-research.md): just report who is due --
-    due = research_queue(snapshot, fighters, gyms, overrides, [])
-    print(f"[research] {len(due)} fighter(s) due for research (see gym-research.md)")
-    if due:
-        summary.append(f"{len(due)} fighter(s) due for gym research")
+    # 2. Gym research: a Claude Code session writes the month's CSV (gym-research.md); store it --
+    store_research(snapshot, fighters, gyms, summary)
 
     # Street addresses + exact positions for gyms on the map (OpenStreetMap, free) ----------
     if not args.skip_fetch:

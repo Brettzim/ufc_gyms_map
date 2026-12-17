@@ -16,8 +16,9 @@ __pycache__/
 # OS
 .DS_Store
 
-# Working files of the weekly research session (docs/weekly-research.md)
-research/
+# Working files of the research session (gym-research.md); the monthly results files are kept
+research/*
+!research/fighter_gyms_*.csv
 
 # Built by pipeline/pages.py on every update run and deployed with the site
 site/gyms/
