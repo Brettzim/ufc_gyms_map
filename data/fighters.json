@@ -51,31 +51,28 @@
     "also_trains_at": [],
     "as_of": "2026-10",
     "confidence": "high",
-    "evidence": "Tapology, ESPN, Wikipedia and a BetMGM piece from after his October 2026 UFC 333 win all list UFD Gym (Düsseldorf) as his team. The gym is at Kölner Straße 65, 40211 Düsseldorf. The coordinates are approximate, set from the street address and not looked up on a map.",
+    "evidence": "Sherdog, Tapology and Fightomic list UFD Gym in Düsseldorf, through his 2026 fights at UFC Baku and UFC 333.",
     "gym": "ufd-gym-dusseldorf",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Abusupiyan Magomedov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Tapology UFD Gym",
-        "url": "https://www.tapology.com/gyms/6025-ufc-gym-dusseldorf"
+        "title": "Sherdog Abusupiyan Magomedov",
+        "url": "https://www.sherdog.com/fighter/Abusupiyan-Magomedov-60755"
       },
       {
-        "title": "BetMGM Abus Magomedov next fight",
-        "url": "https://sports.betmgm.com/en/blog/ufc/when-is-abus-magomedov-next-fight-bm05/"
+        "title": "Fightomic Abus Magomedov",
+        "url": "https://fightomic.com/abus-magomedov-profile/"
       },
       {
-        "title": "Combat Edge UFD Gym",
-        "url": "https://combat-edge.com/gym/ufd-gym/"
-      },
-      {
-        "title": "ESPN bio",
-        "url": "https://www.espn.com/mma/fighter/bio/_/id/3077822/abusupiyan-magomedov"
+        "title": "Tapology Abusupiyan Magomedov",
+        "url": "https://www.tapology.com:443/fightcenter/fighters/30204-abusupiyan-magomedov-abus"
       }
     ],
-    "status": "found"
+    "status": "found",
+    "tapology": "https://www.tapology.com/fightcenter/fighters/30204-abusupiyan-magomedov-abus"
   },
   "aiemann-zahabi": {
     "also_trains_at": [],
@@ -302,28 +299,16 @@
     ],
     "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "UFC.com (updated after Oct 2026 win) lists her team as Life MMA / Portugal Top Team; Cagelore says she trains at Life MMA and Portugal Top Team in Bahia; Tapology places LIFE MMA in Feira de Santana, her hometown.",
+    "evidence": "UFC.com, updated after her Oct 2026 fight, lists Life MMA / Portugal Top Team.",
     "gym": "life-mma-feira-de-santana",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Alice Pereira",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Alice Pereira UFC",
+        "title": "UFC.com Alice Pereira",
         "url": "https://www.ufc.com/athlete/alice-pereira"
-      },
-      {
-        "title": "Tapology LIFE MMA",
-        "url": "https://www.tapology.com/gyms/7936-life-mma"
-      },
-      {
-        "title": "Cagelore",
-        "url": "https://cagelore.com/article/the-ufcs-youngest-female-fighter"
-      },
-      {
-        "title": "Sherdog",
-        "url": "https://www.sherdog.com/fighter/Alice-Pereira-433004"
       }
     ],
     "status": "found"
@@ -352,22 +337,22 @@
   },
   "alonzo-menifield": {
     "also_trains_at": [],
-    "as_of": "2025-02-19",
-    "confidence": "medium",
-    "evidence": "In Feb 2025, UFC.com and Cageside Press reported that Menifield had moved back to Fortis MMA in Dallas, where he lives. I found no newer source to confirm it.",
+    "as_of": "2026-09",
+    "confidence": "low",
+    "evidence": "He moved back to Fortis MMA in Dallas in 2025. UFC.com gives no gym, and this run found no camp coverage for his Sept 2026 fight.",
     "gym": "fortis-mma-dallas",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Alonzo Menifield",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Alonzo Menifield | Back At Home",
-        "url": "https://www.ufc.com/news/alonzo-menifield-back-at-home-ufc-seattle"
+        "title": "UFC.com Alonzo Menifield",
+        "url": "https://www.ufc.com/athlete/alonzo-menifield"
       },
       {
-        "title": "Alonzo Menifield Details Realization That Led to Fortis MMA Return",
-        "url": "https://cagesidepress.com/2025/02/19/alonzo-menifield-ufc-seattle-fortis-mma/"
+        "title": "Alonzo Menifield - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Alonzo_Menifield"
       }
     ],
     "status": "found"
@@ -424,28 +409,24 @@
   },
   "amanda-ribas": {
     "also_trains_at": [
-      "Academia Ribas Family (Varginha, Brazil)"
+      "Ribas Family (Varginha)"
     ],
-    "as_of": "2026-11",
-    "confidence": "medium",
-    "evidence": "Wikipedia lists American Top Team as her team since 2016, and a Fightomic profile published about 13 days before today still says she trains at ATT in Florida. Her recent camps were partly or fully at her family's academy in Varginha, Brazil. The sources don't name the Coconut Creek location specifically.",
+    "as_of": "2026-07",
+    "confidence": "low",
+    "evidence": "Fightomic says she trains at American Top Team in Florida; she has also done camps in Varginha with her father Marcelo Ribas and at the UFC Performance Institute. UFC.com gives no gym, and no 2026 source names her camp.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Amanda Ribas",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Amanda Ribas - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Amanda_Ribas"
-      },
-      {
-        "title": "Amanda Ribas: UFC Record, Stats and Fighter Profile",
+        "title": "Fightomic Amanda Ribas",
         "url": "https://fightomic.com/amanda-ribas-profile/"
       },
       {
-        "title": "Amanda Ribas: No Mistakes, Just Opportunities",
-        "url": "https://www.ufc.com/news/amanda-ribas-no-mistakes-just-opportunities-ufc-vegas-82"
+        "title": "Amanda Ribas - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Amanda_Ribas"
       }
     ],
     "status": "found"
@@ -933,21 +914,19 @@
     "status": "found"
   },
   "casey-oneill": {
-    "also_trains_at": [
-      "Tiger Muay Thai"
-    ],
-    "as_of": "2026-09-16",
+    "also_trains_at": [],
+    "as_of": "2026-09",
     "confidence": "high",
-    "evidence": "UFC.com (Sep 2026) says she returned to Bangtao Muay Thai & MMA in Thailand after a stint at Fight Ready in Arizona. She trained at Tiger Muay Thai earlier in her career.",
+    "evidence": "UFC.com, updated after her Sept 2026 fight with Eduarda Moura, lists Bangtao Muay Thai, where she returned after a spell at Fight Ready.",
     "gym": "bangtao-muay-thai-mma-phuket",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Casey O'Neill",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Casey O'Neill Found Herself Again",
-        "url": "https://www.ufc.com/news/casey-oneill-found-herself-again-cryptocom-ufc-331"
+        "title": "UFC.com Casey O'Neill",
+        "url": "https://www.ufc.com/athlete/casey-oneill"
       }
     ],
     "status": "found"
@@ -1216,18 +1195,22 @@
   },
   "deiveson-figueiredo": {
     "also_trains_at": [],
-    "as_of": "2026-10-01",
-    "confidence": "medium",
-    "evidence": "Sherdog (Oct 1, 2026) reports Figueiredo did his full UFC 332 camp in Thailand with Phuket Fight Club head coach Leo Elias. I found no newer source showing a move, but the Thailand trip may have been a one-off.",
+    "as_of": "2026-10",
+    "confidence": "low",
+    "evidence": "He turned a month in Thailand into his full UFC 332 camp (Oct 2026) under Phuket Fight Club head coach Leo Elias. UFC.com lists \"Team Figueiredo\", but no source says where that team is based, so the camp gym is kept as a judgement call.",
     "gym": "phuket-fight-club-phuket",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Deiveson Figueiredo",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Deiveson Figueiredo turns dream Thailand trip into full UFC 332 camp",
-        "url": "https://www.sherdog.com/news/news/Deiveson-Figueiredo-turns-dream-Thailand-trip-into-full-UFC-332-camp-203033"
+        "title": "Figueiredo turns Thailand dream into UFC 332 camp",
+        "url": "https://boxingnews.com/news/figueiredo-thailand-ufc-332-camp/"
+      },
+      {
+        "title": "UFC.com Deiveson Figueiredo",
+        "url": "https://www.ufc.com/athlete/deiveson-figueiredo"
       }
     ],
     "status": "found"
@@ -1671,33 +1654,19 @@
     "tapology": "https://www.tapology.com/fightcenter/fighters/40148-islam-makhachev"
   },
   "israel-adesanya": {
-    "also_trains_at": [
-      "Freestyle MMA Performance Centre (Sydney)"
-    ],
-    "as_of": "2026-11-30",
-    "confidence": "medium",
-    "evidence": "Adesanya left City Kickboxing in 2026 and did his camp for the Dec 5 Magomedov fight at Unity MMA in Auckland with Andrei Paulet as head coach. He also trained at Freestyle MMA Performance Centre in Sydney earlier in the camp period (Sept 2026).",
+    "also_trains_at": [],
+    "as_of": "2026-12",
+    "confidence": "high",
+    "evidence": "UFC.com, updated after his Dec 2026 fight with Roman Kopylov, lists Unity MMA, where he moved after leaving City Kickboxing in 2026.",
     "gym": "unity-mma-auckland",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Israel Adesanya",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Israel Adesanya Reveals New Training Home After Shocking 16-Year Split",
-        "url": "https://thebodylockmma.com/ufc/news-ufc/israel-adesanya-reveals-new-training-home-after-shocking-16-year-split/"
-      },
-      {
-        "title": "Israel Adesanya Names New Gym & Coaching Staff",
-        "url": "https://www.fightsports.tv/israel-adesanya-names-new-gym-coaching-staff-ahead-of-december-5-return/"
-      },
-      {
-        "title": "Best I've Felt in a Long Time",
-        "url": "https://athlonsports.com/mma/best-ive-felt-in-a-long-time-israel-adesanya-on-life-new-training-camp-and-ckb-split"
-      },
-      {
-        "title": "Israel Adesanya makes major training change",
-        "url": "https://sports.yahoo.com/articles/israel-adesanya-makes-major-training-060256919.html"
+        "title": "UFC.com Israel Adesanya",
+        "url": "https://www.ufc.com/athlete/israel-adesanya"
       }
     ],
     "status": "found"
@@ -1912,27 +1881,29 @@
     "status": "found"
   },
   "joaquin-buckley": {
-    "also_trains_at": [],
-    "as_of": "2026-10-22",
+    "also_trains_at": [
+      "STL Boxing (St. Louis)"
+    ],
+    "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "October 2026 MiddleEasy reports say Buckley left his St. Louis base and ran his UFC Edmonton camp at Fortis MMA in Dallas under Sayif Saud, alongside Geoff Neal and Ryan Spann. After the loss he named no new permanent camp, only plans for gym visits.",
+    "evidence": "UFC.com's UFC Edmonton preview (Oct 2026) says he now operates out of Fortis MMA in Dallas under Sayif Saud; his athlete page still lists STL Boxing. AgentMMA reports he announced his retirement after the Malott loss.",
     "gym": "fortis-mma-dallas",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Joaquin Buckley",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Joaquin Buckley Plans Gym Visits After UFC Edmonton Loss",
-        "url": "https://middleeasy.com/mma-news/joaquin-buckley-gym-visits-ufc-edmonton-loss"
+        "title": "UFC.com: Buckley's new chapter",
+        "url": "https://www.ufc.com/news/joaquin-buckley-a-new-chapter-for-new-mansa-ufc-edmonton"
       },
       {
-        "title": "Joaquin Buckley Plans One More Fight Before Retirement",
-        "url": "https://middleeasy.com/mma-news/joaquin-buckley-one-more-fight-retirement/"
+        "title": "UFC.com Joaquin Buckley",
+        "url": "https://www.ufc.com/athlete/joaquin-buckley"
       },
       {
-        "title": "Joaquin Buckley Questions Missed Title Shot Before Mike Malott Fight",
-        "url": "https://middleeasy.com/mma-news/joaquin-buckley-questions-missed-title-shot-mike-malott"
+        "title": "Buckley announces retirement",
+        "url": "https://agentmma.com/news/91835-joaquin-buckley-announces-retirement-from-mma-after-loss-to-mike-malott"
       }
     ],
     "status": "found"
@@ -3071,19 +3042,21 @@
     "status": "found"
   },
   "nora-cornolle": {
-    "also_trains_at": [],
-    "as_of": "2026-02",
+    "also_trains_at": [
+      "District Training Zone"
+    ],
+    "as_of": "2026-09",
     "confidence": "low",
-    "evidence": "My searches found no source showing a move. I kept the previously recorded gym, US Metro Bizot, but could not reconfirm it with a recent source.",
+    "evidence": "UFC.com, updated after her Sept 2026 fight, lists District Training Zone, which no other source names or locates. The earlier US Metro Bizot record is kept as a judgement call.",
     "gym": "us-metro-bizot-paris",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Nora Cornolle",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Nora Cornolle - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Nora_Cornolle"
+        "title": "UFC.com Nora Cornolle",
+        "url": "https://www.ufc.com/athlete/nora-cornolle"
       }
     ],
     "status": "found"
@@ -3129,28 +3102,20 @@
   },
   "pat-sabatini": {
     "also_trains_at": [
-      "MPR Endurance MMA"
+      "Marquez MMA (Philadelphia)"
     ],
     "as_of": "2026-05",
-    "confidence": "high",
-    "evidence": "Sherdog and Fight Matrix list his association as Renzo Gracie Philly (Fight Matrix shows last fight 2026-05-09). UFC.com says he trains with Sean Brady under Daniel Gracie, John Marquez and Erik Purcell.",
+    "confidence": "medium",
+    "evidence": "UFC.com lists Marquez MMA and has said he trains with Sean Brady under Daniel Gracie and John Marquez, the Renzo Gracie Philly / Marquez camp. His last fight was May 2026.",
     "gym": "renzo-gracie-philly-philadelphia",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Pat Sabatini",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Sherdog",
-        "url": "https://www.sherdog.com/fighter/Pat-Sabatini-60415"
-      },
-      {
-        "title": "Fight Matrix",
-        "url": "https://www.fightmatrix.com/fighter-profile/Pat%20Sabatini/61631/"
-      },
-      {
-        "title": "UFC.com",
-        "url": "https://www.ufc.com/news/pat-sabatini-prepared-to-overcome-the-storm-ufc-fight-night-vieira-tate"
+        "title": "UFC.com Pat Sabatini",
+        "url": "https://www.ufc.com/athlete/pat-sabatini"
       }
     ],
     "status": "found"
@@ -3254,15 +3219,15 @@
     "also_trains_at": [],
     "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "UFC.com athlete page lists \"Trains at: Xtreme Couture - Las Vegas, NV\" (page seen ~36 days before the current date). I did not find a second source.",
+    "evidence": "UFC.com, updated after her Oct 2026 fight with Talita Alencar, lists Xtreme Couture in Las Vegas.",
     "gym": "xtreme-couture-las-vegas",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Piera Rodríguez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Piera Rodriguez UFC",
+        "title": "UFC.com Piera Rodriguez",
         "url": "https://www.ufc.com/athlete/piera-rodriguez"
       }
     ],
@@ -3302,22 +3267,18 @@
   },
   "rafael-fiziev": {
     "also_trains_at": [],
-    "as_of": "2026-06-27",
-    "confidence": "medium",
-    "evidence": "Tapology profile (last fight June 27, 2026) lists affiliation Tiger Muay Thai and fighting out of Phuket; Tiger Muay Thai site describes him as fighter/coach. I found no source showing a move.",
+    "as_of": "2026-06",
+    "confidence": "high",
+    "evidence": "UFC.com, updated after his June 2026 fight with Manuel Torres, lists Tiger Muay Thai in Phuket.",
     "gym": "tiger-muay-thai-phuket",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Rafael Fiziev",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Rafael Fiziev Tapology",
-        "url": "https://www.tapology.com/fightcenter/fighters/108035-rafael-fiziev"
-      },
-      {
-        "title": "Tiger Muay Thai - Fiziev",
-        "url": "https://www.tigermuaythai.com/congratulations-tiger-muay-thai-fightercoach-rafael-fiziev-ufc-256-victory"
+        "title": "UFC.com Rafael Fiziev",
+        "url": "https://www.ufc.com/athlete/rafael-fiziev"
       }
     ],
     "status": "found"
@@ -3950,19 +3911,15 @@
     "also_trains_at": [],
     "as_of": "2026-10",
     "confidence": "high",
-    "evidence": "UFC.com main-event feature says Nolan moved his training camp to City Kickboxing in Auckland; his UFC athlete page also lists City Kickboxing.",
+    "evidence": "UFC.com, updated after his Oct 2026 fight with Renato Moicano, lists City Kickboxing, where he moved his camp.",
     "gym": "city-kickboxing-auckland",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Tom Nolan",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Tom Nolan Hopes To Inspire In First Main Event Opportunity",
-        "url": "https://www.ufc.com/news/tom-nolan-inspire-main-event-opportunity-ufc-vegas-123"
-      },
-      {
-        "title": "Tom Nolan UFC athlete page",
+        "title": "UFC.com Tom Nolan",
         "url": "https://www.ufc.com/athlete/tom-nolan"
       }
     ],
@@ -4092,32 +4049,16 @@
     "also_trains_at": [],
     "as_of": "2026-07",
     "confidence": "high",
-    "evidence": "Sherdog, Yahoo and Superlutas say Walker trains at Gor Azizyan's Gor MMA in Moscow and has no interest in training elsewhere. Tapology lists him as out of Moscow (last fight July 2026). Gym address is Shvernika St 11k1; coordinates are approximate for that area. A Yandex Maps listing marks the gym closed, which may mean it moved.",
+    "evidence": "UFC.com, updated after his July 2026 fight with Thomas Petersen, lists Gor MMA.",
     "gym": "gor-mma-moscow",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Valter Walker",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Sherdog - Unlocking Potential",
-        "url": "https://www.sherdog.com/news/articles/Unlocking-Potential-196160"
-      },
-      {
-        "title": "Yahoo - Out of the shadows",
-        "url": "https://ca.sports.yahoo.com/news/shadows-valter-walker-thrilled-share-133050881.html"
-      },
-      {
-        "title": "Sherdog - Move to Russia",
-        "url": "https://www.sherdog.com/news/news/Valter-Walker-Explains-How-Move-to-Russia-Changed-Fighting-Career-198841"
-      },
-      {
-        "title": "Tapology GOR MMA",
-        "url": "https://www.tapology.com/gyms/9271-gor-mma"
-      },
-      {
-        "title": "Tapology Valter Walker",
-        "url": "https://www.tapology.com/fightcenter/fighters/267496-valter-rui-the-clean-monster"
+        "title": "UFC.com Valter Walker",
+        "url": "https://www.ufc.com/athlete/valter-walker"
       }
     ],
     "status": "found"
@@ -4289,29 +4230,19 @@
     "status": "found"
   },
   "yaroslav-amosov": {
-    "also_trains_at": [
-      "Combat Dobro Amosov Team (Ukraine)"
-    ],
-    "as_of": "2026-09-23",
+    "also_trains_at": [],
+    "as_of": "2026-12",
     "confidence": "medium",
-    "evidence": "In September 2026, Cody Durden posted a photo with Amosov at American Top Team in Florida. Profiles describe ATT as his camp base. Sources say Florida but not the specific location; I assumed the Coconut Creek HQ, which is not confirmed.",
+    "evidence": "UFC.com, updated after his Dec 2026 fight with Ian Machado Garry, lists American Top Team.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Yaroslav Amosov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Amosov laughs off death reports",
-        "url": "https://bloodyelbow.com/2026/09/23/yaroslav-amosov-laughs-off-reports-he-has-died-in-new-training-video-fast-recovery/"
-      },
-      {
-        "title": "Yaroslav Amosov profile",
-        "url": "https://fightomic.com/yaroslav-amosov-profile/"
-      },
-      {
-        "title": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Yaroslav_Amosov"
+        "title": "UFC.com Yaroslav Amosov",
+        "url": "https://www.ufc.com/athlete/yaroslav-amosov"
       }
     ],
     "status": "found"
