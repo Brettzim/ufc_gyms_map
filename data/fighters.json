@@ -617,58 +617,46 @@
     "also_trains_at": [
       "Tristar Gym (Montreal)"
     ],
-    "as_of": "2026-05-13",
+    "as_of": "2026-05",
     "confidence": "medium",
-    "evidence": "A May 2026 post says Allen skipped Tristar for his UFC Vegas 117 camp and trained at BKK Fighters, his original gym. Tapology lists him at BKK Fighters, Hythe Quay, Spurgeon Street, Colchester. I found no source tying him to Lions Pride MMA. Coordinates are approximate, placed near the street address.",
+    "evidence": "Profiles name BKK Fighters in Colchester as his home gym, with Tristar in Montreal for big fights under Firas Zahabi. He beat Melquizael Costa in May 2026 and later withdrew from UFC 333 with a shoulder injury.",
     "gym": "bkk-fighters-colchester",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Arnold Allen",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Ryan on X: Arnold Allen training at BKK Fighters",
-        "url": "https://x.com/VeneziMMA/status/2054641498692497798"
+        "title": "Fightomic Arnold Allen",
+        "url": "https://fightomic.com/arnold-allen-profile/"
       },
       {
-        "title": "BKK Fighters - Tapology",
-        "url": "https://www.tapology.com/gyms/2270-bkk-fighters"
+        "title": "What gym does Arnold Allen train at?",
+        "url": "https://sportskeeda.com/mma/arnold-allen-gym"
       },
       {
-        "title": "Arnold Allen - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Arnold_Allen"
+        "title": "Arnold Allen's coach, teammates and gym",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-who-is-arnold-allens-coach-teammates-gym-and-all-we-know-about-ufc-stars-training"
       }
     ],
     "status": "found"
   },
   "asu-almabayev": {
     "also_trains_at": [
-      "Kill Cliff FC (Deerfield Beach, Florida)"
+      "Kill Cliff FC (Deerfield Beach)"
     ],
-    "as_of": "2026-11",
+    "as_of": "2026-06",
     "confidence": "medium",
-    "evidence": "UFC.com athlete page (current, ranked #7, post-June 2026 Baku fight) lists \"Trains at: Dar Team\"; other profiles say DAR Pro Team in Almaty, with some camps at Kill Cliff FC in Florida. No source supports Erkin Kush as current.",
+    "evidence": "UFC.com lists \"Trains at: Dar Team\", the Almaty team. A June 2026 report on his camp location could not be read.",
     "gym": "dar-pro-team-almaty",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Asu Almabayev",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
         "title": "UFC.com Asu Almabayev",
         "url": "https://www.ufc.com/athlete/asu-almabayev"
-      },
-      {
-        "title": "BetMGM next fight",
-        "url": "https://sports.betmgm.com/en/blog/ufc/when-asu-almabayev-next-fight-bm05/"
-      },
-      {
-        "title": "Fightomic profile",
-        "url": "https://fightomic.com/asu-almabayev-profile/"
-      },
-      {
-        "title": "MMA Official",
-        "url": "https://mma-official.com/en/combattants/asu-almabayev/"
       }
     ],
     "status": "found"
@@ -706,79 +694,72 @@
   "beatriz-mesquita": {
     "also_trains_at": [],
     "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "Mesquita announced in 2023 she moved to American Top Team in Florida. Tapology (last fight Nov 14, 2026) lists her affiliation as American Top Team, fighting out of Coconut Creek, FL.",
+    "confidence": "medium",
+    "evidence": "She moved to American Top Team in Florida in 2023, and Combat Edge and Sherdog still list it; no source shows a move through her Nov 2026 fight.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Beatriz Mesquita",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Tapology - Bia Mesquita",
-        "url": "https://www.tapology.com/fightcenter/fighters/210835-beatriz-mesquita"
+        "title": "UFC.com Bia Mesquita",
+        "url": "https://www.ufc.com/athlete/bia-mesquita"
       },
       {
-        "title": "Wikipedia - Beatriz Mesquita",
+        "title": "Beatriz Mesquita - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Beatriz_Mesquita"
       },
       {
-        "title": "Bia Mesquita announces move to ATT",
-        "url": "https://www.elitesports.com/blogs/news/beatriz-bia-mesquita-announces-move-to-american-top-team"
+        "title": "Combat Edge Beatriz Mesquita",
+        "url": "https://combat-edge.com/fighter/beatriz-mesquita-373/"
       }
     ],
     "status": "found"
   },
   "belal-muhammad": {
     "also_trains_at": [
-      "Chicago Fight Team",
-      "Valle Flow Striking"
+      "Khabib Nurmagomedov's team (Dagestan)"
     ],
     "as_of": "2026-06",
     "confidence": "medium",
-    "evidence": "Wikipedia and Combat Edge still list Roufusport as his team. Some sources say he is based in Chicago (Chicago Fight Team) and goes to Milwaukee for striking camps. I found no source confirming a switch away from Roufusport. A Nov 2026 Diamond Gym visit was a one-off appearance, not a team change.",
-    "gym": "roufusport-milwaukee",
+    "evidence": "UFC.com says his camp for the June 2026 Bonfim fight was built with coach Mike Valle in the Chicago area, and EssentiallySports names Valle Flow Striking as his home gym. He has long done camps with Khabib Nurmagomedov's team.",
+    "gym": "valle-flow-striking-chicago",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Belal Muhammad",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Belal Muhammad - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Belal_Muhammad"
+        "title": "UFC.com: Belal Muhammad before UFC Vegas 118",
+        "url": "https://www.ufc.com/news/belal-muhammad-not-satisfied-ufc-vegas-118"
       },
       {
-        "title": "Belal Muhammad bio (Main Card Money)",
-        "url": "https://maincardmoney.com/belal-muhammad/"
-      },
-      {
-        "title": "Belal Muhammad - Combat Edge",
-        "url": "https://combat-edge.com/fighter/belal-muhammad-9359/"
-      },
-      {
-        "title": "Belal Muhammad at Diamond Gym",
-        "url": "https://mmasucka.com/news/belal-muhammad-steps-into-legendary-diamond-gym-alongside-unc-and-haddy-abdel/"
+        "title": "Belal Muhammad's coach and gym",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-belal-muhammads-coach-and-gym-is-the-ufc-star-trained-by-khabib-nurmagomedov"
       }
     ],
     "status": "found"
   },
   "benoit-saint-denis": {
-    "also_trains_at": [],
-    "as_of": "2026-11-04",
+    "also_trains_at": [
+      "Joint camp in Bayonne with Joel Alvarez"
+    ],
+    "as_of": "2026-05",
     "confidence": "medium",
-    "evidence": "La Sueur's fighter page (updated 2026-11-04, citing UFC.com data verified July 2026) lists Venum Training Camp Paris as his team. I found no source showing a move.",
+    "evidence": "Profiles list Venum Training Camp Paris as his team. In spring 2026 he ran a joint camp in Bayonne with Joel Alvarez under coach Nicolas Ott; no source shows a team change.",
     "gym": "venum-training-camp-paris",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Benoît Saint Denis",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Benoît Saint Denis - La Sueur",
-        "url": "https://lasueur.com/combattants/benoit-saint-denis"
+        "title": "Alvarez and Saint Denis joint camp in Bayonne",
+        "url": "https://agentmma.com/news/36574-alvarez-and-saint-denis-begin-joint-training-camp-in-bayonne-france"
       },
       {
-        "title": "Wikipedia",
+        "title": "Benoit Saint Denis - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Beno%C3%AEt_Saint_Denis"
       }
     ],
@@ -846,25 +827,24 @@
   },
   "brandon-moreno": {
     "also_trains_at": [
-      "Fortis MMA, Dallas",
-      "Entram Gym, Tijuana"
+      "Entram Gym (Tijuana)"
     ],
-    "as_of": "2026-09-10",
+    "as_of": "2026-09",
     "confidence": "medium",
-    "evidence": "A Sept 2026 Yahoo article ahead of Noche UFC 4 says Moreno joined Syndicate MMA in Las Vegas with head coach John Wood, while keeping his longtime coaches involved. Wikipedia still lists Fortis MMA, so it is stale. The earlier Entram Gym record is outdated.",
+    "evidence": "Before Noche UFC (Sept 2026) he moved his camp to Syndicate MMA in Las Vegas under head coach John Wood, keeping his longtime coaches involved.",
     "gym": "syndicate-mma-las-vegas",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Brandon Moreno",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Noche UFC's Brandon Moreno admits becoming his 'own worst enemy'",
-        "url": "https://sports.yahoo.com/articles/noche-ufc-brandon-moreno-admits-231446915.html"
+        "title": "Moreno admits he became his own worst enemy",
+        "url": "https://boxingnews.com/news/moreno-own-worst-enemy-losing-streak/"
       },
       {
-        "title": "Brandon Moreno - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Brandon_Moreno"
+        "title": "UFC.com: Moreno ready for Noche UFC",
+        "url": "https://www.ufc.com/news/brandon-moreno-the-assassin-baby-is-ready-to-rock-noche-ufc"
       }
     ],
     "status": "found"
@@ -1253,33 +1233,23 @@
     "status": "found"
   },
   "david-martinez": {
-    "also_trains_at": [
-      "Bonebreakers MMA"
-    ],
-    "as_of": "2026-09-14",
+    "also_trains_at": [],
+    "as_of": "2026-09",
     "confidence": "medium",
-    "evidence": "After his Sept 2026 win over Dan Ige, Martinez said they train every day at the UFC PI in Mexico City. UFC.com lists UFC Performance Institute as his gym. No source places him at Team Alpha Male. Bonebreakers MMA (Mexico City) is his long-time home gym.",
+    "evidence": "ESPN Deportes says he returned to train at the UFC Performance Institute in Mexico City in early 2026, and UFC.com lists it as his gym.",
     "gym": "ufc-performance-institute-mexico-city-mexico-city",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "David Martínez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "David Martinez Wants Top 5 Opponent After Noche UFC Win Over Dan Ige",
-        "url": "https://cagesidepress.com/2026/09/14/david-martinez-wants-top-5-opponent-after-noche-ufc-win-over-dan-ige/"
+        "title": "ESPN Deportes: Martinez vs Vera",
+        "url": "https://espndeportes.espn.com/mma/nota/_/id/16183555/ufc-2026-david-martinez-ante-chito-vera-ufc-mexico-febrero"
       },
       {
         "title": "UFC.com David Martinez",
         "url": "https://www.ufc.com/athlete/david-martinez"
-      },
-      {
-        "title": "ESPN Deportes - David Martínez y una pelea perfecta en Noche UFC",
-        "url": "https://espndeportes.espn.com/mma/nota/_/id/17081793/noche-ufc-david-martinez-vs-dan-ige-pelea-strikers"
-      },
-      {
-        "title": "Fightomic David Martinez profile",
-        "url": "https://fightomic.com/david-martinez-profile/"
       }
     ],
     "status": "found"
@@ -1617,26 +1587,26 @@
   },
   "gregory-rodrigues": {
     "also_trains_at": [],
-    "as_of": "2026-08-19",
+    "as_of": "2026-08",
     "confidence": "high",
-    "evidence": "UFC.com lists \"Trains at: Kill Cliff FC\"; an Aug 2026 Fighters Only article describes his camp training partners at Kill Cliff FC. The gym is at 366 Hillsboro Technology Dr, Deerfield Beach, FL. The coordinates are approximate and were not checked against a map.",
+    "evidence": "UFC.com lists Kill Cliff FC; before his Aug 2026 win over Anthony Hernandez he spoke about training there with teammate Brendan Allen.",
     "gym": "kill-cliff-fc-deerfield-beach",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Gregory Rodrigues",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC athlete page",
+        "title": "UFC.com Gregory Rodrigues",
         "url": "https://www.ufc.com/athlete/gregory-rodrigues"
       },
       {
-        "title": "Fighters Only",
-        "url": "https://fightersonly.com/article/ext/94749"
+        "title": "Rodrigues on training with Brendan Allen",
+        "url": "https://mmasucka.com/news/gregory-rodrigues-addresses-concerns-about-training-with-brendan-allen-ahead-of-ufc-sacramento-fight/"
       },
       {
-        "title": "Tapology Kill Cliff FC",
-        "url": "https://www.tapology.com/gyms/9248-sanford-mma"
+        "title": "UFC.com: Rodrigues before UFC Sacramento",
+        "url": "https://www.ufc.com/news/gregory-rodrigues-attitude-of-gratitude-ufc-sacramento"
       }
     ],
     "status": "found"
@@ -2053,17 +2023,17 @@
   },
   "johnny-walker": {
     "also_trains_at": [],
-    "as_of": "2026-11-07",
+    "as_of": "2026-11",
     "confidence": "medium",
-    "evidence": "The UFC.com athlete page, updated after his Nov 7, 2026 win over Waldo Cortes Acosta, lists \"Trains at: SBG Ireland\". I did not verify the gym's street address, so the coordinates are for central Dublin, which is where SBG Ireland is based.",
+    "evidence": "UFC.com, updated after his Nov 2026 win over Waldo Cortes Acosta, lists SBG Ireland. This run found no camp coverage contradicting it.",
     "gym": "sbg-ireland-dublin",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Johnny Walker",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Johnny Walker UFC athlete page",
+        "title": "UFC.com Johnny Walker",
         "url": "https://www.ufc.com/athlete/johnny-walker"
       }
     ],
@@ -2505,25 +2475,24 @@
   },
   "loopy-godinez": {
     "also_trains_at": [
-      "Lobo Gym (Guadalajara)",
-      "Titan MMA (Coquitlam)"
+      "Lobo Gym (Guadalajara)"
     ],
-    "as_of": "2026-04",
+    "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "A UFC.com article ahead of UFC 327 says she returned home to BC after about a year at Lobo Gym and now trains at WKX in Surrey under head coach Jay Jauncey. It does not mention Team Titan MMA in Las Vegas, so that earlier record looks wrong. The article's date is estimated from its listed age (about 239 days before today), so it is roughly April 2026.",
+    "evidence": "UFC.com lists WKX / PT Team Vancouver, after her move back to BC from Lobo Gym; no newer source shows a change before her Oct 2026 fight.",
     "gym": "wkx-world-kickboxing-xtrm-surrey",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Loopy Godínez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Loopy Godinez | Home, Happy, Hungry (UFC.com)",
-        "url": "https://www.ufc.com/news/loopy-godinez-home-happy-hungry-ufc-327"
+        "title": "UFC.com Loopy Godinez",
+        "url": "https://www.ufc.com/athlete/loopy-godinez"
       },
       {
-        "title": "Loopy Godinez — Grokipedia",
-        "url": "https://grokipedia.com/page/Loopy_Godinez"
+        "title": "Cageside Press: Godinez at UFC Vegas 122",
+        "url": "https://cagesidepress.com/2026/10/08/ufc-vegas-122-loopy-godinez-dominating/"
       }
     ],
     "status": "found"
@@ -2845,30 +2814,22 @@
     "also_trains_at": [
       "Team Alpha Male (Sacramento)"
     ],
-    "as_of": "2026-03-28",
-    "confidence": "medium",
-    "evidence": "HAMA's own May 2025 post says Barber trains there under Cody Donovan, and her striking coach Guilherme Faria was still in her corner at the March 2026 Seattle fight. Sherdog, Wikipedia and other profiles still list Team Alpha Male, but I didn't find a recent source that confirms a Sacramento camp. The coordinates are approximate, based on the 8988 E Hampden Ave address.",
+    "as_of": "2026-03",
+    "confidence": "low",
+    "evidence": "The gym said in 2025 that she trains there under Cody Donovan. This run found no 2026 camp coverage; ESPN still shows her first gym, Fort Collins Martial Arts.",
     "gym": "high-altitude-martial-arts-denver",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Maycee Barber",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC's Maycee Barber Elevating her Performance at High Altitude",
-        "url": "https://highaltitudema.com/2025/05/30/ufcs-maycee-barber-elevating-her-performance-at-high-altitude/"
+        "title": "Maycee Barber - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Maycee_Barber"
       },
       {
-        "title": "Maycee Barber hospitalized after KO loss (UFC Seattle)",
-        "url": "https://www.mmanews.com/article/maycee-barber-hospitalized-brutal-ko-loss-ufc-seattle"
-      },
-      {
-        "title": "High Altitude Martial Arts Facebook (address)",
-        "url": "https://www.facebook.com/highaltitudema/"
-      },
-      {
-        "title": "Sherdog profile (lists Team Alpha Male)",
-        "url": "https://www.sherdog.com/fighter/Maycee-Barber-253613"
+        "title": "ESPN Maycee Barber",
+        "url": "https://www.espn.com/mma/fighter/bio/_/id/4246307/maycee-barber"
       }
     ],
     "status": "found"
@@ -3294,25 +3255,23 @@
     "status": "found"
   },
   "paulo-costa": {
-    "also_trains_at": [
-      "Pitbull Brothers"
-    ],
-    "as_of": "2026-11",
-    "confidence": "medium",
-    "evidence": "The UFC.com athlete page (recently updated, after his April 2026 UFC 327 fight) lists \"Trains at: Team Borracha\". EssentiallySports (2024) places Team Borracha in Contagem, Brazil, and says he has also been seen at Pitbull Brothers. The coordinates are the city centre because I found no street address.",
+    "also_trains_at": [],
+    "as_of": "2026-10",
+    "confidence": "low",
+    "evidence": "UFC.com lists Team Borracha, run with his brother and coach Carlos Costa. In 2026 he was a camp partner for Roman Kopylov; no source names a new home gym.",
     "gym": "team-borracha-contagem",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Paulo Costa",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Paulo Costa - UFC.com",
-        "url": "https://www.ufc.com/athlete/paulo-costa"
+        "title": "Kopylov trains with Paulo Costa",
+        "url": "https://agentmma.com/news/90263-roman-kopylov-trains-with-paulo-costa-ahead-of-ufc-332-bout-vs-ateba-gautier"
       },
       {
-        "title": "Where Does UFC's Paulo Costa Train?",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-where-does-ufcs-paulo-costa-train-gym-coach-teammates-and-more/"
+        "title": "Paulo Costa - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Paulo_Costa"
       }
     ],
     "status": "found"
@@ -3320,18 +3279,14 @@
   "payton-talbott": {
     "also_trains_at": [],
     "as_of": "2026-10",
-    "confidence": "medium",
-    "evidence": "A substack piece ahead of UFC 332 and Wikipedia list him with Reno Academy of Combat (coach Rick Collup), where he began training in 2017. Sources gave conflicting street addresses, so city-level coordinates are used.",
+    "confidence": "low",
+    "evidence": "Wikipedia lists Reno Academy of Combat, where he began training in 2017. This run found no 2026 camp coverage and no sign of a move.",
     "gym": "reno-academy-of-combat-reno",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Payton Talbott",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
-      {
-        "title": "Payton Talbott on Destruction, Art, and Doing It Your Way",
-        "url": "https://hardtokill1.substack.com/p/payton-talbott-on-destruction-art"
-      },
       {
         "title": "Payton Talbott - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Payton_Talbott"
@@ -3626,28 +3581,24 @@
   },
   "rizvan-kuniev": {
     "also_trains_at": [
-      "Gorets Fight Club (Makhachkala)"
+      "American Top Team (Coconut Creek)"
     ],
-    "as_of": "2026-11",
+    "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "UFC.com athlete page (seen about 9 days before 2026-12-05) lists \"Trains at: Atletica Sports\"; he is from Makhachkala and Atletica has MMA facilities there. No source supports AKA San Jose. He has made guest visits to other camps (Volkov's gym in Moscow, Las Vegas), but these were not his primary gym. The exact Atletica branch is unconfirmed, so coordinates are city-level.",
+    "evidence": "UFC.com, updated after his Oct 2026 fight with Alexander Volkov, lists Atletica Sports. He trained at American Top Team before his 2024 Contender Series bout; ESPN lists Gorets.",
     "gym": "atletica-sports-makhachkala",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Rizvan Kuniev",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Rizvan Kuniev - UFC",
+        "title": "UFC.com Rizvan Kuniev",
         "url": "https://www.ufc.com/athlete/rizvan-kuniev"
       },
       {
-        "title": "Rizvan Kuniev profile - Fightomic",
-        "url": "https://fightomic.com/rizvan-kuniev-profile/"
-      },
-      {
-        "title": "Atletica, Makhachkala",
-        "url": "https://yandex.com/maps/org/atletika/1783242454/"
+        "title": "Kuniev's weight cut at ATT",
+        "url": "https://agentmma.com/news/87518-rizvan-kuniev-weighed-145-kg-before-cutting-25-kg-for-his-contender-series-bout"
       }
     ],
     "status": "found"
@@ -4444,21 +4395,17 @@
       "Izzystyle Wrestling (Chicago)"
     ],
     "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "The UFC athlete page lists Izzystyle Wrestling and VFS Chicago as his training bases, with head coach Mike Valle. A Fightomic profile from about 19 days ago also says he trains in Chicago under Valle. His Sept 2026 fight was booked with Belal Muhammad as a long-time training partner.",
+    "confidence": "medium",
+    "evidence": "ESPN lists Valle Flow Striking as his team, and UFC.com names VFS Chicago and Izzystyle Wrestling.",
     "gym": "valle-flow-striking-chicago",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Yair Rodríguez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC Yair Rodriguez",
-        "url": "https://www.ufc.com/athlete/yair-rodriguez"
-      },
-      {
-        "title": "Fightomic profile",
-        "url": "https://fightomic.com/yair-rodriguez-profile/"
+        "title": "ESPN Yair Rodriguez",
+        "url": "https://www.espn.co.uk/mma/fighter/news/_/id/3155420/yair-rodriguez"
       }
     ],
     "status": "found"
