@@ -1966,6 +1966,18 @@
     "precision": "exact",
     "region": "North Rhine-Westphalia"
   },
+  "ukf-gym-ultimate-kombat-fitness-phoenix": {
+    "added": "2026-12-17",
+    "aliases": [],
+    "cc": "US",
+    "city": "Phoenix",
+    "country": "United States",
+    "lat": 33.44844,
+    "lon": -112.07414,
+    "name": "UKF Gym (Ultimate Kombat Fitness)",
+    "precision": "city",
+    "region": "Arizona"
+  },
   "unity-mma-auckland": {
     "added": "2026-12-05",
     "address": "19B William Pickering Drive, Rosedale, Auckland 0632",
