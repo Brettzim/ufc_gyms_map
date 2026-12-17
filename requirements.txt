@@ -1,5 +1,4 @@
 # Data pipeline (python -m pipeline.update)
-anthropic>=2.17,<3
 requests>=2.32,<3
 beautifulsoup4>=4.14,<5
 pycountry>=24.6

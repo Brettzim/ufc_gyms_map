@@ -6,13 +6,6 @@ on:
     # publishes new rankings on Tuesday after the weekend's card.
     - cron: "17 23 * * 2"
   workflow_dispatch:
-    inputs:
-      max_research:
-        description: "Most fighters to research with AI this run (cost guard)"
-        default: "25"
-      only:
-        description: "Re-research these fighters now (comma-separated names, optional)"
-        default: ""
   push:
     branches: [main]
     paths: ["site/**", "data/overrides.json", "pipeline/**", ".github/workflows/site.yml"]
@@ -24,10 +17,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 180   # a first full research pass can take over an hour
+    timeout-minutes: 60
     permissions:
       contents: write
-      id-token: write   # lets the job sign in to the Claude API without a stored key
     steps:
       - uses: actions/checkout@v4
 
@@ -41,61 +33,9 @@ jobs:
       - name: Tests
         run: python -m pytest -q
 
-      - name: Fetch rankings, research new fighters, build site data
-        env:
-          # Claude API sign-in, either:
-          #  a) Workload Identity Federation (no stored key): repository variables
-          #     ANTHROPIC_FEDERATION_RULE_ID and ANTHROPIC_ORGANIZATION_ID, or
-          #  b) an API key in the repository secret ANTHROPIC_API_KEY.
-          FED_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
-          FED_ORG_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          FED_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
-          FED_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-          API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          MAX_RESEARCH: ${{ inputs.max_research || vars.MAX_RESEARCH || '25' }}
-          EVENT: ${{ github.event_name }}
-          GYM_RESEARCH_MODEL: ${{ vars.GYM_RESEARCH_MODEL }}
-          GYM_RESEARCH_EFFORT: ${{ vars.GYM_RESEARCH_EFFORT }}
-          ONLY: ${{ inputs.only }}
-        run: |
-          # A push (site code, overrides, pipeline) only rebuilds the site data: no paid research.
-          # The weekly run does none either: a Claude Code session on the owner's subscription
-          # researches afterwards (docs/weekly-research.md). A manual run can still use the API.
-          if [ "$EVENT" = "push" ] || [ "$EVENT" = "schedule" ]; then export MAX_RESEARCH=0; fi
-
-          # Export only the credentials that are set: an empty ANTHROPIC_API_KEY would
-          # still take precedence over federation in the SDK.
-          if [ -n "$FED_RULE_ID" ] && [ -n "$FED_ORG_ID" ] && [ "$MAX_RESEARCH" != "0" ]; then
-            export ANTHROPIC_FEDERATION_RULE_ID="$FED_RULE_ID" ANTHROPIC_ORGANIZATION_ID="$FED_ORG_ID"
-            if [ -n "$FED_SERVICE_ACCOUNT_ID" ]; then export ANTHROPIC_SERVICE_ACCOUNT_ID="$FED_SERVICE_ACCOUNT_ID"; fi
-            if [ -n "$FED_WORKSPACE_ID" ]; then export ANTHROPIC_WORKSPACE_ID="$FED_WORKSPACE_ID"; fi
-            export ANTHROPIC_IDENTITY_TOKEN_FILE="$RUNNER_TEMP/anthropic-id-token"
-            fetch_token() {
-              curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-                "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
-                | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" \
-                && mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
-            }
-            fetch_token
-            # GitHub's identity tokens last about 5 minutes and a research run can take an
-            # hour, so keep a fresh one in the file; the SDK re-reads it on each sign-in.
-            ( while sleep 180; do fetch_token || echo "::warning::identity token refresh failed"; done ) &
-            refresher=$!
-            trap 'kill $refresher 2>/dev/null' EXIT
-            echo "Claude API: Workload Identity Federation"
-          elif [ -n "$API_KEY" ]; then
-            export ANTHROPIC_API_KEY="$API_KEY"
-            echo "Claude API: API key"
-          fi
-
-          args=()
-          if [ -n "$ONLY" ]; then
-            IFS=',' read -ra names <<< "$ONLY"
-            for n in "${names[@]}"; do args+=("$(sed 's/^[[:space:]]*//; s/[[:space:]]*$//' <<< "$n")"); done  # trim (names can hold apostrophes)
-            python -m pipeline.update --only "${args[@]}"
-          else
-            python -m pipeline.update
-          fi
+      # No AI here: gym research is done by a Claude Code session following gym-research.md.
+      - name: Fetch rankings and fight records, build site data
+        run: python -m pipeline.update
 
       - name: Commit data changes
         run: |

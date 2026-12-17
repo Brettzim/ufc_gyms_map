@@ -1,11 +1,10 @@
-"""Run the whole pipeline: rankings -> change detection -> AI research -> site data.
+"""Run the whole pipeline: rankings -> change detection -> fight records -> addresses -> site data.
 
-    python -m pipeline.update                 # normal run (what the scheduled job does)
-    python -m pipeline.update --max-research 0 # rankings + site data only, no AI calls
-    python -m pipeline.update --only "Islam Makhachev"   # (re)research specific fighters
+    python -m pipeline.update               # normal run (what the GitHub workflow does)
+    python -m pipeline.update --skip-fetch  # rebuild the site data from what is already stored
 
-Needs ANTHROPIC_API_KEY for the research step; without it, research is skipped
-and the site is rebuilt from what is already known.
+It makes no AI calls. Gym research is done by a Claude Code session following gym-research.md;
+this run only reports how many fighters are due for it.
 """
 
 from __future__ import annotations
@@ -13,7 +12,6 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 
 from .build import build_atlas, diff_rankings, record_release
@@ -21,14 +19,13 @@ from .common import (
     ATLAS_PATH, CHANGES_PATH, TAPOLOGY_PATH, DIVISIONS, FIGHTERS_PATH, GYMS_PATH, HISTORY_DIR, OVERRIDES_PATH,
     P4P_IDS, RANKINGS_PATH, read_json, slugify, today, write_json,
 )
-from .geo import Geocoder
 from .history import save_month
 from .pages import write_pages
 from .rankings import _get, fetch_rankings, rank_num
 from .fights import FIGHTS_PATH, SITE_FIGHTS_PATH, ranked_fighters, site_fights, update_fights
 from .tapology import other_language_links, update_links, wikidata_links
 
-REFRESH_DAYS = int(os.environ.get("GYM_REFRESH_DAYS", "120"))   # re-verify AI findings this often
+REFRESH_DAYS = int(os.environ.get("GYM_REFRESH_DAYS", "120"))   # re-verify research findings this often
 RETRY_NOT_FOUND_DAYS = 21
 DIV_NAMES = {d["id"]: d["name"] for d in DIVISIONS} | P4P_IDS
 
@@ -94,70 +91,10 @@ def research_queue(snapshot: dict, fighters: dict, gyms: dict, overrides: dict, 
     return [q[3] for q in queue]
 
 
-def run_research(queue: list[dict], fighters: dict, gyms: dict, overrides: dict, workers: int, log=print):
-    import anthropic  # imported lazily so the rest of the pipeline works without it
-
-    from .research import MODEL, ResearchError, Usage, apply_finding, known_gyms_block, research_fighter
-
-    client = anthropic.Anthropic(max_retries=4)
-    known = known_gyms_block(gyms, overrides)
-    geocoder = Geocoder()
-    total = Usage()
-    failures: list[str] = []
-    log(f"[research] {len(queue)} fighter(s) with {MODEL}, {workers} at a time")
-
-    def run_batch(batch: list[dict], n: int) -> list[dict]:
-        retry: list[dict] = []
-        with ThreadPoolExecutor(max_workers=n) as pool:
-            futures = {pool.submit(research_fighter, client, f, known): f for f in batch}
-            for fut in as_completed(futures):
-                f = futures[fut]
-                try:
-                    finding = fut.result()
-                except (ResearchError, anthropic.APIError) as exc:
-                    total.merge(getattr(exc, "usage", None) or Usage())
-                    if getattr(exc, "retryable", False) and n > 1:
-                        retry.append(f)
-                        log(f"    ~ {f['name']}: {exc} (will retry)")
-                    else:
-                        failures.append(f"{f['name']}: {exc}")
-                        log(f"    ! {f['name']}: {exc}")
-                    continue
-                total.merge(finding.usage)
-                apply_finding(finding, fighters, gyms, geocoder, log=log)  # main thread: geocoder is sequential
-        return retry
-
-    retry = run_batch(queue, workers)
-    if retry:
-        # Search errors are often transient or caused by parallel load: try those once more, one at a time.
-        log(f"[research] retrying {len(retry)} fighter(s) whose web searches failed, one at a time")
-        run_batch(retry, 1)
-    geocoder.save()
-    log(f"[research] done: {total.requests} requests, {total.searches} searches, "
-        f"~${total.cost():.2f} estimated; {len(failures)} failed")
-    return total, failures
-
-
-def has_claude_credentials() -> bool:
-    """An API key, an auth token, or Workload Identity Federation (see .github/workflows/site.yml)."""
-    env = os.environ.get
-    if env("ANTHROPIC_API_KEY") or env("ANTHROPIC_AUTH_TOKEN") or env("ANTHROPIC_PROFILE"):
-        return True
-    return bool(env("ANTHROPIC_FEDERATION_RULE_ID") and env("ANTHROPIC_ORGANIZATION_ID")
-                and (env("ANTHROPIC_IDENTITY_TOKEN_FILE") or env("ANTHROPIC_IDENTITY_TOKEN")))
-
-
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--max-research", type=int, default=int(os.environ.get("MAX_RESEARCH") or 25),
-                    help="cap on AI research calls this run (cost guard; default 25)")
-    ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--source", choices=["auto", "ufc", "wikipedia"], default="auto")
-    ap.add_argument("--only", nargs="*", default=[], help="fighter names to (re)research now")
     ap.add_argument("--skip-fetch", action="store_true", help="reuse data/rankings/latest.json")
-    ap.add_argument("--max-addresses", type=int, default=int(os.environ.get("MAX_ADDRESS_LOOKUPS") or 100),
-                    help="cap on AI street-address lookups this run (OpenStreetMap is tried first, free); "
-                         "-1 skips the address step")
     args = ap.parse_args(argv)
 
     fighters = read_json(FIGHTERS_PATH, {})
@@ -205,40 +142,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[fights] read {n} fight records from Wikipedia")
     write_json(SITE_FIGHTS_PATH, site_fights(ranked_fighters(snapshot), fight_cache), compact=True)
 
-    # 2. Research ---------------------------------------------------------------
-    queue = research_queue(snapshot, fighters, gyms, overrides, args.only)
-    print(f"[research] {len(queue)} fighter(s) need research")
-    if queue and args.max_research > 0:
-        if not has_claude_credentials():
-            print("[research] no Claude API credentials (API key or workload identity) — skipping AI research")
-            summary.append(f"Research skipped (no Claude API credentials); {len(queue)} fighter(s) waiting")
-        else:
-            batch = queue[: args.max_research]
-            usage, failures = run_research(batch, fighters, gyms, overrides, args.workers)
-            write_json(FIGHTERS_PATH, fighters)
-            write_json(GYMS_PATH, gyms)
-            summary.append(f"Researched {len(batch) - len(failures)} fighter(s), ~${usage.cost():.2f}; "
-                           f"{len(queue) - len(batch)} still queued")
-            summary += [f"Failed: {f}" for f in failures]
+    # 2. Research is done by a Claude Code session (gym-research.md): just report who is due --
+    due = research_queue(snapshot, fighters, gyms, overrides, [])
+    print(f"[research] {len(due)} fighter(s) due for research (see gym-research.md)")
+    if due:
+        summary.append(f"{len(due)} fighter(s) due for gym research")
 
-    # Street addresses + exact positions for gyms on the map (OpenStreetMap, then AI) --
-    if not args.skip_fetch and args.max_addresses >= 0:
+    # Street addresses + exact positions for gyms on the map (OpenStreetMap, free) ----------
+    if not args.skip_fetch:
         from .address import Nominatim, update_addresses
-        from .research import MODEL, Usage
         ranked_ids = {e["id"] for es in snapshot["divisions"].values() for e in es}
         manual = {fid: p.get("gym") for fid, p in (overrides.get("fighters") or {}).items() if isinstance(p, dict)}
         wanted = {manual.get(fid) or (fighters.get(fid) or {}).get("gym") for fid in ranked_ids} & set(gyms)
-        client = None
-        if args.max_addresses > 0 and has_claude_credentials():
-            import anthropic
-            client = anthropic.Anthropic(max_retries=4)
-        found, used = update_addresses(gyms, wanted, Nominatim(), client, MODEL, max_ai=args.max_addresses)
+        found = update_addresses(gyms, wanted, Nominatim())
         write_json(GYMS_PATH, gyms)
-        cost = Usage()
-        for u in used:
-            cost.add(u)
         have = sum(1 for gid in wanted if gyms[gid].get("address"))
-        line = f"Gym addresses: {have}/{len(wanted)} known (+{found} this run" + (f", ~${cost.cost():.2f} AI" if used else "") + ")"
+        line = f"Gym addresses: {have}/{len(wanted)} known (+{found} this run)"
         print(f"[address] {line}")
         summary.append(line)
 
