@@ -1,6 +1,277 @@
 [
   {
     "bootstrap": false,
+    "detected_at": "2026-12-17T18:36:16+00:00",
+    "items": [
+      {
+        "division": "heavyweight",
+        "fighter": "alex-pereira",
+        "to": "3",
+        "type": "new"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "diego-lopes",
+        "to": "4",
+        "type": "new"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "sumudaerji",
+        "to": "13",
+        "type": "new"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "alex-perez",
+        "to": "15",
+        "type": "new"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "brandon-moreno",
+        "from": "8",
+        "to": "7",
+        "type": "up"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "tagir-ulanbekov",
+        "from": "15",
+        "to": "14",
+        "type": "up"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "michelle-montague",
+        "from": "11",
+        "to": "8",
+        "type": "up"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "piera-rodriguez",
+        "from": "13",
+        "to": "12",
+        "type": "up"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "sergei-pavlovich",
+        "from": "3",
+        "to": "5",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "curtis-blaydes",
+        "from": "5",
+        "to": "6",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "johnny-walker",
+        "from": "6",
+        "to": "7",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "rizvan-kuniev",
+        "from": "7",
+        "to": "8",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "waldo-cortes-acosta",
+        "from": "8",
+        "to": "9",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "vitor-petrino",
+        "from": "9",
+        "to": "10",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "serghei-spivac",
+        "from": "10",
+        "to": "11",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "ante-delija",
+        "from": "11",
+        "to": "12",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "valter-walker",
+        "from": "12",
+        "to": "13",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "tyrell-fortune",
+        "from": "13",
+        "to": "14",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "derrick-lewis",
+        "from": "14",
+        "to": "15",
+        "type": "down"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "max-holloway",
+        "from": "4",
+        "to": "6",
+        "type": "down"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "benoit-saint-denis",
+        "from": "6",
+        "to": "7",
+        "type": "down"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "quillan-salkilld",
+        "from": "7",
+        "to": "8",
+        "type": "down"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "mauricio-ruffy",
+        "from": "8",
+        "to": "9",
+        "type": "down"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "salahdine-parnasse",
+        "from": "9",
+        "to": "10",
+        "type": "down"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "mateusz-gamrot",
+        "from": "10",
+        "to": "11",
+        "type": "down"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "rafael-fiziev",
+        "from": "11",
+        "to": "13",
+        "type": "down"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "renato-moicano",
+        "from": "13",
+        "to": "15",
+        "type": "down"
+      },
+      {
+        "division": "featherweight",
+        "fighter": "diego-lopes",
+        "from": "1",
+        "to": "2",
+        "type": "down"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "alexandre-pantoja",
+        "from": "1",
+        "to": "2",
+        "type": "down"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "asu-almabayev",
+        "from": "7",
+        "to": "8",
+        "type": "down"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "julianna-pena",
+        "from": "2",
+        "to": "3",
+        "type": "down"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "raquel-pennington",
+        "from": "8",
+        "to": "9",
+        "type": "down"
+      },
+      {
+        "division": "womens-bantamweight",
+        "fighter": "jacqueline-cavalcanti",
+        "from": "9",
+        "to": "11",
+        "type": "down"
+      },
+      {
+        "division": "womens-strawweight",
+        "fighter": "amanda-ribas",
+        "from": "12",
+        "to": "13",
+        "type": "down"
+      },
+      {
+        "division": "heavyweight",
+        "fighter": "aleksandar-rakic",
+        "from": "15",
+        "name": "Aleksandar Rakić",
+        "type": "out"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "grant-dawson",
+        "from": "15",
+        "name": "Grant Dawson",
+        "type": "out"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "su-mudaerji",
+        "from": "12",
+        "name": "Su Mudaerji",
+        "type": "out"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "charles-johnson",
+        "from": "14",
+        "name": "Charles Johnson",
+        "type": "out"
+      }
+    ],
+    "note": "after UFC Fight Night: Adesanya vs. Kopylov",
+    "released": "2026-12-08",
+    "source": "ufc.com"
+  },
+  {
+    "bootstrap": false,
     "detected_at": "2026-12-09T07:43:45+00:00",
     "items": [
       {
