@@ -116,28 +116,24 @@
   },
   "ailin-perez": {
     "also_trains_at": [
-      "The Goat Shed Academy (Miami)"
+      "UFC Performance Institute Mexico City"
     ],
-    "as_of": "2026-03",
+    "as_of": "2026-02",
     "confidence": "medium",
-    "evidence": "A UFC.com fight-week article for UFC Mexico (2026) says Perez left The Goat Shed after several years and now works with Roger Krahl at MMA Science Academy in Sunrise. UFC.com's athlete page, Sherdog and others still list Goat Shed, probably out of date. I could not confirm her camp for the Sept 2026 fight or the gym's street address.",
+    "evidence": "UFC.com (Feb 2026) says she left The Goat Shed and now works with Roger Krahl at MMA Science Academy in Sunrise; her camp for the Feb 2026 Chiasson fight ran for a month at the UFC Performance Institute in Mexico City.",
     "gym": "mma-science-academy-sunrise",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Ailín Pérez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Ailin Perez | Brash, But Backing It Up (UFC Mexico)",
-        "url": "https://jp.ufc.com/news/ailin-perez-brash-but-backing-it-up-ufc-mexico"
+        "title": "UFC.com: Ailin Perez ahead of UFC Mexico",
+        "url": "https://www.ufc.com/news/ailin-perez-brash-but-backing-it-up-ufc-mexico"
       },
       {
-        "title": "Ailin Perez - ufcalendar",
-        "url": "https://www.ufcalendar.com/fighters/ailin-perez"
-      },
-      {
-        "title": "UFC athlete page",
-        "url": "https://www.ufc.com/athlete/ailin-perez?language_content_entity=en"
+        "title": "Cageside Press: Perez at UFC Mexico City",
+        "url": "https://cagesidepress.com/2026/02/27/ailin-perez-ufc-mexico-city-scared"
       }
     ],
     "status": "found"
@@ -902,18 +898,18 @@
   },
   "brendan-allen": {
     "also_trains_at": [],
-    "as_of": "2026-06-03",
-    "confidence": "high",
-    "evidence": "UFC.com (Jun 3, 2026) says his last three camps were in Chicago with Mike Valle's Valle Flow Striking crew, alongside Belal Muhammad. He earlier trained at Roufusport, then Kill Cliff FC. Wikipedia lists VFS Academy (2025–present).",
+    "as_of": "2026-06",
+    "confidence": "medium",
+    "evidence": "UFC.com (June 2026) says his last three camps were in Chicago with Mike Valle's Valle Flow Striking team. In April 2026 he visited Khamzat Chimaev's camp to spar, which was a visit, not a move.",
     "gym": "valle-flow-striking-chicago",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Brendan Allen",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Brendan Allen | Nothing to Prove",
-        "url": "https://www.ufc.com/news/brendan-allen-nothing-to-prove-ufc-vegas-118-middleweight"
+        "title": "Allen spars with Chimaev at his camp",
+        "url": "https://agentmma.com/news/29806-brendan-allen-spars-with-khamzat-chimaev-at-training-camp"
       },
       {
         "title": "Brendan Allen - Wikipedia",
@@ -948,22 +944,22 @@
   },
   "caio-borralho": {
     "also_trains_at": [],
-    "as_of": "2026-02-24",
+    "as_of": "2026-03",
     "confidence": "medium",
-    "evidence": "Borralho co-founded Fighting Nerds with coach Pablo Sucupira; a Feb 2026 post shows his gym supporting his training session. No evidence of a switch.",
+    "evidence": "He co-founded the Fighting Nerds with coach Pablo Sucupira. Searches found no 2026 camp coverage and no sign of a move before his March 2026 fight.",
     "gym": "fighting-nerds-sao-paulo",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Caio Borralho",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Fighting Nerds",
-        "url": "https://en.wikipedia.org/wiki/Fighting_Nerds"
+        "title": "ESPN Caio Borralho",
+        "url": "https://www.espn.com/mma/fighter/news/_/id/4835137"
       },
       {
-        "title": "Championship Rounds on X",
-        "url": "https://x.com/ChampRDS/status/2026370346878742961"
+        "title": "UFC.com: Fighting Nerds spotlight",
+        "url": "https://www.ufc.com/news/fighting-nerds-spotlight"
       }
     ],
     "status": "found"
@@ -1537,26 +1533,27 @@
     "status": "found"
   },
   "gabriel-bonfim": {
-    "also_trains_at": [
-      "Cerrado MMA",
-      "Constrictor Team"
-    ],
-    "as_of": "2026-11",
-    "confidence": "medium",
-    "evidence": "UFC.com athlete page (updated after the June 2026 win over Belal Muhammad) lists \"Trains at: Bonfim Brothers Academy\"; he is from Brasilia. Older Sherdog (2023) cited Cerrado MMA in Brasilia. I did not find the academy's address or confirm its city directly, so the city is inferred.",
+    "also_trains_at": [],
+    "as_of": "2026-06",
+    "confidence": "high",
+    "evidence": "UFC.com lists Bonfim Brothers Academy in Brasilia, which he runs with his brother Ismael under coach Odair; his three-month camp there led to his June 2026 win over Belal Muhammad.",
     "gym": "bonfim-brothers-academy-brasilia",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Gabriel Bonfim",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Gabriel Bonfim - UFC",
+        "title": "UFC.com Gabriel Bonfim",
         "url": "https://www.ufc.com/athlete/gabriel-bonfim"
       },
       {
-        "title": "Gabriel Bonfim and the Thrill of the Chase - Sherdog",
-        "url": "https://www.sherdog.com/news/articles/Gabriel-Bonfim-and-the-Thrill-of-the-Chase-191499"
+        "title": "UFC.com: Bonfim primed for his biggest test",
+        "url": "https://www.ufc.com/news/gabriel-bonfim-primed-his-biggest-test-ufc-vegas-118"
+      },
+      {
+        "title": "Sherdog: Gabriel Bonfim eyes wide open",
+        "url": "https://sherdog.com/news/articles/Gabriel-Bonfim-Eyes-Wide-Open-194261"
       }
     ],
     "status": "found"
@@ -1584,23 +1581,29 @@
     "status": "found"
   },
   "gillian-robertson": {
-    "also_trains_at": [],
-    "as_of": "2026-08-14",
-    "confidence": "medium",
-    "evidence": "Globe and Mail (Aug 2026) describes her as Florida-based, still coached by Din Thomas (ATT coach) for her title fight camp; Wikipedia says she began at American Top Team. The Coconut Creek location comes from the prior record, not explicitly re-confirmed.",
-    "gym": "american-top-team-coconut-creek",
+    "also_trains_at": [
+      "American Top Team (Coconut Creek)"
+    ],
+    "as_of": "2026-11",
+    "confidence": "low",
+    "evidence": "Wikipedia says she trains at The GOAT Shed Academy in Miami, with Din Thomas as her BJJ coach. Thomas cornered her UFC 330 title loss to Dern, then criticised her on air and she rejected his apology. She began her career at American Top Team.",
+    "gym": "the-goat-shed-academy-miami",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Gillian Robertson",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
-      {
-        "title": "Globe and Mail - Gillian Robertson title fight",
-        "url": "https://www.theglobeandmail.com/sports/article-gillian-the-savage-robertson-canadian-in-ufc-title-fight/"
-      },
       {
         "title": "Gillian Robertson - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Gillian_Robertson"
+      },
+      {
+        "title": "Din Thomas retires from cornering after UFC 330",
+        "url": "https://www.lowkickmma.com/din-thomas-retires-cornering-gillian-robertsons-ufc-330-loss/"
+      },
+      {
+        "title": "Goat Shed Academy, Miami",
+        "url": "https://lessons.com/fl/miami/mma-training/goat-shed-academy-B_Bl0LVH_1"
       }
     ],
     "status": "found"
@@ -1805,27 +1808,29 @@
     "status": "found"
   },
   "jack-della-maddalena": {
-    "also_trains_at": [],
-    "as_of": "2026-04",
-    "confidence": "high",
-    "evidence": "Scrappy MMA's website still bills itself as home of UFC champion JDM (Willetton, 10 Gympie Way). A BJJ TV page updated April 2026 says he trains there under Ben Vickers. Coordinates are approximate, for the Willetton suburb.",
+    "also_trains_at": [
+      "Home gym (Perth)"
+    ],
+    "as_of": "2026-07",
+    "confidence": "medium",
+    "evidence": "His head coach is Ben Vickers of Scrappy MMA in Perth, and a July 2026 report covers his camp in Perth. A May 2026 sponsor post shows a home gym built for his strength work.",
     "gym": "scrappy-mma-perth",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Jack Della Maddalena",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Scrappy MMA",
-        "url": "https://scrappymma.com/"
+        "title": "Inside the mind of Scrappy MMA head coach Ben Vickers",
+        "url": "https://mmaanz.substack.com/p/ben-vickers-scrappy-head-coach"
       },
       {
-        "title": "BJJ TV",
-        "url": "https://bjj.tv/how-good-is-jack-della-maddalena-at-jiu-jitsu/"
+        "title": "JDM's camp in Perth",
+        "url": "https://agentmma.com/es/news/87764-makhachev-next-jdm-camp-buzzes-in-perth"
       },
       {
-        "title": "EssentiallySports",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-where-does-jack-della-maddalena-train-all-about-the-ufc-welterweights-gym-coaches-more/"
+        "title": "Della Maddalena's home gym build",
+        "url": "https://kintafitness.com.au/blog/jack-della-maddalena-a-former-ufc-champions-home-gym-build/"
       }
     ],
     "status": "found"
@@ -1919,48 +1924,48 @@
   },
   "jasmine-jasudavicius": {
     "also_trains_at": [],
-    "as_of": "2026-12",
+    "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "Tapology lists her with Niagara Top Team with 2026 wins; Wikipedia lists team as Niagara Top Team (2016–present). No source shows a move.",
+    "evidence": "ESPN lists her team as Niagara Top Team; an Oct 2026 Cageside Press interview covers her return to camp, with no sign of a move.",
     "gym": "niagara-top-team-st-catharines",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Jasmine Jasudavicius",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Niagara Top Team - Tapology",
-        "url": "https://www.tapology.com/gyms/7590-niagara-top-team"
+        "title": "ESPN Jasmine Jasudavicius",
+        "url": "https://africa.espn.com/mma/fighter/bio/_/id/4835135/jasmine-jasudavicius"
       },
       {
-        "title": "Jasmine Jasudavicius - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Jasmine_Jasudavicius"
+        "title": "Cageside Press: Jasudavicius on her break",
+        "url": "https://cagesidepress.com/2026/10/15/ufc-edmontons-jasmine-jasudavicius-on-her-break-between-bookings/"
       }
     ],
     "status": "found"
   },
   "jean-silva": {
     "also_trains_at": [],
-    "as_of": "2026-09-13",
-    "confidence": "medium",
-    "evidence": "Yahoo Sports (2025) describes him as a Fighting Nerds member; Wikipedia still lists Team: Fighting Nerds as of Sept 2026, and a Sept 2026 article covers his Noche UFC camp. I found no source showing a team change. I did not confirm the gym's street address, so the location is the city centre.",
+    "as_of": "2026-01",
+    "confidence": "high",
+    "evidence": "UFC.com says he trains at the Fighting Nerds, and Cageside Press covered him with the team around UFC 324 (Jan 2026). A Sherdog report notes a feud with teammate Mauricio Ruffy but no move.",
     "gym": "fighting-nerds-sao-paulo",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Jean Silva",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Yahoo Sports: Jean Silva's promise for Noche UFC",
-        "url": "https://sports.yahoo.com/mma/article/jean-silvas-promise-for-noche-ufc-knock-diego-lopes-out-then-fight-for-the-title-next-160001925.html"
+        "title": "UFC.com Jean Silva",
+        "url": "https://www.ufc.com/athlete/jean-silva"
       },
       {
-        "title": "Jean Silva - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Jean_Silva"
+        "title": "Cageside Press: Jean Silva and the Fighting Nerds",
+        "url": "https://cagesidepress.com/2026/01/21/ufc-324-jean-silva-fighting-nerds/"
       },
       {
-        "title": "Bloody Elbow: Jean Silva Noche UFC camp",
-        "url": "https://bloodyelbow.com/2026/09/13/jean-silva-reveals-he-was-knocked-out-several-times-during-noche-ufc-camp-when-defending-gameplan/"
+        "title": "Jean Silva's gym: the Fighting Nerds",
+        "url": "https://essentiallysports.com/ufc-mma-news-jean-silvas-gym-the-fighting-nerds-coaches-teammates-more"
       }
     ],
     "status": "found"
@@ -2134,25 +2139,25 @@
   "josh-hokit": {
     "also_trains_at": [],
     "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "Yahoo Sports and Bloody Elbow state Hokit trains at Jackson Wink MMA in Albuquerque; a recent (Nov 2026) article also references his Jackson Wink training.",
+    "confidence": "medium",
+    "evidence": "He trains at Jackson-Wink in Albuquerque; before his UFC 334 title fight with Gane (Nov 2026) he criticised Gable Steveson for claiming the gym without showing up there. Greg Jackson reportedly stepped away from coaching him, but no source names a new gym.",
     "gym": "jackson-wink-mma-academy-albuquerque",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Josh Hokit",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Yahoo Sports",
-        "url": "https://sports.yahoo.com/articles/hes-not-josh-hokit-calls-034742137.html"
+        "title": "Hokit blasts Steveson over Jackson-Wink claims",
+        "url": "https://boxingnews.com/news/hokit-blasts-steveson-jackson-wink"
       },
       {
-        "title": "Bloody Elbow",
-        "url": "https://bloodyelbow.com/2026/04/25/josh-hokits-coach-has-not-seen-an-athlete-like-him-in-the-gym-since-jon-jones/"
+        "title": "Hokit after losing his coach",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-ufc-white-house-fighter-sends-desperate-plea-to-octagon-girls-after-losing-coach/"
       },
       {
-        "title": "MMA Sucka",
-        "url": "https://mmasucka.com/news/josh-hokit-escalates-jon-jones-feud-with-drug-accusation-involving-a-teammate/"
+        "title": "Hokit's camp for UFC 334",
+        "url": "https://agentmma.com/news/92240-undefeated-josh-hokit-trains-with-pepper-spray-ahead-of-ufc-334-clash-with-ciryl"
       }
     ],
     "status": "found"
@@ -2356,50 +2361,51 @@
   },
   "kevin-vallejos": {
     "also_trains_at": [
-      "Brothers of Life MMA (Mar del Plata, Argentina)"
+      "Brothers of Life MMA (Mar del Plata)",
+      "Charles Oliveira's team (Sao Paulo)"
     ],
     "as_of": "2026-11",
     "confidence": "medium",
-    "evidence": "UFC.com (Nov 2026) lists \"Trains at: Team Lucas Mineiro\"; Fightomic says he lives and trains day to day in Batán (Mar del Plata, Brothers of Life MMA) with camps run through Team Lucas Mineiro in Brazil. Tapology lists Brothers of Life primary and Team Lucas Mineiro other. No source supports Team Alpha Male. Gym is at Rua Cardeal Arcoverde 814, Pinheiros; coordinates are approximate.",
+    "evidence": "UFC Español lists Team Lucas Mineiro as his gym; for his Nov 2026 fight with Aljamain Sterling he trained with Charles Oliveira. He has also prepared at the UFC Performance Institute.",
     "gym": "team-lucas-mineiro-sao-paulo",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Kevin Vallejos",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Kevin Vallejos UFC.com",
-        "url": "https://www.ufc.com/athlete/kevin-vallejos"
+        "title": "UFC Español Kevin Vallejos",
+        "url": "https://www.ufcespanol.com/athlete/kevin-vallejos"
       },
       {
-        "title": "Fightomic profile",
-        "url": "https://fightomic.com/kevin-vallejos-profile/"
+        "title": "Vallejos trains with Oliveira before Sterling",
+        "url": "https://mmasucka.com/news/kevin-vallejos-trains-oliveira-ahead-sterling-fight/"
       },
       {
-        "title": "Tapology Sterling vs Vallejos",
-        "url": "https://www.tapology.com/fightcenter/bouts/1185255-ufc-fight-night-aljamain-funk-master-sterling-vs-kevin-el-chino-vallejos"
-      },
-      {
-        "title": "Team Lucas Mineiro Facebook",
-        "url": "https://www.facebook.com/teamlucasmineiro/"
+        "title": "Kevin Vallejos - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kevin_Vallejos"
       }
     ],
     "status": "found"
   },
   "khalil-rountree-jr": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": "2026-07",
     "confidence": "medium",
-    "evidence": "Searches found only March 2026 reports of Rountree spending a week as a guest in Chimaev's camp (The Treigning Lab). They did not show a move away from Syndicate MMA, so the earlier record is kept. I did not find a newer source confirming it.",
+    "evidence": "UFC.com lists him as training at Syndicate MMA in Las Vegas. He was injured out of a July 2026 bout with Ankalaev, and no newer source shows a move.",
     "gym": "syndicate-mma-las-vegas",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Khalil Rountree Jr.",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Khalil Rountree opens up on 'eye-opening' training sessions with Chimaev",
-        "url": "https://sports.yahoo.com/articles/khalil-rountree-opens-eye-opening-120000212.html"
+        "title": "UFC.com Khalil Rountree Jr.",
+        "url": "https://www.ufc.com/athlete/khalil-rountree-jr"
+      },
+      {
+        "title": "Sherdog Khalil Rountree",
+        "url": "https://sherdog.com/fighter/Khalil-Rountree-77674"
       }
     ],
     "status": "found"
@@ -2559,32 +2565,28 @@
   },
   "luana-santos": {
     "also_trains_at": [
-      "Team Lucas Mineiro"
+      "Syndicate MMA (Las Vegas)"
     ],
-    "as_of": "2026-10-31",
-    "confidence": "medium",
-    "evidence": "Sherdog and Wikipedia list her team as 011 MMA Team / Team Lucas Mineiro (Sao Paulo), updated after her Oct 2026 fight. UFC.com says she moved back to Sao Paulo after a stint in Las Vegas. Coordinates are approximate, based on the gym's Rua do Paraíso 67 address.",
+    "as_of": "2026-10",
+    "confidence": "low",
+    "evidence": "UFC.com says she moved back to Sao Paulo after a spell training at Syndicate MMA in Las Vegas and built her own camp team there; MMA Sucka says she ran a closed camp in Brazil. UFC.com's athlete page still lists Syndicate. The Sao Paulo gym is not named in 2026, so 011 MMA Team is kept.",
     "gym": "011-mma-team-sao-paulo",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Luana Santos",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Sherdog - Luana Santos",
-        "url": "https://www.sherdog.com/fighter/Luana-Santos-327683"
-      },
-      {
-        "title": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Luana_Santos"
-      },
-      {
-        "title": "UFC.com - Right Place, Right Time",
+        "title": "UFC.com: Luana Santos at UFC Vegas 123",
         "url": "https://www.ufc.com/news/luana-santos-right-time-place-ufc-vegas-123"
       },
       {
-        "title": "Tapology 011 MMA Team",
-        "url": "https://www.tapology.com/gyms/1961-011-mma-team"
+        "title": "Luana Santos targets a title shot",
+        "url": "https://mmasucka.com/news/luana-santos-targeting-title-shot-with-statement-win-at-ufc-vegas-123/"
+      },
+      {
+        "title": "UFC.com Luana Santos",
+        "url": "https://www.ufc.com/athlete/luana-santos"
       }
     ],
     "status": "found"
@@ -2757,22 +2759,26 @@
   },
   "mario-bautista": {
     "also_trains_at": [],
-    "as_of": "2026-11",
+    "as_of": "2026-07",
     "confidence": "high",
-    "evidence": "UFC.com athlete page (updated recently, lists UFC 329 July 2026 fight) lists \"Trains at: The MMA Lab\"; UFC.com feature says he has trained at the MMA Lab in Glendale, Arizona his entire career.",
+    "evidence": "UFC.com, updated after his July 2026 fight with Cory Sandhagen, lists The MMA Lab, where he has trained his whole career; teammate Jose Delgado played Sandhagen in his camp.",
     "gym": "mma-lab-glendale",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Mario Bautista",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Mario Bautista UFC athlete page",
+        "title": "UFC.com Mario Bautista",
         "url": "https://www.ufc.com/athlete/mario-bautista"
       },
       {
-        "title": "Mario Bautista | Built In The Lab",
+        "title": "UFC.com: Bautista built in the Lab",
         "url": "https://www.ufc.com/news/mario-bautista-built-in-lab-bantamweight-ufc-321"
+      },
+      {
+        "title": "Delgado prepares Bautista for Sandhagen",
+        "url": "https://agentmma.com/news/85728-jose-delgado-replicating-cory-sandhagen-s-style-to-prepare-mario-bautista-for-up"
       }
     ],
     "status": "found"
@@ -3238,26 +3244,26 @@
   },
   "paddy-pimblett": {
     "also_trains_at": [],
-    "as_of": "2026-01",
+    "as_of": "2026-07",
     "confidence": "high",
-    "evidence": "His UFC 324 camp (Jan 2026) included training at his Liverpool gym, Next Generation MMA. ESPN still lists the team as Next Generation MMA Liverpool, and the gym is at 78 Kempston St. The coordinates are approximate, estimated from the street address rather than looked up.",
+    "evidence": "His camp for UFC 329 (July 2026) against Benoit Saint Denis ran in Liverpool at Next Generation MMA under Paul Rimmer, as did his UFC 324 camp in January.",
     "gym": "next-generation-mma-liverpool",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Paddy Pimblett",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Pimblett tapped in BJJ contest weeks out from UFC 324",
-        "url": "https://sports.yahoo.com/articles/paddy-pimblett-details-why-tapped-150619394.html"
+        "title": "Pimblett starts camp for UFC 329",
+        "url": "https://www.lowkickmma.com/paddy-pimblett-injuries-before-ufc-329-camp/"
       },
       {
-        "title": "ESPN Pimblett",
-        "url": "https://africa.espn.com/mma/fighter/news/_/id/4008549"
+        "title": "Pimblett nine days out from UFC 329",
+        "url": "https://agentmma.com/news/85605-paddy-pimblett-sharp-in-camp-9-days-out-from-ufc-329-clash-w"
       },
       {
-        "title": "Next Generation MMA Liverpool",
-        "url": "https://matadorapp.io/gyms/next-generation-mma-liverpool_next-generation-mma-liverpool-la2"
+        "title": "Paddy Pimblett's gym and coach",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-paddy-pimbletts-gym-and-coach-where-does-the-ufc-star-train-who-are-his-teammates/"
       }
     ],
     "status": "found"
@@ -4089,29 +4095,27 @@
     "status": "found"
   },
   "tatsuro-taira": {
-    "also_trains_at": [
-      "Ohashi Gym (Inoue's gym), Yokohama - boxing"
-    ],
-    "as_of": "2026-07-11",
+    "also_trains_at": [],
+    "as_of": "2026-05",
     "confidence": "medium",
-    "evidence": "Tapology lists Taira on the roster of The Paraestra Okinawa (THE BLACKBELT JAPAN Okinawa, Naha), and Wikipedia says he fights out of Naha and started at that gym. A social post mentions boxing work at Inoue's gym. I did not find any report of a move.",
+    "evidence": "Wikipedia and Sherdog say he fights out of The Paraestra Okinawa under Ryota Matsune, where he started in high school; his camp shared updates before UFC 328 (May 2026). No source shows a move.",
     "gym": "the-paraestra-okinawa-naha",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Tatsuro Taira",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
-      {
-        "title": "THE BLACKBELT JAPAN Okinawa (Tapology)",
-        "url": "https://www.tapology.com/gyms/4466-the-paraestra-okinawa"
-      },
       {
         "title": "Tatsuro Taira - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Tatsuro_Taira"
       },
       {
-        "title": "X post on Taira training at Inoue's gym",
-        "url": "https://x.com/AOUREDOO/status/2051389987183018004"
+        "title": "Sherdog: 5 things about Tatsuro Taira",
+        "url": "https://m.sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Tatsuro-Taira-192168"
+      },
+      {
+        "title": "Taira ahead of UFC 328",
+        "url": "https://agentmma.com/news/69672-taira-shows-current-form-ahead-of-ufc-328"
       }
     ],
     "status": "found"

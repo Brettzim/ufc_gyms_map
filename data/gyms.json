@@ -1796,6 +1796,18 @@
     "precision": "legacy",
     "region": null
   },
+  "the-goat-shed-academy-miami": {
+    "added": "2026-12-17",
+    "aliases": [],
+    "cc": "US",
+    "city": "Miami",
+    "country": "United States",
+    "lat": 25.77416,
+    "lon": -80.1936,
+    "name": "The Goat Shed Academy",
+    "precision": "city",
+    "region": "Florida"
+  },
   "the-paraestra-okinawa-naha": {
     "added": "2026-03-26",
     "ai_checked": "2026-12-05",
