@@ -515,6 +515,18 @@
     "precision": "city",
     "region": null
   },
+  "eagles-mma-moscow": {
+    "added": "2026-12-17",
+    "aliases": [],
+    "cc": "RU",
+    "city": "Moscow",
+    "country": "Russia",
+    "lat": 55.62558,
+    "lon": 37.60639,
+    "name": "Eagles MMA",
+    "precision": "city",
+    "region": null
+  },
   "elevation-fight-team-aurora": {
     "added": "2026-03-26",
     "address": "2832 S Havana St, Aurora, CO",
@@ -721,6 +733,18 @@
     "name": "GAEA Project",
     "precision": "exact",
     "region": "São Paulo"
+  },
+  "genesis-training-center-arvada": {
+    "added": "2026-12-17",
+    "aliases": [],
+    "cc": "US",
+    "city": "Arvada",
+    "country": "United States",
+    "lat": 39.80055,
+    "lon": -105.08116,
+    "name": "Genesis Training Center",
+    "precision": "city",
+    "region": "Colorado"
   },
   "glover-teixeira-mma-danbury": {
     "added": "2026-03-26",

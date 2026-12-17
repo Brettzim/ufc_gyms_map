@@ -351,24 +351,20 @@
     "also_trains_at": [],
     "as_of": "2026-11",
     "confidence": "medium",
-    "evidence": "UFC.com lists \"Serra-Longo - Long Island, NY\" and Sherdog (updated after his Nov 2026 fight) lists Serra-Longo Fight Team. No source shows a move away.",
+    "evidence": "Sherdog and UFC.com list Serra-Longo on Long Island; no source shows a camp change before his Nov 2026 loss to Kevin Vallejos.",
     "gym": "serra-longo-fight-team-huntington",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Aljamain Sterling",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC.com Aljamain Sterling",
-        "url": "https://www.ufc.com/athlete/aljamain-sterling"
-      },
-      {
         "title": "Sherdog Aljamain Sterling",
-        "url": "https://www.sherdog.com/fighter/Aljamain-Sterling-66313"
+        "url": "https://www.sherdog.com/fighter/66313"
       },
       {
-        "title": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Aljamain_Sterling"
+        "title": "Vallejos beats Sterling",
+        "url": "https://agentmma.com/news/93167-kevin-vallejos-beats-aljamain-sterling-by-unanimous-decision-for-8th-straight-wi"
       }
     ],
     "status": "found"
@@ -1163,57 +1159,57 @@
   },
   "cory-sandhagen": {
     "also_trains_at": [
-      "Elevation Fight Team (Aurora)",
-      "High Altitude Martial Arts (Aurora)"
+      "High Altitude Martial Arts (Denver)",
+      "Elevation Fight Team (Aurora)"
     ],
-    "as_of": "2026-03-09",
-    "confidence": "medium",
-    "evidence": "Sandhagen co-opened his own gym, Tiger Beetle Martial Arts, in Centennial in Feb 2026 (11211 E Arapahoe Rd); a March 2026 CU Q&A mentions starting his gym there. Tapology lists the gym. No source explicitly confirms the camp base, so this is a judgement call.",
+    "as_of": "2026-05",
+    "confidence": "low",
+    "evidence": "He opened his own gym in Centennial in 2026, the Tiger Beetle gym Brandon Royval now lists. High Altitude Martial Arts says he still trains there, and in May 2026 he hosted Tatsuro Taira for a nine-week camp in Denver with Justin Gaethje. Which gym is his main base is a judgement call.",
     "gym": "tiger-beetle-martial-arts-centennial",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Cory Sandhagen",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Tiger Beetle opening",
-        "url": "https://x.com/CSTodayNews/status/2004047127748751670"
+        "title": "Fightomic Cory Sandhagen",
+        "url": "https://fightomic.com/cory-sandhagen-profile/"
       },
       {
-        "title": "Q&A with Cory Sandhagen",
-        "url": "https://www.colorado.edu/coloradan/2026/03/09/qa-cory-sandhagen-ufc-fighter"
+        "title": "High Altitude MA: Cory Sandhagen",
+        "url": "https://highaltitudema.com/?p=3419"
       },
       {
-        "title": "Tapology Tiger Beetle",
-        "url": "https://www.tapology.com/gyms/15323-tiger-beetle-martial-arts"
+        "title": "Taira's camp with Gaethje and Sandhagen",
+        "url": "https://agentmma.com/news/67037-tatsuro-taira-completes-9-week-camp-with-gaethje-and-sandhagen"
       }
     ],
     "status": "found"
   },
   "curtis-blaydes": {
     "also_trains_at": [
-      "High Altitude Martial Arts"
+      "High Altitude Martial Arts (Denver)"
     ],
-    "as_of": "2026-11",
+    "as_of": "2026-09",
     "confidence": "medium",
-    "evidence": "Recent Sherdog, Fightomic and MMAScene profiles (within the past month) still list Elevation Fight Team as his team. I found no report of a switch. I did not confirm the gym's street address, so the coordinates are the Aurora city centre.",
+    "evidence": "He joined Elevation Fight Team in 2016 and trains with its coaches at High Altitude Martial Arts. UFC.com still shows his first gym, Dutch Style MMA in Illinois, which looks out of date. No source shows a move before his Sept 2026 fight.",
     "gym": "elevation-fight-team-aurora",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Curtis Blaydes",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Sherdog - Curtis Blaydes",
-        "url": "https://www.sherdog.com/fighter/Curtis-Blaydes-172939"
+        "title": "Curtis Blaydes' gym and coach",
+        "url": "https://essentiallysports.com/ufc-mma-news-curtis-blaydes-gym-and-coach-all-about-ufc-stars-training"
       },
       {
-        "title": "Fightomic profile",
-        "url": "https://fightomic.com/curtis-blaydes-profile/"
+        "title": "High Altitude MA: Blaydes' training",
+        "url": "https://highaltitudema.com/?p=3153"
       },
       {
-        "title": "MMAScene profile",
-        "url": "https://www.mmascene.com/fighter/curtis-blaydes-next-fight/"
+        "title": "UFC.com Curtis Blaydes",
+        "url": "https://www.ufc.com/athlete/curtis-blaydes"
       }
     ],
     "status": "found"
@@ -1393,34 +1389,27 @@
     "status": "found"
   },
   "dominick-reyes": {
-    "also_trains_at": [
-      "Cage Combat Academy",
-      "Teixeira MMA & Fitness (Bethel, CT)"
-    ],
-    "as_of": "2026-10-24",
+    "also_trains_at": [],
+    "as_of": "2026-04",
     "confidence": "medium",
-    "evidence": "The UFC.com athlete page (updated recently) lists his gym as Cobra Kai, Victorville, and ESPN and ufcalendar list Joe Stevenson's Cobra Kai as his team. This is a different gym from the previously recorded Cage Combat Academy, his brother's gym where he started. The gym's address is 14845 Monarch Blvd Ste M, Victorville, but I did not confirm exact coordinates, so I used the city centre.",
-    "gym": "cobra-kai-martial-arts-joe-stevensons-cobra-kai-victorville",
+    "evidence": "Reporting says he left Cobra Kai in Victorville for Glover Teixeira's gym in Connecticut, and around UFC 327 (April 2026) he spoke about training alongside Alex Pereira, who also trains there.",
+    "gym": "glover-teixeira-mma-danbury",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Dominick Reyes",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC.com Dominick Reyes",
-        "url": "https://www.ufc.com/athlete/dominick-reyes"
+        "title": "Does Dominick Reyes train with Alex Pereira?",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-does-dominick-reyes-train-with-alex-pereira-coach-gym-teammates-and-more/"
       },
       {
-        "title": "ufcalendar Dominick Reyes",
-        "url": "https://www.ufcalendar.com/fighters/dominick-reyes"
+        "title": "Reyes moves to Glover Teixeira",
+        "url": "https://ca.sports.yahoo.com/news/now-glover-teixeira-dominick-reyes-213524683.html"
       },
       {
-        "title": "ESPN bio",
-        "url": "https://africa.espn.com/mma/fighter/bio/_/id/4233039/dominick-reyes"
-      },
-      {
-        "title": "Cobra Kai Victorville",
-        "url": "https://www.cobrakaivictorville.com/"
+        "title": "SI: Reyes at UFC 327",
+        "url": "https://www.si.com/mma/video/dominick-reyes-gets-josh-hokit-antics-but-chooses-to-be-an-example-ufc327"
       }
     ],
     "status": "found"
@@ -1477,57 +1466,53 @@
   },
   "erin-blanchfield": {
     "also_trains_at": [
-      "MK Muay Thai MMA (Fair Lawn, NJ)",
-      "Silver Fox BJJ MMA (Saddle Brook, NJ)"
+      "MK Muay Thai (Fair Lawn, NJ)",
+      "Silver Fox BJJ (NJ)"
     ],
-    "as_of": "2026-11",
+    "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "Blueprint MMA (updated after her Oct 17, 2026 fight) and other profiles list Renzo Gracie Academy as her current gym. I found no source saying she left. Older articles mention NJ gyms for striking and grappling. The coordinates are approximate and not confirmed from an address in the sources.",
+    "evidence": "Sportskeeda says she trains at Renzo Gracie Academy in Manhattan, with striking at MK Muay Thai and grappling at Silver Fox BJJ in New Jersey. No 2026 source shows a move before her October 2026 fight.",
     "gym": "renzo-gracie-academy-new-york",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Erin Blanchfield",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Erin Blanchfield Record, Stats & Fight History",
-        "url": "https://blueprintmma.com/fighters/erinblanchfield"
+        "title": "Who does Erin Blanchfield train with?",
+        "url": "https://www.sportskeeda.com/mma/erin-blanchfield-training"
       },
       {
-        "title": "Erin Blanchfield - MMA Fanatic",
-        "url": "https://themmafanatic.com/erin-blanchfield/"
+        "title": "Erin Blanchfield's coach and gym",
+        "url": "https://essentiallysports.com/ufc-mma-news-who-is-ufcs-erin-blanchfields-coach-gym-teammates-and-more"
       },
       {
-        "title": "Who Is Erin Blanchfield's Coach? Gym, Teammates",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-who-is-ufcs-erin-blanchfields-coach-gym-teammates-and-more/"
+        "title": "Erin Blanchfield - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Erin_Blanchfield"
       }
     ],
     "status": "found"
   },
   "fatima-kline": {
     "also_trains_at": [
-      "UFC Performance Institute"
+      "Silver Fox BJJ (NJ)"
     ],
-    "as_of": "2026-12",
-    "confidence": "medium",
-    "evidence": "UFC.com athlete page lists \"Trains at: MK Muay Thai\"; Tapology lists her under MK Muay Thai, Fair Lawn NJ (34-02 Broadway), with fights through 2026. A 2024 UFC article noted she also trained at the UPI in Las Vegas. Coordinates are approximate, not geocoded from the address.",
+    "as_of": "2026-07",
+    "confidence": "low",
+    "evidence": "UFC.com has listed her at MK Muay Thai; ESPN lists Silver Fox BJJ as her team. No 2026 camp coverage was found for her July 2026 win over Tabatha Ricci.",
     "gym": "mk-muay-thai-fair-lawn",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Fatima Kline",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC athlete page",
-        "url": "https://www.ufc.com/athlete/fatima-kline"
+        "title": "ESPN Fatima Kline",
+        "url": "https://africa.espn.com/mma/fighter/bio/_/id/5028019/fatima-kline"
       },
       {
-        "title": "Tapology MK Muay Thai",
-        "url": "https://www.tapology.com/gyms/11895-mk-muay-thai"
-      },
-      {
-        "title": "UFC: Built For This",
-        "url": "https://www.ufc.com/news/fatima-kline-built-for-this-ufc-fight-night-dern-vs-ribas-2"
+        "title": "UFCalendar Fatima Kline",
+        "url": "https://www.ufcalendar.com/pl/fighters/fatima-kline"
       }
     ],
     "status": "found"
@@ -2050,30 +2035,18 @@
     "also_trains_at": [
       "Webb Fitness & MMA (Sewell, NJ)"
     ],
-    "as_of": "2026-08",
-    "confidence": "high",
-    "evidence": "UFC.com covered Pyfer starting camp at Marquez MMA in Philadelphia (Feb 2026), and a recent gym feature lists him as training there under John Marquez. He also works at Webb Fitness & MMA in Sewell, NJ. Marquez MMA is listed at 4500 Worth St, Philadelphia; coordinates are approximate.",
+    "as_of": "2026-02",
+    "confidence": "medium",
+    "evidence": "UFC.com covered him starting camp at Marquez MMA in Philadelphia in Feb 2026; this run found no newer camp coverage and no sign of a move.",
     "gym": "marquez-mma-philadelphia",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Joe Pyfer",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
-      {
-        "title": "Photo Gallery | Joe Pyfer Starts Training Camp In Philadelphia",
-        "url": "https://www.ufc.com/gallery/photo-gallery-joe-pyfer-starts-training-camp-philadelphia"
-      },
-      {
-        "title": "Northeast's top UFC gym (Marquez MMA)",
-        "url": "https://jkmma.substack.com/p/got-access-northeasts-top-ufc-gym-what-surprised-me"
-      },
       {
         "title": "Joe Pyfer - Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Joe_Pyfer"
-      },
-      {
-        "title": "Marquez MMA - Apple Maps",
-        "url": "https://maps.apple.com/place?place-id=I797A0E05341867E8"
       }
     ],
     "status": "found"
@@ -2442,24 +2415,24 @@
     "also_trains_at": [],
     "as_of": "2026-06",
     "confidence": "high",
-    "evidence": "Yahoo Sports preview for his June 2026 fight against Kape lists camp at American Top Team (Florida). Tapology and Wikipedia also list Coconut Creek, and Japanese media from Nov 2025 describes him training at ATT headquarters.",
+    "evidence": "Wikipedia lists American Top Team since 2015; he thanked ATT after his Feb 2026 win over Albazi, and a June 2026 preview placed his Kape camp there.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Kyoji Horiguchi",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Kape vs Horiguchi preview",
-        "url": "https://sports.yahoo.com/articles/manel-kape-vs-kyoji-horiguchi-170100823.html"
+        "title": "Kyoji Horiguchi - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kyoji_Horiguchi"
       },
       {
-        "title": "Tapology",
-        "url": "https://www.tapology.com/fightcenter/fighters/19983-kyoji-horiguchi"
+        "title": "Horiguchi breaks hand in Albazi win",
+        "url": "https://agentmma.com/ru/news/149-horiguchi-breaks-hand-in-albazi-victory"
       },
       {
-        "title": "efight ATT",
-        "url": "https://efight.jp/news-20251112_1662719"
+        "title": "UFC.com: Horiguchi, the smiling assassin",
+        "url": "https://www.ufc.com/news/kyoji-horiguchi-smiling-assassin-ufc-vegas-119-flyweight"
       }
     ],
     "status": "found"
@@ -2510,30 +2483,22 @@
   },
   "loneer-kavanagh": {
     "also_trains_at": [],
-    "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "UFC.com (Feb 2026), the gym's own site and a Nov 2026 profile say he trains at Great Britain Top Team in South East London. The earlier Team Oyama, Las Vegas record is not supported.",
+    "as_of": "2026-10",
+    "confidence": "medium",
+    "evidence": "OPRO's profile and other listings say he trains at Great Britain Top Team in London; no source shows a move through his October 2026 fight.",
     "gym": "great-britain-top-team-london",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Lone'er Kavanagh",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Get To Know Lone'er Kavanagh",
-        "url": "https://www.ufc.com/news/get-know-loneer-kavanagh"
+        "title": "OPRO: Who is Lone'er Kavanagh?",
+        "url": "https://www.opro.com/en-eu/blogs/news/who-is-loneer-kavanagh-uk-ufc-fighter"
       },
       {
-        "title": "Lone'er Kavanagh - Great Britain Top Team",
-        "url": "https://www.gbtt.co.uk/our-team/loneer-kavanagh/"
-      },
-      {
-        "title": "Lone'er Kavanagh profile",
-        "url": "https://fightomic.com/loneer-kavanagh-profile/"
-      },
-      {
-        "title": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Lone'er_Kavanagh"
+        "title": "Lone'er Kavanagh - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lone%27er_Kavanagh"
       }
     ],
     "status": "found"
@@ -2853,23 +2818,25 @@
     "status": "found"
   },
   "max-holloway": {
-    "also_trains_at": [],
-    "as_of": "2026-06-19",
-    "confidence": "medium",
-    "evidence": "June 2026 reports say Holloway ran his UFC 329 camp in Hawaii, with Jack Della Maddalena traveling there to train with him. The sources don't name the gym, so Gracie Technics rests on the earlier record.",
+    "also_trains_at": [
+      "Tactical Strength (Honolulu)"
+    ],
+    "as_of": "2026-06",
+    "confidence": "low",
+    "evidence": "His UFC 329 camp (mid 2026) ran in Hawaii with Jack Della Maddalena brought in. Older profiles say he works with striking coach Ivan Flores and jiu-jitsu coach Rylen Lizares of Gracie Technics, with strength work at Tactical Strength; no 2026 source names the gym.",
     "gym": "gracie-technics-honolulu",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Max Holloway",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Max Holloway enlists ex-welterweight champion (Yardbarker)",
-        "url": "https://www.yardbarker.com/mma/articles/max_holloway_enlists_ex_welterweight_champion_to_prepare_for_conor_mcgregor_fight/s1_17730_44026344"
+        "title": "Holloway trains with Della Maddalena",
+        "url": "https://agentmma.com/news/81405-max-holloway-training-with-jack-della-maddalena-ahead-of-mcgregor-bout-at-ufc-32"
       },
       {
-        "title": "Holloway training with JDM for McGregor bout",
-        "url": "https://bloodyelbow.com/2026/06/19/max-holloway-drops-footage-and-comments-on-training-with-jack-della-maddalena-for-conor-mcgregor-bout/"
+        "title": "Where does Max Holloway train?",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-where-does-max-holloway-train-gym-coaches-and-more-about-the-ex-ufc-champs-training"
       }
     ],
     "status": "found"
@@ -3743,18 +3710,22 @@
   },
   "rose-namajunas": {
     "also_trains_at": [],
-    "as_of": "2026-01-02",
+    "as_of": "2026-04",
     "confidence": "low",
-    "evidence": "Search quota ran out before I found a source that confirms the gym. A Jan 2026 camp story for UFC 324 mentions an Olympic taekwondo medalist joining her camp but doesn't name the gym. Wikipedia lists 303 Training Center only as a past team (2016–2020). I'm keeping the previous record on the strength of her long association with Trevor Wittman's gym.",
-    "gym": "303-training-center-westminster",
+    "evidence": "ESPN lists her team as Genesis Training Center and Sportskeeda places it in Arvada, Colorado; Wikipedia lists 303 Training Center only for 2016-2020. She was cleared to train in April 2026 after eye surgery.",
+    "gym": "genesis-training-center-arvada",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Rose Namajunas",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Rose Namajunas reveals secret weapon for UFC 324 camp",
-        "url": "https://bloodyelbow.com/2026/01/02/rose-namajunas-reveals-secret-weapon-for-ufc-324-fight-that-may-set-up-valentina-shevchenko-showdown/"
+        "title": "ESPN Rose Namajunas",
+        "url": "https://www.espn.com/mma/fighter/_/id/3032973"
+      },
+      {
+        "title": "Who trained Rose Namajunas?",
+        "url": "https://sportskeeda.com/mma/rose-namajunas-trainer"
       },
       {
         "title": "Rose Namajunas - Wikipedia",
@@ -3791,32 +3762,24 @@
   },
   "sean-brady": {
     "also_trains_at": [
-      "Marquez MMA"
+      "Marquez MMA (Philadelphia)"
     ],
     "as_of": "2026-05",
-    "confidence": "medium",
-    "evidence": "Recent coverage ahead of his May 2026 UFC 328 fight vs Buckley says he trains at Renzo Gracie Philly under Daniel Gracie. Older UFC coverage (2022) placed him at Marquez MMA in the same Gracie-Marquez camp.",
+    "confidence": "low",
+    "evidence": "Coverage before his May 2026 fight with Buckley placed him at Renzo Gracie Philly under Daniel Gracie, alongside Marquez MMA. This run found no newer camp coverage; Din Thomas was due to corner his planned Nov 2026 Bonfim fight, which he left with a staph infection.",
     "gym": "renzo-gracie-philly-philadelphia",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Sean Brady",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Philadelphia UFC fans finally get new event coming this summer",
-        "url": "https://973espn.com/philadelphia-ufc-new-this-summer/"
+        "title": "Din Thomas to corner Sean Brady",
+        "url": "https://www.lowkickmma.com/din-thomas-retirement-u-turn-sean-brady/"
       },
       {
-        "title": "When Is Sean Brady's Next Fight?",
-        "url": "https://sports.betmgm.com/en/blog/ufc/when-is-sean-brady-next-fight-bm05/"
-      },
-      {
-        "title": "Renzo Gracie Philly",
-        "url": "http://renzograciephiladelphia.com/"
-      },
-      {
-        "title": "Photo Gallery Sean Brady Trains For UFC 280",
-        "url": "https://www.ufc.com/gallery/photo-gallery-sean-brady-trains-ufc-280-oliveira-makhachev-abu-dhabi"
+        "title": "UFC.com: Bonfim (Brady bout context)",
+        "url": "https://www.ufc.com/news/gabriel-bonfim-primed-his-biggest-test-ufc-vegas-118"
       }
     ],
     "status": "found"
@@ -3867,18 +3830,26 @@
   },
   "sergei-pavlovich": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": "2026-06",
     "confidence": "medium",
-    "evidence": "An EssentiallySports profile says Pavlovich trained at AKA under Javier Mendez. I found no source showing a move. My search quota ran out before I could look for recent camp coverage, so this rests on older listings.",
-    "gym": "aka-american-kickboxing-academy-san-jose",
+    "evidence": "His camp for the May 2026 Teixeira fight finished in Moscow, and two weeks later he was sparring at Eagles MMA; Sherdog lists his team as Eagles MMA Moscow. He trained at AKA earlier in his career.",
+    "gym": "eagles-mma-moscow",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Sergei Pavlovich",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Sergei Pavlovich's gym and coaches - EssentiallySports",
-        "url": "https://www.essentiallysports.com/ufc-mma-news-did-sergei-pavlovich-train-with-khabib-nurmagomedov-at-aka-what-did-the-russian-hw-star-say-about-ufc-legend/"
+        "title": "Pavlovich completes final Moscow training",
+        "url": "https://agentmma.com/news/75831-sergey-pavlovich-completes-final-moscow-training-heads-to-china-for-next-bout"
+      },
+      {
+        "title": "Pavlovich back in the gym at Eagles MMA",
+        "url": "https://agentmma.com/news/80029-pavlovich-already-back-in-the-gym-ragdolls-training-partner-with-raw-power-days"
+      },
+      {
+        "title": "Sherdog Sergei Pavlovich",
+        "url": "https://www.sherdog.com/fighter/Sergei-Pavlovich-184051"
       }
     ],
     "status": "found"
@@ -4496,44 +4467,44 @@
     "also_trains_at": [
       "China Top Team (Beijing)"
     ],
-    "as_of": "2026-10",
-    "confidence": "medium",
-    "evidence": "UFC.com Shanghai fight-week piece shows her training at Team Alpha Male in Sacramento; Wikipedia lists Team Alpha Male (2021–present) as of Oct 2026. No source showing a move.",
+    "as_of": "2026-08",
+    "confidence": "low",
+    "evidence": "Wikipedia lists Team Alpha Male (2021-present). This run found no 2026 camp coverage for her August 2026 loss to Denise Gomes.",
     "gym": "team-alpha-male-sacramento",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Yan Xiaonan",
-    "researched_at": "2026-12-06",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Yan Xiaonan Has Her Sights Set On The Title",
-        "url": "https://www.ufc.com/news/yan-xiaonan-has-her-sights-set-on-the-title-ufc-shanghai"
-      },
-      {
         "title": "Yan Xiaonan - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Xiaonan_Yan"
+        "url": "https://en.wikipedia.org/wiki/Yan_Xiaonan"
       }
     ],
     "status": "found"
   },
   "yana-santos": {
     "also_trains_at": [],
-    "as_of": "2026-11",
+    "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "UFC.com athlete page (updated after her Oct 31, 2026 fight) lists \"Trains at: American Top Team\", and she says she and husband Thiago Santos moved to Florida to train there. The page doesn't name the specific location; Coconut Creek is the ATT headquarters and the previously recorded site. Tapology still lists the outdated Fight Spirit Gym.",
+    "evidence": "UFC.com and Fightomic say she trains at American Top Team in Coconut Creek; no source shows a move before her Oct 2026 fight with Luana Santos.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Yana Santos",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Yana Santos UFC athlete page",
+        "title": "UFC.com Yana Santos",
         "url": "https://www.ufc.com/athlete/yana-santos"
       },
       {
-        "title": "Tapology Yana Santos",
-        "url": "https://www.tapology.com/fightcenter/fighters/19820-yana-kunitskaya-foxy"
+        "title": "Fightomic Yana Santos",
+        "url": "https://fightomic.com/yana-santos-profile/"
+      },
+      {
+        "title": "UFC.com: Yana Santos pain-free",
+        "url": "https://www.ufc.com/news/yana-santos-pain-free-and-ready-shine-ufc-vegas-123"
       }
     ],
     "status": "found"
