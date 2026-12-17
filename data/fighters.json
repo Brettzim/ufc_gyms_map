@@ -87,29 +87,19 @@
     "status": "found"
   },
   "aiemann-zahabi": {
-    "also_trains_at": [
-      "Montreal Wrestling Club"
-    ],
-    "as_of": "2026-06-11",
+    "also_trains_at": [],
+    "as_of": "2026-06",
     "confidence": "high",
-    "evidence": "CTV News (June 2026) pictured him training at Tristar Gym ahead of UFC Freedom 250. UFC.com's feature says he learned under his brother Firas at Tristar and did camp rounds at the Montreal Wrestling Club.",
+    "evidence": "Canadian Press placed him training at Tristar Gym in Montreal, under his brother Firas, before his June 2026 White House fight with Sean O'Malley.",
     "gym": "tristar-gym-montreal",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Aiemann Zahabi",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "CTV News: Zahabi set for fight on White House lawn",
-        "url": "https://www.ctvnews.ca/sports/article/canadas-aiemann-zahabi-set-for-fight-on-white-house-lawn-for-trumps-ufc-birthday/"
-      },
-      {
-        "title": "UFC: Aiemann Zahabi The Full Story",
-        "url": "https://www.ufc.com/news/aiemann-zahabi-the-full-story-ufc-freedom-250"
-      },
-      {
-        "title": "Wikipedia: Aiemann Zahabi",
-        "url": "https://en.wikipedia.org/wiki/Aiemann_Zahabi"
+        "title": "Canadian Press: Zahabi set for White House fight",
+        "url": "https://www.castanetkamloops.net/news/Sports/619162/Canadas-Aiemann-Zahabi-set-for-fight-on-White-House-lawn-for-Trumps-UFC-birthday"
       }
     ],
     "status": "found"
@@ -297,20 +287,20 @@
     "also_trains_at": [],
     "as_of": "2026-08",
     "confidence": "medium",
-    "evidence": "UFC.com lists her as training at Academia Ribas Family / Team LJ Combat. A March 2026 No Ataque article says she trains at Ribas Family in Varginha, Minas Gerais, under Marcelo Ribas. The exact street address wasn't found, so the coordinates are the city centre.",
+    "evidence": "UFC.com lists Academia Ribas Family / Team LJ Combat, and Fightomic says she fights out of Ribas Family in Varginha under Marcelo Ribas.",
     "gym": "ribas-family-varginha",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Alexia Thainara",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC athlete page",
+        "title": "UFC.com Alexia Thainara",
         "url": "https://www.ufc.com/athlete/alexia-thainara"
       },
       {
-        "title": "No Ataque",
-        "url": "https://noataque.com.br/lutas/noticia/2026/03/28/carioca-radicada-em-minas-alexia-tainara-alcanca-terceira-vitoria-no-ufc/"
+        "title": "Fightomic Alexia Thainara",
+        "url": "https://fightomic.com/alexia-thainara-profile/"
       }
     ],
     "status": "found"
@@ -472,25 +462,19 @@
     "status": "found"
   },
   "amir-albazi": {
-    "also_trains_at": [
-      "Atrius Training Center (Dubai)"
-    ],
+    "also_trains_at": [],
     "as_of": "2026-11",
-    "confidence": "medium",
-    "evidence": "A UFC.com preview for UFC Qatar (after his Feb 2026 Meta APEX fight) says Albazi recently switched training and returned to the UK to work with Great Britain Top Team under Brad Pickett and Ash Grimshaw. Earlier, before the Feb 2026 fight, he said he had camped at Atrius Training Center in Dubai. Nothing found shows him at Las Vegas Combat Club. I could not confirm the exact date of the UFC.com article.",
+    "confidence": "high",
+    "evidence": "UFC.com, updated after his Nov 2026 win over Alessandro Costa, lists Great Britain Top Team.",
     "gym": "great-britain-top-team-london",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Amir Albazi",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Amir Albazi Wants To Show He's Still That Guy",
-        "url": "https://www.ufc.com/news/amir-albazi-wants-show-hes-still-guy-ufc-qatar"
-      },
-      {
-        "title": "UFC Vegas 113: Amir Albazi media day interview",
-        "url": "https://sports.yahoo.com/videos/ufc-vegas-113-amir-albazi-224743752.html"
+        "title": "UFC.com Amir Albazi",
+        "url": "https://www.ufc.com/athlete/amir-albazi"
       }
     ],
     "status": "found"
@@ -548,38 +532,28 @@
   },
   "anthony-hernandez": {
     "also_trains_at": [
-      "UFC Performance Institute (Las Vegas)",
-      "Xtreme Couture (Las Vegas, with Sean Strickland)",
-      "Marinoble's Martial Arts (Roseville)"
+      "UFC Performance Institute (Las Vegas)"
     ],
-    "as_of": "2026-07",
+    "as_of": "2026-08",
     "confidence": "medium",
-    "evidence": "Sherdog (camp for the Aug 2026 UFC Sacramento fight) says he trains at MMA Gold Fight Team in California, with much of camp at the UPI in Vegas; Sherdog, Wikipedia and a 2026 profile list MMA Gold (El Dorado Hills). No source found showing Team Alpha Male as his gym. The UFC.com page lists \"Team Fluffy\".",
+    "evidence": "Fightomic and other profiles say he trains with MMA Gold Fight Team in El Dorado Hills after coming up at Marinoble's Martial Arts; UFC.com lists \"Team Fluffy\". He fought Gregory Rodrigues in Aug 2026.",
     "gym": "mma-gold-fight-team-el-dorado-hills",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Anthony Hernandez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Sherdog: Hernandez praises Strickland",
-        "url": "https://www.sherdog.com/news/news/Anthony-Hernandez-praises-former-foe-Sean-Strickland-Hes-a-cool-dude-201695"
-      },
-      {
-        "title": "Fightomic profile",
+        "title": "Fightomic Anthony Hernandez",
         "url": "https://fightomic.com/anthony-hernandez-profile/"
       },
       {
-        "title": "Sherdog fighter page",
-        "url": "https://www.sherdog.com/fighter/Anthony-Hernandez-86783"
-      },
-      {
-        "title": "MMA Gold Fight Team listing (1117 Windfield Way)",
-        "url": "https://local.yahoo.com/info-208309100-mma-gold-fight-team-el-dorado-hills/"
-      },
-      {
-        "title": "UFC.com",
+        "title": "UFC.com Anthony Hernandez",
         "url": "https://www.ufc.com/athlete/anthony-hernandez"
+      },
+      {
+        "title": "Anthony Hernandez - Wikipedia",
+        "url": "https://wikipedia.com/wiki/Anthony_Hernandez"
       }
     ],
     "status": "found"
@@ -663,30 +637,22 @@
   },
   "azamat-murzakanov": {
     "also_trains_at": [],
-    "as_of": "2026-11",
+    "as_of": "2026-10",
     "confidence": "high",
-    "evidence": "UFC.com lists \"Trains at: K Dojo Warrior Tribe\"; Fightomic and ufcalendar place the gym (head coach Murat Keshtov) in Fairfield, NJ. No source links him to Gorets MMA in Makhachkala.",
+    "evidence": "UFC.com lists K Dojo Warrior Tribe, and Fightomic places it in Fairfield, NJ, under head coach Murat Keshtov.",
     "gym": "k-dojo-warrior-tribe-fairfield",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Azamat Murzakanov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC athlete page",
+        "title": "UFC.com Azamat Murzakanov",
         "url": "https://www.ufc.com/athlete/azamat-murzakanov"
       },
       {
-        "title": "Fightomic profile",
+        "title": "Fightomic Azamat Murzakanov",
         "url": "https://fightomic.com/azamat-murzakanov-profile/"
-      },
-      {
-        "title": "ufcalendar",
-        "url": "https://www.ufcalendar.com/fighters/azamat-murzakanov"
-      },
-      {
-        "title": "Blueprint MMA",
-        "url": "https://blueprintmma.com/fighters/azamatmurzakanov"
       }
     ],
     "status": "found"
@@ -795,32 +761,28 @@
   },
   "bogdan-guskov": {
     "also_trains_at": [
-      "American Top Team"
+      "American Top Team (Coconut Creek)"
     ],
-    "as_of": "2026-11",
+    "as_of": "2026-07",
     "confidence": "high",
-    "evidence": "UFC.com athlete page (recent) lists \"Trains at: Gor MMA\", and Sherdog (July 2026, UFC Abu Dhabi week) says Guskov trains at Gor MMA under Gor Azizyan. The gym is in Moscow (Shvernika St 11k1 per Tapology). ATT is only occasional camp time.",
+    "evidence": "UFC.com lists Gor MMA, and Fightomic says he fights out of GOR MMA in Moscow under head coach Gor Azizyan; he fought Ankalaev in July 2026. Wikipedia also mentions American Top Team.",
     "gym": "gor-mma-moscow",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Bogdan Guskov",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC athlete page",
+        "title": "UFC.com Bogdan Guskov",
         "url": "https://www.ufc.com/athlete/bogdan-guskov"
       },
       {
-        "title": "Sherdog",
-        "url": "https://www.sherdog.com/news/news/Bogdan-Guskov-calls-Valter-Walker-a-moron-after-wild-training-camp-prank-201939"
-      },
-      {
-        "title": "Tapology GOR MMA",
-        "url": "https://www.tapology.com/gyms/9271-gor-mma"
-      },
-      {
-        "title": "Fightomic profile",
+        "title": "Fightomic Bogdan Guskov",
         "url": "https://fightomic.com/bogdan-guskov-profile/"
+      },
+      {
+        "title": "Bogdan Guskov - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bogdan_Guskov"
       }
     ],
     "status": "found"
@@ -1085,28 +1047,24 @@
   },
   "christian-leroy-duncan": {
     "also_trains_at": [
-      "Team Renegade"
+      "Team Renegade (Birmingham)"
     ],
-    "as_of": "2026-11",
+    "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "UFC.com athlete page lists \"Trains at: Range Martial Arts Academy\"; coach Mark Weir. He fights out of Gloucester; one profile says he splits camps with Team Renegade. The gym's city is inferred from his Gloucester base, and its street address was not verified.",
+    "evidence": "UFC.com, updated after his Oct 2026 fight with Brendan Allen, lists Range Martial Arts Academy.",
     "gym": "range-martial-arts-academy-gloucester",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Christian Leroy Duncan",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC athlete page",
+        "title": "UFC.com Christian Leroy Duncan",
         "url": "https://www.ufc.com/athlete/christian-leroy-duncan"
       },
       {
-        "title": "Fightomic profile",
-        "url": "https://fightomic.com/christian-leroy-duncan-profile/"
-      },
-      {
-        "title": "Ringside24",
-        "url": "https://ringside24.com/en/persons/christian-leroy-duncan/"
+        "title": "Christian Leroy Duncan - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Christian_Leroy_Duncan"
       }
     ],
     "status": "found"
@@ -2409,22 +2367,26 @@
   },
   "leon-edwards": {
     "also_trains_at": [],
-    "as_of": "2026-03-26",
+    "as_of": "2025-11",
     "confidence": "medium",
-    "evidence": "I found no evidence that Leon Edwards has left Team Renegade. His brother Fabian's Wikipedia page still lists Team Renegade BJJ & MMA (2015–present). My searches turned up no newer source that confirms Leon's own camp, so I'm keeping the earlier record.",
+    "evidence": "He trains at Team Renegade in Birmingham under Dave Lovell; it became his MMA gym after his UTC gym closed in 2018. UFC.com still shows UTC, which looks out of date. His last fight was Nov 2025.",
     "gym": "team-renegade-birmingham",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Leon Edwards",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Fabian Edwards - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Fabian_Edwards"
+        "title": "What gym does Leon Edwards train at?",
+        "url": "https://www.sportskeeda.com/mma/what-gym-does-leon-edwards-train-at"
       },
       {
-        "title": "Leon Edwards - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Leon_Edwards"
+        "title": "UFC.com: Team Renegade and Leon Edwards",
+        "url": "https://www.ufc.com/news/team-renegade-hopes-breed-champs-positively-impact-community-leon-edwards"
+      },
+      {
+        "title": "UFC.com Leon Edwards",
+        "url": "https://www.ufc.com/athlete/leon-edwards"
       }
     ],
     "status": "found"
@@ -2772,18 +2734,31 @@
     "status": "found"
   },
   "mauricio-ruffy": {
-    "also_trains_at": [],
-    "as_of": null,
-    "confidence": "low",
-    "evidence": "Imported from the original Grok dataset (no web search).",
-    "gym": "chute-boxe-diego-lima-sao-paulo",
-    "last_attempt": "2026-12-05",
-    "last_attempt_note": "I could only run one search, and it returned no source that confirms his current gym. A Feb 2026 Yahoo Sports interview ties him to Fighting Nerds, but he dodged the question of whether his next camp would be there. It said nothing about Chute Boxe Diego Lima.",
-    "method": "legacy",
-    "model": "grok-3",
-    "name": "Mauricio Ruffy",
-    "researched_at": "2026-03-26",
-    "sources": [],
+    "also_trains_at": [
+      "Bangtao Muay Thai & MMA (Phuket)"
+    ],
+    "as_of": "2026-09",
+    "confidence": "medium",
+    "evidence": "He announced he was leaving the Fighting Nerds in May 2026. His camps for Fiziev, then Tsarukyan at UFC 331 (Sept 2026), were run in Australia at Freestyle MMA with Alexander Volkanovski's team, and he has called it his home in Australia.",
+    "gym": "freestyle-fighting-gym-freestyle-mma-performance-centre-port-kembla-wollongong",
+    "method": "ai",
+    "model": "claude-code-session",
+    "name": "Maurício Ruffy",
+    "researched_at": "2026-12-17",
+    "sources": [
+      {
+        "title": "Ruffy announces departure from Fighting Nerds",
+        "url": "https://agentmma.com/news/72041-mauricio-ruffy-announces-departure-from-fighting-nerds-team"
+      },
+      {
+        "title": "Cageside Press: Ruffy's UFC 331 camp",
+        "url": "https://cagesidepress.com/2026/09/18/ufc-331-mauricio-ruffy-special-camp/"
+      },
+      {
+        "title": "Ruffy's Australia camp before Tsarukyan",
+        "url": "https://mmasucka.com/news/mauricio-ruffy-details-australia-training-camp-ahead-of-arman-tsarukyan-fight/"
+      }
+    ],
     "status": "found"
   },
   "max-holloway": {
@@ -2924,55 +2899,40 @@
     "also_trains_at": [
       "Core MMA (Hamilton, NZ)"
     ],
-    "as_of": "2026-04",
+    "as_of": "2026-12",
     "confidence": "high",
-    "evidence": "NZ Herald (April 2026) describes her camp at American Top Team in Coconut Creek, Florida, for the Mayra Bueno Silva fight. Her post-fight interview also credits ATT coaches and teammates. Coach Carlo Meister of Core MMA (Hamilton) still corners her on fight nights.",
+    "evidence": "UFC.com, updated after her Dec 2026 fight with Jacqueline Cavalcanti, lists American Top Team, and ESPN lists the same team.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Michelle Montague",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "NZ Herald: Montague on fighting ex-teammate Mayra Bueno Silva",
-        "url": "https://www.nzherald.co.nz/sport/ufc/ufc-kiwi-michelle-montague-on-fighting-ex-teammate-mayra-bueno-silva-for-chance-at-rankings/JZRWHKMVAFHYFBMXD53AK4CWZA/"
+        "title": "UFC.com Michelle Montague",
+        "url": "https://www.ufc.com/athlete/michelle-montague"
       },
       {
-        "title": "UFC Vegas 116: Michelle Montague post-fight interview",
-        "url": "https://sports.yahoo.com/videos/ufc-vegas-116-michelle-montague-004325013.html"
-      },
-      {
-        "title": "NZ Herald: Montague signs with UFC",
-        "url": "https://www.nzherald.co.nz/sport/ufc/ufc-michelle-montague-becomes-first-new-zealand-woman-to-sign-with-promotion/F7B56QG23VF47OER3752CWBZDQ/"
+        "title": "ESPN Michelle Montague",
+        "url": "https://africa.espn.com/mma/fighter/_/id/4916259/michelle-montague"
       }
     ],
     "status": "found"
   },
   "mike-malott": {
-    "also_trains_at": [
-      "House of Champions",
-      "Team Alpha Male"
-    ],
-    "as_of": "2026-11",
+    "also_trains_at": [],
+    "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "The UFC.com athlete page (recently updated) lists \"Trains at: Niagara Top Team\". A 2022 article says he trains at Niagara Top Team in St. Catharines. Wikipedia also lists House of Champions and Ouroboros BJJ as teams.",
+    "evidence": "UFC.com, updated after his Oct 2026 fight with Joaquin Buckley, lists Niagara Top Team.",
     "gym": "niagara-top-team-st-catharines",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Mike Malott",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
         "title": "UFC.com Mike Malott",
         "url": "https://www.ufc.com/athlete/mike-malott"
-      },
-      {
-        "title": "Malott set for UFC debut",
-        "url": "https://panow.com/2022/04/08/canadian-welterweight-proper-mike-malott-set-for-ufc-debut/"
-      },
-      {
-        "title": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Mike_Malott"
       }
     ],
     "status": "found"
@@ -3343,29 +3303,32 @@
   },
   "quillan-salkilld": {
     "also_trains_at": [
-      "Syndicate MMA (Las Vegas)",
-      "UFC Performance Institute (Las Vegas)"
+      "Syndicate MMA (Las Vegas)"
     ],
     "as_of": "2026-08",
-    "confidence": "medium",
-    "evidence": "He is Perth-based and split his Gamrot camp between Perth and Las Vegas, finishing it at Syndicate MMA and the UFC PI. The UFC's Perth MMA feature links him to the Perth scene at Scrappy MMA. I didn't find a source that names his Perth gym explicitly, so that part is inferred.",
-    "gym": "scrappy-mma-perth",
+    "confidence": "high",
+    "evidence": "UFC.com, updated after his Aug 2026 fight with Gamrot, lists Luistro Combat Academy, and ESPN lists the same team. Coach Romel Luistro has trained him since he was 17; the academy is in Cloverdale, a Perth suburb. Earlier records named Scrappy MMA, which no current source supports.",
+    "gym": "luistro-combat-academy-perth",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Quillan Salkilld",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Perth | The New MMA Hot Bed In Australia",
-        "url": "https://www.ufc.com/news/perth-new-mma-hot-bed-australia-della-maddalena-erceg-salkilld"
+        "title": "UFC.com Quillan Salkilld",
+        "url": "https://www.ufc.com/athlete/quillan-salkilld"
       },
       {
-        "title": "Quillan Salkilld called for biggest test against Gamrot",
-        "url": "https://www.australianmma.com.au/post/quillan-salkilld-called-for-biggest-test-against-gamrot"
+        "title": "ESPN Quillan Salkilld",
+        "url": "https://africa.espn.com/mma/fighter/bio/_/id/5157667/quillan-salkilld"
       },
       {
-        "title": "UFC Fight Night: Salkilld eyes breakthrough vs Gamrot",
-        "url": "https://daijiworld.com/news/newsDisplay?newsID=1322101"
+        "title": "Meet Romel Luistro, Salkilld's coach",
+        "url": "https://www.australianmma.com.au/post/meet-romel-luistro-the-coach-behind-ufc-fighters-cody-haddon-quillan-salkilld"
+      },
+      {
+        "title": "Luistro Combat Academy",
+        "url": "https://luistro.gymdesk.com/"
       }
     ],
     "status": "found"
@@ -3944,33 +3907,20 @@
   },
   "tabatha-ricci": {
     "also_trains_at": [
-      "Knuckleheadz Boxing",
-      "Black House MMA (Gardena)"
+      "Knuckleheadz Boxing"
     ],
     "as_of": "2026-07",
-    "confidence": "high",
-    "evidence": "UFC.com lists her as training at Paragon BJJ / Knuckleheadz Boxing, and she is a BJJ instructor at Paragon in Ventura. Wikipedia, ESPN and Blueprint MMA agree. The earlier American Top Team record appears to have come from her opponent's entry on Tapology (Pennington), so it is likely wrong.",
+    "confidence": "medium",
+    "evidence": "UFC.com, updated after her July 2026 fight with Fatima Kline, lists Paragon BJJ / Knuckleheadz Boxing.",
     "gym": "paragon-bjj-ventura",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Tabatha Ricci",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "UFC athlete page",
+        "title": "UFC.com Tabatha Ricci",
         "url": "https://www.ufc.com/athlete/tabatha-ricci"
-      },
-      {
-        "title": "Blueprint MMA",
-        "url": "https://blueprintmma.com/fighters/tabatharicci"
-      },
-      {
-        "title": "Fightomic profile",
-        "url": "https://fightomic.com/tabatha-ricci-profile/"
-      },
-      {
-        "title": "Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Tabatha_Ricci"
       }
     ],
     "status": "found"
@@ -4118,30 +4068,22 @@
   },
   "tracy-cortez": {
     "also_trains_at": [],
-    "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "She left Fight Ready (Scottsdale) after coach Defranco retired and relocated to the UFC Performance Institute in Mexico City for her July 2026 UFC 329 camp. The UFC.com athlete page (updated about 9 days before 2026-12-05) lists \"Trains at: UFC Performance Institute Mexico City\". I found no source linking her to MMA Lab.",
+    "as_of": "2026-07",
+    "confidence": "medium",
+    "evidence": "UFC.com, updated after her July 2026 fight with Wang Cong, lists UFC Performance Institute Mexico City. Older interviews say most of her training was at Fight Ready in Scottsdale.",
     "gym": "ufc-performance-institute-mexico-city-mexico-city",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Tracy Cortez",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Tracy Cortez - UFC",
+        "title": "UFC.com Tracy Cortez",
         "url": "https://www.ufc.com/athlete/tracy-cortez"
       },
       {
-        "title": "Why Tracy Cortez left Fight Ready team ahead of UFC 329",
-        "url": "https://www.sherdog.com/news/news/Why-Tracy-Cortez-left-Fight-Ready-team-ahead-of-UFC-329-201751"
-      },
-      {
-        "title": "Cortez Prepares For UFC 329 At UFC PI Mexico City",
-        "url": "https://www.ufc.com/photo-gallery-tracy-cortez-trains-ufc-329"
-      },
-      {
-        "title": "Tracy Cortez StrikeSheet",
-        "url": "https://strikesheet.app/fighters/tracy-cortez/"
+        "title": "Tracy Cortez interview",
+        "url": "https://recapio.com/digest/tracy-cortez-tells-all-her-journey-to-the-ufc-biggest-challenges-what-s-next-for-her-in-the-cage-by-"
       }
     ],
     "status": "found"
@@ -4373,19 +4315,29 @@
     "status": "found"
   },
   "wang-cong": {
-    "also_trains_at": [],
+    "also_trains_at": [
+      "UFC Performance Institute Shanghai"
+    ],
     "as_of": "2026-10",
-    "confidence": "medium",
-    "evidence": "Sherdog reports that Wang's preparation for her UFC 332 fight (Oct 3, 2026) included sparring at Sacramento-based Team Alpha Male.",
+    "confidence": "low",
+    "evidence": "Her camp for UFC 332 (Oct 2026) included sparring at Team Alpha Male in Sacramento, where she says she is treated like one of the boys. UFC.com lists UFC PI Shanghai, so which is her base is a judgement call.",
     "gym": "team-alpha-male-sacramento",
     "method": "ai",
-    "model": "claude-sonnet-5-5",
+    "model": "claude-code-session",
     "name": "Wang Cong",
-    "researched_at": "2026-12-05",
+    "researched_at": "2026-12-17",
     "sources": [
       {
-        "title": "Cong Wang says teammates go harder on her: 'Treated like boys'",
-        "url": "https://www.sherdog.com/news/news/Cong-Wang-says-teammates-go-harder-on-her-Treated-like-boys-203037"
+        "title": "Wang on sparring at Team Alpha Male",
+        "url": "https://boxingnews.com/news/wang-sparring-team-alpha-male/"
+      },
+      {
+        "title": "UFC.com Wang Cong",
+        "url": "https://www.ufc.com/athlete/wang-cong"
+      },
+      {
+        "title": "UFC.com: Wang Cong before UFC 332",
+        "url": "https://www.ufc.com/news/wang-cong-the-joker-eyes-the-last-laugh-ufc-332"
       }
     ],
     "status": "found"

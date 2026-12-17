@@ -1078,6 +1078,18 @@
     "precision": "legacy",
     "region": null
   },
+  "luistro-combat-academy-perth": {
+    "added": "2026-12-17",
+    "aliases": [],
+    "cc": "AU",
+    "city": "Perth",
+    "country": "Australia",
+    "lat": -31.9559,
+    "lon": 115.86058,
+    "name": "Luistro Combat Academy",
+    "precision": "city",
+    "region": "Western Australia"
+  },
   "manchester-top-team-manchester": {
     "added": "2026-03-26",
     "ai_checked": "2026-12-05",
