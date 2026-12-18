@@ -506,20 +506,29 @@
   },
   "ante-delija": {
     "also_trains_at": [
+      "Aspinall BJJ (Wigan)",
       "UFK Gladiator Maro Perak (Croatia)"
     ],
     "as_of": "2026-02",
     "confidence": "medium",
-    "evidence": "UFC.com lists UFK Gladiator Maro Perak / Aspinall BJJ; he moved to the Wigan area to train with Tom Aspinall.",
-    "gym": "aspinall-bjj-wigan",
+    "evidence": "An Agent MMA report before his Feb 2026 rematch with Spivac says he did his camp at Team Kaobon with Tom Aspinall's team; the Independent calls him Aspinall's teammate and training partner of about 18 months. UFC.com lists his Croatian gym and Aspinall BJJ.",
+    "gym": "team-kaobon-liverpool",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ante Delija",
-    "research_row": "fighter_gyms_202612.csv:14040feccc4e",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:be193a7cb858",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Ante Delija",
+        "title": "Agent MMA: Delija ahead of the Spivac bout (camp at Team Kaobon)",
+        "url": "https://agentmma.com/pt/news/479-delija-disputes-eye-poke-loss-ahead-of-spivac-bout"
+      },
+      {
+        "title": "The Independent via AOL: Tom Aspinall teammate Ante Delija",
+        "url": "https://www.aol.com/articles/tom-aspinall-teammate-ante-delija-162024283.html"
+      },
+      {
+        "title": "UFC.com: Ante Delija",
         "url": "https://www.ufc.com/athlete/ante-delija"
       }
     ],
@@ -1826,19 +1835,23 @@
   },
   "jacqueline-cavalcanti": {
     "also_trains_at": [],
-    "as_of": "2026-12",
+    "as_of": "2026",
     "confidence": "high",
-    "evidence": "UFC.com, updated after her Dec 2026 win over Michelle Montague, lists Syndicate MMA.",
+    "evidence": "UFC.com's UFC Vegas 117 feature has her in Las Vegas training at Syndicate MMA; Sherdog notes an earlier camp split with Team Domingos.",
     "gym": "syndicate-mma-las-vegas",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Jacqueline Cavalcanti",
-    "research_row": "fighter_gyms_202612.csv:614a9ba3ddc5",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:49f13897dd0d",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Jacqueline Cavalcanti",
-        "url": "https://www.ufc.com/athlete/jacqueline-cavalcanti"
+        "title": "UFC.com: Jacqueline Cavalcanti, I'm ready for the top 5 (UFC Vegas 117)",
+        "url": "https://www.ufc.com/news/jacqueline-cavalcanti-im-ready-top-5-ufc-vegas-117"
+      },
+      {
+        "title": "Sherdog: The Restless Ambition of Jacqueline Cavalcanti",
+        "url": "https://sherdog.com/news/articles/The-Restless-Ambition-of-Jacqueline-Cavalcanti-194718"
       }
     ],
     "status": "found"
@@ -2283,18 +2296,22 @@
   },
   "karine-silva": {
     "also_trains_at": [],
-    "as_of": "2026-11",
+    "as_of": "2025-08",
     "confidence": "medium",
-    "evidence": "UFC.com, updated after her Nov 2026 win over Gabriella Fernandes, lists The Fighting Nerds.",
+    "evidence": "UFC.com's UFC 319 preview says she joined The Fighting Nerds in Sao Paulo and did a five-month camp there alongside Borralho, Prates and Jean Silva. UFC.com and ESPN still list the team; no 2026 camp report found.",
     "gym": "fighting-nerds-sao-paulo",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Karine Silva",
-    "research_row": "fighter_gyms_202612.csv:fdb22105fb90",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:f79f516e3730",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Karine Silva",
+        "title": "UFC.com: Karine Silva, the road forward (UFC 319)",
+        "url": "https://www.ufc.com/news/karine-silva-road-forward-ufc-319"
+      },
+      {
+        "title": "UFC.com: Karine Silva (trains at The Fighting Nerds)",
         "url": "https://www.ufc.com/athlete/karine-silva"
       }
     ],
@@ -2302,19 +2319,27 @@
   },
   "karol-rosa": {
     "also_trains_at": [],
-    "as_of": "2026-06",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after her June 2026 fight with Luana Santos, lists Gaea Project MMA, the women's team she started with Jessica Andrade and Denise Gomes.",
+    "as_of": "2026-05",
+    "confidence": "high",
+    "evidence": "Cageside Press (Jul 2025) reports she moved to Sao Paulo and opened a gym with Denise Gomes; A Gazeta (May 2026) covers Rosa and Gomes launching GAEA Project, a gym focused on women. ESPN lists her team as GAEA Project.",
     "gym": "gaea-project-sao-caetano-do-sul",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Karol Rosa",
-    "research_row": "fighter_gyms_202612.csv:a68115d939de",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:912b4bb132f6",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Karol Rosa",
-        "url": "https://www.ufc.com/athlete/karol-rosa"
+        "title": "Cageside Press (Jul 2025): Rosa moved to Sao Paulo and opened a gym",
+        "url": "https://cagesidepress.com/2025/07/31/karol-rosa-ufc-vegas-108-smarter/"
+      },
+      {
+        "title": "A Gazeta (May 2026): Karol Rosa opens a martial arts gym for women",
+        "url": "https://www.agazeta.com.br/mais-esportes/capixaba-no-ufc-karol-rosa-abre-academia-de-artes-marciais-voltada-para-mulheres-0526"
+      },
+      {
+        "title": "ESPN: Karol Rosa (team: GAEA Project)",
+        "url": "https://www.espn.com/mma/fighter/bio/_/id/4292349/karol-rosa"
       }
     ],
     "status": "found"
@@ -2774,17 +2799,21 @@
     "also_trains_at": [],
     "as_of": "2026-10",
     "confidence": "high",
-    "evidence": "UFC.com, updated after his Oct 2026 win over Anthony Romero, lists The MMA Lab.",
+    "evidence": "Sportskeeda says he trains at The MMA Lab in Arizona as a main training partner of Sean O'Malley; UFC.com's UFC Vegas 118 feature covers him at the gym. No report of a move.",
     "gym": "mma-lab-glendale",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Marcus McGhee",
-    "research_row": "fighter_gyms_202612.csv:61737ef3f605",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:4e17d466bc77",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Marcus McGhee",
-        "url": "https://www.ufc.com/athlete/marcus-mcghee"
+        "title": "Sportskeeda: At which gym does Marcus McGhee train",
+        "url": "https://sportskeeda.com/mma/news-at-gym-marcus-mcghee-train-all-ufc-bantamweight"
+      },
+      {
+        "title": "UFC.com: Marcus McGhee always keeps an even keel (UFC Vegas 118)",
+        "url": "https://www.ufc.com/news/marcus-mcghee-always-keeps-even-keel-ufc-vegas-118"
       }
     ],
     "status": "found"
@@ -2841,19 +2870,23 @@
   },
   "mateusz-gamrot": {
     "also_trains_at": [],
-    "as_of": "2026-08",
+    "as_of": "2024",
     "confidence": "medium",
-    "evidence": "UFC.com, updated after his Aug 2026 fight with Quillan Salkilld, lists American Top Team.",
+    "evidence": "UFC.com quotes him on finishing his camps at American Top Team; EssentiallySports (2024) says he trains with coach Mike Brown at ATT. He also trains in Poland between camps. No 2026 report of a change.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Mateusz Gamrot",
-    "research_row": "fighter_gyms_202612.csv:df674b17b0d5",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:65136f445000",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Mateusz Gamrot",
-        "url": "https://www.ufc.com/athlete/mateusz-gamrot"
+        "title": "UFC.com: Gamrot on camps at American Top Team",
+        "url": "https://www.ufc.com/news/mateusz-gamrot-obsessed-winning-belt-ufc-vegas-31"
+      },
+      {
+        "title": "EssentiallySports: Who is Mateusz Gamrot's coach",
+        "url": "https://essentiallysports.com/ufc-mma-news-who-is-mateusz-gamrots-coach-ufc-stars-gym-and-more"
       }
     ],
     "status": "found"
@@ -3451,19 +3484,19 @@
   },
   "piera-rodriguez": {
     "also_trains_at": [],
-    "as_of": "2026-10",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after her Oct 2026 fight with Talita Alencar, lists Xtreme Couture in Las Vegas.",
+    "as_of": "2026-03",
+    "confidence": "low",
+    "evidence": "ESPN lists her team as Xtreme Couture; no interview or camp report found for her March 2026 win over Sam Hughes.",
     "gym": "xtreme-couture-las-vegas",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Piera Rodríguez",
-    "research_row": "fighter_gyms_202612.csv:577ff7036426",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:0338b3af28d6",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Piera Rodriguez",
-        "url": "https://www.ufc.com/athlete/piera-rodriguez"
+        "title": "ESPN: Piera Rodriguez (team: Xtreme Couture)",
+        "url": "https://www.espn.co.uk/mma/fighter/_/id/4816066/piera-rodriguez"
       }
     ],
     "status": "found"
@@ -3523,17 +3556,21 @@
   "ramazan-temirov": {
     "also_trains_at": [],
     "as_of": "2026-10",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after his Oct 2026 fight with Lone'er Kavanagh, lists Legion Fight Club, the Muradov Legion team.",
+    "confidence": "low",
+    "evidence": "ESPN lists his team as Muradov Legion Gym, UFC.com says he trains at Legion Gym, and Combat Edge ties the camp to Makhmud Muradov. No interview or camp report found that names the gym.",
     "gym": "muradov-legion-team-tashkent",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ramazan Temirov",
-    "research_row": "fighter_gyms_202612.csv:1e7bccfc4c6d",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:7dcb39cd2806",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Ramazan Temirov",
+        "title": "ESPN: Ramazan Temirov (team: Muradov Legion Gym)",
+        "url": "https://www.espn.com/mma/fighter/bio/_/id/4895691/ramazan-temirov"
+      },
+      {
+        "title": "UFC.com: Ramazan Temirov (trains at Legion Gym)",
         "url": "https://www.ufc.com/athlete/ramazan-temirov"
       }
     ],
@@ -3799,18 +3836,22 @@
   "salahdine-parnasse": {
     "also_trains_at": [],
     "as_of": "2026-09",
-    "confidence": "high",
-    "evidence": "UFC.com, updated after his Sept 2026 win over Dan Hooker, lists Atch Academy, his gym since age 11.",
+    "confidence": "medium",
+    "evidence": "Bladi.net profiles him with coach Stephane 'Atch' Chaufourier, who has trained him since age 11; Atch Academy's roster lists his UFC Paris bout with Dan Hooker (Sept 2026).",
     "gym": "atch-academy-pantin",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Salahdine Parnasse",
-    "research_row": "fighter_gyms_202612.csv:441502f5dcbb",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:229024e1dead",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Salahdine Parnasse",
-        "url": "https://www.ufc.com/athlete/salahdine-parnasse"
+        "title": "Bladi.net: Salahdine Parnasse, coached by Atch since age 11",
+        "url": "https://www.bladi.net/salahdine-parnasse-mma,105377.html"
+      },
+      {
+        "title": "Next Fight: Atch Academy roster",
+        "url": "https://next-fight.com/en/fighters/gym/atch-academy"
       }
     ],
     "status": "found"
@@ -3994,19 +4035,27 @@
   },
   "steve-erceg": {
     "also_trains_at": [],
-    "as_of": "2026-07",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after his July 2026 fight with Ramazan Temirov, lists Wilkes Martial Arts & Fitness Academy in Perth.",
+    "as_of": "2026-05",
+    "confidence": "high",
+    "evidence": "Sportskeeda and Sherdog say he has trained at Wilkes Martial Arts in Perth under owner and head coach David Wilkes since 2008; UFC.com's UFC Perth feature (May 2026) has him preparing at home.",
     "gym": "wilkes-martial-arts-bjj-mma-academy-perth",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Steve Erceg",
-    "research_row": "fighter_gyms_202612.csv:3fded74023cf",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:fc9d1b9b066e",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Steve Erceg",
-        "url": "https://www.ufc.com/athlete/steve-erceg"
+        "title": "Sportskeeda: Where does Steve Erceg train",
+        "url": "https://sportskeeda.com/mma/where-does-steve-erceg-train"
+      },
+      {
+        "title": "Sherdog: 5 Things You Might Not Know About Steve Erceg",
+        "url": "https://Sherdog.com/news/articles/5-Things-You-Might-Not-Know-About-Steve-Erceg-193538"
+      },
+      {
+        "title": "UFC.com: Steve Erceg aiming for redemption (UFC Perth)",
+        "url": "https://www.ufc.com/news/steve-erceg-aiming-redemption-ufc-perth"
       }
     ],
     "status": "found"
@@ -4201,18 +4250,26 @@
   "tim-elliott": {
     "also_trains_at": [],
     "as_of": "2026-09",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after his Sept 2026 win over Edgar Chairez, lists Next Generation Gym, the Frisco, Texas team under Chris Brennan.",
+    "confidence": "low",
+    "evidence": "UFC.com lists Next Generation Gym and UFCalendar lists Next Generation MMA in Frisco, Texas, but Wikipedia has him fighting out of Lee's Summit, Missouri. A May 2026 report says he overhauled his camp for Erceg without naming the gym. Location needs checking.",
     "gym": "next-generation-mma-frisco",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tim Elliott",
-    "research_row": "fighter_gyms_202612.csv:2c22e25da5d4",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:dea70003a68d",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Tim Elliott",
+        "title": "UFC.com: Tim Elliott (trains at Next Generation)",
         "url": "https://www.ufc.com/athlete/tim-elliott"
+      },
+      {
+        "title": "UFCalendar: Tim Elliott (Next Generation MMA, Frisco)",
+        "url": "https://www.ufcalendar.com/fighters/tim-elliott"
+      },
+      {
+        "title": "Wikipedia: Tim Elliott",
+        "url": "https://en.wikipedia.org/wiki/Tim_Elliott"
       }
     ],
     "status": "found"
@@ -4248,17 +4305,21 @@
     "also_trains_at": [],
     "as_of": "2026-10",
     "confidence": "high",
-    "evidence": "UFC.com, updated after his Oct 2026 fight with Renato Moicano, lists City Kickboxing, where he moved his camp.",
+    "evidence": "UFC.com's UFC Vegas 123 feature and BVM Sports say he left Team Compton in Brisbane for Eugene Bareman's City Kickboxing in Auckland after a two-week trial, then beat Renato Moicano on Oct 31, 2026.",
     "gym": "city-kickboxing-auckland",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tom Nolan",
-    "research_row": "fighter_gyms_202612.csv:7a02788c017a",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:a25c7316045a",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Tom Nolan",
-        "url": "https://www.ufc.com/athlete/tom-nolan"
+        "title": "UFC.com: Tom Nolan, main event opportunity (UFC Vegas 123)",
+        "url": "https://www.ufc.com/news/tom-nolan-inspire-main-event-opportunity-ufc-vegas-123"
+      },
+      {
+        "title": "BVM Sports (Nov 2026): Dom Mar Fan and Tom Nolan's move to City Kickboxing",
+        "url": "https://bvmsports.com/2026/11/20/dom-mar-fan-on-city-kickboxing-move-ahead-of-ufc-qatar-bout/"
       }
     ],
     "status": "found"
@@ -4349,18 +4410,22 @@
   "uros-medic": {
     "also_trains_at": [],
     "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "UFC.com, updated after his Nov 2026 draw with Kevin Holland at UFC 334, lists Kings MMA.",
+    "confidence": "medium",
+    "evidence": "Combat Edge says he sharpens his game at Kings MMA in Huntington Beach, Wikipedia has him fighting out of Huntington Beach, and UFC.com's UFC Belgrade feature covers his career. No report of a move before his Nov 2026 fight with Kevin Holland.",
     "gym": "kings-mma-huntington-beach",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Uroš Medić",
-    "research_row": "fighter_gyms_202612.csv:13bccb75c2cc",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:f4e9a184bd16",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Uros Medic",
-        "url": "https://www.ufc.com/athlete/uros-medic"
+        "title": "UFC.com: Uros Medic, the homecoming (UFC Belgrade)",
+        "url": "https://www.ufc.com/news/uros-medic-the-homecoming-ufc-belgrade"
+      },
+      {
+        "title": "Combat Edge: Uros Medic (Kings MMA, Huntington Beach)",
+        "url": "https://combat-edge.com/fighter/uros-medic-2592/"
       }
     ],
     "status": "found"
@@ -4426,19 +4491,19 @@
   },
   "vitor-petrino": {
     "also_trains_at": [],
-    "as_of": "2026-08",
-    "confidence": "high",
-    "evidence": "UFC.com, updated after his Aug 2026 win over Serghei Spivac, lists CM System, Cristiano Marcello's team in Curitiba.",
+    "as_of": "2026",
+    "confidence": "medium",
+    "evidence": "Um Dois Esportes, covering the opening of CM System's new 2,000 m2 complex in Ecoville, Curitiba, says Petrino came to Curitiba in 2019 and joined Cristiano Marcello's team, which he still fights for.",
     "gym": "cm-system-curitiba",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Vitor Petrino",
-    "research_row": "fighter_gyms_202612.csv:def2cc27d32c",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:2172a352046b",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Vitor Petrino",
-        "url": "https://www.ufc.com/athlete/vitor-petrino"
+        "title": "Um Dois Esportes: Curitiba's new CM System martial arts complex (Cristiano Marcello)",
+        "url": "https://www.umdoisesportes.com.br/colunas-e-blogs/direto-do-octogono/curitiba-nova-cmsystem-complexo-artes-marciais-cristiano-marcello/"
       }
     ],
     "status": "found"
@@ -4589,19 +4654,27 @@
   },
   "yaroslav-amosov": {
     "also_trains_at": [],
-    "as_of": "2026-12",
+    "as_of": "2026-05",
     "confidence": "medium",
-    "evidence": "UFC.com, updated after his Dec 2026 fight with Ian Machado Garry, lists American Top Team.",
+    "evidence": "UFC.com lists American Top Team; Fightomic says he trains at ATT in Florida alongside Kayla Harrison, and Sherdog's scouting report covers his UFC run. No interview found that names the gym for his 2026 camps.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Yaroslav Amosov",
-    "research_row": "fighter_gyms_202612.csv:2d2ec9310c24",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:61a6c2b7e4f4",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Yaroslav Amosov",
+        "title": "UFC.com: Yaroslav Amosov (American Top Team)",
         "url": "https://www.ufc.com/athlete/yaroslav-amosov"
+      },
+      {
+        "title": "Fightomic: Yaroslav Amosov profile (ATT, Florida)",
+        "url": "https://fightomic.com/yaroslav-amosov-profile/"
+      },
+      {
+        "title": "Sherdog: Scouting Report, Yaroslav Amosov",
+        "url": "https://sherdog.com/news/articles/Scouting-Report-Yaroslav-Amosov-189200"
       }
     ],
     "status": "found"
