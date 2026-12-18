@@ -34,6 +34,11 @@
     "url": "https://www.tapology.com/fightcenter/fighters/117305-alex-pereira",
     "via": "wikidata"
   },
+  "alex-perez": {
+    "checked": "2026-12-18",
+    "langs_checked": "2026-12-18",
+    "url": null
+  },
   "alexa-grasso": {
     "checked": "2026-12-18",
     "url": "https://www.tapology.com/fightcenter/fighters/68972-alexa-grasso",
@@ -751,7 +756,7 @@
     "via": "wikidata"
   },
   "su-mudaerji": {
-    "checked": "2026-12-16",
+    "checked": "2026-12-18",
     "url": "https://www.tapology.com/fightcenter/fighters/130802-sumidaerji",
     "via": "wikidata"
   },

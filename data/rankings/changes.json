@@ -1,6 +1,28 @@
 [
   {
     "bootstrap": false,
+    "detected_at": "2026-12-18T19:17:12+00:00",
+    "items": [
+      {
+        "division": "flyweight",
+        "fighter": "su-mudaerji",
+        "to": "13",
+        "type": "new"
+      },
+      {
+        "division": "flyweight",
+        "fighter": "sumudaerji",
+        "from": "13",
+        "name": "Sumudaerji",
+        "type": "out"
+      }
+    ],
+    "note": "after UFC 335",
+    "released": "2026-12-15",
+    "source": "ufc.com"
+  },
+  {
+    "bootstrap": false,
     "detected_at": "2026-12-17T18:36:16+00:00",
     "items": [
       {
