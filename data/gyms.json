@@ -173,6 +173,7 @@
     "lat": 52.23337,
     "lon": 21.07115,
     "name": "Ankos MMA Warszawa",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": "Masovia"
   },
@@ -536,6 +537,7 @@
     "lat": 55.62558,
     "lon": 37.60639,
     "name": "Eagles MMA",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": null
   },
@@ -738,6 +740,7 @@
     "lat": 47.02451,
     "lon": 28.83229,
     "name": "Freestyle MMA (Polar Bear Team)",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": null
   },
@@ -767,6 +770,7 @@
     "lat": 39.80055,
     "lon": -105.08116,
     "name": "Genesis Training Center",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": "Colorado"
   },
@@ -1111,6 +1115,7 @@
     "lat": -31.9559,
     "lon": 115.86058,
     "name": "Luistro Combat Academy",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": "Western Australia"
   },
@@ -1279,6 +1284,7 @@
     "lat": 49.45387,
     "lon": 11.0773,
     "name": "MMA Nuremberg",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": "Bavaria"
   },
@@ -1877,6 +1883,7 @@
     "lat": 25.77416,
     "lon": -80.1936,
     "name": "The Goat Shed Academy",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": "Florida"
   },
@@ -2011,6 +2018,7 @@
     "lat": 33.44844,
     "lon": -112.07414,
     "name": "UKF Gym (Ultimate Kombat Fitness)",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": "Arizona"
   },
