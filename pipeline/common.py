@@ -29,19 +29,20 @@ ATLAS_PATH = SITE_DATA_DIR / "atlas.json"           # the single file the websit
 
 USER_AGENT = "ufc-gyms-map/2.0 (+https://github.com/Brettzim/ufc_gyms_map)"
 
-# Display order and metadata for the 11 weight classes we map.
+# Display order and metadata for the 11 weight classes we map. The site reads all of it from
+# atlas.json ("color" is the division's colour in the Fight Web), so this is the only list.
 DIVISIONS: list[dict[str, str]] = [
-    {"id": "heavyweight", "name": "Heavyweight", "short": "HW", "gender": "men"},
-    {"id": "light-heavyweight", "name": "Light Heavyweight", "short": "LHW", "gender": "men"},
-    {"id": "middleweight", "name": "Middleweight", "short": "MW", "gender": "men"},
-    {"id": "welterweight", "name": "Welterweight", "short": "WW", "gender": "men"},
-    {"id": "lightweight", "name": "Lightweight", "short": "LW", "gender": "men"},
-    {"id": "featherweight", "name": "Featherweight", "short": "FW", "gender": "men"},
-    {"id": "bantamweight", "name": "Bantamweight", "short": "BW", "gender": "men"},
-    {"id": "flyweight", "name": "Flyweight", "short": "FLW", "gender": "men"},
-    {"id": "womens-bantamweight", "name": "Women's Bantamweight", "short": "WBW", "gender": "women"},
-    {"id": "womens-flyweight", "name": "Women's Flyweight", "short": "WFLW", "gender": "women"},
-    {"id": "womens-strawweight", "name": "Women's Strawweight", "short": "WSW", "gender": "women"},
+    {"id": "heavyweight", "name": "Heavyweight", "short": "HW", "gender": "men", "color": "#ff4d3d"},
+    {"id": "light-heavyweight", "name": "Light Heavyweight", "short": "LHW", "gender": "men", "color": "#ff8a3d"},
+    {"id": "middleweight", "name": "Middleweight", "short": "MW", "gender": "men", "color": "#ffc94d"},
+    {"id": "welterweight", "name": "Welterweight", "short": "WW", "gender": "men", "color": "#a3e35b"},
+    {"id": "lightweight", "name": "Lightweight", "short": "LW", "gender": "men", "color": "#3fdcae"},
+    {"id": "featherweight", "name": "Featherweight", "short": "FW", "gender": "men", "color": "#38c6ff"},
+    {"id": "bantamweight", "name": "Bantamweight", "short": "BW", "gender": "men", "color": "#5d8bff"},
+    {"id": "flyweight", "name": "Flyweight", "short": "FLW", "gender": "men", "color": "#a36bff"},
+    {"id": "womens-bantamweight", "name": "Women's Bantamweight", "short": "WBW", "gender": "women", "color": "#ff5f9e"},
+    {"id": "womens-flyweight", "name": "Women's Flyweight", "short": "WFLW", "gender": "women", "color": "#e46cff"},
+    {"id": "womens-strawweight", "name": "Women's Strawweight", "short": "WSW", "gender": "women", "color": "#ff9ecf"},
 ]
 DIVISION_IDS = {d["id"] for d in DIVISIONS}
 P4P_IDS = {"mens-p4p": "Men's Pound-for-Pound", "womens-p4p": "Women's Pound-for-Pound"}

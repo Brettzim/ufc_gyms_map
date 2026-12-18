@@ -170,11 +170,15 @@ def _tally(fights: list[dict]) -> tuple[int, ...]:
 
 
 def _due(entry: dict | None, fighter: dict) -> bool:
+    try:
+        age = (date.today() - date.fromisoformat(entry["checked"])).days if entry else None
+    except (KeyError, TypeError, ValueError):
+        return True   # no usable "checked" date (a hand edit or a partial write): fetch again
     if not entry or not entry.get("fights"):
-        return not entry or (date.today() - date.fromisoformat(entry["checked"])).days >= 7
+        return age is None or age >= 7
     if _record_key(fighter.get("record")) not in ((0, 0, 0, 0), _tally(entry["fights"])):
         return True  # the rankings show a fight the cached record doesn't have yet
-    return (date.today() - date.fromisoformat(entry["checked"])).days >= REFRESH_DAYS
+    return age >= REFRESH_DAYS
 
 
 def update_fights(ranked: list[dict], cache: dict, fetch, log=print, pause: float = 0.5, limit: int = 400) -> int:
@@ -232,6 +236,9 @@ def main() -> int:
     n = update_fights(ranked, cache, _get)
     write_json(FIGHTS_PATH, cache)
     data = site_fights(ranked, cache)
+    from .contract import check_fights
+    if problems := check_fights(data):
+        raise SystemExit("fights.json is not in the shape the Fight Web reads:\n  " + "\n  ".join(problems))
     write_json(SITE_FIGHTS_PATH, data, compact=True)
     print(f"[fights] read {n} Wikipedia pages; records for {len(data['fights'])}/{len(ranked)} ranked fighters")
     return 0

@@ -8,6 +8,7 @@ with an identifying User-Agent; the cache keeps repeat runs to near zero calls.
 from __future__ import annotations
 
 import math
+from datetime import date
 import time
 
 import requests
@@ -25,18 +26,30 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2 * r * math.asin(math.sqrt(a))
 
 
+MISS_DAYS = 30   # how long an empty geocoder answer is trusted before asking again
+
+
+def _days_since(day: str | None) -> int:
+    try:
+        return (date.today() - date.fromisoformat(day)).days
+    except (TypeError, ValueError):
+        return MISS_DAYS   # an old-style empty entry (null) or a bad date: ask again
+
+
 class Geocoder:
     def __init__(self, offline: bool = False):
-        self.cache: dict[str, list | None] = read_json(GEOCODE_CACHE_PATH, {})
+        self.cache: dict[str, list | dict | None] = read_json(GEOCODE_CACHE_PATH, {})
         self.offline = offline
         self._last = 0.0
         self.dirty = False
 
     def lookup(self, query: str) -> tuple[float, float] | None:
         key = query.strip().lower()
-        if key in self.cache:
-            hit = self.cache[key]
-            return (hit[0], hit[1]) if hit else None
+        hit = self.cache.get(key)
+        if isinstance(hit, list):
+            return (hit[0], hit[1])
+        if isinstance(hit, dict) and _days_since(hit.get("miss")) < MISS_DAYS:
+            return None   # Nominatim found nothing recently: don't ask again yet
         if self.offline:
             return None
         wait = 1.1 - (time.monotonic() - self._last)
@@ -54,10 +67,16 @@ class Geocoder:
             data = r.json()
         except (requests.RequestException, ValueError):
             return None  # transient failure: don't cache
-        result = [round(float(data[0]["lat"]), 5), round(float(data[0]["lon"]), 5)] if data else None
+        if not data:
+            # Remember the empty answer with its date, so it's asked again after MISS_DAYS
+            # (a misspelling fixed upstream, or a Nominatim hiccup, doesn't stay unresolvable).
+            self.cache[key] = {"miss": date.today().isoformat()}
+            self.dirty = True
+            return None
+        result = [round(float(data[0]["lat"]), 5), round(float(data[0]["lon"]), 5)]
         self.cache[key] = result
         self.dirty = True
-        return (result[0], result[1]) if result else None
+        return (result[0], result[1])
 
     def city(self, city: str, region: str | None, country: str) -> tuple[float, float] | None:
         parts = [p for p in (city, region, country) if p]

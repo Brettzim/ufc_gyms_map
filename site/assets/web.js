@@ -17,14 +17,15 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const flag = (cc) => (cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const COLORS = {
-  heavyweight: "#ff4d3d", "light-heavyweight": "#ff8a3d", middleweight: "#ffc94d", welterweight: "#a3e35b",
-  lightweight: "#3fdcae", featherweight: "#38c6ff", bantamweight: "#5d8bff", flyweight: "#a36bff",
-  "womens-strawweight": "#ff9ecf", "womens-flyweight": "#e46cff", "womens-bantamweight": "#ff5f9e",
-};
 const WIN = "#ff7a4d", LOSS = "#6aa8ff", GOLD = "#f6c453";
-const RING = ["heavyweight", "light-heavyweight", "middleweight", "welterweight", "lightweight", "featherweight",
-  "bantamweight", "flyweight", "womens-strawweight", "womens-flyweight", "womens-bantamweight"];
+// Divisions (names, colours, order) come from atlas.json, the one list (pipeline/common.py).
+// Round the ring: men heaviest to lightest, then women lightest to heaviest, so the two
+// flyweight-ish classes sit side by side.
+let COLORS = {}, RING = [];
+const setDivisions = (divs) => {
+  COLORS = Object.fromEntries(divs.map((d) => [d.id, d.color || "#ccc"]));
+  RING = [...divs.filter((d) => d.gender !== "women"), ...divs.filter((d) => d.gender === "women").reverse()].map((d) => d.id);
+};
 
 const state = { division: "all", selected: null, path: null, a: null, b: null, showAll: false };
 let atlas, fightsData, nodes = [], byId = {}, edges = [], fightsOf = {}, nameOf = {}, winsGraph = {};
@@ -90,7 +91,7 @@ function build() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 const anchor = {};
-function layout() {
+async function layout() {
   const R = 330;
   RING.forEach((d, i) => {
     const a = (i / RING.length) * Math.PI * 2 - Math.PI / 2;
@@ -101,7 +102,13 @@ function layout() {
     n.x = a.x + (Math.random() - 0.5) * 120;
     n.y = a.y + (Math.random() - 0.5) * 120;
   }
-  for (let i = 0, alpha = 1; i < 420; i++, alpha *= 0.989) tick(alpha);
+  // About 7M pair checks in all: run them in ~12 ms slices between frames, so a slow phone keeps
+  // the loading screen responsive instead of freezing for a few hundred ms.
+  for (let i = 0, alpha = 1; i < 420;) {
+    const end = performance.now() + 12;
+    while (i < 420 && performance.now() < end) { tick(alpha); i++; alpha *= 0.989; }
+    if (i < 420) await new Promise(requestAnimationFrame);
+  }
   for (const n of nodes) { n.hx = n.x; n.hy = n.y; }
 }
 
@@ -904,12 +911,13 @@ async function start() {
       fetch("../data/fights.json", { cache: "no-cache" }).then((r) => r.json()),
     ]);
     atlas = a; fightsData = f;
+    setDivisions(a.divisions);
   } catch {
     $("#web-loading").textContent = "Couldn't load the fight data. Try again later.";
     return;
   }
   build();
-  layout();
+  await layout();
   divisionChips();
   addEventListener("resize", resize);
   resize();

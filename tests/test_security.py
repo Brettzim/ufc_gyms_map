@@ -58,3 +58,54 @@ def test_publish_gate_needs_every_ranked_fighter_and_the_right_header():
 def test_publish_months_are_this_and_last():
     assert months(date(2027, 1, 2)) == ["202701", "202612"]
     assert months(date(2026, 12, 18)) == ["202612", "202611"]
+
+
+def test_check_rejects_overlong_research_text():
+    from pipeline.research import check
+    from tests.test_research import answer
+    assert check(answer(address="")) == []
+    assert any("evidence" in p for p in check(answer(evidence="x" * 601)))
+    assert any("source title" in p for p in check(answer(sources=[{"url": "https://a.example/", "title": "t" * 161}])))
+    assert any("also_trains_at" in p for p in check(answer(also_trains_at=["y" * 81])))
+
+
+def test_unchecked_coords_are_marked_unverified():
+    from pipeline.research import Finding, apply_finding
+    from tests.test_research import KINGS, StubGeocoder, answer
+    gyms = {k: dict(v) for k, v in KINGS.items()}   # a legacy pin, so exact coordinates may replace it
+    fighters = {}
+    f = Finding("jane-doe", "Jane Doe", answer(known_gym_id="kings-mma-huntington-beach"),
+                seen_urls={"example.com/news/jane"})
+    apply_finding(f, fighters, gyms, StubGeocoder(None), log=lambda *_: None)
+    assert gyms["kings-mma-huntington-beach"]["precision"] == "unverified"
+    assert "unchecked" in fighters["jane-doe"]["notes"]
+
+
+def test_geocoder_retries_empty_answers_after_a_while(monkeypatch):
+    from datetime import date, timedelta
+    from pipeline import geo
+    g = geo.Geocoder(offline=True)
+    g.cache = {"old style": None,
+               "recent miss": {"miss": date.today().isoformat()},
+               "stale miss": {"miss": (date.today() - timedelta(days=40)).isoformat()},
+               "hit": [1.0, 2.0]}
+    asked = []
+
+    class Resp:
+        def raise_for_status(self): pass
+        def json(self): return []
+
+    monkeypatch.setattr(geo.requests, "get", lambda *a, **k: asked.append(k["params"]["q"]) or Resp())
+    monkeypatch.setattr(geo.time, "sleep", lambda s: None)
+    g.offline = False
+    assert g.lookup("hit") == (1.0, 2.0)
+    assert g.lookup("recent miss") is None
+    assert g.lookup("stale miss") is None and g.lookup("old style") is None
+    assert asked == ["stale miss", "old style"]
+    assert g.cache["old style"] == {"miss": date.today().isoformat()}
+
+
+def test_fight_cache_entry_without_checked_date_is_refetched():
+    from pipeline.fights import _due
+    assert _due({"fights": []}, {}) is True
+    assert _due({"fights": [{"res": "W"}]}, {"record": None}) is True

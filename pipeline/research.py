@@ -46,6 +46,13 @@ ANSWER_SCHEMA: dict[str, Any] = {
 }
 
 
+# The longest text a finding may put on the site, per field. Real rows are far shorter
+# (evidence is one or two sentences); a longer cell is a mistake or text planted on a web page.
+MAX_LEN = {"gym_name": 80, "city": 60, "region": 60, "country": 60, "address": 160,
+           "evidence": 600, "tapology_url": 300}
+MAX_ITEM = {"also_trains_at": 80, "source title": 160, "source url": 500}
+
+
 def check(d: dict) -> list[str]:
     """What is wrong with one finding (empty if nothing)."""
     problems = [f"missing {k}" for k in ANSWER_SCHEMA["required"] if k not in d]
@@ -54,6 +61,17 @@ def check(d: dict) -> list[str]:
             problems.append(f"{k} must be one of {spec['enum']}")
     if d.get("status") == "found" and not (d.get("gym_name") and d.get("city") and d.get("country")):
         problems.append("a found gym needs gym_name, city and country")
+    for k, limit in MAX_LEN.items():
+        if len(str(d.get(k) or "")) > limit:
+            problems.append(f"{k} is longer than {limit} characters")
+    if any(len(str(x)) > MAX_ITEM["also_trains_at"] for x in d.get("also_trains_at") or []):
+        problems.append(f"an also_trains_at entry is longer than {MAX_ITEM['also_trains_at']} characters")
+    for s in d.get("sources") or []:
+        s = s if isinstance(s, dict) else {}
+        if len(str(s.get("title") or "")) > MAX_ITEM["source title"]:
+            problems.append(f"a source title is longer than {MAX_ITEM['source title']} characters")
+        if len(str(s.get("url") or "")) > MAX_ITEM["source url"]:
+            problems.append(f"a source url is longer than {MAX_ITEM['source url']} characters")
     return problems
 
 
@@ -218,7 +236,9 @@ def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocod
             if g.get("precision") in ("city", "legacy") and precision == "exact" and (lat or lon):
                 ok = _check_coords(lat, lon, d, geocoder)
                 if ok:
-                    g.update(lat=round(lat, 5), lon=round(lon, 5), precision="exact")
+                    g.update(lat=round(lat, 5), lon=round(lon, 5), precision=ok)
+                if ok == "unverified":
+                    notes.append("city not found by geocoder: coordinates unchecked")
             if d["gym_name"] != g["name"] and d["gym_name"] not in g.setdefault("aliases", []):
                 g["aliases"].append(d["gym_name"])
         else:
@@ -264,11 +284,15 @@ def _tapology_url(url: str | None, finding: Finding) -> str | None:
     return profile_for(finding.name, url)
 
 
-def _check_coords(lat: float, lon: float, d: dict, geocoder: Geocoder) -> bool:
+def _check_coords(lat: float, lon: float, d: dict, geocoder: Geocoder) -> str | None:
+    """The precision to store the coordinates with, or None to reject them. Coordinates the
+    geocoder couldn't check against the city are kept but marked "unverified" (internal only)."""
     if not (-90 <= lat <= 90 and -180 <= lon <= 180) or (lat == 0 and lon == 0):
-        return False
+        return None
     city = geocoder.city(d["city"], d.get("region") or None, d.get("country", ""))
-    return city is None or haversine_km(lat, lon, *city) <= CITY_TOLERANCE_KM
+    if city is None:
+        return "unverified"
+    return "exact" if haversine_km(lat, lon, *city) <= CITY_TOLERANCE_KM else None
 
 
 def _verified_coords(lat: float, lon: float, precision: str, d: dict, geocoder: Geocoder):

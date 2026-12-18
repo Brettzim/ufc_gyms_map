@@ -790,7 +790,7 @@ function gymDetail(gid, focusFid) {
   const all = (idx.gymFighters[gid] || []).slice()
     .sort((a, b) => (inDivision(b) - inDivision(a)) || rankVal(bestRank(a).r) - rankVal(bestRank(b).r));
   const inDiv = state.division === "all" ? 0 : all.filter(inDivision).length;
-  const champs = all.filter((f) => (idx.ranks[f] || []).some((x) => x.r === "C")).length;
+  const champs = all.filter(isChamp).length;   // same rule as the list's crown and the gold ring
   return `<button type="button" class="back" data-back>${BACK}All gyms</button>
     <div class="gym-hero">
       <h2>${esc(g.name)}</h2>
@@ -1341,7 +1341,7 @@ async function boot() {
   readHash({ fly: false });
 
   await createMap();
-  if (new URLSearchParams(location.search).has("debug")) window.__map = map;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("debug")) window.__map = map;
   addCountries(await topoP);
   addGyms();
   $("#loader").classList.add("done");

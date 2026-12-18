@@ -145,6 +145,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[rankings] could not fetch the rankings ({exc}); using the stored list "
                       f"(released {snapshot.get('released')})")
         queue = ranked_entries(snapshot, fighters, gyms, args.only)
+        missing = sorted({slugify(n) for n in args.only} - {f["id"] for f in queue})
+        if missing:
+            print(f"[session] not in the current rankings: {', '.join(missing)} (check the spelling)")
+            return 1
         csv_path = month_path()
         write_brief(queue, gyms, overrides, csv_path)
         write_json(OUT_DIR / "before.json", {"fighters": fighters, "gyms": gyms})

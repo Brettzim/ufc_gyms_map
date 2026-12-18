@@ -13,7 +13,7 @@ import argparse
 import os
 import sys
 
-from .build import build_atlas, diff_rankings, record_release
+from .build import build_atlas, check_overrides, diff_rankings, record_release
 from .common import (
     ATLAS_PATH, CHANGES_PATH, TAPOLOGY_PATH, FIGHTERS_PATH, GYMS_PATH, HISTORY_DIR, OVERRIDES_PATH,
     RANKINGS_PATH, read_json, today, write_json,
@@ -23,6 +23,7 @@ from .gym_csv import apply_file, latest_file
 from .history import save_month
 from .pages import write_pages
 from .rankings import _get, fetch_rankings
+from .contract import check_atlas, check_fights
 from .fights import FIGHTS_PATH, SITE_FIGHTS_PATH, ranked_fighters, site_fights, update_fights
 from .tapology import other_language_links, update_links, wikidata_links
 
@@ -84,6 +85,8 @@ def main(argv: list[str] | None = None) -> int:
     fighters = read_json(FIGHTERS_PATH, {})
     gyms = read_json(GYMS_PATH, {})
     overrides = read_json(OVERRIDES_PATH, {})
+    if problems := check_overrides(overrides, gyms):
+        raise SystemExit("data/overrides.json needs fixing:\n  " + "\n  ".join(problems))
     changes = read_json(CHANGES_PATH, [])
     prev = read_json(RANKINGS_PATH, None)
     summary: list[str] = []
@@ -114,7 +117,10 @@ def main(argv: list[str] | None = None) -> int:
         n = update_fights(ranked_fighters(snapshot), fight_cache, _get)
         write_json(FIGHTS_PATH, fight_cache)
         print(f"[fights] read {n} fight records from Wikipedia")
-    write_json(SITE_FIGHTS_PATH, site_fights(ranked_fighters(snapshot), fight_cache), compact=True)
+    site_fight_data = site_fights(ranked_fighters(snapshot), fight_cache)
+    if problems := check_fights(site_fight_data):
+        raise SystemExit("fights.json is not in the shape the Fight Web reads:\n  " + "\n  ".join(problems))
+    write_json(SITE_FIGHTS_PATH, site_fight_data, compact=True)
 
     # 2. Gym research: a Claude Code session writes the month's CSV (gym-research.md); store it --
     store_research(snapshot, fighters, gyms, summary)
@@ -134,6 +140,8 @@ def main(argv: list[str] | None = None) -> int:
 
     # 3. Site data --------------------------------------------------------------
     atlas = build_atlas(snapshot, fighters, gyms, overrides, tapology=tapology)
+    if problems := check_atlas(atlas):
+        raise SystemExit("atlas.json is not in the shape the site reads:\n  " + "\n  ".join(problems))
     old = read_json(ATLAS_PATH, None)
     if old and {**old, "meta": {**old["meta"], "generated_at": None}} == {**atlas, "meta": {**atlas["meta"], "generated_at": None}}:
         print("[site] data unchanged")  # keep the old timestamp so nothing gets committed

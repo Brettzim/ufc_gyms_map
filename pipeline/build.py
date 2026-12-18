@@ -75,6 +75,64 @@ def record_release(changes: list[dict], snapshot: dict, items: list[dict], boots
 # Atlas (site data)
 # ══════════════════════════════════════════════════════════════════════════════
 
+# What data/overrides.json may hold: key -> allowed type(s). Anything else is a typo or a mistake.
+_OVR_FIGHTER = {"gym": str, "also_trains_at": list, "sources": list, "evidence": str, "as_of": str,
+                "confidence": str, "tapology": str, "notes": str}
+_OVR_GYM = {"name": str, "city": str, "region": str, "country": str, "cc": str, "lat": (int, float),
+            "lon": (int, float), "address": str, "address_source": str, "aliases": list, "precision": str}
+
+
+def check_overrides(overrides: dict, gyms: dict) -> list[str]:
+    """Problems with data/overrides.json (empty if none): unknown keys, wrong types, bad
+    coordinates or links, and fighters pointed at a gym that doesn't exist."""
+    if not isinstance(overrides, dict):
+        return ["the file must hold one JSON object"]
+    p = [f"unknown top-level key {k!r} (use fighters, gyms, or a key starting with _)"
+         for k in overrides if not k.startswith("_") and k not in ("fighters", "gyms")]
+    patches_g = {k: v for k, v in (overrides.get("gyms") or {}).items() if not k.startswith("_")}
+    patches_f = {k: v for k, v in (overrides.get("fighters") or {}).items() if not k.startswith("_")}
+
+    def fields(where: str, patch, allowed: dict) -> None:
+        if not isinstance(patch, dict):
+            p.append(f"{where}: must be an object")
+            return
+        for k, v in patch.items():
+            if k not in allowed:
+                p.append(f"{where}: unknown key {k!r}")
+            elif isinstance(v, bool) or not isinstance(v, allowed[k]):
+                p.append(f"{where}.{k}: wrong type ({type(v).__name__})")
+
+    for gid, g in patches_g.items():
+        fields(f"gyms.{gid}", g, _OVR_GYM)
+        if not isinstance(g, dict):
+            continue
+        if gid not in gyms:
+            p += [f"gyms.{gid}: a new gym needs {k}" for k in ("name", "city", "lat", "lon") if k not in g]
+        if isinstance(g.get("lat"), (int, float)) and not -90 <= g["lat"] <= 90:
+            p.append(f"gyms.{gid}.lat: out of range")
+        if isinstance(g.get("lon"), (int, float)) and not -180 <= g["lon"] <= 180:
+            p.append(f"gyms.{gid}.lon: out of range")
+        if isinstance(g.get("cc"), str) and not re.fullmatch(r"[A-Z]{2}", g["cc"]):
+            p.append(f"gyms.{gid}.cc: must be a two-letter code like US")
+    for fid, f in patches_f.items():
+        fields(f"fighters.{fid}", f, _OVR_FIGHTER)
+        if not isinstance(f, dict):
+            continue
+        if isinstance(f.get("gym"), str) and f["gym"] not in gyms and f["gym"] not in patches_g:
+            p.append(f"fighters.{fid}.gym: no gym {f['gym']!r} in data/gyms.json or the gyms overrides")
+        if isinstance(f.get("confidence"), str) and f["confidence"] not in ("high", "medium", "low"):
+            p.append(f"fighters.{fid}.confidence: must be high, medium or low")
+        for s in f.get("sources") or [] if isinstance(f.get("sources"), list) else []:
+            if not (isinstance(s, dict) and isinstance(s.get("url"), str) and _web_url(s["url"])):
+                p.append(f"fighters.{fid}.sources: each needs an http(s) url")
+                break
+        if isinstance(f.get("tapology"), str) and not _web_url(f["tapology"]):
+            p.append(f"fighters.{fid}.tapology: must be an http(s) link")
+        if isinstance(f.get("also_trains_at"), list) and not all(isinstance(x, str) for x in f["also_trains_at"]):
+            p.append(f"fighters.{fid}.also_trains_at: must be a list of names")
+    return p
+
+
 def _apply_overrides(fighters: dict, gyms: dict, overrides: dict) -> tuple[dict, dict]:
     fighters = {k: dict(v) for k, v in fighters.items()}
     gyms = {k: dict(v) for k, v in gyms.items()}

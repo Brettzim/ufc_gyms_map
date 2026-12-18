@@ -72,7 +72,8 @@ is stored once (editing a row stores it again):
 | Check | What happens when it fails |
 |---|---|
 | Each source must have a URL | Sources without one are dropped. If no sources remain, confidence becomes low |
-| Coordinates must be within 40 km of the named city (checked against OpenStreetMap Nominatim) | The pin moves to the city centre |
+| Coordinates must be within 40 km of the named city (checked against OpenStreetMap Nominatim) | The pin moves to the city centre. If Nominatim can't find the city, the pin stays but is marked `unverified` in `data/gyms.json` (not shown on the site). An empty Nominatim answer is asked again after 30 days |
+| Text fields have length limits (evidence 600 characters, gym name 80, source title 160, …) | The row is rejected and printed with `!` |
 | Gym names are matched to existing gyms by alias, initials (ATT, AKA) and core name | The fighter is attached to the existing gym instead of a duplicate |
 | At least one source must be more than a profile listing | If every source is a listing (UFC.com, Sherdog, Tapology, ESPN, Wikipedia), confidence becomes low |
 | The row's fighter must be ranked, and its coordinates must be numbers | The row is rejected and printed with `!` |
@@ -114,6 +115,8 @@ You can also run the workflow by hand at any time, for example if the UFC publis
 ## Corrections
 
 AI research can be wrong. To fix a fighter's gym, edit [`data/overrides.json`](data/overrides.json) and push. Manual entries always win over research, and the push rebuilds the site.
+The update checks the file first and stops with a clear message on an unknown key, a wrong type
+(`"lat": "34.1"`), a bad link or a fighter pointed at a gym that doesn't exist.
 
 ```json
 {
@@ -180,7 +183,8 @@ pipeline/   update.py (CLI: the whole update) · rankings.py (scrape + merge) ·
             gym_csv.py (reads and stores the monthly research CSV) · research.py (checks each finding)
             session.py (research brief and review) · publish.py (takes finished research from its branch)
             address.py · geo.py
-            build.py · history.py (monthly maps) · pages.py (gym and fighter pages) · common.py
+            build.py · contract.py (the shape the site reads) · history.py (monthly maps)
+            pages.py (gym and fighter pages) · common.py (divisions: names, order, colours)
 data/       fighters.json · gyms.json · overrides.json (manual fixes) · fights.json · tapology.json
             geocode_cache.json · rankings/ (latest, changes, history)
 research/   fighter_gyms_<YYYYMM>.csv (one per month, kept); the session's working files (brief.md,
