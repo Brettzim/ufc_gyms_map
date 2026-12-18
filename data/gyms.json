@@ -25,6 +25,7 @@
     "lat": 34.0522,
     "lon": -118.2437,
     "name": "10th Planet Jiu-Jitsu",
+    "osm_checked": "2026-12-18",
     "precision": "city",
     "region": "California"
   },
@@ -1824,6 +1825,7 @@
     "lat": 53.4084,
     "lon": -2.9916,
     "name": "Team Kaobon",
+    "osm_checked": "2026-12-18",
     "precision": "legacy",
     "region": null
   },
