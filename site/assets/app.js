@@ -947,15 +947,20 @@ function readHash({ fly = true } = {}) {
 // Bottom sheet (phones)
 // ═══════════════════════════════════════════════════════════════════════════
 
+// Heights: "peek" (just the header), "half" and "full". A tap on the handle switches between half
+// and full; dragging leaves the sheet where it is let go ("custom", kept as the visible height).
 const sheet = {
   snap: "peek",
   panel: $("#panel"),
   peekH: 0,
+  customH: 0,
   offsets() {
     const H = this.panel.offsetHeight;
     const stats = $(".stats");
     if (stats.offsetHeight) this.peekH = stats.offsetTop + stats.offsetHeight + 2 + safeBottom();
-    return { full: 0, half: Math.max(0, H - Math.round(window.innerHeight * 0.52)), peek: Math.max(0, H - this.peekH) };
+    const peek = Math.max(0, H - this.peekH);
+    return { full: 0, half: Math.max(0, H - Math.round(window.innerHeight * 0.52)), peek,
+      custom: Math.min(peek, Math.max(0, H - this.customH)) };
   },
   set(snap, { recenter = true } = {}) {
     const changed = snap !== this.snap;
@@ -1031,20 +1036,25 @@ function initSheet() {
     if (!drag) return;
     panel.classList.remove("dragging");
     const cur = parseFloat(panel.style.getPropertyValue("--offset")) || 0;
-    const order = ["full", "half", "peek"];
+    const { full, half, peek } = drag.offsets;
     let target;
     if (!drag.moved) {
-      target = sheet.snap === "peek" ? "half" : sheet.snap === "half" ? "full" : "half";
+      // A tap: half and full only (from a dragged height, to whichever of the two is further away).
+      target = sheet.snap === "full" || (sheet.snap === "custom" && cur < half) ? "half" : "full";
     } else if (Math.abs(drag.v) > 0.45) {
-      const i = order.indexOf(nearest(cur, drag.offsets));
-      target = order[Math.max(0, Math.min(2, drag.v > 0 ? i + (cur > drag.offsets[order[i]] ? 1 : 0) : i - (cur < drag.offsets[order[i]] ? 1 : 0)))];
+      // A flick: all the way up, or down one step (to half, or from half or lower to the header).
+      target = drag.v < 0 ? "full" : cur < half - 24 ? "half" : "peek";
     } else {
-      target = nearest(cur, drag.offsets);
+      // Let go slowly: stays where it is, unless it is close to one of the set heights.
+      const near = Object.entries({ full, half, peek }).find(([, o]) => Math.abs(o - cur) < 28);
+      if (near) target = near[0];
+      else if (cur <= 0) target = "full";
+      else if (cur >= peek) target = "peek";
+      else { sheet.customH = panel.offsetHeight - cur; target = "custom"; }
     }
     drag = null;
     sheet.set(target);
   };
-  const nearest = (cur, offs) => Object.entries(offs).sort((a, b) => Math.abs(a[1] - cur) - Math.abs(b[1] - cur))[0][0];
 
   // Drag zones: handle + header + stats.
   for (const el of [$("#sheet-handle"), $(".brand"), $(".stats")]) {
