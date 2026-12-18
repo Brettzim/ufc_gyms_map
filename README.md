@@ -1,6 +1,6 @@
 # MMA Gym Atlas
 
-An interactive map of where the UFC's champions and top-15 ranked fighters train. It updates itself when the UFC publishes new rankings, and it uses AI to research each new fighter's gym.
+An interactive map of where the UFC's champions and top-15 ranked fighters train. It updates itself when the UFC publishes new rankings, and every ranked fighter's gym is researched again each month with AI.
 
 **Live site:** https://fightcampfinder.org
 
@@ -13,8 +13,9 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 - Filters for all 11 divisions, search across fighters and gyms, and the pound-for-pound lists.
 - Two tabs, **Gyms** and **Rankings**. The rankings show each fighter's movement since the last release (▲ ▼ NEW).
 - Past months: the map is saved with the first update of each month, and the clock button on the map lists the saved months (MM/YYYY). Picking one shows that month's map, gyms and rankings.
-- Fighter cards link the fighter's name to their UFC.com profile and their record to their Tapology page. A "Suggest a correction" link opens a prefilled GitHub issue.
-- **The Fight Web** (`/fight-web/`): every fight between the ranked fighters as a glowing network, clustered by weight class, with sparks running from winner to loser. Tap a fighter for their fights, drag fighters around, and press and hold a second fighter for a second for **MMA Math**: the shortest chain of wins from the first to the second (through unranked opponents too). A dice button picks a random matchup. Records come from each fighter's Wikipedia page, since UFC.com refuses automated requests for athlete pages.
+- Fighter cards link the fighter's name to their UFC.com profile and their record to their Tapology page. A **Sources** dropdown lists the articles behind the fighter's gym, and "Spot a mistake? Suggest a correction" opens a prefilled GitHub issue.
+- Gym pins sit on the building when its street address is known (from OpenStreetMap or the research), and at the city centre otherwise. A known address shows on the gym card as a Google Maps link.
+- **The Fight Web** (`/fight-web/`): every fight between the ranked fighters as a glowing network, clustered by weight class, with sparks running from winner to loser. Tap a fighter for their fights, drag fighters around, and press and hold a second fighter for a second for **MMA Math** ("Can X beat Y?"): the shortest chain of wins from the first to the second (through unranked opponents too). Panning and zooming glide like the map. A dice button picks a random matchup. Records come from each fighter's Wikipedia page, since UFC.com refuses automated requests for athlete pages.
 - Shareable links: the URL tracks the selected gym, fighter, division, tab and month.
 - Works on phones with a draggable bottom sheet, and on desktop with a sidebar.
 - A static site with no build step and no API keys in the browser.
@@ -23,21 +24,27 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 ## How it works
 
 ```
-GitHub Actions (weekly, Tuesdays)
+GitHub Actions (weekly, Tuesdays; also on every push to main that changes the site, pipeline or overrides)
+  └─ python -m pytest -q
   └─ python -m pipeline.update
        1. Rankings   ufc.com/rankings  ── fallback ──▶ Wikipedia "UFC rankings"
                      merged with Wikipedia for nationality, record, next fight
        2. Diff       new release? → record movers in data/rankings/changes.json
-       3. Build      site/data/atlas.json  (the one file the site loads)
+          Links      Tapology profile links (Wikidata, then Wikipedia pages in any language)
+          Fights     each ranked fighter's Wikipedia record table → data/fights.json
+          Research   stores the newest research/fighter_gyms_<YYYYMM>.csv (no AI in this step)
+          Addresses  street address and exact position of each gym (OpenStreetMap Nominatim)
+       3. Build      site/data/atlas.json  (the one file the map loads)
+                     + site/data/fights.json, site/data/sources.json
                      + site/data/history/<YYYY-MM>.json  (the month's first map, for the clock button)
                      + site/gyms/, site/fighters/, site/sitemap.xml  (pages for search engines, not committed)
   └─ commit data changes → deploy site/ to GitHub Pages
 
-Claude Code scheduled session (monthly, on the owner's subscription)
+Claude Code scheduled task (monthly, on the 2nd; runs on the owner's Claude plan)
   └─ follows gym-research.md: every ranked fighter, researched with live web search
      → research/fighter_gyms_<YYYYMM>.csv (one row per fighter, kept in the repo),
-       saved to a working branch 15 fighters at a time
-  └─ python -m pipeline.update stores the newest monthly file, checked and geocoded
+       committed to a working branch 15 fighters at a time
+  └─ python -m pipeline.update --skip-fetch stores the file, checked and geocoded
      → data/fighters.json, data/gyms.json
   └─ one push to main when every batch is done → the workflow redeploys the site once
 ```
@@ -47,7 +54,10 @@ Claude Code scheduled session (monthly, on the owner's subscription)
 Training camps aren't published anywhere official, so this is the step that needs AI. It runs as a
 Claude Code session on the owner's Claude plan, not through the API, so there is no per-call bill.
 Everything about it is in one file, [`gym-research.md`](gym-research.md): the steps, the research
-rules and the answer format. The monthly scheduled task only says to follow that file. Each run
+rules and the answer format. The monthly scheduled task only says to follow that file, and the
+session may change data and research files only, never code, the workflow or `data/overrides.json`.
+Recent interviews with the fighter or coach count most, then camp coverage and gym posts; profile
+listings (UFC.com, Sherdog, Tapology, ESPN, Wikipedia) count least, since they often lag a move. Each run
 researches every ranked fighter and writes that month's `research/fighter_gyms_<YYYYMM>.csv`, so the
 monthly files are a history of where the ranked fighters trained. A run that waits for the owner's
 review sends `research/review.csv` (each fighter's gym now next to the one before) first.
@@ -58,15 +68,18 @@ is stored once (editing a row stores it again):
 | Check | What happens when it fails |
 |---|---|
 | Each source must have a URL | Sources without one are dropped. If no sources remain, confidence becomes low |
-| Coordinates must be within 40 km of the named city (checked against OpenStreetMap Nominatim) | The pin moves to the city centre and is shown as "Approximate location" |
+| Coordinates must be within 40 km of the named city (checked against OpenStreetMap Nominatim) | The pin moves to the city centre |
 | Gym names are matched to existing gyms by alias, initials (ATT, AKA) and core name | The fighter is attached to the existing gym instead of a duplicate |
+| At least one source must be more than a profile listing | If every source is a listing (UFC.com, Sherdog, Tapology, ESPN, Wikipedia), confidence becomes low |
+| The row's fighter must be ranked, and its coordinates must be numbers | The row is rejected and printed with `!` |
 
 ## Setup (hosting your own copy)
 
 1. **Enable GitHub Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. **Run it:** Actions → *Update data & deploy site* → Run workflow. After that it runs every Tuesday on its own.
-3. **Gym research:** set up a monthly Claude Code scheduled task on the repository whose prompt is
-   "Follow gym-research.md".
+3. **Gym research:** set up a monthly Claude Code scheduled task with this repository added to it
+   (it needs to push), whose prompt is "Follow gym-research.md in the <owner>/<repo> repository".
+   Nothing else goes in the prompt; changes to the research belong in `gym-research.md`.
 
 You can also run the workflow by hand at any time, for example if the UFC publishes rankings on a day other than Tuesday. It makes no AI calls.
 
@@ -88,7 +101,7 @@ AI research can be wrong. To fix a fighter's gym, edit [`data/overrides.json`](d
 }
 ```
 
-Fighter IDs are the keys in `data/fighters.json`, and gym IDs are the keys in `data/gyms.json`. You can also add a new gym under `"gyms"` with `name`, `city`, `country`, `cc`, `lat` and `lon`.
+The monthly research never touches this file. Fighter IDs are the keys in `data/fighters.json`, and gym IDs are the keys in `data/gyms.json`. You can also add a new gym under `"gyms"` with `name`, `city`, `country`, `cc`, `lat` and `lon`.
 
 ## Ads
 
@@ -110,7 +123,7 @@ The AdSense account tag (publisher `ca-pub-3050085117145274`) is in the `<head>`
 
 Once AdSense approves the site:
 
-1. Create two display ad units in AdSense (**Ads → By ad unit**) and put their IDs in `slots` at the top of [`site/assets/ads.js`](site/assets/ads.js). Prefer these over Auto ads: Auto ads place ads anywhere on the page, including over the map.
+1. Keep **Auto ads** off. Create two display ad units in AdSense (**Ads → By ad unit**) and put their IDs in `slots` at the top of [`site/assets/ads.js`](site/assets/ads.js). Auto ads would place ads anywhere, including over the map and the Fight Web, which is what got the site turned down before. Leave `panel` empty.
 2. In AdSense, go to **Privacy & messaging** and turn on a consent message for visitors from Europe. Google requires one for the EEA, the UK and Switzerland, and its own message works without any code changes here.
 
 ## Running locally
@@ -123,6 +136,8 @@ python -m pytest -q                                  # offline tests (saved page
 python -m pipeline.update                            # rankings, fight records, addresses + site data
 python -m pipeline.session brief                     # rankings + research brief (gym-research.md)
 python -m pipeline.session brief --only "Ilia Topuria"   # brief for specific fighters
+python -m pipeline.update --skip-fetch               # store the newest research CSV without fetching anything
+python -m pipeline.session review                    # research/review.csv: each fighter's gym now vs before
 
 python -m pipeline.pages                             # the gym and fighter pages (update also builds them)
 python -m pipeline.fights                            # fight records for the Fight Web (update also does)
@@ -132,10 +147,17 @@ cd site && python -m http.server 8000                # http://localhost:8000
 ## Project layout
 
 ```
-pipeline/   rankings.py (scrape + merge) · research.py (checks findings) · session.py (research brief, apply, review) · address.py · tapology.py · fights.py · geo.py
-            build.py · history.py (monthly maps) · pages.py (gym and fighter pages) · update.py (CLI)
-data/       fighters.json · gyms.json · overrides.json · fights.json · rankings/ (latest, changes, history)
-site/       index.html · fight-web/ · about.html · privacy.html · assets/ · data/ (atlas, fights, sources) · vendor/
+gym-research.md  the monthly gym research: steps, rules, answer format (the scheduled task follows it)
+pipeline/   update.py (CLI: the whole update) · rankings.py (scrape + merge) · tapology.py · fights.py
+            gym_csv.py (reads and stores the monthly research CSV) · research.py (checks each finding)
+            session.py (research brief and review) · address.py · geo.py
+            build.py · history.py (monthly maps) · pages.py (gym and fighter pages) · common.py
+data/       fighters.json · gyms.json · overrides.json (manual fixes) · fights.json · tapology.json
+            geocode_cache.json · rankings/ (latest, changes, history)
+research/   fighter_gyms_<YYYYMM>.csv (one per month, kept); the session's working files (brief.md,
+            queue.json, review.csv …) are not committed
+site/       index.html (the map) · fight-web/ · about.html · privacy.html · ads.txt · assets/
+            data/ (atlas, fights, sources, history) · vendor/
             robots.txt · manifest.webmanifest · icons · og-image.png (the share preview)
             (vendor/maplibre-gl has one local change: a longer pinch-zoom glide. After upgrading MapLibre,
              find "{deceleration:20,maxSpeed:1400" in maplibre-gl.mjs and change 20 to 14 again.)
