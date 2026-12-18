@@ -112,6 +112,7 @@ def _page(path: str, title: str, description: str, crumbs: str, body: str, ld: l
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">

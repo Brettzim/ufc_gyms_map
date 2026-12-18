@@ -121,6 +121,11 @@ def _also_gyms(names: list[str], own: str | None, gyms: dict, on_map: set[str]) 
     return out
 
 
+def _web_url(url) -> str | None:
+    """Only http(s) links reach the site (a "javascript:" link would run when clicked)."""
+    return url if isinstance(url, str) and url.strip().lower().startswith(("https://", "http://")) else None
+
+
 def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict,
                 tapology: dict | None = None) -> dict[str, Any]:
     fighters, gyms = _apply_overrides(fighters, gyms, overrides)
@@ -145,8 +150,8 @@ def build_atlas(snapshot: dict, fighters: dict, gyms: dict, overrides: dict,
                 "name": e["name"],
                 "cc": e.get("cc"),
                 "record": e.get("record"),
-                "ufc": e.get("ufc_url"),
-                "tap": manual_tap.get(fid) or (tapology or {}).get(fid, {}).get("url") or r.get("tapology"),
+                "ufc": _web_url(e.get("ufc_url")),
+                "tap": _web_url(manual_tap.get(fid) or (tapology or {}).get(fid, {}).get("url") or r.get("tapology")),
                 "last": e.get("last_fight"),
                 "next": e.get("next_fight"),
                 "gym": gid,

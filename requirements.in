@@ -1,0 +1,11 @@
+# The direct dependencies. requirements.txt pins them (and theirs) to exact versions with hashes;
+# after changing this file, regenerate it with:
+#   pip-compile --generate-hashes --strip-extras --allow-unsafe -o requirements.txt requirements.in
+
+# Data pipeline (python -m pipeline.update)
+requests>=2.32,<3
+beautifulsoup4>=4.14,<5
+pycountry>=24.6
+
+# Tests
+pytest>=8

@@ -11,6 +11,7 @@
 //      panel: fixed size 320×100 · about: responsive
 //      Leave panel empty: it sits on the map screen, and AdSense turns sites down for ads on screens
 //      without content of their own ("Google-served ads on screens without publisher-content").
+//      The map page's Content-Security-Policy (index.html) also only allows the site's own scripts.
 //   3. Put site/ads.txt in place (see README → Ads).
 export const ADSENSE = {
   client: "ca-pub-3050085117145274",

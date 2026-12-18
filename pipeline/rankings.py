@@ -292,6 +292,11 @@ def validate(snapshot: dict) -> list[str]:
             problems.append(f"{d['name']}: no champion listed first")
         if len({f['id'] for f in fighters}) != len(fighters):
             problems.append(f"{d['name']}: duplicate fighters")
+    # A name cell holding a sentence is vandalism or a parsing error, not a fighter.
+    odd = [f["name"] for fs in divs.values() for f in fs
+           if len(f.get("name") or "") > 40 or len((f.get("name") or "").split()) > 5]
+    if odd:
+        problems.append(f"implausible fighter names: {odd[:3]}")
     return problems
 
 
@@ -333,6 +338,54 @@ def merge(primary: dict, enrich: dict | None) -> dict:
     return out
 
 
+# ══════════════════════════════════════════════════════════════════════════════
+# Cleaning
+# ══════════════════════════════════════════════════════════════════════════════
+# Wikipedia is world-editable, and these strings end up in the research brief that an AI session
+# reads (and on the site). Keep only what a name, record or link can contain, so a rankings cell
+# can't carry anything that reads like an instruction or markup.
+
+_NAME_BAD = re.compile(r"[^\w .'’\-]", re.UNICODE)
+_TEXT_BAD = re.compile(r"[^\w .,'’()/:&#+\-–]", re.UNICODE)
+_LINKS = {
+    "wiki": re.compile(r"^https://en\.wikipedia\.org/wiki/[^\s\"<>`]{1,200}$"),
+    "ufc_url": re.compile(r"^https://www\.ufc\.com/(index%2ephp/)?athlete/[A-Za-z0-9%._-]{1,120}$"),
+}
+
+
+def clean_text(value, limit: int = 80, bad: re.Pattern = _TEXT_BAD):
+    """Letters, digits and a little punctuation, single-spaced, at most `limit` characters."""
+    if not isinstance(value, str):
+        return value
+    value = re.sub(r"\s+", " ", bad.sub(" ", value.replace("_", " "))).strip()
+    return value[:limit].strip() or None
+
+
+def sanitize(snapshot: dict) -> dict:
+    """Clean every scraped string in a rankings snapshot, in place; drops entries left nameless."""
+    for div, fighters in snapshot.get("divisions", {}).items():
+        kept = []
+        for f in fighters:
+            f["name"] = clean_text(f.get("name"), 60, _NAME_BAD)
+            if not f["name"]:
+                continue
+            f["id"] = slugify(f["name"])
+            for key in ("nationality", "record", "weight_class"):
+                if key in f:
+                    f[key] = clean_text(f[key], 40)
+            for key in ("last_fight", "next_fight"):
+                if isinstance(f.get(key), dict):
+                    f[key] = {k: clean_text(v) for k, v in f[key].items()}
+            for key, pattern in _LINKS.items():
+                if f.get(key) and not pattern.match(f[key]):
+                    f[key] = None
+            kept.append(f)
+        snapshot["divisions"][div] = kept
+    if isinstance(snapshot.get("released_note"), str):
+        snapshot["released_note"] = clean_text(snapshot["released_note"], 120)
+    return snapshot
+
+
 def fingerprint(snapshot: dict) -> str:
     """Stable hash of who is ranked where — used to detect a new rankings release."""
     core = {d: sorted((f["rank"], f["id"]) for f in fs) for d, fs in sorted(snapshot["divisions"].items())}
@@ -372,6 +425,7 @@ def fetch_rankings(prefer: str = "auto", log=print) -> dict:
     else:
         raise RankingsError("No rankings source available")
 
+    sanitize(snap)
     snap["fetched_at"] = now_iso()
     snap["fingerprint"] = fingerprint(snap)
     if wiki and ufc:

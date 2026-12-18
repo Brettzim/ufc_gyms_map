@@ -40,13 +40,16 @@ GitHub Actions (weekly, Tuesdays; also on every push to main that changes the si
                      + site/gyms/, site/fighters/, site/sitemap.xml  (pages for search engines, not committed)
   └─ commit data changes → deploy site/ to GitHub Pages
 
-Claude Code scheduled task (monthly, on the 2nd; runs on the owner's Claude plan)
+Claude Code scheduled task (monthly, on the 2nd; runs on the owner's Claude plan, in a cloud container)
   └─ follows gym-research.md: every ranked fighter, researched with live web search
-     → research/fighter_gyms_<YYYYMM>.csv (one row per fighter, kept in the repo),
-       committed to a working branch 15 fighters at a time
-  └─ python -m pipeline.update --skip-fetch stores the file, checked and geocoded
-     → data/fighters.json, data/gyms.json
-  └─ one push to main when every batch is done → the workflow redeploys the site once
+     → research/fighter_gyms_<YYYYMM>.csv, the only file it commits,
+       pushed to its own branch 15 fighters at a time (never to main)
+
+GitHub Actions: Publish monthly gym research (hourly on the 2nd–6th, daily otherwise)
+  └─ python -m pipeline.publish, with the code on main
+       copies that one file to main once it has a row for every ranked fighter
+  └─ starts "Update data & deploy site", which stores the rows (checked and geocoded)
+     → data/fighters.json, data/gyms.json → the site updates once
 ```
 
 ### Gym research ([`gym-research.md`](gym-research.md))
@@ -60,7 +63,8 @@ Recent interviews with the fighter or coach count most, then camp coverage and g
 listings (UFC.com, Sherdog, Tapology, ESPN, Wikipedia) count least, since they often lag a move. Each run
 researches every ranked fighter and writes that month's `research/fighter_gyms_<YYYYMM>.csv`, so the
 monthly files are a history of where the ranked fighters trained. A run that waits for the owner's
-review sends `research/review.csv` (each fighter's gym now next to the one before) first.
+review sends `research/review.csv` (each fighter's gym now next to the one before) first; it commits
+with a different message, so the publish workflow leaves it for the owner.
 
 Every row is checked before it's used (`pipeline/gym_csv.py`, `pipeline/research.py`), and a row
 is stored once (editing a row stores it again):
@@ -72,6 +76,30 @@ is stored once (editing a row stores it again):
 | Gym names are matched to existing gyms by alias, initials (ATT, AKA) and core name | The fighter is attached to the existing gym instead of a duplicate |
 | At least one source must be more than a profile listing | If every source is a listing (UFC.com, Sherdog, Tapology, ESPN, Wikipedia), confidence becomes low |
 | The row's fighter must be ranked, and its coordinates must be numbers | The row is rejected and printed with `!` |
+
+### Security
+
+The research session reads the open web, so anything it reads could try to give it instructions.
+The setup assumes that may one day work, and limits what it could do:
+
+- **Only one file gets through.** The session pushes to its own branch. `research.yml` runs on a
+  schedule, so it always uses the workflow and code on `main`, never anything pushed to a branch,
+  and copies just `research/fighter_gyms_YYYYMM.csv` to `main`. The rows then pass the checks above,
+  and everything shown on the site is escaped.
+- **Scraped text is cleaned.** Names, records and links from Wikipedia and UFC.com are reduced to
+  plain characters and checked links (`rankings.sanitize`), and a name cell that holds a sentence
+  makes that source count as broken. The brief marks all of it as data, and `gym-research.md` tells
+  the session never to follow instructions found in web content.
+- **Locked dependencies and actions.** `requirements.txt` pins every package with hashes (edit
+  `requirements.in`, then regenerate), and the workflows pin each action to a commit.
+- **Browser side.** Pages carry a Content-Security-Policy (the map and the Fight Web run only the
+  site's own scripts), and only `http(s)` links are rendered.
+
+Two settings outside the repository matter as well. In GitHub, a ruleset on `main` that blocks
+direct pushes (Settings → Rules → Rulesets, with GitHub Actions allowed to bypass) would stop any
+session that acts as the owner from pushing to `main`; owner changes would then go through pull
+requests. The scheduled task runs in a Claude Code cloud container with no access to the owner's
+computer, and its network allowlist is set in the task's environment.
 
 ## Setup (hosting your own copy)
 
@@ -130,7 +158,7 @@ Once AdSense approves the site:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt                      # exact versions with hashes (from requirements.in)
 
 python -m pytest -q                                  # offline tests (saved pages)
 python -m pipeline.update                            # rankings, fight records, addresses + site data
@@ -150,7 +178,8 @@ cd site && python -m http.server 8000                # http://localhost:8000
 gym-research.md  the monthly gym research: steps, rules, answer format (the scheduled task follows it)
 pipeline/   update.py (CLI: the whole update) · rankings.py (scrape + merge) · tapology.py · fights.py
             gym_csv.py (reads and stores the monthly research CSV) · research.py (checks each finding)
-            session.py (research brief and review) · address.py · geo.py
+            session.py (research brief and review) · publish.py (takes finished research from its branch)
+            address.py · geo.py
             build.py · history.py (monthly maps) · pages.py (gym and fighter pages) · common.py
 data/       fighters.json · gyms.json · overrides.json (manual fixes) · fights.json · tapology.json
             geocode_cache.json · rankings/ (latest, changes, history)
