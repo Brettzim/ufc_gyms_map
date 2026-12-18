@@ -1451,6 +1451,392 @@
     ],
     "wiki": "https://en.wikipedia.org/wiki/Alex_Pereira"
   },
+  "alex-perez": {
+    "checked": "2026-12-18",
+    "fights": [
+      {
+        "date": "2026-08-29",
+        "event": "UFC Fight Night: Nurmagomedov vs. Song",
+        "method": "Decision (unanimous)",
+        "opp": "Su Mudaerji",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Su_Mudaerji",
+        "res": "L",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2026-05-30",
+        "event": "UFC Fight Night: Song vs. Figueiredo",
+        "method": "NC (accidental groin kick)",
+        "opp": "Su Mudaerji",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Su_Mudaerji",
+        "res": "NC",
+        "round": "2",
+        "time": "1:45"
+      },
+      {
+        "date": "2026-01-24",
+        "event": "UFC 324",
+        "method": "TKO (punch)",
+        "opp": "Charles Johnson",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Charles_Johnson_(fighter)",
+        "res": "W",
+        "round": "1",
+        "time": "3:16"
+      },
+      {
+        "date": "2025-11-22",
+        "event": "UFC Fight Night: Tsarukyan vs. Hooker",
+        "method": "Submission (flying guillotine choke)",
+        "opp": "Asu Almabayev",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Asu_Almabayev",
+        "res": "L",
+        "round": "3",
+        "time": "0:22"
+      },
+      {
+        "date": "2024-06-15",
+        "event": "UFC on ESPN: Perez vs. Taira",
+        "method": "TKO (knee injury)",
+        "opp": "Tatsuro Taira",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Tatsuro_Taira",
+        "res": "L",
+        "round": "2",
+        "time": "2:59"
+      },
+      {
+        "date": "2024-04-27",
+        "event": "UFC on ESPN: Nicolau vs. Perez",
+        "method": "KO (punch)",
+        "opp": "Matheus Nicolau",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Matheus_Nicolau",
+        "res": "W",
+        "round": "2",
+        "time": "2:16"
+      },
+      {
+        "date": "2024-03-02",
+        "event": "UFC Fight Night: Rozenstruik vs. Gaziev",
+        "method": "Decision (unanimous)",
+        "opp": "Muhammad Mokaev",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Muhammad_Mokaev",
+        "res": "L",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2022-07-30",
+        "event": "UFC 277",
+        "method": "Submission (neck crank)",
+        "opp": "Alexandre Pantoja",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Alexandre_Pantoja",
+        "res": "L",
+        "round": "1",
+        "time": "1:31"
+      },
+      {
+        "date": "2020-11-21",
+        "event": "UFC 255",
+        "method": "Submission (guillotine choke)",
+        "opp": "Deiveson Figueiredo",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Deiveson_Figueiredo",
+        "res": "L",
+        "round": "1",
+        "time": "1:57"
+      },
+      {
+        "date": "2020-06-06",
+        "event": "UFC 250",
+        "method": "TKO (leg kicks)",
+        "opp": "Jussier Formiga",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Jussier_Formiga",
+        "res": "W",
+        "round": "1",
+        "time": "4:06"
+      },
+      {
+        "date": "2020-01-25",
+        "event": "UFC Fight Night: Blaydes vs. dos Santos",
+        "method": "Technical Submission (arm-triangle choke)",
+        "opp": "Jordan Espinosa",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Jordan_Espinosa",
+        "res": "W",
+        "round": "1",
+        "time": "2:33"
+      },
+      {
+        "date": "2019-03-30",
+        "event": "UFC on ESPN: Barboza vs. Gaethje",
+        "method": "Decision (unanimous)",
+        "opp": "Mark De La Rosa",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Mark_De_La_Rosa",
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2018-11-30",
+        "event": "The Ultimate Fighter: Heavy Hitters Finale",
+        "method": "TKO (punches)",
+        "opp": "Joseph Benavidez",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Joseph_Benavidez",
+        "res": "L",
+        "round": "1",
+        "time": "4:21"
+      },
+      {
+        "date": "2018-08-09",
+        "event": "UFC 227",
+        "method": "KO (punches)",
+        "opp": "Jose Torres",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Jose_Torres_(fighter)",
+        "res": "W",
+        "round": "1",
+        "time": "3:34"
+      },
+      {
+        "date": "2018-02-24",
+        "event": "UFC on Fox: Emmett vs. Stephens",
+        "method": "Decision (unanimous)",
+        "opp": "Eric Shelton",
+        "opp_wiki": "https://en.wikipedia.org/wiki/Eric_Shelton_(fighter)",
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2017-12-09",
+        "event": "UFC Fight Night: Swanson vs. Ortega",
+        "method": "Submission (anaconda choke)",
+        "opp": "Carls John de Tomas",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "2",
+        "time": "1:54"
+      },
+      {
+        "date": "2017-08-08",
+        "event": "Dana White's Contender Series 5",
+        "method": "Technical Submission (anaconda choke)",
+        "opp": "Kevin Gray",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "1",
+        "time": "2:54"
+      },
+      {
+        "date": "2017-03-25",
+        "event": "Cage Fury FC 64",
+        "method": "Decision (unanimous)",
+        "opp": "Tyler Bialecki",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2017-02-02",
+        "event": "Tachi Palace Fights 30",
+        "method": "Submission (anaconda choke)",
+        "opp": "Andrew Natividad",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "1",
+        "time": "2:27"
+      },
+      {
+        "date": "2016-12-18",
+        "event": "KOTC: Warranted Aggression",
+        "method": "Decision (unanimous)",
+        "opp": "Ralph Acosta",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2016-08-19",
+        "event": "RFA 42",
+        "method": "Decision (split)",
+        "opp": "Ray Elizalde",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2016-05-19",
+        "event": "Tachi Palace Fights 27",
+        "method": "Submission (armbar)",
+        "opp": "Jared Papazian",
+        "opp_wiki": null,
+        "res": "L",
+        "round": "1",
+        "time": "3:26"
+      },
+      {
+        "date": "2015-11-19",
+        "event": "Tachi Palace Fights 25",
+        "method": "Submission (guillotine choke)",
+        "opp": "Adam Antolin",
+        "opp_wiki": null,
+        "res": "L",
+        "round": "1",
+        "time": "1:15"
+      },
+      {
+        "date": "2015-08-06",
+        "event": "Tachi Palace Fights 24",
+        "method": "Decision (unanimous)",
+        "opp": "Martin Sandoval",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2015-02-05",
+        "event": "Tachi Palace Fights 22",
+        "method": "Decision (unanimous)",
+        "opp": "Anthony Figueroa",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "5",
+        "time": "5:00"
+      },
+      {
+        "date": "2014-06-19",
+        "event": "Tachi Palace Fights 19",
+        "method": "TKO (punches)",
+        "opp": "Del Hawkins",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "1",
+        "time": "2:23"
+      },
+      {
+        "date": "2014-02-06",
+        "event": "Tachi Palace Fights 18",
+        "method": "Decision (unanimous)",
+        "opp": "Eloy Garza",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2013-08-22",
+        "event": "Tachi Palace Fights 16",
+        "method": "Submission (standing guillotine)",
+        "opp": "Jeff Carson",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "1",
+        "time": "2:23"
+      },
+      {
+        "date": "2013-03-23",
+        "event": "MEZ Sports: Pandemonium 8",
+        "method": "Decision (unanimous)",
+        "opp": "Peter Baltimore",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2012-11-15",
+        "event": "Tachi Palace Fights 15",
+        "method": "TKO (punches)",
+        "opp": "Carlos DeSoto",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "1",
+        "time": "1:52"
+      },
+      {
+        "date": "2012-09-07",
+        "event": "Tachi Palace Fights 14",
+        "method": "Submission (rear-naked choke)",
+        "opp": "Javier Galas",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "1",
+        "time": "1:37"
+      },
+      {
+        "date": "2012-03-09",
+        "event": "Tachi Palace Fights 12",
+        "method": "Submission (kimura)",
+        "opp": "Edgar Diaz",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "1",
+        "time": "2:33"
+      },
+      {
+        "date": "2012-01-28",
+        "event": "California Fight Syndicate: Rivalry",
+        "method": "Decision (unanimous)",
+        "opp": "Kevin Michel",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2012-01-07",
+        "event": "West Coast FC 1",
+        "method": "Decision (unanimous)",
+        "opp": "John MaCalolooy",
+        "opp_wiki": null,
+        "res": "L",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2011-12-02",
+        "event": "Tachi Palace Fights 11",
+        "method": "Submission (guillotine choke)",
+        "opp": "Edgar Diaz",
+        "opp_wiki": null,
+        "res": "L",
+        "round": "1",
+        "time": "0:43"
+      },
+      {
+        "date": "2011-09-10",
+        "event": "Up and Comers Unlimited 6",
+        "method": "Decision (unanimous)",
+        "opp": "Sam Stevens-Milo",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2011-06-24",
+        "event": "Up and Comers Unlimited 4",
+        "method": "Decision (unanimous)",
+        "opp": "Ruben Trujillo",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "3",
+        "time": "5:00"
+      },
+      {
+        "date": "2011-05-06",
+        "event": "Tachi Palace Fights 9",
+        "method": "TKO (punches)",
+        "opp": "Jesus Castro",
+        "opp_wiki": null,
+        "res": "W",
+        "round": "1",
+        "time": "1:56"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Alex_Perez_(fighter)"
+  },
   "alexa-grasso": {
     "checked": "2026-12-16",
     "fights": [
