@@ -947,8 +947,9 @@ function readHash({ fly = true } = {}) {
 // Bottom sheet (phones)
 // ═══════════════════════════════════════════════════════════════════════════
 
-// Heights: "peek" (just the header), "half" and "full". A tap on the handle switches between half
-// and full; dragging leaves the sheet where it is let go ("custom", kept as the visible height).
+// Heights: "peek" (just the header), "half" and "full". A tap on the handle opens the sheet all the
+// way or closes it to the header; dragging leaves it where it is let go ("custom", kept as the
+// visible height).
 const sheet = {
   snap: "peek",
   panel: $("#panel"),
@@ -1050,8 +1051,8 @@ function initSheet() {
     const { full, half, peek } = drag.offsets;
     let target;
     if (!drag.moved) {
-      // A tap: half and full only (from a dragged height, to whichever of the two is further away).
-      target = sheet.snap === "full" || (sheet.snap === "custom" && cur < half) ? "half" : "full";
+      // A tap: all the way open, or all the way closed (from a dragged height, whichever is further).
+      target = sheet.snap === "full" || (sheet.snap === "custom" && cur < peek / 2) ? "peek" : "full";
     } else if (Math.abs(drag.v) > 0.45) {
       // A flick: all the way up, or down one step (to half, or from half or lower to the header).
       target = drag.v < 0 ? "full" : cur < half - 24 ? "half" : "peek";
