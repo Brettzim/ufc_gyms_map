@@ -1010,13 +1010,16 @@ function safeBottom() {
   return v;
 }
 
+const OVER_TOP = 44; // how far the sheet can be pulled past the top, in px
+
 function initSheet() {
   const panel = sheet.panel;
-  let drag = null;
+  let drag = null, bounceTimer = 0;
 
   const start = (y) => {
     const offsets = sheet.offsets();
     panelSlide?.cancel();
+    clearTimeout(bounceTimer); panel.classList.remove("bounce");
     drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t: performance.now(), v: 0, moved: false };
     panel.classList.add("dragging");
   };
@@ -1028,14 +1031,22 @@ function initSheet() {
     if (Math.abs(y - drag.y0) > 4) drag.moved = true;
     let off = drag.base + (y - drag.y0);
     const max = drag.offsets.peek;
-    if (off < 0) off = off / 3;                     // rubber-band past the top
+    // Past the top: the pull gets stiffer and stops OVER_TOP px up, and the handle stretches with it.
+    if (off < 0) off = -OVER_TOP * (1 - 1 / (1 - off / (OVER_TOP * 2)));
     if (off > max) off = max + (off - max) / 3;
     panel.style.setProperty("--offset", off + "px");
+    panel.style.setProperty("--pull", off < 0 ? (-off / OVER_TOP).toFixed(3) : "0");
   };
   const end = () => {
     if (!drag) return;
     panel.classList.remove("dragging");
     const cur = parseFloat(panel.style.getPropertyValue("--offset")) || 0;
+    panel.style.setProperty("--pull", "0");
+    if (cur < 0) { // let go above the top: spring back down with a little bounce
+      panel.classList.add("bounce");
+      clearTimeout(bounceTimer);
+      bounceTimer = setTimeout(() => panel.classList.remove("bounce"), 750);
+    }
     const { full, half, peek } = drag.offsets;
     let target;
     if (!drag.moved) {

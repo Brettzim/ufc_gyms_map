@@ -106,7 +106,14 @@ a { color: inherit; }
   display: flex; justify-content: center; align-items: center;
   height: 28px; width: 100%; flex: none; touch-action: none; cursor: grab;
 }
-.sheet-handle span { width: 40px; height: 5px; border-radius: 3px; background: var(--line-strong); }
+.sheet-handle span {
+  width: 40px; height: 5px; border-radius: 3px; background: var(--line-strong);
+  transform: scaleX(calc(1 + var(--pull, 0) * 1.1)) scaleY(calc(1 - var(--pull, 0) * .3));
+  transition: transform .5s cubic-bezier(.34, 1.8, .5, 1), background .3s;
+}
+.panel.dragging .sheet-handle span { transition: background .3s; }
+/* Pulled past the top: the sheet springs back down, overshooting a little before it settles. */
+.panel.bounce { transition: transform .7s cubic-bezier(.3, 2.1, .45, 1); }
 
 .brand {
   display: flex; align-items: center; gap: 11px; padding: 0 16px 10px; flex: none;
@@ -436,6 +443,8 @@ a.ctl { display: grid; place-items: center; text-decoration: none; }
   .panel[data-snap="full"] ~ .map-controls, .panel[data-snap="full"] ~ .legend { opacity: 0; pointer-events: none; }
   /* Give the list room: stats only show in the peek state, filters hide while a gym is open. */
   .panel:not([data-snap="peek"]) .stats { display: none; }
+  /* Fills the strip under the sheet while it is pulled past the top, so the map doesn't show there. */
+  .panel::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 60px; background: rgb(13, 15, 19); }
   .panel.detail-mode .divisions, .panel.detail-mode:not(.searching) .search, .panel.detail-mode .tabs { display: none; }
   .panel.detail-mode .panel-body { padding-top: 2px; }
   /* Typing on a phone: the panel fills exactly the screen above the keyboard (top set from visualViewport
