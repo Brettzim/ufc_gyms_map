@@ -167,16 +167,20 @@
     "also_trains_at": [],
     "as_of": "2026-08",
     "confidence": "medium",
-    "evidence": "UFC.com, which lists his Aug 2026 loss to Su Mudaerji, gives 'Trains at: Team Oyama'.",
+    "evidence": "UFC.com lists Team Oyama and its UFC Macau feature covers him; no report of a move before his 2026 bouts with Sumudaerji.",
     "gym": "team-oyama-las-vegas",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alex Perez",
-    "research_row": "fighter_gyms_202612.csv:9219395654e1",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:ecefb13f093d",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Alex Perez",
+        "title": "UFC.com: Alex Perez seeking a dance partner (UFC Macau)",
+        "url": "https://www.ufc.com/news/alex-perez-seeking-dance-partner-other-side-world-ufc-macau"
+      },
+      {
+        "title": "UFC.com: Alex Perez (Team Oyama)",
         "url": "https://www.ufc.com/athlete/alex-perez"
       }
     ],
@@ -316,16 +320,24 @@
     ],
     "as_of": "2026-10",
     "confidence": "medium",
-    "evidence": "UFC.com, updated after her Oct 2026 fight, lists Life MMA / Portugal Top Team.",
+    "evidence": "UFC.com lists Life MMA / Portugal Top Team and its UFC Vegas 115 feature covers her start in the sport; Prensa Mercosur (Oct 2026) covers the Feira de Santana fighter before UFC Vegas 122. No camp report names another gym.",
     "gym": "life-mma-feira-de-santana",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Alice Pereira",
-    "research_row": "fighter_gyms_202612.csv:dc25cde0d460",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:2746c276dd8e",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Alice Pereira",
+        "title": "UFC.com: Alice Pereira wants to be a shining example (UFC Vegas 115)",
+        "url": "https://www.ufc.com/news/alice-pereira-wants-be-shining-example-ufc-vegas-115"
+      },
+      {
+        "title": "Prensa Mercosur (Oct 2026): Feira de Santana's Alice Pereira faces a Russian at UFC",
+        "url": "https://prensamercosur.org/2026/10/05/feirense-alice-pereira-encara-russa-no-ufc-em-busca-de-nova-vitoria-no-octogono/"
+      },
+      {
+        "title": "UFC.com: Alice Pereira (Life MMA / Portugal Top Team)",
         "url": "https://www.ufc.com/athlete/alice-pereira"
       }
     ],
@@ -991,17 +1003,21 @@
     "also_trains_at": [],
     "as_of": "2026-09",
     "confidence": "high",
-    "evidence": "UFC.com, updated after her Sept 2026 fight with Eduarda Moura, lists Bangtao Muay Thai, where she returned after a spell at Fight Ready.",
+    "evidence": "UFC.com's UFC 331 feature (Sept 2026) says going back to Bangtao Muay Thai & MMA in Thailand with her original team helped her find herself again after a second knee injury.",
     "gym": "bangtao-muay-thai-mma-phuket",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Casey O'Neill",
-    "research_row": "fighter_gyms_202612.csv:8f42af671de9",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:ade7ee8600da",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Casey O'Neill",
-        "url": "https://www.ufc.com/athlete/casey-oneill"
+        "title": "UFC.com: Casey O'Neill found herself again (UFC 331)",
+        "url": "https://www.ufc.com/news/casey-oneill-found-herself-again-cryptocom-ufc-331"
+      },
+      {
+        "title": "UFC.com: Casey O'Neill back in business (UFC Seattle)",
+        "url": "https://www.ufc.com/news/casey-o-neill-back-business-ufc-fight-night-seattle"
       }
     ],
     "status": "found"
@@ -1222,24 +1238,30 @@
     "status": "found"
   },
   "daniel-rodriguez": {
-    "also_trains_at": [],
+    "also_trains_at": [
+      "Syndicate MMA (Las Vegas)"
+    ],
     "as_of": "2026-08",
-    "confidence": "medium",
-    "evidence": "UFC.com, which lists his Aug 2026 loss to Uros Medic, gives 'Trains at: Classic Fight Team, Costa Mesa CA'.",
-    "gym": "classic-fight-team-costa-mesa",
+    "confidence": "low",
+    "evidence": "No source found for Classic Fight Team. ESPN and UFC's Spanish and Korean pages list 10th Planet Jiu-Jitsu; EssentiallySports says he trains at Syndicate MMA under John Wood. Conflicting listings only; needs checking.",
+    "gym": "10th-planet-jiu-jitsu-los-angeles",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Daniel Rodriguez",
-    "research_row": "fighter_gyms_202612.csv:c6d96d937bfa",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:f4157c013dfb",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Daniel Rodriguez",
-        "url": "https://www.ufc.com/athlete/daniel-rodriguez"
+        "title": "ESPN: Daniel Rodriguez (team: 10th Planet Jiu-Jitsu)",
+        "url": "https://www.espn.com/mma/fighter/bio/_/id/4426312/daniel-rodriguez"
       },
       {
-        "title": "Daniel Rodriguez UFC athlete page",
-        "url": "https://www.ufc.com/athlete/daniel-rodriguez"
+        "title": "UFC Espanol: Daniel Rodriguez (10th Planet Jiu-Jitsu)",
+        "url": "https://us.ufcespanol.com/athlete/daniel-rodriguez"
+      },
+      {
+        "title": "EssentiallySports: Where does Daniel Rodriguez train",
+        "url": "https://essentiallysports.com/ufc-mma-news-where-does-ufc-daniel-rodriguez-train-gym-coaches-teammates-and-more"
       }
     ],
     "status": "found"
@@ -1789,17 +1811,25 @@
     "also_trains_at": [],
     "as_of": "2026-12",
     "confidence": "high",
-    "evidence": "UFC.com, updated after his Dec 2026 fight with Roman Kopylov, lists Unity MMA, where he moved after leaving City Kickboxing in 2026.",
+    "evidence": "He left City Kickboxing and Eugene Bareman in July 2026 after 16 years, and in his own video said Unity MMA, near his home in Auckland, is his base for the Dec 5 fight with Shara Magomedov, with Andrei Paulet as head coach.",
     "gym": "unity-mma-auckland",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Israel Adesanya",
-    "research_row": "fighter_gyms_202612.csv:55cd7b976874",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:57711bd495ae",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Israel Adesanya",
-        "url": "https://www.ufc.com/athlete/israel-adesanya"
+        "title": "MMA Sucka: Adesanya reveals new camp at Unity MMA",
+        "url": "https://mmasucka.com/news/israel-adesanya-reveals-new-training-camp-at-unity-mma-ahead-of-shara-bullet-fight/"
+      },
+      {
+        "title": "1News (Jul 2026): Adesanya leaves City Kickboxing",
+        "url": "https://www.1news.co.nz/2026/07/10/israel-adesanya-leaves-longtime-gym-city-kickboxing/"
+      },
+      {
+        "title": "Cageside Press (Jul 2026): Adesanya leaves City Kickboxing",
+        "url": "https://cagesidepress.com/2026/07/09/israel-adesanya-leaves-city-kickboxing-calls-move-bittersweet/"
       }
     ],
     "status": "found"
@@ -3364,20 +3394,28 @@
   },
   "pat-sabatini": {
     "also_trains_at": [
-      "Marquez MMA (Philadelphia)"
+      "Renzo Gracie Philly (Philadelphia)"
     ],
     "as_of": "2026-05",
     "confidence": "medium",
-    "evidence": "UFC.com lists Marquez MMA and has said he trains with Sean Brady under Daniel Gracie and John Marquez, the Renzo Gracie Philly / Marquez camp. His last fight was May 2026.",
-    "gym": "renzo-gracie-philly-philadelphia",
+    "evidence": "UFC.com lists Marquez MMA and its UFC 328 feature (May 2026) covers his camp; the Inquirer describes the Philadelphia camp under John Marquez and Daniel Gracie, who gave him his black belt. ESPN still lists Renzo Gracie Philly, Gracie's academy.",
+    "gym": "marquez-mma-philadelphia",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Pat Sabatini",
-    "research_row": "fighter_gyms_202612.csv:da75aec2de14",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:583e112e50f4",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Pat Sabatini",
+        "title": "UFC.com: Pat Sabatini aiming for the top 15 (UFC 328)",
+        "url": "https://www.ufc.com/news/pat-sabatini-oozing-confidence-aiming-for-top-15-ufc-328"
+      },
+      {
+        "title": "Philadelphia Inquirer: Daniel Gracie, Sean Brady and Marquez MMA",
+        "url": "https://www.inquirer.com/sports/a/ufc-philadelphia-daniel-gracie-sean-brady-marquez-mma-20220627.html"
+      },
+      {
+        "title": "UFC.com: Pat Sabatini (trains at Marquez MMA)",
         "url": "https://www.ufc.com/athlete/pat-sabatini"
       }
     ],
@@ -3535,20 +3573,30 @@
     "status": "found"
   },
   "rafael-fiziev": {
-    "also_trains_at": [],
-    "as_of": "2026-06",
-    "confidence": "high",
-    "evidence": "UFC.com, updated after his June 2026 fight with Manuel Torres, lists Tiger Muay Thai in Phuket.",
+    "also_trains_at": [
+      "Kill Cliff FC (Deerfield Beach)"
+    ],
+    "as_of": "2026-01",
+    "confidence": "medium",
+    "evidence": "Coverage of his camp for the Ruffy fight at UFC 325 (Jan 2026) has him training at Tiger Muay Thai in Phuket; he also trains with Henri Hooft at Kill Cliff FC in Florida, where some reports say he moved.",
     "gym": "tiger-muay-thai-phuket",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Rafael Fiziev",
-    "research_row": "fighter_gyms_202612.csv:09b4a232f52c",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:5a4dc9bfbd2f",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Rafael Fiziev",
-        "url": "https://www.ufc.com/athlete/rafael-fiziev"
+        "title": "UFC.com: Rafael Fiziev prepared to push in 2026 (UFC 325)",
+        "url": "https://www.ufc.com/news/rafael-fiziev-prepared-push-2026-ufc-325-lightweight"
+      },
+      {
+        "title": "Idman.biz: Fiziev begins preparations for UFC 325",
+        "url": "https://www.idman.biz/en/news/mma/116435"
+      },
+      {
+        "title": "EssentiallySports: Fiziev's training partners at Tiger Muay Thai",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-rafael-fizievs-training-partners-khamzat-chimaev-alexander-volkanovski-who-else-does-the-ufc-star-traini-with-at-tiger-muay-thai"
       }
     ],
     "status": "found"
@@ -3656,25 +3704,21 @@
     "also_trains_at": [],
     "as_of": "2026-09",
     "confidence": "medium",
-    "evidence": "UFC.com (page shows 'Regina Tarin'), which lists her Sep 2026 win over JJ Aldrich, gives 'Trains at: UFC Performance Institute Mexico City'.",
+    "evidence": "UFC.com lists the UFC Performance Institute as her gym and its Noche UFC feature covers her preparation; IMMAF covers her short-notice debut win in Mexico City (Feb 2026).",
     "gym": "ufc-performance-institute-mexico-city-mexico-city",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Regina Tarín",
-    "research_row": "fighter_gyms_202612.csv:10b5ad03bade",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:2d154ba3280d",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Regina Tarin",
-        "url": "https://www.ufc.com/athlete/regina-malpica-rivera"
+        "title": "UFC.com: Regina Tarin ready for her encore (Noche UFC)",
+        "url": "https://www.ufc.com/news/regina-tarin-ready-her-encore-noche-ufc"
       },
       {
-        "title": "Regina Tarin - UFC.com",
-        "url": "https://www.ufc.com/athlete/regina-malpica-rivera"
-      },
-      {
-        "title": "Regina Tarin - UFC Español",
-        "url": "https://www.ufcespanol.com/athlete/regina-malpica-rivera"
+        "title": "IMMAF (Mar 2026): Regina Tarin wins on short notice in UFC debut",
+        "url": "https://immaf.org/2026/03/02/immaf-alumna-regina-tarin-claims-short-notice-victory-in-ufc-debut/"
       }
     ],
     "status": "found"
@@ -4116,23 +4160,23 @@
     "also_trains_at": [
       "Enbo Fight Club (Chengdu)"
     ],
-    "as_of": "2026-08",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after his Aug 2026 win over Alex Perez, lists 'Trains at: Team Alpha Male'; Sherdog also lists Team Alpha Male. He started out at Enbo Fight Club in China. No camp report for 2026 found.",
+    "as_of": "2026-03",
+    "confidence": "low",
+    "evidence": "Listings disagree: some UFC pages list Team Alpha Male, while ESPN and his UFC Q&A name Enbo Fight Club in Chengdu, where he started. No 2026 camp report found.",
     "gym": "team-alpha-male-sacramento",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Sumudaerji",
-    "research_row": "fighter_gyms_202612.csv:ba1f53aa6b70",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:61dd97cb2ab0",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Sumudaerji",
-        "url": "https://www.ufc.com/athlete/su-mudaerji"
+        "title": "UFC.com: Sumudaerji",
+        "url": "https://www.ufc.com/athlete/sumudaerji"
       },
       {
-        "title": "Sherdog Su Mudaerji",
-        "url": "https://www.sherdog.com/fighter/Su-Mudaerji-228263"
+        "title": "ESPN: Sumudaerji (team: Enbo Fight Club)",
+        "url": "https://www.espn.com/mma/fighter/_/id/4405109/sumudaerji"
       }
     ],
     "status": "found"
@@ -4459,19 +4503,27 @@
   },
   "valter-walker": {
     "also_trains_at": [],
-    "as_of": "2026-07",
-    "confidence": "high",
-    "evidence": "UFC.com, updated after his July 2026 fight with Thomas Petersen, lists Gor MMA.",
+    "as_of": "2026",
+    "confidence": "low",
+    "evidence": "UFC.com and Sport24 describe him training at Gor Azizyan's GOR MMA in Moscow with Shara Magomedov and Bogdan Guskov, but Boxing News says he has since moved camps; the new camp isn't named in what I found. Needs checking.",
     "gym": "gor-mma-moscow",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Valter Walker",
-    "research_row": "fighter_gyms_202612.csv:5470760f6f84",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:4ae262930825",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Valter Walker",
-        "url": "https://www.ufc.com/athlete/valter-walker"
+        "title": "Boxing News: Valter Walker and Shara Magomedov (Walker has moved camps)",
+        "url": "https://boxingnews.com/news/valter-walker-shara-magomedov-hair-pulling-training"
+      },
+      {
+        "title": "Sport24: Valter Walker biography, why he lives in Russia",
+        "url": "https://sport24.ru/mma/article-767063-valter-uoker-biografiya-kto-takoy-pochemu-zhivet-v-rossii-otkuda-znayet-russkiy-yazyk"
+      },
+      {
+        "title": "UFC.com: Valter Walker taking the Ronda Rousey route (UFC Abu Dhabi)",
+        "url": "https://www.ufc.com/news/valter-walker-taking-the-ronda-rousey-route-to-the-top-ufc-abu-dhabi"
       }
     ],
     "status": "found"

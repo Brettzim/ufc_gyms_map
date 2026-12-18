@@ -16,6 +16,18 @@
     "precision": "exact",
     "region": "Sao Paulo"
   },
+  "10th-planet-jiu-jitsu-los-angeles": {
+    "added": "2026-12-18",
+    "aliases": [],
+    "cc": "US",
+    "city": "Los Angeles",
+    "country": "United States",
+    "lat": 34.0522,
+    "lon": -118.2437,
+    "name": "10th Planet Jiu-Jitsu",
+    "precision": "city",
+    "region": "California"
+  },
   "303-training-center-westminster": {
     "added": "2026-03-26",
     "address": "6080 W 92nd Ave, Westminster, CO 80031",
