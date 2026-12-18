@@ -35,10 +35,11 @@ GitHub Actions (weekly, Tuesdays)
 
 Claude Code scheduled session (monthly, on the owner's subscription)
   └─ follows gym-research.md: every ranked fighter, researched with live web search
-     → research/fighter_gyms_<YYYYMM>.csv (one row per fighter, kept in the repo)
+     → research/fighter_gyms_<YYYYMM>.csv (one row per fighter, kept in the repo),
+       saved to a working branch 15 fighters at a time
   └─ python -m pipeline.update stores the newest monthly file, checked and geocoded
      → data/fighters.json, data/gyms.json
-  └─ push to main → the workflow redeploys the site
+  └─ one push to main when every batch is done → the workflow redeploys the site once
 ```
 
 ### Gym research ([`gym-research.md`](gym-research.md))
