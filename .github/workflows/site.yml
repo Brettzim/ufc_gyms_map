@@ -49,6 +49,13 @@ jobs:
           git commit -m "Update rankings and gym data"
           git push
 
+      # Phones keep script and style files for a while; a version tag on their links makes a
+      # browser fetch the new ones after each deploy. Only the uploaded copy changes, not the repo.
+      - name: Tag script and style links with this commit
+        run: |
+          v="${GITHUB_SHA::8}"
+          find site -name '*.html' -exec sed -i -E "s#(assets/[a-z]+\.(js|css))\"#\1?v=$v\"#g" {} +
+
       # Upload the site here, not in the deploy job: GitHub can take a moment to list a new
       # artifact, and a deploy straight after its upload sometimes finds none. It also lets a
       # re-run of a failed deploy reuse this upload instead of adding a second one.

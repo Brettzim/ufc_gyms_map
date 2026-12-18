@@ -1021,7 +1021,7 @@ function initSheet() {
     const offsets = sheet.offsets();
     panelSlide?.cancel();
     clearTimeout(bounceTimer); panel.classList.remove("bounce");
-    drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t: performance.now(), v: 0, moved: false };
+    drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t0: performance.now(), t: performance.now(), v: 0, moved: false };
     panel.classList.add("dragging");
   };
   const move = (y) => {
@@ -1029,7 +1029,8 @@ function initSheet() {
     const now = performance.now();
     drag.v = (y - drag.last) / Math.max(now - drag.t, 1);
     drag.last = y; drag.t = now;
-    if (Math.abs(y - drag.y0) > 4) drag.moved = true;
+    // A finger wobbles a little during a tap: under 10 px it still counts as a tap, not a drag.
+    if (Math.abs(y - drag.y0) > 10) drag.moved = true;
     let off = drag.base + (y - drag.y0);
     const max = drag.offsets.peek;
     // Past the top: the pull gets stiffer and stops OVER_TOP px up, and the handle stretches with it.
@@ -1050,8 +1051,8 @@ function initSheet() {
     }
     const { full, half, peek } = drag.offsets;
     let target;
-    if (!drag.moved) {
-      // A tap: all the way open, or all the way closed (from a dragged height, whichever is further).
+    if (!drag.moved || (performance.now() - drag.t0 < 250 && Math.abs(drag.last - drag.y0) < 16)) {
+      // A tap (a quick touch that barely moved counts too): all the way open, or all the way closed (from a dragged height, whichever is further).
       target = sheet.snap === "full" || (sheet.snap === "custom" && cur < peek / 2) ? "peek" : "full";
     } else if (Math.abs(drag.v) > 0.45) {
       // A flick: all the way up, or down one step (to half, or from half or lower to the header).
