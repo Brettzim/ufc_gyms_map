@@ -2,24 +2,43 @@
 
 This file describes the instructions on how to handle the research required to get accurate data points for the ranked ufc athletes' most current gym they primarily train at.
 
+## Who may do what
+
+- The monthly run may push **data-only** commits (files under `data/` and `site/data/`, and
+  `research/fighter_gyms_*.csv`, made through the commands below) straight to `main`. The push
+  redeploys fightcampfinder.org. The owner set this up and authorized it.
+- A run the owner asked to review first pushes to a working branch instead and waits for the owner's
+  go-ahead before anything reaches `main`.
+- Never edit code, the GitHub workflow or `data/overrides.json`. The owner's manual corrections in
+  `data/overrides.json` always win over research.
+- If something goes wrong partway, or the tests fail, push nothing more to `main` and report what
+  happened.
+
 ## Workflow
 
-1. Use ufc.com/rankings to get the current list of ranked athletes: `python -m pipeline.session brief`
+1. **Setup:** get the repository (`Brettzim/ufc_gyms_map`) on the latest `main`:
+   `git checkout main && git pull origin main`, then `pip install -r requirements.txt`.
+2. Use ufc.com/rankings to get the current list of ranked athletes: `python -m pipeline.session brief`
    fetches it and writes `research/brief.md`, which lists every ranked athlete (name, id and the gym
-   recorded before) and the known gyms.
-2. For each athlete, find the gym they currently primarily associate with using the research rules.
-3. Write the results in a new iteration of the fighter gyms file, `research/fighter_gyms_{YYYYMM}.csv`
+   recorded before) and the known gyms. Run it once per run: running it again resets the
+   before-and-after comparison in the review file.
+3. For each athlete, find the gym they currently primarily associate with using the research rules.
+4. Write the results in a new iteration of the fighter gyms file, `research/fighter_gyms_{YYYYMM}.csv`
    (see **Answer format**).
-4. **Rebuild the site data:** `python -m pipeline.update --skip-fetch`. It stores the rows of the newest
+   **Work in batches of 15 athletes**, in the order of the brief, so nothing is lost if the session
+   stops: research a batch, add its rows to the CSV, then run steps 5 and 6 and commit and push as in
+   step 8, with the batch number in the commit message ("Monthly gym research: batch 3 of 12").
+   Then start the next batch.
+5. **Rebuild the site data:** `python -m pipeline.update --skip-fetch`. It stores the rows of the newest
    `research/fighter_gyms_{YYYYMM}.csv`; if it reports a rejected row, fix that row and run it again.
-5. **Test:** `python -m pytest -q`. If anything fails, do not push; report the failure.
-6. **Review file:** `python -m pipeline.session review` writes `research/review.csv`: every
+6. **Test:** `python -m pytest -q`. If anything fails, do not push; report the failure.
+7. **Review file:** once every batch is done, `python -m pipeline.session review` writes `research/review.csv`: every
    researched fighter's gym now next to the gym before, confidence, evidence and sources, with the fighters who moved gyms first. For a run that waits for review, send this file to the owner.
-7. **Push:**
+8. **Push:**
    - Monthly run: `git add data site/data research/fighter_gyms_*.csv`, commit as "Monthly gym research", then
      `git pull --rebase origin main` and `git push origin HEAD:main`.
    - Run that waits for review: commit the same files to the working branch and push that branch. Publish to `main` only after the owner says so.
-8. **Report:** each fighter researched, the gym recorded and its confidence, who moved gym, and anything that needs the owner's attention (conflicting sources, a fighter with no gym found).
+9. **Report:** each fighter researched, the gym recorded and its confidence, who moved gym, and anything that needs the owner's attention (conflicting sources, a fighter with no gym found).
 
 ## Research rules
 
