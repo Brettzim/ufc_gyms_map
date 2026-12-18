@@ -457,18 +457,22 @@
   "amir-albazi": {
     "also_trains_at": [],
     "as_of": "2026-11",
-    "confidence": "high",
-    "evidence": "UFC.com, updated after his Nov 2026 win over Alessandro Costa, lists Great Britain Top Team.",
+    "confidence": "low",
+    "evidence": "Sources disagree and none is an interview: UFC.com read this month listed Great Britain Top Team, while Wikipedia and another copy of UFC.com list Atreus MMA (2025 to present), a gym I could not locate. Needs the owner's check.",
     "gym": "great-britain-top-team-london",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Amir Albazi",
-    "research_row": "fighter_gyms_202612.csv:d3ac7855dc18",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:cccc07f4aec8",
+    "researched_at": "2026-12-18",
     "sources": [
       {
         "title": "UFC.com Amir Albazi",
         "url": "https://www.ufc.com/athlete/amir-albazi"
+      },
+      {
+        "title": "Wikipedia Amir Albazi",
+        "url": "https://Www.wikipedia.org/wiki/Amir_Albazi"
       }
     ],
     "status": "found"
@@ -614,18 +618,22 @@
       "Kill Cliff FC (Deerfield Beach)"
     ],
     "as_of": "2026-06",
-    "confidence": "medium",
-    "evidence": "UFC.com lists \"Trains at: Dar Team\", the Almaty team. A June 2026 report on his camp location could not be read.",
+    "confidence": "low",
+    "evidence": "Only UFC.com's 'Trains at: Dar Team' supports this. An AgentMMA report (June 2026) on where he held his camp could not be read, and searches found no interview naming a gym.",
     "gym": "dar-pro-team-almaty",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Asu Almabayev",
-    "research_row": "fighter_gyms_202612.csv:60b652c1b1ae",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:9a693343cf27",
+    "researched_at": "2026-12-18",
     "sources": [
       {
         "title": "UFC.com Asu Almabayev",
         "url": "https://www.ufc.com/athlete/asu-almabayev"
+      },
+      {
+        "title": "Asu Almabayev's training camp location revealed",
+        "url": "https://agentmma.com/news/82719-asu-almabayev-s-training-camp-location-revealed"
       }
     ],
     "status": "found"
@@ -819,21 +827,25 @@
     "also_trains_at": [],
     "as_of": "2026-07",
     "confidence": "medium",
-    "evidence": "UFC.com, updated after his July 2026 win over Lone'er Kavanagh, lists him as training at Tiger Beetle Martial Arts; older profiles name Factory X.",
-    "gym": "tiger-beetle-martial-arts-centennial",
+    "evidence": "Profiles and local coverage say he trains at Factory X in Englewood under Marc Montoya, his coach for more than half his life, and teaches jiu-jitsu there. UFC.com's 'Tiger Beetle Martial Arts' (a small Centennial school) appears in no other source, so it looks like a listing error.",
+    "gym": "factory-x-englewood",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Brandon Royval",
-    "research_row": "fighter_gyms_202612.csv:372a87ee6ec7",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:49b91569112e",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Brandon Royval",
-        "url": "https://www.ufc.com/athlete/brandon-royval"
+        "title": "Sportskeeda: Where does Brandon Royval train?",
+        "url": "https://sportskeeda.com/mma/where-does-brandon-royval-train"
       },
       {
-        "title": "Tapology Brandon Royval",
-        "url": "https://www.tapology.com/fightcenter/fighters/25031-brandon-royval"
+        "title": "Denver7: No. 1 ranked Denver fighter",
+        "url": "https://www.denver7.com/sports/how-a-no-1-ranked-denver-fighter-is-inspiring-colorado-kids-to-chase-their-dreams"
+      },
+      {
+        "title": "Who is Brandon Royval?",
+        "url": "https://www.opro.com/blogs/fighter-hub/brandon-royval-biography"
       }
     ],
     "status": "found",
@@ -1069,22 +1081,18 @@
       "Team Renegade (Birmingham)"
     ],
     "as_of": "2026-10",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after his Oct 2026 fight with Brendan Allen, lists Range Martial Arts Academy.",
+    "confidence": "low",
+    "evidence": "Only UFC.com and Wikipedia list Range Martial Arts Academy; searches found no interview or camp report naming his gym.",
     "gym": "range-martial-arts-academy-gloucester",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Christian Leroy Duncan",
-    "research_row": "fighter_gyms_202612.csv:dec886ee0f24",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:f8abbe42b911",
+    "researched_at": "2026-12-18",
     "sources": [
       {
         "title": "UFC.com Christian Leroy Duncan",
         "url": "https://www.ufc.com/athlete/christian-leroy-duncan"
-      },
-      {
-        "title": "Christian Leroy Duncan - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Christian_Leroy_Duncan"
       }
     ],
     "status": "found"
@@ -2038,17 +2046,21 @@
     ],
     "as_of": "2026-02",
     "confidence": "medium",
-    "evidence": "UFC.com covered him starting camp at Marquez MMA in Philadelphia in Feb 2026; this run found no newer camp coverage and no sign of a move.",
+    "evidence": "UFC.com covered him starting his training camp at Marquez MMA in Philadelphia in February 2026, before his win over Israel Adesanya, and its UFC Seattle feature covers the same team.",
     "gym": "marquez-mma-philadelphia",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Joe Pyfer",
-    "research_row": "fighter_gyms_202612.csv:1d5a95744ae4",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:7ed1b9335eb8",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "Joe Pyfer - Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Joe_Pyfer"
+        "title": "UFC.com: Joe Pyfer staying true to himself",
+        "url": "https://www.ufc.com/news/joe-pyfer-staying-true-himself-ufc-seattle"
+      },
+      {
+        "title": "UFC.com: The maturation of Joe Pyfer",
+        "url": "https://www.ufc.com/news/maturation-joe-pyfer-ufc-seattle-middleweight"
       }
     ],
     "status": "found"
@@ -2088,17 +2100,21 @@
     "also_trains_at": [],
     "as_of": "2026-04",
     "confidence": "high",
-    "evidence": "UFC.com lists her as training at Xtreme Couture in Las Vegas, current through her April 2026 win over Norma Dumont.",
+    "evidence": "Before her April 2026 fight with Norma Dumont she told Cageside Press: 'The people that I have, the material that I have to work with at Xtreme Couture, I have everything.' A UFC.com preview calls Xtreme Couture her professional home.",
     "gym": "xtreme-couture-las-vegas",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Joselyne Edwards",
-    "research_row": "fighter_gyms_202612.csv:37e4d22af45e",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:8637fd2d9238",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Joselyne Edwards",
-        "url": "https://www.ufc.com/athlete/joselyne-edwards"
+        "title": "Cageside Press: Joselyne Edwards eyes breakthrough",
+        "url": "https://cagesidepress.com/2026/04/22/joselyne-edwards-eyes-breakthrough-title-shot-with-win-over-dumont/"
+      },
+      {
+        "title": "UFC.com: Joselyne Edwards is ready to take her chance",
+        "url": "https://www.ufc.com/news/joselyne-edwards-is-ready-to-take-her-chance-ufc-vegas-116"
       }
     ],
     "status": "found"
@@ -2403,22 +2419,22 @@
   "khalil-rountree-jr": {
     "also_trains_at": [],
     "as_of": "2026-07",
-    "confidence": "medium",
-    "evidence": "UFC.com lists him as training at Syndicate MMA in Las Vegas. He was injured out of a July 2026 bout with Ankalaev, and no newer source shows a move.",
+    "confidence": "high",
+    "evidence": "His head coach John Wood of Syndicate MMA explained in July 2026 why he pulled Rountree from the Ankalaev fight; profiles say he trains at Syndicate under Wood.",
     "gym": "syndicate-mma-las-vegas",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Khalil Rountree Jr.",
-    "research_row": "fighter_gyms_202612.csv:2634f8ed5512",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:3e05b93ee105",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Khalil Rountree Jr.",
-        "url": "https://www.ufc.com/athlete/khalil-rountree-jr"
+        "title": "Coach explains why Rountree Jr. was pulled from Ankalaev fight",
+        "url": "https://agentmma.com/news/87546-coach-explains-why-rountree-jr-was-pulled-from-ankalaev-fight-at-ufc-abu-dhabi"
       },
       {
-        "title": "Sherdog Khalil Rountree",
-        "url": "https://sherdog.com/fighter/Khalil-Rountree-77674"
+        "title": "EssentiallySports: Khalil Rountree's coach and gym",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-who-is-khalil-rountrees-coach-gym-teammates-and-more-about-the-ufc-light-heavyweight"
       }
     ],
     "status": "found"
@@ -3021,38 +3037,46 @@
       "Core MMA (Hamilton, NZ)"
     ],
     "as_of": "2026-12",
-    "confidence": "high",
-    "evidence": "UFC.com, updated after her Dec 2026 fight with Jacqueline Cavalcanti, lists American Top Team, and ESPN lists the same team.",
+    "confidence": "medium",
+    "evidence": "She discussed her work at American Top Team in an interview with MMA News; UFC.com and ESPN also list ATT. The interview is older than her Dec 2026 fight.",
     "gym": "american-top-team-coconut-creek",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Michelle Montague",
-    "research_row": "fighter_gyms_202612.csv:33430dd7dc0b",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:c32a02856a9e",
+    "researched_at": "2026-12-18",
     "sources": [
+      {
+        "title": "MMA News: Michelle Montague interview",
+        "url": "https://mymmanews.com/?p=202815"
+      },
       {
         "title": "UFC.com Michelle Montague",
         "url": "https://www.ufc.com/athlete/michelle-montague"
-      },
-      {
-        "title": "ESPN Michelle Montague",
-        "url": "https://africa.espn.com/mma/fighter/_/id/4916259/michelle-montague"
       }
     ],
     "status": "found"
   },
   "mike-malott": {
     "also_trains_at": [],
-    "as_of": "2026-10",
+    "as_of": "2026-04",
     "confidence": "medium",
-    "evidence": "UFC.com, updated after his Oct 2026 fight with Joaquin Buckley, lists Niagara Top Team.",
+    "evidence": "UFC.com features describe him training at Niagara Top Team in St. Catharines with co-owner Chris Prickett, and UFC.com lists the same team after his April 2026 win over Gilbert Burns. No newer interview found.",
     "gym": "niagara-top-team-st-catharines",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Mike Malott",
-    "research_row": "fighter_gyms_202612.csv:388455f52152",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:30ea1d02f48b",
+    "researched_at": "2026-12-18",
     "sources": [
+      {
+        "title": "UFC.com: A more mature Mike Malott",
+        "url": "https://www.ufc.com/news/more-mature-mike-malott-eager-impress-montreal-ufc-315"
+      },
+      {
+        "title": "CTV: Mike Malott looks for bounceback win",
+        "url": "https://edmonton.ctvnews.ca/canadian-welterweight-mike-malott-looks-for-bounceback-win-on-ufc-edmonton-card-1.7090938"
+      },
       {
         "title": "UFC.com Mike Malott",
         "url": "https://www.ufc.com/athlete/mike-malott"
@@ -3165,19 +3189,23 @@
   },
   "natalia-silva": {
     "also_trains_at": [],
-    "as_of": "2026-12",
+    "as_of": "2026-01",
     "confidence": "medium",
-    "evidence": "ESPN's fighter page lists her team as Team Borracha; no source shows a move.",
+    "evidence": "A UFC.com feature before UFC 324 (Jan 2026) has her describing life at her gym, and EssentiallySports profiles her coach Carlos 'Borracha' Costa, who runs Team Borracha with Paulo Costa and has trained her since 2017. No report of a move.",
     "gym": "team-borracha-contagem",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Natália Silva",
-    "research_row": "fighter_gyms_202612.csv:3ae97ebfe8b2",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:bb7cc8ed941b",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "ESPN Natalia Silva",
-        "url": "https://www.espn.co.uk/mma/fighter/news/_/id/4388890/natalia-c-silva"
+        "title": "UFC.com: Natalia Silva living the dream (UFC 324)",
+        "url": "https://www.ufc.com/news/natalia-silva-living-dream-ufc-324"
+      },
+      {
+        "title": "EssentiallySports: Natalia Silva's coach",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-natalia-silva-coach-who-is-training-the-ufc-flyweight-star/"
       }
     ],
     "status": "found"
@@ -3566,19 +3594,23 @@
   },
   "raul-rosas-jr": {
     "also_trains_at": [],
-    "as_of": "2026-09",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after his Sept 2026 win over Raoni Barcelos, lists Rosas Brothers MMA, his family's gym in Las Vegas.",
+    "as_of": "2026-03",
+    "confidence": "high",
+    "evidence": "He trains with his family's team (Rosas Brothers MMA) in Las Vegas, coached by his father; in 2026 Marlon Vera left Jason Parillo to join Rosas Jr.'s team, and UFC.com covered them preparing together before UFC 326 (Mar 2026).",
     "gym": "rosas-brothers-mma-las-vegas",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Raul Rosas Jr.",
-    "research_row": "fighter_gyms_202612.csv:bf78dce3fcd6",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:26bba2de42e5",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Raul Rosas Jr.",
-        "url": "https://www.ufc.com/athlete/raul-rosas-jr"
+        "title": "Chito Vera joins Raul Rosas Jr.'s team",
+        "url": "https://agentmma.com/news/89468-chito-vera-parts-ways-with-trainer-jason-parillo-joins-raul-rosas-jr-s-team"
+      },
+      {
+        "title": "UFC.com: Raul Rosas Jr. excited for biggest test",
+        "url": "https://www.ufc.com/news/raul-rosas-jr-excited-biggest-test-ufc-326"
       }
     ],
     "status": "found"
@@ -3983,17 +4015,21 @@
     "also_trains_at": [],
     "as_of": "2026-06",
     "confidence": "high",
-    "evidence": "UFC.com, updated after his June 2026 fight with Diego Lopes, lists Jackson Wink MMA Academy in New Mexico.",
+    "evidence": "The Albuquerque Journal covered his Jackson Wink camp for UFC Freedom 250 (June 2026), with Mike Winkeljohn and Joey Villasenor in his corner; he described daily sessions with his coaches.",
     "gym": "jackson-wink-mma-academy-albuquerque",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Steve Garcia",
-    "research_row": "fighter_gyms_202612.csv:77050b987899",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:e69a0076d50e",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Steve Garcia",
-        "url": "https://www.ufc.com/athlete/steve-garcia"
+        "title": "Albuquerque Journal: Jackson Wink's Garcia tagged for Freedom 250",
+        "url": "https://www.abqjournal.com/sports/jackson-winks-garcia-tagged-for-freedom-250/2996804"
+      },
+      {
+        "title": "UFC.com: Steve Garcia not just here to take part",
+        "url": "https://www.ufc.com/news/steve-garcia-not-just-here-take-part-ufc-freedom-250"
       }
     ],
     "status": "found"
@@ -4058,17 +4094,25 @@
     ],
     "as_of": "2026-07",
     "confidence": "medium",
-    "evidence": "UFC.com, updated after her July 2026 fight with Fatima Kline, lists Paragon BJJ / Knuckleheadz Boxing.",
+    "evidence": "Her own website names Ricardo 'Franjinha' Miller of Paragon as her coach, with boxing at Knuckleheadz Boxing, and local coverage says she trains at Paragon BJJ in Ventura between fights.",
     "gym": "paragon-bjj-ventura",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Tabatha Ricci",
-    "research_row": "fighter_gyms_202612.csv:732a7badbb8d",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:a353a099807b",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Tabatha Ricci",
-        "url": "https://www.ufc.com/athlete/tabatha-ricci"
+        "title": "Tabatha Ricci: About",
+        "url": "https://www.tabatharicci.com/about"
+      },
+      {
+        "title": "EssentiallySports: What gym does Tabatha Ricci train at",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-what-gym-does-tabatha-ricci-train-at-all-about-ufc-strawweights-coach-and-affiliation/"
+      },
+      {
+        "title": "How 'Baby Shark' came to California",
+        "url": "https://www.aol.com/brazilian-ufc-fighter-dubbed-baby-133000443.html"
       }
     ],
     "status": "found"
@@ -4474,19 +4518,23 @@
     "also_trains_at": [
       "Izzystyle Wrestling (Chicago)"
     ],
-    "as_of": "2026-11",
+    "as_of": "2025",
     "confidence": "medium",
-    "evidence": "ESPN lists Valle Flow Striking as his team, and UFC.com names VFS Chicago and Izzystyle Wrestling.",
+    "evidence": "In a 2025 interview he said he now trains at VFS Academy in the Chicago area under coach Mike Valle, his longtime striking coach, and UFC.com features cover his camps at Valle's gym. He has been out injured for almost two years, so there is no newer camp to check.",
     "gym": "valle-flow-striking-chicago",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Yair Rodríguez",
-    "research_row": "fighter_gyms_202612.csv:a92bb4d2f535",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:5dd6034333f8",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "ESPN Yair Rodriguez",
-        "url": "https://www.espn.co.uk/mma/fighter/news/_/id/3155420/yair-rodriguez"
+        "title": "UFC.com: Camp update at Valle's VFS",
+        "url": "https://www.ufc.com/news/camp-update-rodriguez-stardom-growing-valles-vfs"
+      },
+      {
+        "title": "Yair Rodriguez on being sidelined for nearly two years",
+        "url": "https://mmasucka.com/news/yair-rodriguez-opens-up-about-the-challenges-of-being-sidelined-for-nearly-two-years/"
       }
     ],
     "status": "found"
