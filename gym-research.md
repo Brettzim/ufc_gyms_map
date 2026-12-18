@@ -54,6 +54,11 @@ ranked fighters.
 - Use web search (and open pages where useful), up to about 6 searches per fighter. 
 - Useful sources include but are not limited to: fight-week interviews, UFC.com athlete pages, Tapology, Sherdog, Wikipedia, MMA media social media posts.
 - Fighters switch teams. Look for the most recent gym, and note the date of the newest source that confirms it. Recent fight-camp coverage outweighs an older team listing, which can lag behind a move.
+- Weigh recent interviews most. In order: the fighter's or coach's own words in a recent interview
+  (fight week, camp, post-fight) or their social posts; recent camp coverage in MMA media; the gym's
+  own posts. Team listings on UFC.com, Sherdog, Tapology, ESPN and Wikipedia come last: they often
+  stay unchanged for years after a move. Search for recent interviews before settling on a listing,
+  and if listings are the only sources, use confidence "low" (the pipeline lowers it anyway).
 - "Primary gym" means where they run their fight camps now. If they split time, pick the one most associated with their recent fights and list the others in `also_trains_at`.
 - A camp held somewhere that isn't a gym (an Olympic training base, a rented facility, a trip
   abroad) doesn't replace the fighter's team: record the gym or team they fight out of, and put the camp location in `also_trains_at`. If no gym or team is named at all, record the camp facility.

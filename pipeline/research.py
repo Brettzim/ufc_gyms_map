@@ -57,6 +57,20 @@ def check(d: dict) -> list[str]:
     return problems
 
 
+# Fighter profile pages that list a team: often unchanged for years after a move (gym-research.md).
+_LISTING = re.compile(
+    r"^([a-z]{2}\.)?(ufc\.com|ufcespanol\.com|[a-z.]*ufc\.[a-z.]+)/(index%2ephp/)?athlete/"
+    r"|^sherdog\.com/fighter/|^tapology\.com/fightcenter/fighters/"
+    r"|^([a-z]+\.)?espn(deportes)?\.[a-z.]+/mma/(fighter|peleador|lutador)"
+    r"|^([a-z]+\.)?wikipedia\.(org|com)/wiki/"
+)
+
+
+def only_listings(sources: list[dict]) -> bool:
+    """True if every source is a fighter profile listing (UFC.com, Sherdog, Tapology, ESPN, Wikipedia)."""
+    return bool(sources) and all(_LISTING.search(_norm_url(s.get("url", ""))) for s in sources)
+
+
 @dataclass
 class Finding:
     fighter_id: str
@@ -155,9 +169,12 @@ def apply_finding(finding: Finding, fighters: dict, gyms: dict, geocoder: Geocod
     sources = [s for s in d.get("sources", []) if _norm_url(s.get("url", "")) in finding.seen_urls]
     dropped = len(d.get("sources", [])) - len(sources)
     confidence = d.get("confidence", "low")
+    notes = []
     if not sources and d.get("status") == "found":
         confidence = "low"
-    notes = []
+    elif d.get("status") == "found" and confidence != "low" and only_listings(sources):
+        confidence = "low"
+        notes.append("only profile listings as sources: confidence lowered")
     if dropped:
         notes.append(f"dropped {dropped} unverified source URL(s)")
 

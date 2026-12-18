@@ -101,3 +101,15 @@ def test_known_gyms_include_the_owners_manual_fixes():
     assert "old-name | Freestyle MMA | Port Kembla, Australia" in block
     assert "new-gym | GAEA Project | São Caetano do Sul, Brazil" in block
     assert "Old Name" not in block and "_example" not in block
+
+
+def test_listing_only_sources_lower_confidence():
+    listing = [{"url": "https://www.ufc.com/athlete/jane-doe", "title": "UFC.com"},
+               {"url": "https://www.sherdog.com/fighter/Jane-Doe-1", "title": "Sherdog"}]
+    interview = listing + [{"url": "https://example.com/news/jane", "title": "Fight-week interview"}]
+    for sources, expected in ((listing, "low"), (interview, "high")):
+        fighters, gyms = {}, {}
+        seen = {"ufc.com/athlete/jane-doe", "sherdog.com/fighter/jane-doe-1", "example.com/news/jane"}
+        f = Finding("jane-doe", "Jane Doe", answer(sources=sources), seen_urls=seen)
+        apply_finding(f, fighters, gyms, StubGeocoder((33.66, -118.0)), log=lambda *_: None)
+        assert fighters["jane-doe"]["confidence"] == expected

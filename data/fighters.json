@@ -2055,19 +2055,31 @@
   },
   "johnny-walker": {
     "also_trains_at": [],
-    "as_of": "2026-11",
-    "confidence": "medium",
-    "evidence": "UFC.com, updated after his Nov 2026 win over Waldo Cortes Acosta, lists SBG Ireland. This run found no camp coverage contradicting it.",
-    "gym": "sbg-ireland-dublin",
+    "as_of": "2026-08",
+    "confidence": "high",
+    "evidence": "He explained in interviews why he left John Kavanagh's SBG Ireland ('environment wasn't perfect for MMA') and moved to Xtreme Couture in Las Vegas; Home of Fight interviewed him at Xtreme Couture before his 2026 UFC Shanghai main event, and ESPN lists his team as Xtreme Couture. UFC.com's 'SBG Ireland' is out of date.",
+    "gym": "xtreme-couture-las-vegas",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Johnny Walker",
-    "research_row": "fighter_gyms_202612.csv:742ed689171c",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:6da87c0d986a",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "UFC.com Johnny Walker",
-        "url": "https://www.ufc.com/athlete/johnny-walker"
+        "title": "Johnny Walker explains decision to leave John Kavanagh's SBG Ireland",
+        "url": "https://wp.mmanews.com/?p=132022"
+      },
+      {
+        "title": "Johnny Walker explains why he moved gyms once again",
+        "url": "https://www.lowkickmma.com/johnny-walker-explains-why-he-moved-gyms-once-again-to-evolve-and-reinvent-his-fight-game/"
+      },
+      {
+        "title": "Johnny Walker interview at Xtreme Couture (UFC Shanghai)",
+        "url": "https://www.homeoffight.com/news/ufc/johnny-walker-ufc-shanghai-interview"
+      },
+      {
+        "title": "ESPN Johnny Walker",
+        "url": "https://www.espn.com/mma/fighter/_/id/3146944/johnny-walker"
       }
     ],
     "status": "found"
@@ -2949,28 +2961,30 @@
     "status": "found"
   },
   "merab-dvalishvili": {
-    "also_trains_at": [],
+    "also_trains_at": [
+      "Serra-Longo Fight Team (Long Island)"
+    ],
     "as_of": "2026-10",
     "confidence": "high",
-    "evidence": "For the 2026 Petr Yan fight he camped with Serra-Longo, adding a new wrestling coach, and Mark Zuckerberg visited the team there. He also opened his own academy in Tbilisi.",
-    "gym": "serra-longo-fight-team-huntington",
+    "evidence": "He moved to Las Vegas in late 2023 to train full-time under John Wood at Syndicate MMA, his primary base, while keeping ties with Serra-Longo; for UFC 333 (Oct 2026) he chose to camp at Syndicate in Las Vegas and fly to Abu Dhabi only days before the fight.",
+    "gym": "syndicate-mma-las-vegas",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Merab Dvalishvili",
-    "research_row": "fighter_gyms_202612.csv:2b0ed186981b",
-    "researched_at": "2026-12-17",
+    "research_row": "fighter_gyms_202612.csv:dce38c7a9e3d",
+    "researched_at": "2026-12-18",
     "sources": [
       {
-        "title": "Dvalishvili adds new wrestling coach",
-        "url": "https://agentmma.com/news/88089-merab-dvalishvili-adds-new-wrestling-coach-ahead-of-petr-yan-rematch"
+        "title": "Merab Dvalishvili explains why he will arrive at the last moment for UFC 333",
+        "url": "https://mmasucka.com/news/merab-dvalishvili-explains-why-he-will-arrive-last-moment-in-abu-dhabi-for-ufc-333/"
       },
       {
-        "title": "Zuckerberg with Dvalishvili's team",
-        "url": "https://agentmma.com/news/88455-mark-zuckerberg-corners-merab-dvalishvili-ahead-of-petr-yan-fight"
+        "title": "Merab Dvalishvili reaping the benefits of Vegas training",
+        "url": "https://www.essentiallysports.com/ufc-mma-news-us-citizen-merab-dvalishvili-reaping-benefits-of-vegas-training-coach-grateful-for-progress"
       },
       {
-        "title": "Dvalishvili opens MMA academy in Tbilisi",
-        "url": "https://agentmma.com/news/93252-merab-dvalishvili-opens-mma-academy-in-tbilisi"
+        "title": "Merab Dvalishvili's coach on his 2026 UFC plans",
+        "url": "https://heavy.com/sports/ufc/merab-dvalishvili-coach-ufc-plans-2026/"
       }
     ],
     "status": "found"
