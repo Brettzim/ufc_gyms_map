@@ -5,19 +5,32 @@ import { fillAd } from "./ads.js";
 // OpenFreeMap: free vector tiles from OpenStreetMap, commercial use allowed. Recoloured in restyleBasemap().
 const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
 const REPO_URL = "https://github.com/Brettzim/ufc_gyms_map";
-const HOME = { center: [-38, 26], zoomDesktop: 1.55 };
+const HOME = { center: [-38, 26] };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobileQuery = matchMedia("(max-width: 859px)");
 // Where the panel ad goes: pinned above the footer on tall desktop screens, else at the end of the list.
 const inlineAdQuery = matchMedia("(max-width: 859px), (max-height: 799px)");
 const isMobile = () => mobileQuery.matches;
-// Phones open on the whole globe about 80% of the screen wide (zoom 1.3 on a 430px-wide phone),
-// and can't zoom out past it. In landscape the globe is kept within the height above the sheet.
-const phoneZoom = () => 1.3 + Math.log2(Math.max(120, Math.min(innerWidth * 0.8, (innerHeight - 220) * 0.95)) / 344);
+// The map opens on the whole globe across 80% of the free map space (a phone's width, or the
+// shorter side of the area beside the desktop panel), and can't zoom out past that. On a phone in
+// landscape the globe is kept within the height above the sheet. Zoom 1.3 draws a 344px globe.
+function globeDiameter() {
+  if (isMobile()) return Math.min(innerWidth * 0.8, (innerHeight - 220) * 0.95);
+  const pad = mapPadding();
+  return 0.8 * Math.min(innerWidth - pad.left - pad.right, innerHeight - pad.top - pad.bottom);
+}
+const minZoom = () => 1.3 + Math.log2(Math.max(120, globeDiameter()) / 344);
 // MapLibre's globe grows by 1/cos(latitude) at the same zoom (the limit above is in equator terms),
 // so the home view, centred further north, needs a lower zoom for the same globe size.
-const homeZoom = () => (isMobile() ? phoneZoom() + Math.log2(Math.cos((HOME.center[1] * Math.PI) / 180)) : HOME.zoomDesktop);
-const minZoom = () => (isMobile() ? phoneZoom() : 0.3);
+const homeZoom = () => minZoom() + Math.log2(Math.cos((HOME.center[1] * Math.PI) / 180));
+// setMinZoom raises a lower zoom to the new limit as a plain number; jumpTo then puts it back,
+// applying the limit by globe size instead, so the globe doesn't jump when the limit changes.
+function refitMinZoom() {
+  if (!map) return;
+  const z = map.getZoom();
+  map.setMinZoom(minZoom());
+  map.jumpTo({ zoom: z });
+}
 
 // On phones, outside links (UFC.com, Tapology, Google Maps, corrections) open in the same tab, so the
 // browser's Back button returns to the map in every browser: Chrome gives a new tab no history to go
@@ -1115,9 +1128,12 @@ function initSheet() {
     sheet.set("full", { recenter: false });
   });
   $("#map-pill").addEventListener("click", () => sheet.set("peek"));
-  mobileQuery.addEventListener("change", () => { sheet.set(sheet.snap); map?.setMinZoom(minZoom()); });
+  mobileQuery.addEventListener("change", () => { sheet.set(sheet.snap); refitMinZoom(); });
   // Turning the phone re-fits the zoom-out limit (not every resize: the keyboard resizes the window too).
-  screen.orientation?.addEventListener("change", () => setTimeout(() => map?.setMinZoom(minZoom()), 300));
+  screen.orientation?.addEventListener("change", () => setTimeout(refitMinZoom, 300));
+  // On a desktop, resizing the window changes the space beside the panel.
+  let refit = 0;
+  window.addEventListener("resize", () => { if (!isMobile()) { clearTimeout(refit); refit = setTimeout(refitMinZoom, 150); } });
   let resizing = 0;
   window.addEventListener("resize", () => {
     cancelAnimationFrame(resizing);
