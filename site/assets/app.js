@@ -272,7 +272,8 @@ function restyleBasemap() {
   // English names only (the default style stacks the local script under them).
   const NAME = ["coalesce", ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ["get", "name"]];
   for (const l of map.getStyle().layers) {
-    if (/^road_oneway/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+    // No town or city names (or smaller places): the map labels countries, states and regions only.
+    if (/^road_oneway|^place_(city|town|village|suburb|other)/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
     if (l.type === "symbol" && /^(place_|water_name)/.test(l.id)) map.setLayoutProperty(l.id, "text-field", NAME);
     if (l.type === "symbol" && /^place_/.test(l.id)) {
       paint(l.id, { "text-color": /^place_country/.test(l.id) ? "#8a9099" : "#7d838c", "text-halo-color": HALO });
