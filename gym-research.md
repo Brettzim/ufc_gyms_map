@@ -63,6 +63,11 @@ ranked fighters.
 
 - Use web search (and open pages where useful), up to about 6 searches per fighter. 
 - Useful sources include but are not limited to: fight-week interviews, UFC.com athlete pages, Tapology, Sherdog, Wikipedia, MMA media social media posts.
+- X (Twitter) is a good source of recent evidence: posts by the fighter, their coach, the gym or MMA
+  reporters often name the camp before any article does. X doesn't let automated tools open its pages,
+  so find posts through web search (e.g. `site:x.com <fighter> <gym>`). A search result that shows the
+  post's text and date counts as the source; cite the post's x.com link. Don't use other sites to get
+  around X's block.
 - Fighters switch teams. Look for the most recent gym, and note the date of the newest source that confirms it. Recent fight-camp coverage outweighs an older team listing, which can lag behind a move.
 - Weigh recent interviews most. In order: the fighter's or coach's own words in a recent interview
   (fight week, camp, post-fight) or their social posts; recent camp coverage in MMA media; the gym's
