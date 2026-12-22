@@ -15,6 +15,10 @@
     52.60085,
     4.8171
   ],
+  "almaty, almaty, kazakhstan": [
+    43.23639,
+    76.94573
+  ],
   "almaty, kazakhstan": [
     43.23639,
     76.94573
@@ -23,9 +27,21 @@
     39.80055,
     -105.08116
   ],
+  "aubervilliers, île-de-france, france": [
+    48.91461,
+    2.38219
+  ],
+  "auckland, auckland, new zealand": [
+    -36.85209,
+    174.76318
+  ],
   "auckland, new zealand": [
     -36.85209,
     174.76318
+  ],
+  "aurora, colorado, united states": [
+    39.74014,
+    -104.87334
   ],
   "aurora, united states": [
     41.75717,
@@ -35,9 +51,21 @@
     -1.45056,
     -48.46825
   ],
+  "belém, pará, brazil": [
+    -1.45056,
+    -48.46825
+  ],
   "bensenville, illinois, united states": [
     41.95384,
     -87.94318
+  ],
+  "bethel, connecticut, united states": [
+    41.37121,
+    -73.41401
+  ],
+  "birmingham, england, united kingdom": [
+    52.4949,
+    -1.85184
   ],
   "birmingham, united kingdom": [
     52.4949,
@@ -59,6 +87,10 @@
     49.19224,
     16.61134
   ],
+  "brno, south moravia, czechia": [
+    49.19224,
+    16.61134
+  ],
   "calgary, alberta, canada": [
     51.04561,
     -114.05754
@@ -75,9 +107,21 @@
     47.02451,
     28.83229
   ],
+  "citrus heights, california, united states": [
+    38.70712,
+    -121.28106
+  ],
+  "coconut creek, florida, united states": [
+    26.25175,
+    -80.17894
+  ],
   "coconut creek, united states": [
     26.25175,
     -80.17894
+  ],
+  "colchester, england, united kingdom": [
+    51.88969,
+    0.89947
   ],
   "colchester, essex, united kingdom": [
     51.88969,
@@ -98,6 +142,10 @@
   "curitiba, paraná, brazil": [
     -25.4296,
     -49.27127
+  ],
+  "dallas, texas, united states": [
+    32.77627,
+    -96.79686
   ],
   "dallas, united states": [
     32.77627,
@@ -126,6 +174,10 @@
   "el dorado hills, california, united states": [
     38.68274,
     -121.05368
+  ],
+  "englewood, colorado, united states": [
+    39.64821,
+    -104.98796
   ],
   "englewood, united states": [
     40.89293,
@@ -167,6 +219,10 @@
     42.96324,
     -85.66786
   ],
+  "guadalajara, jalisco, mexico": [
+    20.67845,
+    -103.33569
+  ],
   "guadalajara, mexico": [
     20.67845,
     -103.33569
@@ -174,6 +230,10 @@
   "hialeah, florida, united states": [
     25.82678,
     -80.2814
+  ],
+  "honolulu, hawaii, united states": [
+    21.30455,
+    -157.85568
   ],
   "honolulu, united states": [
     21.30455,
@@ -199,6 +259,10 @@
     52.05793,
     1.15281
   ],
+  "irvine, california, united states": [
+    33.6857,
+    -117.82598
+  ],
   "las vegas, nevada, united states": [
     36.16743,
     -115.14841
@@ -214,6 +278,10 @@
   "littleton, colorado, united states": [
     39.61332,
     -105.01665
+  ],
+  "liverpool, england, united kingdom": [
+    53.39334,
+    -2.91664
   ],
   "liverpool, united kingdom": [
     53.39334,
@@ -255,6 +323,10 @@
     33.41546,
     -111.73616
   ],
+  "mexico city, cdmx, mexico": [
+    19.43263,
+    -99.13318
+  ],
   "mexico city, mexico": [
     19.32077,
     -99.15147
@@ -271,11 +343,23 @@
     45.50318,
     -73.56981
   ],
+  "montreal, quebec, canada": [
+    45.50318,
+    -73.56981
+  ],
+  "moscow, moscow, russia": [
+    55.75054,
+    37.61748
+  ],
   "moscow, russia": [
     55.62558,
     37.60639
   ],
   "naha, japan": [
+    26.21223,
+    127.67915
+  ],
+  "naha, okinawa, japan": [
     26.21223,
     127.67915
   ],
@@ -291,6 +375,10 @@
     33.61701,
     -117.92944
   ],
+  "northwich, cheshire, united kingdom": [
+    53.26025,
+    -2.51451
+  ],
   "nuremberg, bavaria, germany": [
     49.45387,
     11.0773
@@ -303,6 +391,10 @@
     48.8535,
     2.34839
   ],
+  "paris, ile-de-france, france": [
+    48.8535,
+    2.34839
+  ],
   "paris, île-de-france, france": [
     48.8535,
     2.34839
@@ -310,6 +402,10 @@
   "pattaya, thailand": [
     12.93669,
     100.8865
+  ],
+  "peoria, arizona, united states": [
+    33.61044,
+    -112.24227
   ],
   "perth, australia": [
     -31.9559,
@@ -355,9 +451,17 @@
     52.40827,
     16.93352
   ],
+  "pretoria, gauteng, south africa": [
+    -25.74593,
+    28.18791
+  ],
   "pretoria, south africa": [
     -25.74593,
     28.18791
+  ],
+  "rancho cucamonga, california, united states": [
+    34.12184,
+    -117.57015
   ],
   "rancho cucamonga, united states": [
     34.12184,
@@ -367,6 +471,10 @@
     39.52618,
     -119.81266
   ],
+  "richland hills, texas, united states": [
+    32.81596,
+    -97.22807
+  ],
   "rio de janeiro, brazil": [
     -22.91101,
     -43.20937
@@ -375,9 +483,17 @@
     -22.91101,
     -43.20937
   ],
+  "sacramento, california, united states": [
+    38.58106,
+    -121.49389
+  ],
   "sacramento, united states": [
     38.58106,
     -121.49389
+  ],
+  "salvador, bahia, brazil": [
+    -12.98225,
+    -38.48128
   ],
   "san diego, california, united states": [
     32.71571,
@@ -407,6 +523,10 @@
     47.65719,
     -117.42351
   ],
+  "st helens, england, united kingdom": [
+    53.45355,
+    -2.73432
+  ],
   "st helens, merseyside, united kingdom": {
     "miss": "2026-12-22"
   },
@@ -415,6 +535,10 @@
     -2.73432
   ],
   "st. catharines, canada": [
+    43.15798,
+    -79.2441
+  ],
+  "st. catharines, ontario, canada": [
     43.15798,
     -79.2441
   ],
@@ -442,6 +566,10 @@
     -33.86984,
     151.20828
   ],
+  "sydney, new south wales, australia": [
+    -33.86984,
+    151.20828
+  ],
   "são caetano do sul, são paulo, brazil": [
     -23.61959,
     -46.56883
@@ -458,9 +586,17 @@
     33.42551,
     -111.94002
   ],
+  "tijuana, baja california, mexico": [
+    32.53648,
+    -117.03712
+  ],
   "tijuana, mexico": [
     32.53648,
     -117.03712
+  ],
+  "tokyo, tokyo, japan": [
+    35.68125,
+    139.76671
   ],
   "varginha, minas gerais, brazil": [
     -21.55659,
@@ -486,6 +622,10 @@
     52.23337,
     21.07115
   ],
+  "warsaw, masovian voivodeship, poland": [
+    52.23337,
+    21.07115
+  ],
   "warsaw, poland": [
     52.23196,
     21.00672
@@ -501,6 +641,10 @@
   "wigan, england, united kingdom": [
     53.54621,
     -2.63191
+  ],
+  "wissous, île-de-france, france": [
+    48.73164,
+    2.32687
   ],
   "yekaterinburg, sverdlovsk oblast, russia": [
     56.83821,
