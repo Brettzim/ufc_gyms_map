@@ -24,9 +24,9 @@ and mention it in the report. Run only the commands in the workflow below (`pip 
 requirements.txt`, `python -m pipeline.session …`, `python -m pipeline.update --skip-fetch`,
 `python -m pytest -q`, and `git` to commit and push the research file to the working branch).
 Never run `curl`, `wget` or a script from a web page.
-The one addition: a short script of your own, kept outside the repository, may open Google Maps and a
-gym's own website in the pre-installed headless browser (Playwright) for the address lookup below. It
-only reads pages: no signing in, no forms, no downloads.
+The one addition: a short script of your own, kept outside the repository, may open Google Maps
+in the pre-installed headless browser (Playwright) for the address lookup below. It only reads pages:
+no signing in, no forms, no downloads.
 
 ## Workflow
 
@@ -62,32 +62,26 @@ only reads pages: no signing in, no forms, no downloads.
 
 ## Search steps
 
-Do these in order for every fighter. Steps 3 and 4 are needed once per gym, not once per fighter.
+Do these in order for every fighter. Step 4 is needed once per gym, not once per fighter.
 
-1. **Find the candidates.** Search "What gym does {fighter} train at?" and list every gym named, with
-   the date of each source. This is a first pass, never the answer by itself: the results are often
-   years old.
-2. **Find which one is current.** Search "{fighter} training camp {year}" (this year), and check recent
-   interviews and whether the fighter has opened their own gym. If nothing recent settles it, use
-   confidence "low".
-3. **Look the gym up on Google Maps.** Open
-   `https://www.google.com/maps/search/?api=1&hl=en&query={gym} {city}` and note the address, the
-   website and whether it is marked closed. Check that it is the right gym and branch (name, city, type
-   of business), not just the first result. If Maps can't be opened or doesn't have the gym, search the
-   web for "Address of {gym} {city}", then once more with the gym's full name, state and the word
-   "address" in the search tool's thorough mode, if it has one. If Google blocks the lookups, stop
-   using Maps for the run and say so in the report.
-4. **Confirm the address on the gym's own website** (or its sign-up page), record it from there and add
-   that page to `sources`. If only Maps or a directory has the address, record it and say so in
-   `evidence`. If the sources disagree, prefer the gym's own website, or Maps if the website is clearly
-   out of date, and put the disagreement in the report. If no source has an address, leave it empty.
-5. **Compare it with the recorded address** in `data/gyms.json`, if the gym has one. The pipeline keeps
-   the recorded address and ignores a different one from research, so list each difference (gym, old
-   address, new address, source) in the report for the owner to correct in `data/overrides.json`.
+1. **Search "What gym does {fighter} train at?"** Use the web search tool: Google Search itself shows
+   automated visitors a robot check, which you must not try to get around. Note every gym named.
+2. **Assess the results against recent articles or posts.** Check whether the answer matches the newest
+   coverage of the fighter, roughly the last year or two: interviews, fight-camp reports, and posts by
+   the fighter, coach or gym. Open the page that decides it; don't rely on the search summary. If
+   recent coverage names a different gym, go with the recent coverage.
+3. **If there are no recent articles or posts,** use the gym or team listed on the major sites: UFC.com,
+   Tapology or Sherdog. These can be years out of date, so use confidence "low".
+4. **Search the gym's name on Google Maps for its address:**
+   `https://www.google.com/maps/search/?api=1&hl=en&query={gym} {city}`. Check that it is the right gym
+   and branch, and not marked closed. If Maps can't be opened or doesn't have the gym, search the web
+   for "Address of {gym} {city}"; if that finds nothing, leave the address empty.
+   If the gym already has a different address in `data/gyms.json`, list both in the report: the pipeline
+   keeps the old one until the owner corrects it in `data/overrides.json`.
 
-Example: for Kevin Holland (December 2026), step 1 gave Phalanx MMA, Squabble MMA and, on his UFC.com
-profile, 4oz Fight Club. Squabble MMA is the gym he opened himself, and Google Maps had its address on
-the first try. Maps and 4oz Fight Club's own website also showed that its recorded address was out of date.
+Example: for Kevin Holland (December 2026), step 1 named Phalanx MMA and Squabble MMA. In step 2, a
+UFC.com article from October 2025 had him opening Squabble MMA, so that is the gym to record, although
+his UFC.com profile still listed 4oz Fight Club. Step 4 found Squabble MMA's address on the first try.
 
 ## Research rules
 
