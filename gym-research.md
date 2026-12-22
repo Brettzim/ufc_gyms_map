@@ -64,8 +64,10 @@ no signing in, no forms, no downloads.
 
 Do these in order for every fighter. Step 4 is needed once per gym, not once per fighter.
 
-1. **Search "What gym does {fighter} train at?"** Use the web search tool: Google Search itself shows
-   automated visitors a robot check, which you must not try to get around. Note every gym named.
+1. **Search "What gym does UFC fighter {fighter} train at?"** Use the web search tool in its thorough
+   mode ("extended"), if it has one: the quick mode often names no gym, and without "UFC" it returns
+   other people with the same name. Google Search itself shows automated visitors a robot check, which
+   you must not try to get around. Note every gym named.
 2. **Assess the results against recent articles or posts.** Check whether the answer matches the newest
    coverage of the fighter, roughly the last year or two: interviews, fight-camp reports, and posts by
    the fighter, coach or gym. Open the page that decides it; don't rely on the search summary. If
@@ -74,7 +76,8 @@ Do these in order for every fighter. Step 4 is needed once per gym, not once per
    Tapology or Sherdog. These can be years out of date, so use confidence "low".
 4. **Search the gym's name on Google Maps for its address:**
    `https://www.google.com/maps/search/?api=1&hl=en&query={gym} {city}`. Check that it is the right gym
-   and branch, and not marked closed. If Maps can't be opened or doesn't have the gym, search the web
+   and branch. If Maps marks the gym permanently closed, don't record it: go back to step 2 and find
+   where the fighter (or their coach) went. If Maps can't be opened or doesn't have the gym, search the web
    for "Address of {gym} {city}"; if that finds nothing, leave the address empty.
    If the gym already has a different address in `data/gyms.json`, list both in the report: the pipeline
    keeps the old one until the owner corrects it in `data/overrides.json`.
