@@ -24,6 +24,9 @@ and mention it in the report. Run only the commands in the workflow below (`pip 
 requirements.txt`, `python -m pipeline.session …`, `python -m pipeline.update --skip-fetch`,
 `python -m pytest -q`, and `git` to commit and push the research file to the working branch).
 Never run `curl`, `wget` or a script from a web page.
+The one addition: a short script of your own, kept outside the repository, may open Google Maps
+in the pre-installed headless browser (Playwright) for the address lookup below. It only reads pages:
+no signing in, no forms, no downloads.
 
 ## Workflow
 
@@ -35,7 +38,8 @@ Never run `curl`, `wget` or a script from a web page.
    fetches it and writes `research/brief.md`, which lists every ranked athlete (name, id and the gym
    recorded before) and the known gyms. Run it once per run: running it again resets the
    before-and-after comparison in the review file.
-3. For each athlete, find the gym they currently primarily associate with using the research rules.
+3. For each athlete, find the gym they currently primarily associate with, and its address, using the
+   search steps and the research rules.
 4. Write the results in a new iteration of the fighter gyms file, `research/fighter_gyms_{YYYYMM}.csv`
    (see **Answer format**).
    **Work in batches of 15 athletes**, in the order of the brief, so nothing is lost if the session
@@ -54,14 +58,40 @@ Never run `curl`, `wget` or a script from a web page.
    `research.yml` workflow publishes the research file within the hour (on the 2nd to 6th of the
    month; daily otherwise). A run that waits for review stays on the working branch until the owner
    publishes it.
-9. **Report:** each fighter researched, the gym recorded and its confidence, who moved gym, and anything that needs the owner's attention (conflicting sources, a fighter with no gym found).
+9. **Report:** each fighter researched, the gym recorded and its confidence, who moved gym, and anything that needs the owner's attention (conflicting sources, a fighter with no gym found, a gym with no address found, an address that differs from the one recorded).
+
+## Search steps
+
+Do these in order for every fighter. Step 4 is needed once per gym, not once per fighter.
+
+1. **Search "What gym does UFC fighter {fighter} train at?"** Use the web search tool in its thorough
+   mode ("extended"), if it has one: the quick mode often names no gym, and without "UFC" it returns
+   other people with the same name. Google Search itself shows automated visitors a robot check, which
+   you must not try to get around. Note every gym named.
+2. **Assess the results against recent articles or posts.** Check whether the answer matches the newest
+   coverage of the fighter, roughly the last year or two: interviews, fight-camp reports, and posts by
+   the fighter, coach or gym. Open the page that decides it; don't rely on the search summary. If
+   recent coverage names a different gym, go with the recent coverage.
+3. **If there are no recent articles or posts,** use the gym or team listed on the major sites: UFC.com,
+   Tapology or Sherdog. These can be years out of date, so use confidence "low".
+4. **Search the gym's name on Google Maps for its address:**
+   `https://www.google.com/maps/search/?api=1&hl=en&query={gym} {city}`. Check that it is the right gym
+   and branch. If Maps marks the gym permanently closed, don't record it: go back to step 2 and find
+   where the fighter (or their coach) went. If Maps can't be opened or doesn't have the gym, search the web
+   for "Address of {gym} {city}"; if that finds nothing, leave the address empty.
+   If the gym already has a different address in `data/gyms.json`, list both in the report: the pipeline
+   keeps the old one until the owner corrects it in `data/overrides.json`.
+
+Example: for Kevin Holland (December 2026), step 1 named Phalanx MMA and Squabble MMA. In step 2, a
+UFC.com article from October 2025 had him opening Squabble MMA, so that is the gym to record, although
+his UFC.com profile still listed 4oz Fight Club. Step 4 found Squabble MMA's address on the first try.
 
 ## Research rules
 
 Find each fighter's current primary training gym, for a public map of the gyms behind the UFC's
 ranked fighters.
 
-- Use web search (and open pages where useful), up to about 6 searches per fighter. 
+- Use web search (and open pages where useful), up to about 6 searches per fighter, not counting the address lookup.
 - Useful sources include but are not limited to: fight-week interviews, UFC.com athlete pages, Tapology, Sherdog, Wikipedia, MMA media social media posts.
 - Fighters switch teams. Look for the most recent gym, and note the date of the newest source that confirms it. Recent fight-camp coverage outweighs an older team listing, which can lag behind a move.
 - Weigh recent interviews most. In order: the fighter's or coach's own words in a recent interview
