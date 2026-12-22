@@ -206,6 +206,7 @@ const hashId = (s) => [...s].reduce((h, c) => (Math.imul(31, h) + c.charCodeAt(0
 // ═══════════════════════════════════════════════════════════════════════════
 
 const GLIDE = 2.5;
+const ZOOM_GLIDE = 1;
 
 function createMap() {
   map = new maplibregl.Map({
@@ -231,6 +232,7 @@ function createMap() {
   // Try other strengths on any device with ?glide=2 in the address (0.5–4).
   const glide = Math.min(4, Math.max(0.5, parseFloat(new URLSearchParams(location.search).get("glide")) || GLIDE));
   map.dragPan.enable({ deceleration: 2500 / glide, maxSpeed: 1400 * Math.sqrt(glide), linearity: 0.3 });
+  addZoomGlide();
   // Faster scroll-wheel / trackpad zoom than MapLibre's defaults (1/450 and 1/100).
   map.scrollZoom.setWheelZoomRate(1 / 250);
   map.scrollZoom.setZoomRate(1 / 65);
@@ -243,6 +245,61 @@ function createMap() {
     restyleBasemap();
   });
   return new Promise((resolve) => map.once("load", resolve));
+}
+
+// Touch zoom keeps gliding after the fingers lift, starting at their speed and slowing to a stop.
+// MapLibre's own zoom glide is tiny, can't be tuned, and is lost when the two fingers lift a moment
+// apart (they nearly always do). Dragging keeps MapLibre's glide (see GLIDE).
+// Try other strengths on a phone with ?zoomglide=2 in the address (0 turns it off, up to 3).
+function addZoomGlide() {
+  const param = parseFloat(new URLSearchParams(location.search).get("zoomglide"));
+  const strength = Math.min(3, Math.max(0, Number.isNaN(param) ? ZOOM_GLIDE : param));
+  if (!strength) return;
+  const SLOWDOWN = 0.24 * strength;   // seconds: the glide covers speed × this many zoom levels
+  const MAX_SPEED = 5, MIN_SPEED = 0.4;   // zoom levels per second
+  const box = map.getCanvasContainer();
+  let samples = [], release = null, frame = 0, gliding = false;
+  const reset = () => { samples = []; release = null; cancelAnimationFrame(frame); };
+
+  map.on("zoom", (e) => {
+    const ev = e.originalEvent;
+    if (ev?.type !== "touchmove") return;
+    const now = performance.now(), rect = box.getBoundingClientRect(), t = [...ev.touches];
+    const mid = t.length > 1 ? [(t[0].clientX + t[1].clientX) / 2 - rect.left, (t[0].clientY + t[1].clientY) / 2 - rect.top] : null;
+    samples = samples.filter((s) => now - s.t < 100);
+    samples.push({ t: now, zoom: map.getZoom(), mid });
+  });
+  box.addEventListener("touchstart", () => {
+    reset();
+    if (gliding) { gliding = false; map.stop(); }   // a touch catches the moving map
+  }, { passive: true });
+  box.addEventListener("touchcancel", reset, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    const now = performance.now(), a = samples[0], b = samples.at(-1);
+    // The zoom ends when the first finger lifts. Fingers that paused before lifting don't glide.
+    if (!release && b && b.t - a.t > 10 && now - b.t < 70) release = { t: now, speed: (b.zoom - a.zoom) / ((b.t - a.t) / 1000), mid: b.mid };
+    samples = [];
+    if (e.touches.length || !release) return;
+    const { t, speed, mid } = release;
+    release = null;
+    if (now - t > 200 || Math.abs(speed) < MIN_SPEED || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Next frame: after MapLibre has ended its gesture, so this replaces its own short glide.
+    frame = requestAnimationFrame(() => {
+      const v = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, speed));
+      const end = 1 - Math.exp(-5);
+      // Zoom around the fingers, unless they were beside the globe.
+      const at = mid && map.unproject(mid), back = at && map.project(at);
+      const onGlobe = back && Math.hypot(back.x - mid[0], back.y - mid[1]) < 4;
+      map.easeTo({
+        zoom: map.getZoom() + v * SLOWDOWN,
+        ...(onGlobe ? { around: at } : {}),
+        duration: SLOWDOWN * 5000,
+        easing: (x) => (1 - Math.exp(-5 * x)) / end,
+      });
+      gliding = true;
+      map.once("moveend", () => (gliding = false));
+    });
+  }, { passive: true });
 }
 
 function restyleBasemap() {
@@ -267,13 +324,12 @@ function restyleBasemap() {
   for (const id of ["railway_dashline", "railway_minor_dashline", "railway_transit_dashline"]) paint(id, { "line-color": LAND });
   paint("boundary_state", { "line-color": "#262930" });
   for (const id of ["boundary_country_z0-4", "boundary_country_z5-"]) paint(id, { "line-color": "#3a3d44" });
-  for (const id of ["highway_name_other", "highway_name_motorway"]) paint(id, { "text-color": "#5c626b", "text-halo-color": HALO });
   paint("water_name", { "text-color": "#3b4250", "text-halo-color": "rgba(0,0,0,0)" });
   // English names only (the default style stacks the local script under them).
   const NAME = ["coalesce", ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ["get", "name"]];
   for (const l of map.getStyle().layers) {
-    // No town or city names (or smaller places): the map labels countries, states and regions only.
-    if (/^road_oneway|^place_(city|town|village|suburb|other)/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+    // No town, city or street names, or road numbers: the map labels countries, states and regions only.
+    if (/^road_oneway|^highway_name|^place_(city|town|village|suburb|other)/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
     if (l.type === "symbol" && /^(place_|water_name)/.test(l.id)) map.setLayoutProperty(l.id, "text-field", NAME);
     if (l.type === "symbol" && /^place_/.test(l.id)) {
       paint(l.id, { "text-color": /^place_country/.test(l.id) ? "#8a9099" : "#7d838c", "text-halo-color": HALO });
