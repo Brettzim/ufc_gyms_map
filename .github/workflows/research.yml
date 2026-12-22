@@ -1,0 +1,63 @@
+name: Publish monthly gym research
+
+# The research session (gym-research.md) commits only research/fighter_gyms_YYYYMM.csv to its own
+# branch and never pushes to main. This workflow copies that one file into main once it covers
+# every ranked fighter, then starts the site update, which stores the rows with its usual checks.
+#
+# It runs on a schedule, not on pushes to the research branch: scheduled runs always use this file
+# and the code as they are on main, so nothing pushed to a branch can change what runs here.
+
+on:
+  schedule:
+    - cron: "23 * 2-6 * *"   # hourly on the 2nd to 6th, while the monthly run finishes
+    - cron: "41 6 * * *"     # daily otherwise, for a run that finished late
+  workflow_dispatch:
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # commit the research file to main
+      actions: write    # start the site update
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Find finished research on a research branch
+        id: find
+        run: python -m pipeline.publish --write
+
+      - name: Commit it to main and start the site update
+        if: steps.find.outputs.path != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.find.outputs.path }}
+          BRANCH: ${{ steps.find.outputs.branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$FILE"
+          git commit -m "Monthly gym research: publish $(basename "$FILE")" -m "From ${BRANCH#origin/}. Only this file was taken from the branch."
+          ok=
+          for i in 1 2 3 4; do
+            if git pull --rebase -q origin main && git push -q origin HEAD:main; then ok=1; break; fi
+            sleep $((2**i))
+          done
+          [ -n "$ok" ] || { echo "Could not push to main"; exit 1; }
+          gh workflow run site.yml --ref main

@@ -2,9 +2,8 @@
 
 The research step places most gyms at their city's centre. This step finds the building:
 1. OpenStreetMap (Nominatim, free): the gym itself, if it is mapped there.
-2. For the rest, Claude with web search reports the street address from the gym's own site or a
-   listing, and Nominatim turns that address into a position. Either way the position must be
-   within 40 km of the gym's city, or it is not used.
+2. A street address already known (from research or a manual fix): Nominatim turns it into a
+   position. Either way the position must be within 40 km of the gym's city, or it is not used.
 Misses are retried after RECHECK_DAYS, and so is placing a known address the geocoder could not
 read. Found addresses are kept; a gym with precision "exact" is never moved back to a city centre by
 later research. "postcode" means the pin is at the centre of the address's postcode area.
@@ -15,7 +14,6 @@ from __future__ import annotations
 import re
 import time
 import unicodedata
-from typing import Any
 
 import requests
 
@@ -160,66 +158,9 @@ def geocode_address(address: str, g: dict, nom: Nominatim) -> tuple[float, float
     return None
 
 
-ADDRESS_TOOL: dict[str, Any] = {
-    "name": "record_address",
-    "description": "Record the gym's street address. Call it exactly once, after searching.",
-    "strict": True,
-    "input_schema": {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["found", "street_address", "source_url"],
-        "properties": {
-            "found": {"type": "boolean", "description": "false if no source gives this gym's street address."},
-            "street_address": {
-                "type": "string",
-                "description": "Full postal address as one line, e.g. '1830 Hamilton Ave, San Jose, CA 95125, "
-                               "United States'. Empty if not found.",
-            },
-            "source_url": {"type": "string", "description": "The page that gives the address. Empty if not found."},
-        },
-    },
-}
-
-
-def ai_address(client: Any, g: dict, model: str) -> tuple[dict | None, Any]:
-    """Ask Claude (with web search) for the gym's street address. Returns (answer, usage list)."""
-    prompt = (
-        f"What is the street address of this martial arts gym?\n\nGym: {g['name']}\n"
-        f"City: {', '.join(x for x in (g.get('city'), g.get('region'), g.get('country')) if x)}\n\n"
-        "Use the gym's own website, its Google/Facebook/Instagram listing or a directory. Give the gym's "
-        "current address in that city, not a sister location elsewhere. If sources disagree or none gives a "
-        "street address, set found to false. Then call record_address."
-    )
-    kwargs: dict[str, Any] = dict(
-        model=model, max_tokens=4000,
-        tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 3}, ADDRESS_TOOL],
-        messages=[{"role": "user", "content": prompt}],
-        output_config={"effort": "low"},
-    )
-    from .research import _collect_urls, _norm_url
-    usages, seen = [], set()
-    for _ in range(4):
-        resp = client.beta.messages.create(**kwargs)
-        usages.append(resp.usage)
-        _collect_urls(resp.content, seen)
-        calls = [b for b in resp.content if getattr(b, "type", "") == "tool_use" and b.name == "record_address"]
-        if calls:
-            d = dict(calls[-1].input)
-            # Only an address from a page the search actually returned counts (no made-up addresses).
-            ok = d.get("found") and d.get("street_address") and _norm_url(d.get("source_url", "")) in seen
-            return (d if ok else None), usages
-        if resp.stop_reason not in ("pause_turn", "end_turn"):
-            break
-        kwargs["messages"] = kwargs["messages"] + [{"role": "assistant", "content": resp.content}]
-        if resp.stop_reason == "end_turn":
-            kwargs["messages"].append({"role": "user", "content": "Please call record_address now."})
-    return None, usages
-
-
-def update_addresses(gyms: dict, wanted: set[str], nom: Nominatim, client: Any = None, model: str = "",
-                     max_ai: int = 0, log=print) -> tuple[int, list]:
-    """Fill in addresses for the gyms in `wanted`. Returns (how many found, usage objects of AI calls)."""
-    found, usages, ai_left = 0, [], max_ai
+def update_addresses(gyms: dict, wanted: set[str], nom: Nominatim, log=print) -> int:
+    """Fill in addresses for the gyms in `wanted` from OpenStreetMap. Returns how many were found."""
+    found = 0
     for gid in sorted(wanted):
         g = gyms.get(gid)
         if not g:
@@ -238,26 +179,11 @@ def update_addresses(gyms: dict, wanted: set[str], nom: Nominatim, client: Any =
                     g.update(lat=pos[0], lon=pos[1], precision=pos[2])
                     log(f"    pinned: {g['name']}: {g['address']} ({pos[2]})")
             continue
-        try_osm = _age_days(g.get("osm_checked")) >= RECHECK_DAYS
-        try_ai = client is not None and ai_left > 0 and _age_days(g.get("ai_checked")) >= RECHECK_DAYS
-        if not (try_osm or try_ai):
+        if _age_days(g.get("osm_checked")) < RECHECK_DAYS:
             continue
-        hit = None
         try:
-            if try_osm:
-                hit = osm_lookup(g, nom)
-                g["osm_checked"] = today()
-            if not hit and try_ai:
-                ai_left -= 1
-                g["ai_checked"] = today()
-                answer, used = ai_address(client, g, model)
-                usages += used
-                if answer:
-                    address = clean_address(answer["street_address"], g)
-                    pos = geocode_address(address, g, nom)
-                    g["geo_checked"] = today()
-                    hit = {"address": address, "source": answer.get("source_url") or None,
-                           **({"lat": pos[0], "lon": pos[1], "precision": pos[2]} if pos else {})}
+            hit = osm_lookup(g, nom)
+            g["osm_checked"] = today()
         except Exception as exc:  # one gym's failure shouldn't stop the update; it is retried next run
             log(f"    address: {g['name']}: {exc}")
             continue
@@ -268,4 +194,4 @@ def update_addresses(gyms: dict, wanted: set[str], nom: Nominatim, client: Any =
             if "lat" in hit:
                 g.update(lat=hit["lat"], lon=hit["lon"], precision=hit.get("precision", "exact"))
             log(f"    address: {g['name']}: {hit['address']}" + ("" if "lat" in hit else " (position not found)"))
-    return found, usages
+    return found

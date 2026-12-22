@@ -1,8 +1,8 @@
-// Explicit AdSense units. Slot IDs and the on/off switch live in site/data/monetization.json.
-// Until a placement has a numeric slot ID (and adsense.enabled is true), it stays empty.
-// Add ?ads=preview to the map or the About page to see the reserved space.
-//
-// The auto-ads script tag in each page's <head> is separate and always stays.
+// Explicit AdSense units for content pages. Slot IDs live in site/data/monetization.json.
+// The map does not load this file: AdSense turned the site down for ads on that screen,
+// and the map's Content-Security-Policy only allows the site's own scripts.
+// Until adsense.enabled is true and the slot has a numeric ID, the space stays empty.
+// Add ?ads=preview to the About page to see the reserved space.
 
 import { clientId, loadMonetization, slotId } from "./monetization.js";
 
@@ -13,7 +13,7 @@ export { loadMonetization };
 
 let scriptAdded = false;
 function loadScript(client) {
-  if (scriptAdded || document.querySelector(`script[src^="${SCRIPT}"]`)) return; // already in <head>
+  if (scriptAdded || document.querySelector(`script[src^="${SCRIPT}"]`)) return;
   scriptAdded = true;
   const s = document.createElement("script");
   s.async = true;

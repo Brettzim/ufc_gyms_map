@@ -1,7 +1,8 @@
 import copy
 
 from pipeline.build import build_atlas, diff_rankings
-from pipeline.update import accept_snapshot, research_queue
+from pipeline.session import ranked_entries
+from pipeline.update import accept_snapshot
 
 
 def snap(divs, source="wikipedia", released="2026-11-24", fp="a"):
@@ -30,18 +31,15 @@ def test_accept_snapshot_ignores_lagging_wikipedia_after_ufc():
     assert not accept_snapshot(prev, copy.deepcopy(prev))
 
 
-def test_research_queue_priorities_and_overrides():
-    s = snap([("C", "champ"), ("1", "legacy"), ("2", "fresh"), ("3", "newbie"), ("4", "manual")])
+def test_brief_lists_every_ranked_fighter_once_with_previous_gym():
+    s = snap([("C", "champ"), ("1", "manual"), ("2", "newbie")])
+    s["divisions"]["mens-p4p"] = [{"rank": "1", "id": "champ", "name": "Champ"}]
     gyms = {"g": {"name": "G", "city": "X"}}
-    fighters = {
-        "champ": {"gym": "g", "method": "ai", "status": "found", "researched_at": "2000-01-01"},
-        "legacy": {"gym": "g", "method": "legacy", "status": "found", "researched_at": "2026-03-26"},
-        "fresh": {"gym": "g", "method": "ai", "status": "found", "researched_at": "2099-01-01"},
-    }
-    overrides = {"fighters": {"manual": {"gym": "g"}}}
-    q = [f["id"] for f in research_queue(s, fighters, gyms, overrides, [])]
-    assert q == ["newbie", "legacy", "champ"]
-    assert research_queue(s, fighters, gyms, overrides, ["Fresh"])[0]["id"] == "fresh"
+    fighters = {"champ": {"gym": "g", "as_of": "2026-11"}}
+    q = ranked_entries(s, fighters, gyms)
+    assert [f["id"] for f in q] == ["champ", "manual", "newbie"]
+    assert q[0]["previous_gym"] == "G, X" and len(q[0]["ranked_as"]) == 2
+    assert [f["id"] for f in ranked_entries(s, fighters, gyms, ["Newbie"])] == ["newbie"]
 
 
 def test_build_atlas_applies_overrides_and_counts_unique_fighters():

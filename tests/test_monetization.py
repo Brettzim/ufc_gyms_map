@@ -124,7 +124,7 @@ def test_a_missing_or_broken_file_stays_off_and_the_shipped_file_parses(tmp_path
 
 def test_generated_pages_with_an_empty_config_and_with_sample_ids(tmp_path):
     empty_dir = tmp_path / "empty"
-    write_pages(atlas(), empty_dir, monetization={})
+    write_pages(atlas(), empty_dir, research={}, monetization={})
     fighter = (empty_dir / "fighters/a/index.html").read_text()
     other = (empty_dir / "fighters/b/index.html").read_text()
     gym = (empty_dir / "gyms/g1/index.html").read_text()
@@ -132,12 +132,12 @@ def test_generated_pages_with_an_empty_config_and_with_sample_ids(tmp_path):
 
     assert "Watch their next fight" in fighter and "Fight tickets" in fighter
     assert 'rel="sponsored' not in fighter and "tag=" not in fighter and "data-ad-slot" not in fighter
-    assert "adsbygoogle.js" in fighter  # the auto-ads script stays
+    assert "adsbygoogle.js" in fighter  # content pages still load the ad script
     assert "Next: UFC 300 vs Bo O&#x27;Malley." in fighter
     assert 'href="/fighters/#lightweight"' in fighter
     assert "Watch their next fight" not in other and "Fight tickets" not in other
     assert "Training gear" in gym and "tag=" not in gym and "sponsored" not in gym
-    assert 'href="/gyms/#brazil"' in gym and 'id="brazil"' in directory
+    assert "adsbygoogle.js" not in directory and 'name="google-adsense-account"' in directory
 
     sample = {
         "adsense": {"enabled": True, "client": CLIENT, "slots": {"page": "1234567890"}},
@@ -148,7 +148,7 @@ def test_generated_pages_with_an_empty_config_and_with_sample_ids(tmp_path):
         },
     }
     sample_dir = tmp_path / "sample"
-    write_pages(atlas(), sample_dir, monetization=sample)
+    write_pages(atlas(), sample_dir, research={}, monetization=sample)
     page = (sample_dir / "fighters/a/index.html").read_text()
     gym = (sample_dir / "gyms/g1/index.html").read_text()
     assert 'rel="sponsored nofollow noopener"' in page
@@ -156,6 +156,8 @@ def test_generated_pages_with_an_empty_config_and_with_sample_ids(tmp_path):
     assert "https://tickets.example/go?e=UFC%20300" in page
     assert 'data-ad-slot="1234567890"' in page and "Affiliate" in page
     assert "tag=atlas-20" in gym and "Training gear" in gym and 'data-ad-slot="1234567890"' in gym
+    directory = (sample_dir / "fighters/index.html").read_text()
+    assert "data-ad-slot" not in directory and "adsbygoogle.js" not in directory
 
 
 def test_browser_helper_matches_python():

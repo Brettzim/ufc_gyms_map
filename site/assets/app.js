@@ -1,17 +1,35 @@
 // MMA Gym Atlas — map + panel. No build step: plain ES modules.
 import * as maplibregl from "../vendor/maplibre-gl/maplibre-gl.mjs";
-import { fillAd, loadMonetization } from "./ads.js";
-import { linkFor, offersHtml } from "./monetization.js";
+import { linkFor, loadMonetization, offersHtml } from "./monetization.js";
 
 // OpenFreeMap: free vector tiles from OpenStreetMap, commercial use allowed. Recoloured in restyleBasemap().
 const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
 const REPO_URL = "https://github.com/Brettzim/ufc_gyms_map";
-const HOME = { center: [-38, 26], zoomDesktop: 1.55, zoomMobile: 0.55 };
+const HOME = { center: [-38, 26] };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobileQuery = matchMedia("(max-width: 859px)");
 // Where the panel ad goes: pinned above the footer on tall desktop screens, else at the end of the list.
-const inlineAdQuery = matchMedia("(max-width: 859px), (max-height: 799px)");
 const isMobile = () => mobileQuery.matches;
+// The map opens on the whole globe across 80% of the free map space (a phone's width, or the
+// shorter side of the area beside the desktop panel), and can't zoom out past that. On a phone in
+// landscape the globe is kept within the height above the sheet. Zoom 1.3 draws a 344px globe.
+function globeDiameter() {
+  if (isMobile()) return Math.min(innerWidth * 0.8, (innerHeight - 220) * 0.95);
+  const pad = mapPadding();
+  return 0.8 * Math.min(innerWidth - pad.left - pad.right, innerHeight - pad.top - pad.bottom);
+}
+const minZoom = () => 1.3 + Math.log2(Math.max(120, globeDiameter()) / 344);
+// MapLibre's globe grows by 1/cos(latitude) at the same zoom (the limit above is in equator terms),
+// so the home view, centred further north, needs a lower zoom for the same globe size.
+const homeZoom = () => minZoom() + Math.log2(Math.cos((HOME.center[1] * Math.PI) / 180));
+// setMinZoom raises a lower zoom to the new limit as a plain number; jumpTo then puts it back,
+// applying the limit by globe size instead, so the globe doesn't jump when the limit changes.
+function refitMinZoom() {
+  if (!map) return;
+  const z = map.getZoom();
+  map.setMinZoom(minZoom());
+  map.jumpTo({ zoom: z });
+}
 
 // On phones, outside links (UFC.com, Tapology, Google Maps, corrections) open in the same tab, so the
 // browser's Back button returns to the map in every browser: Chrome gives a new tab no history to go
@@ -193,8 +211,8 @@ function createMap() {
     container: "map",
     style: STYLE_URL,
     center: HOME.center,
-    zoom: isMobile() ? HOME.zoomMobile : HOME.zoomDesktop,
-    minZoom: 0.3,
+    zoom: homeZoom(),
+    minZoom: minZoom(),
     maxZoom: 17,
     maxPitch: 60,
     pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
@@ -253,7 +271,8 @@ function restyleBasemap() {
   // English names only (the default style stacks the local script under them).
   const NAME = ["coalesce", ["get", "name:en"], ["get", "name_en"], ["get", "name:latin"], ["get", "name"]];
   for (const l of map.getStyle().layers) {
-    if (/^road_oneway/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+    // No town or city names (or smaller places): the map labels countries, states and regions only.
+    if (/^road_oneway|^place_(city|town|village|suburb|other)/.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
     if (l.type === "symbol" && /^(place_|water_name)/.test(l.id)) map.setLayoutProperty(l.id, "text-field", NAME);
     if (l.type === "symbol" && /^place_/.test(l.id)) {
       paint(l.id, { "text-color": /^place_country/.test(l.id) ? "#8a9099" : "#7d838c", "text-halo-color": HALO });
@@ -431,7 +450,7 @@ function flyCamera(to, cap = 1700) {
 }
 
 function flyHome() {
-  flyCamera({ center: HOME.center, zoom: isMobile() ? HOME.zoomMobile : HOME.zoomDesktop, padding: mapPadding(), pitch: 0 }, 1300);
+  flyCamera({ center: HOME.center, zoom: homeZoom(), padding: mapPadding(), pitch: 0 }, 1300);
 }
 
 function startSpin() {
@@ -528,16 +547,15 @@ function render() {
     list.hidden = true;
     detail.hidden = false;
     detail.innerHTML = state.gym ? gymDetail(state.gym, state.fighter) : fighterOnlyDetail(state.fighter);
+    fillSources(detail);
     enter(detail, `detail:${state.gym}:${state.fighter}`);
     if (state.fighter) requestAnimationFrame(() => detail.querySelector(".fcard.focus")?.scrollIntoView({ block: "nearest" }));
-    syncRankingsAd();
     return;
   }
   detail.hidden = true;
   list.hidden = false;
   list.innerHTML = state.query ? searchView() : historyOn() ? histView() : state.tab === "gyms" ? gymsView() : rankingsView();
   enter(list, state.query ? "search" : `list:${state.tab}:${state.division}:${historyOn() ? state.month + ":" + hist.gym : "live"}`);
-  syncRankingsAd();
   syncMap();
 }
 
@@ -759,6 +777,31 @@ function correctionLink(subject) {
   return `<a class="correction" href="${url}" target="_blank" rel="noopener">Spot a mistake? Suggest a correction ↗</a>`;
 }
 
+// "Sources": the research links behind each fighter's gym, loaded from data/sources.json when a
+// gym or fighter is opened, and folded under the correction link.
+let sourcesP = null;
+const loadSources = () => (sourcesP ||= fetch("data/sources.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+
+function sourcesBox(fids) {
+  return `<details class="sources" data-src="${fids.join(" ")}" hidden><summary>Sources</summary><div class="src-body"></div></details>`;
+}
+
+function fillSources(root) {
+  const box = root.querySelector("details.sources");
+  if (!box) return;
+  loadSources().then((all) => {
+    if (!box.isConnected) return;
+    const fids = box.dataset.src.split(" ").filter((fid) => all[fid]?.length);
+    if (!fids.length) return;
+    const many = box.dataset.src.split(" ").length > 1;
+    box.querySelector(".src-body").innerHTML = fids.map((fid) => `<div class="src-f">
+        ${many ? `<b>${esc(state.atlas.fighters[fid]?.name || fid)}</b>` : ""}
+        ${all[fid].map(([title, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} ↗</a>`).join("")}
+      </div>`).join("");
+    box.hidden = false;
+  });
+}
+
 // The place line and the address (a link to Google Maps), shared by the live and past-month gym cards.
 function gymPlace(g) {
   const maps = g.address && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${g.name}, ${g.address}`)}`;
@@ -772,7 +815,7 @@ function gymDetail(gid, focusFid) {
   const all = (idx.gymFighters[gid] || []).slice()
     .sort((a, b) => (inDivision(b) - inDivision(a)) || rankVal(bestRank(a).r) - rankVal(bestRank(b).r));
   const inDiv = state.division === "all" ? 0 : all.filter(inDivision).length;
-  const champs = all.filter((f) => (idx.ranks[f] || []).some((x) => x.r === "C")).length;
+  const champs = all.filter(isChamp).length;   // same rule as the list's crown and the gold ring
   return `<button type="button" class="back" data-back>${BACK}All gyms</button>
     <div class="gym-hero">
       <h2>${esc(g.name)}</h2>
@@ -785,7 +828,8 @@ function gymDetail(gid, focusFid) {
       ${offersHtml([linkFor("gear", { gym: g.name })])}
     </div>
     ${all.map((fid) => fighterCard(fid, fid === focusFid)).join("")}
-    ${correctionLink(g.name)}`;
+    ${correctionLink(g.name)}
+    ${sourcesBox(all)}`;
 }
 
 function fighterOnlyDetail(fid) {
@@ -795,7 +839,8 @@ function fighterOnlyDetail(fid) {
     <div class="gym-hero"><h2>${esc(f.name)}</h2><div class="loc">Training gym not confirmed yet</div></div>
     ${fighterCard(fid, false)}
     <p class="empty">This fighter is new to the rankings or still being researched. The map updates automatically once their gym is verified.</p>
-    ${correctionLink(f.name)}`;
+    ${correctionLink(f.name)}
+    ${sourcesBox([fid])}`;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -928,15 +973,21 @@ function readHash({ fly = true } = {}) {
 // Bottom sheet (phones)
 // ═══════════════════════════════════════════════════════════════════════════
 
+// Heights: "peek" (just the header), "half" and "full". A tap on the handle opens the sheet all the
+// way or closes it to the header; dragging leaves it where it is let go ("custom", kept as the
+// visible height).
 const sheet = {
   snap: "peek",
   panel: $("#panel"),
   peekH: 0,
+  customH: 0,
   offsets() {
     const H = this.panel.offsetHeight;
     const stats = $(".stats");
     if (stats.offsetHeight) this.peekH = stats.offsetTop + stats.offsetHeight + 2 + safeBottom();
-    return { full: 0, half: Math.max(0, H - Math.round(window.innerHeight * 0.52)), peek: Math.max(0, H - this.peekH) };
+    const peek = Math.max(0, H - this.peekH);
+    return { full: 0, half: Math.max(0, H - Math.round(window.innerHeight * 0.52)), peek,
+      custom: Math.min(peek, Math.max(0, H - this.customH)) };
   },
   set(snap, { recenter = true } = {}) {
     const changed = snap !== this.snap;
@@ -986,14 +1037,17 @@ function safeBottom() {
   return v;
 }
 
+const OVER_TOP = 44; // how far the sheet can be pulled past the top, in px
+
 function initSheet() {
   const panel = sheet.panel;
-  let drag = null;
+  let drag = null, bounceTimer = 0;
 
   const start = (y) => {
     const offsets = sheet.offsets();
     panelSlide?.cancel();
-    drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t: performance.now(), v: 0, moved: false };
+    clearTimeout(bounceTimer); panel.classList.remove("bounce");
+    drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t0: performance.now(), t: performance.now(), v: 0, moved: false };
     panel.classList.add("dragging");
   };
   const move = (y) => {
@@ -1001,31 +1055,45 @@ function initSheet() {
     const now = performance.now();
     drag.v = (y - drag.last) / Math.max(now - drag.t, 1);
     drag.last = y; drag.t = now;
-    if (Math.abs(y - drag.y0) > 4) drag.moved = true;
+    // A finger wobbles a little during a tap: under 10 px it still counts as a tap, not a drag.
+    if (Math.abs(y - drag.y0) > 10) drag.moved = true;
     let off = drag.base + (y - drag.y0);
     const max = drag.offsets.peek;
-    if (off < 0) off = off / 3;                     // rubber-band past the top
+    // Past the top: the pull gets stiffer and stops OVER_TOP px up, and the handle stretches with it.
+    if (off < 0) off = -OVER_TOP * (1 - 1 / (1 - off / (OVER_TOP * 2)));
     if (off > max) off = max + (off - max) / 3;
     panel.style.setProperty("--offset", off + "px");
+    panel.style.setProperty("--pull", off < 0 ? (-off / OVER_TOP).toFixed(3) : "0");
   };
   const end = () => {
     if (!drag) return;
     panel.classList.remove("dragging");
     const cur = parseFloat(panel.style.getPropertyValue("--offset")) || 0;
-    const order = ["full", "half", "peek"];
+    panel.style.setProperty("--pull", "0");
+    if (cur < 0) { // let go above the top: spring back down with a little bounce
+      panel.classList.add("bounce");
+      clearTimeout(bounceTimer);
+      bounceTimer = setTimeout(() => panel.classList.remove("bounce"), 750);
+    }
+    const { full, half, peek } = drag.offsets;
     let target;
-    if (!drag.moved) {
-      target = sheet.snap === "peek" ? "half" : sheet.snap === "half" ? "full" : "half";
+    if (!drag.moved || (performance.now() - drag.t0 < 250 && Math.abs(drag.last - drag.y0) < 16)) {
+      // A tap (a quick touch that barely moved counts too): all the way open, or all the way closed (from a dragged height, whichever is further).
+      target = sheet.snap === "full" || (sheet.snap === "custom" && cur < peek / 2) ? "peek" : "full";
     } else if (Math.abs(drag.v) > 0.45) {
-      const i = order.indexOf(nearest(cur, drag.offsets));
-      target = order[Math.max(0, Math.min(2, drag.v > 0 ? i + (cur > drag.offsets[order[i]] ? 1 : 0) : i - (cur < drag.offsets[order[i]] ? 1 : 0)))];
+      // A flick: all the way up, or down one step (to half, or from half or lower to the header).
+      target = drag.v < 0 ? "full" : cur < half - 24 ? "half" : "peek";
     } else {
-      target = nearest(cur, drag.offsets);
+      // Let go slowly: stays where it is, unless it is close to one of the set heights.
+      const near = Object.entries({ full, half, peek }).find(([, o]) => Math.abs(o - cur) < 28);
+      if (near) target = near[0];
+      else if (cur <= 0) target = "full";
+      else if (cur >= peek) target = "peek";
+      else { sheet.customH = panel.offsetHeight - cur; target = "custom"; }
     }
     drag = null;
     sheet.set(target);
   };
-  const nearest = (cur, offs) => Object.entries(offs).sort((a, b) => Math.abs(a[1] - cur) - Math.abs(b[1] - cur))[0][0];
 
   // Drag zones: handle + header + stats.
   for (const el of [$("#sheet-handle"), $(".brand"), $(".stats")]) {
@@ -1066,7 +1134,12 @@ function initSheet() {
     sheet.set("full", { recenter: false });
   });
   $("#map-pill").addEventListener("click", () => sheet.set("peek"));
-  mobileQuery.addEventListener("change", () => sheet.set(sheet.snap));
+  mobileQuery.addEventListener("change", () => { sheet.set(sheet.snap); refitMinZoom(); });
+  // Turning the phone re-fits the zoom-out limit (not every resize: the keyboard resizes the window too).
+  screen.orientation?.addEventListener("change", () => setTimeout(refitMinZoom, 300));
+  // On a desktop, resizing the window changes the space beside the panel.
+  let refit = 0;
+  window.addEventListener("resize", () => { if (!isMobile()) { clearTimeout(refit); refit = setTimeout(refitMinZoom, 150); } });
   let resizing = 0;
   window.addEventListener("resize", () => {
     cancelAnimationFrame(resizing);
@@ -1263,57 +1336,6 @@ function bindUI() {
 // Boot
 // ═══════════════════════════════════════════════════════════════════════════
 
-// Sidebar ad: desktop only, above the footer (or at the end of the sidebar scroll on a short window).
-// Phones use a bottom sheet over the map, so this unit is not mounted there.
-// The rankings unit is filled the first time that tab is actually on screen, so it isn't pushed
-// while hidden. Both stay empty until monetization.json has a slot ID and adsense.enabled.
-function syncRankingsAd() {
-  const box = $("#ad-rankings");
-  if (!box || box.dataset.off === "1") return;
-  const show = state.tab === "fighters" && !state.gym && !state.fighter && !state.query && !state.month;
-  if (!show) { box.hidden = true; return; }
-  box.hidden = false;
-  if (box.dataset.filled === "1") return;
-  box.dataset.filled = "1";
-  if (!fillAd(box, "rankings", { width: 320, height: 100 })) {
-    box.dataset.off = "1";
-    box.hidden = true;
-  }
-}
-
-function initAds() {
-  const panel = document.createElement("aside");
-  panel.id = "ad-panel";
-  panel.hidden = true;
-  panel.setAttribute("aria-label", "Advertisement");
-  const placePanel = () => {
-    if (panel.dataset.off === "1" || mobileQuery.matches) {
-      panel.hidden = true;
-      return;
-    }
-    if (panel.dataset.filled !== "1") {
-      if (!fillAd(panel, "panel", { width: 320, height: 100 })) {
-        panel.dataset.off = "1";
-        panel.hidden = true;
-        return;
-      }
-      panel.dataset.filled = "1";
-    }
-    panel.hidden = false;
-    if (inlineAdQuery.matches) $("#panel-body").insertBefore(panel, $(".body-foot"));
-    else $("#panel").insertBefore(panel, $(".panel-foot"));
-  };
-  placePanel();
-  mobileQuery.addEventListener("change", placePanel);
-  inlineAdQuery.addEventListener("change", placePanel);
-
-  const rankings = document.createElement("aside");
-  rankings.id = "ad-rankings";
-  rankings.hidden = true;
-  rankings.setAttribute("aria-label", "Advertisement");
-  $("#panel-body").insertBefore(rankings, $(".body-foot"));
-}
-
 async function boot() {
   const moneyP = loadMonetization();
   const atlasP = fetch("data/atlas.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -1332,17 +1354,18 @@ async function boot() {
   renderDivisions();
   bindUI();
   initSheet();
-  initAds();
   readHash({ fly: false });
 
   await createMap();
-  if (new URLSearchParams(location.search).has("debug")) window.__map = map;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("debug")) window.__map = map;
   addCountries(await topoP);
   addGyms();
   $("#loader").classList.add("done");
   const hasSelection = readHash({ fly: true });
   if (!hasSelection) {
-    map.easeTo({ padding: mapPadding(), duration: 0 });
+    // The zoom again here: until the globe is set up, the zoom is held to minZoom as a plain number,
+    // which is larger than the home view's (see homeZoom).
+    map.easeTo({ padding: mapPadding(), zoom: homeZoom(), duration: 0 });
     startSpin();
   }
 }

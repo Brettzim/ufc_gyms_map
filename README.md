@@ -1,6 +1,6 @@
 # MMA Gym Atlas
 
-An interactive map of where the UFC's champions and top-15 ranked fighters train. It updates itself when the UFC publishes new rankings, and it uses AI to research each new fighter's gym.
+An interactive map of where the UFC's champions and top-15 ranked fighters train. It updates itself when the UFC publishes new rankings, and every ranked fighter's gym is researched again each month with AI.
 
 **Live site:** https://fightcampfinder.org
 
@@ -13,100 +13,110 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 - Filters for all 11 divisions, search across fighters and gyms, and the pound-for-pound lists.
 - Two tabs, **Gyms** and **Rankings**. The rankings show each fighter's movement since the last release (▲ ▼ NEW).
 - Past months: the map is saved with the first update of each month, and the clock button on the map lists the saved months (MM/YYYY). Picking one shows that month's map, gyms and rankings.
-- Fighter cards link the fighter's name to their UFC.com profile and their record to their Tapology page. A "Suggest a correction" link opens a prefilled GitHub issue.
+- Fighter cards link the fighter's name to their UFC.com profile and their record to their Tapology page. A **Sources** dropdown lists the articles behind the fighter's gym, and "Spot a mistake? Suggest a correction" opens a prefilled GitHub issue.
+- Gym pins sit on the building when its street address is known (from OpenStreetMap or the research), and at the city centre otherwise. A known address shows on the gym card as a Google Maps link.
+- **The Fight Web** (`/fight-web/`): every fight between the ranked fighters as a glowing network, clustered by weight class, with sparks running from winner to loser. Tap a fighter for their fights, drag fighters around, and press and hold a second fighter for a second for **MMA Math** ("Can X beat Y?"): the shortest chain of wins from the first to the second (through unranked opponents too). Panning and zooming glide like the map. A dice button picks a random matchup. Records come from each fighter's Wikipedia page, since UFC.com refuses automated requests for athlete pages.
 - Shareable links: the URL tracks the selected gym, fighter, division, tab and month.
 - Works on phones with a draggable bottom sheet, and on desktop with a sidebar.
 - A static site with no build step and no API keys in the browser.
-- Search-friendly: a plain HTML page for every gym (`/gyms/<id>/`) and ranked fighter (`/fighters/<id>/`), each linking back to the map, plus directory pages, `sitemap.xml`, `robots.txt`, structured data (schema.org `ExerciseGym`, `Person`, `BreadcrumbList`) and share previews.
+- Search-friendly: a plain HTML page for every gym (`/gyms/<id>/`) and ranked fighter (`/fighters/<id>/`, with their full fight record: wins by method, record against fighters ranked now, and every pro fight linked to the opponent's page), each linking back to the map, plus directory pages, `sitemap.xml`, `robots.txt`, structured data (schema.org `ExerciseGym`, `Person`, `BreadcrumbList`) and share previews.
 
 ## How it works
 
 ```
-GitHub Actions (weekly, Tuesdays)
+GitHub Actions (weekly, Tuesdays; also on every push to main that changes the site, pipeline or overrides)
+  └─ python -m pytest -q
   └─ python -m pipeline.update
        1. Rankings   ufc.com/rankings  ── fallback ──▶ Wikipedia "UFC rankings"
                      merged with Wikipedia for nationality, record, next fight
        2. Diff       new release? → record movers in data/rankings/changes.json
-       3. Build      site/data/atlas.json  (the one file the site loads)
+          Links      Tapology profile links (Wikidata, then Wikipedia pages in any language)
+          Fights     each ranked fighter's Wikipedia record table → data/fights.json
+          Research   stores the newest research/fighter_gyms_<YYYYMM>.csv (no AI in this step)
+          Addresses  street address and exact position of each gym (OpenStreetMap Nominatim)
+       3. Build      site/data/atlas.json  (the one file the map loads)
+                     + site/data/fights.json, site/data/sources.json
                      + site/data/history/<YYYY-MM>.json  (the month's first map, for the clock button)
                      + site/gyms/, site/fighters/, site/sitemap.xml  (pages for search engines, not committed)
   └─ commit data changes → deploy site/ to GitHub Pages
 
-Claude Code scheduled session (weekly, Tuesday evening US time, on the owner's subscription)
-  └─ python -m pipeline.session queue   → research/brief.md: new or stale fighters (max 15)
-     research each with live web search → research/findings.json
-     python -m pipeline.session apply   → checked and geocoded → data/fighters.json, data/gyms.json
-  └─ push to main → the workflow redeploys the site
+Claude Code scheduled task (monthly, on the 2nd; runs on the owner's Claude plan, in a cloud container)
+  └─ follows gym-research.md: every ranked fighter, researched with live web search
+     → research/fighter_gyms_<YYYYMM>.csv, the only file it commits,
+       pushed to its own branch 15 fighters at a time (never to main)
+
+GitHub Actions: Publish monthly gym research (hourly on the 2nd–6th, daily otherwise)
+  └─ python -m pipeline.publish, with the code on main
+       copies that one file to main once it has a row for every ranked fighter
+  └─ starts "Update data & deploy site", which stores the rows (checked and geocoded)
+     → data/fighters.json, data/gyms.json → the site updates once
 ```
 
-The weekly research runs in a scheduled Claude Code session instead of through the API, so it uses
-the owner's Claude plan rather than per-call billing. Its instructions are in
-[`docs/weekly-research.md`](docs/weekly-research.md). A manual workflow run with `max_research` above
-0 still researches through the API, described next.
+### Gym research ([`gym-research.md`](gym-research.md))
 
-### AI research (`pipeline/research.py`)
+Training camps aren't published anywhere official, so this is the step that needs AI. It runs as a
+Claude Code session on the owner's Claude plan, not through the API, so there is no per-call bill.
+Everything about it is in one file, [`gym-research.md`](gym-research.md): the steps, the research
+rules and the answer format. The monthly scheduled task only says to follow that file, and the
+session may change data and research files only, never code, the workflow or `data/overrides.json`.
+Recent interviews with the fighter or coach count most, then camp coverage and gym posts; profile
+listings (UFC.com, Sherdog, Tapology, ESPN, Wikipedia) count least, since they often lag a move. Each run
+researches every ranked fighter and writes that month's `research/fighter_gyms_<YYYYMM>.csv`, so the
+monthly files are a history of where the ranked fighters trained. A run that waits for the owner's
+review sends `research/review.csv` (each fighter's gym now next to the one before) first; it commits
+with a different message, so the publish workflow leaves it for the owner.
 
-Training camps aren't published anywhere official, so this is the step that needs AI. For each fighter in the queue, Claude:
-
-- searches the web live (up to 6 searches and 3 page fetches),
-- reports the fighter's current primary gym through a strict schema: gym, city, coordinates, confidence, a date, a sentence of evidence, and sources,
-- is shown the list of known gyms, so it reuses existing gym IDs instead of creating duplicates.
-
-Every answer is checked before it's used:
+Every row is checked before it's used (`pipeline/gym_csv.py`, `pipeline/research.py`), and a row
+is stored once (editing a row stores it again):
 
 | Check | What happens when it fails |
 |---|---|
-| Each source URL must be a page the model actually retrieved in this run | The URL is dropped. If no sources remain, confidence becomes low |
-| Coordinates must be within 40 km of the named city (checked against OpenStreetMap Nominatim) | The pin moves to the city centre and is shown as "Approximate location" |
+| Each source must have a URL | Sources without one are dropped. If no sources remain, confidence becomes low |
+| Coordinates must be within 40 km of the named city (checked against OpenStreetMap Nominatim) | The pin moves to the city centre. If Nominatim can't find the city, the pin stays but is marked `unverified` in `data/gyms.json` (not shown on the site). An empty Nominatim answer is asked again after 30 days |
+| Text fields have length limits (evidence 600 characters, gym name 80, source title 160, …) | The row is rejected and printed with `!` |
 | Gym names are matched to existing gyms by alias, initials (ATT, AKA) and core name | The fighter is attached to the existing gym instead of a duplicate |
+| At least one source must be more than a profile listing | If every source is a listing (UFC.com, Sherdog, Tapology, ESPN, Wikipedia), confidence becomes low |
+| The row's fighter must be ranked, and its coordinates must be numbers | The row is rejected and printed with `!` |
 
-**Who gets researched, in priority order:**
+### Security
 
-1. Fighters new to the rankings.
-2. Fighters the AI couldn't place last time.
-3. Unverified data carried over from the original version of this project.
-4. Findings older than 120 days (`GYM_REFRESH_DAYS`), because fighters change teams.
+The research session reads the open web, so anything it reads could try to give it instructions.
+The setup assumes that may one day work, and limits what it could do:
 
-Each run researches at most 25 fighters (`MAX_RESEARCH`) so costs stay predictable.
+- **Only one file gets through.** The session pushes to its own branch. `research.yml` runs on a
+  schedule, so it always uses the workflow and code on `main`, never anything pushed to a branch,
+  and copies just `research/fighter_gyms_YYYYMM.csv` to `main`. The rows then pass the checks above,
+  and everything shown on the site is escaped.
+- **Scraped text is cleaned.** Names, records and links from Wikipedia and UFC.com are reduced to
+  plain characters and checked links (`rankings.sanitize`), and a name cell that holds a sentence
+  makes that source count as broken. The brief marks all of it as data, and `gym-research.md` tells
+  the session never to follow instructions found in web content.
+- **Locked dependencies and actions.** `requirements.txt` pins every package with hashes (edit
+  `requirements.in`, then regenerate), and the workflows pin each action to a commit.
+- **Browser side.** Pages carry a Content-Security-Policy (the map and the Fight Web run only the
+  site's own scripts), and only `http(s)` links are rendered.
+
+Two settings outside the repository matter as well. In GitHub, a ruleset on `main` that blocks
+direct pushes (Settings → Rules → Rulesets, with GitHub Actions allowed to bypass) would stop any
+session that acts as the owner from pushing to `main`; owner changes would then go through pull
+requests. The scheduled task runs in a Claude Code cloud container with no access to the owner's
+computer, and its network allowlist is set in the task's environment.
 
 ## Setup (hosting your own copy)
 
 1. **Enable GitHub Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-2. **Connect the Claude API.** Option A is recommended because it stores no key anywhere.
-   - **A. Workload Identity Federation.** GitHub vouches for the workflow, and the Claude API gives it short-lived access.
-     1. In the Claude Console, open **Workload identity**: https://platform.claude.com/keys/workload-identity. Choose **Connect workload → GitHub Actions** and follow the wizard. When it asks for the subject, use `repo:Brettzim/ufc_gyms_map:ref:refs/heads/main`. Keep the audience at `https://api.anthropic.com`.
-     2. In GitHub, go to Settings → Secrets and variables → Actions → **Variables**. Add `ANTHROPIC_FEDERATION_RULE_ID` (the `fdrl_…` ID the wizard shows) and `ANTHROPIC_ORGANIZATION_ID` (from https://platform.claude.com/settings/organization). These two IDs aren't secrets.
-     3. If the wizard's rule covers more than one workspace, also add `ANTHROPIC_WORKSPACE_ID`. Adding `ANTHROPIC_SERVICE_ACCOUNT_ID` is optional.
-   - **B. API key.** Create a key at https://platform.claude.com/settings/keys. Add it under Settings → Secrets and variables → Actions → **Secrets** as `ANTHROPIC_API_KEY`.
+2. **Run it:** Actions → *Update data & deploy site* → Run workflow. After that it runs every Tuesday on its own.
+3. **Gym research:** set up a monthly Claude Code scheduled task with this repository added to it
+   (it needs to push), whose prompt is "Follow gym-research.md in the <owner>/<repo> repository".
+   Nothing else goes in the prompt; changes to the research belong in `gym-research.md`.
 
-   If both are set, the workflow uses Workload Identity Federation.
-3. **Run it:** Actions → *Update data & deploy site* → Run workflow. Set **Most fighters to research with AI this run** to `200` for this first run so every fighter gets checked at once. After that it runs every Tuesday on its own.
-
-Without either option, the site still updates rankings every week. Research is skipped and newly ranked fighters show up as "not yet placed".
-
-### Optional repository variables
-
-Set these under Settings → Secrets and variables → Actions → Variables.
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `MAX_RESEARCH` | `25` | Most fighters researched per run |
-| `GYM_RESEARCH_MODEL` | `claude-sonnet-5-5` | Model used for research. `claude-opus-5-5` costs twice as much per token and is stronger when sources conflict |
-| `GYM_RESEARCH_EFFORT` | `medium` | `low`, `medium` or `high`: how hard the model works on each fighter |
-
-When you run the workflow by hand you can also set a different cap for that run, or list fighters to re-research right away.
-
-### Cost
-
-With the default model (Claude Sonnet 5.5), each fighter costs roughly **$0.10–0.25**: tokens plus $10 per 1,000 web searches. The first full pass over about 176 fighters costs about $20–40. After that, a typical rankings release adds a handful of new fighters, and findings older than 120 days are re-checked, about 10 fighters a week. That comes to roughly $5–10 a month. With Opus 5.5 the token part roughly doubles. Each run prints its estimated cost in the Actions summary.
-
-You can also run the workflow by hand at any time, for example if the UFC publishes rankings on a day other than Tuesday.
-
-If a request is declined by a safety classifier, the request retries on a fallback model server-side (`fallbacks="default"` in `pipeline/research.py`). Delete the `kwargs.update(...)` line there to turn this off.
+You can also run the workflow by hand at any time, for example if the UFC publishes rankings on a day other than Tuesday. It makes no AI calls.
 
 ## Corrections
 
-AI research can be wrong. To fix a fighter's gym, edit [`data/overrides.json`](data/overrides.json) and push. Manual entries always win over research, and the push rebuilds the site without any paid research.
+AI research can be wrong. To fix a fighter's gym, edit [`data/overrides.json`](data/overrides.json) and push. Manual entries always win over research, and the push rebuilds the site.
+The update checks the file first and stops with a clear message on an unknown key, a wrong type
+(`"lat": "34.1"`), a bad link or a fighter pointed at a gym that doesn't exist.
 
 ```json
 {
@@ -122,11 +132,11 @@ AI research can be wrong. To fix a fighter's gym, edit [`data/overrides.json`](d
 }
 ```
 
-Fighter IDs are the keys in `data/fighters.json`, and gym IDs are the keys in `data/gyms.json`. You can also add a new gym under `"gyms"` with `name`, `city`, `country`, `cc`, `lat` and `lon`.
+The monthly research never touches this file. Fighter IDs are the keys in `data/fighters.json`, and gym IDs are the keys in `data/gyms.json`. You can also add a new gym under `"gyms"` with `name`, `city`, `country`, `cc`, `lat` and `lon`.
 
 ## Monetization
 
-Affiliate links and the extra ad units are both controlled by [`site/data/monetization.json`](site/data/monetization.json). Nothing in that file is secret: the browser loads it. Leave a value blank and the site will not invent one. The weekly update and the research session do not edit this file. Push the change to `main` and the site rebuilds.
+Affiliate links and the extra ad units are both controlled by [`site/data/monetization.json`](site/data/monetization.json). Nothing in that file is secret: the browser loads it. Leave a value blank and the site will not invent one. The weekly update and the monthly research do not edit this file. Push the change to `main` and the site rebuilds.
 
 The privacy and affiliate disclosure is [`site/privacy.html`](site/privacy.html), linked from the footer (on phones, the end of the list) and the About page.
 
@@ -149,43 +159,50 @@ If `{tag}` is in a URL and `amazon_tag` is empty, that URL is skipped, so the si
 
 ### Ads
 
-The AdSense script for publisher `ca-pub-3050085117145274` stays in the `<head>` of every page (site verification and Auto ads). [`site/ads.txt`](site/ads.txt) is already at the root of the domain. Explicit units stay off until you opt in:
+The ad script loads only on pages with content of their own: the About page and the gym and fighter pages. The map, the Fight Web, the privacy page and the directories carry only the account tag (`google-adsense-account`). Keep **Auto ads** off. Auto ads would place ads anywhere, including over the map and the Fight Web, which is what got the site turned down before. [`site/ads.txt`](site/ads.txt) is already at the root of the domain.
+
+Explicit units stay off until you opt in:
 
 1. In AdSense, open **Ads → By ad unit** and create display units.
-2. In `monetization.json`, set `adsense.enabled` to `true` and paste each unit's numeric slot ID. Leave a slot as `""` to keep that placement off. `adsense.client` should stay the same publisher ID as the script in the page head.
-3. In AdSense, open **Privacy & messaging → European regulations** and publish a consent message for the EEA, the UK and Switzerland. Google requires one. The site does not include its own banner; Google's message works with the script already on the pages.
+2. In `monetization.json`, set `adsense.enabled` to `true` and paste the numeric slot ID for `page` (bottom of each gym page and fighter page) and `about` (the About page). Leave `panel` and `rankings` blank. Those sit on the map, and AdSense turns sites down for ads on screens without publisher content. `adsense.client` should stay `ca-pub-3050085117145274`.
+3. In AdSense, open **Privacy & messaging → European regulations** and publish a consent message for the EEA, the UK and Switzerland. Google requires one. The site does not include its own banner; Google's message works with the ad script on the content pages.
 
-| Slot | Placement |
-|---|---|
-| `page` | Bottom of each generated gym page, fighter page, and the two directory pages. Not on the map. |
-| `panel` | Desktop sidebar, above the footer. Not shown on phones, so it never sits on the map or the bottom sheet. |
-| `rankings` | Bottom of the Rankings list, after the fighters. Hidden on a gym or fighter card, while searching, and on past months. |
-| `about` | About page, between the research section and corrections. |
-
-Add `?ads=preview` to the map or the About page (`/?ads=preview`, `/about.html?ads=preview`) to see the sidebar, rankings, and About spaces before the slot IDs are filled in. Preview does not invent a slot ID.
+Add `?ads=preview` to the About page (`/about.html?ads=preview`) to see that space before the slot ID is filled in. Preview does not invent a slot ID.
 
 ## Running locally
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt                      # exact versions with hashes (from requirements.in)
 
-python -m pytest -q                                  # offline tests (saved pages, fake Claude client)
-python -m pipeline.update --max-research 0           # rankings + site data, no AI
-ANTHROPIC_API_KEY=… python -m pipeline.update --max-research 5
-python -m pipeline.update --only "Ilia Topuria"      # re-research specific fighters
+python -m pytest -q                                  # offline tests (saved pages)
+python -m pipeline.update                            # rankings, fight records, addresses + site data
+python -m pipeline.session brief                     # rankings + research brief (gym-research.md)
+python -m pipeline.session brief --only "Ilia Topuria"   # brief for specific fighters
+python -m pipeline.update --skip-fetch               # store the newest research CSV without fetching anything
+python -m pipeline.session review                    # research/review.csv: each fighter's gym now vs before
 
 python -m pipeline.pages                             # the gym and fighter pages (update also builds them)
+python -m pipeline.fights                            # fight records for the Fight Web (update also does)
 cd site && python -m http.server 8000                # http://localhost:8000
 ```
 
 ## Project layout
 
 ```
-pipeline/   rankings.py (scrape + merge) · research.py (Claude) · address.py · tapology.py · geo.py
-            build.py · history.py (monthly maps) · pages.py (gym and fighter pages) · monetization.py · update.py (CLI)
-data/       fighters.json · gyms.json · overrides.json · rankings/ (latest, changes, history)
-site/       index.html · about.html · privacy.html · assets/ · data/atlas.json · data/monetization.json · vendor/ (MapLibre, fonts)
+gym-research.md  the monthly gym research: steps, rules, answer format (the scheduled task follows it)
+pipeline/   update.py (CLI: the whole update) · rankings.py (scrape + merge) · tapology.py · fights.py
+            gym_csv.py (reads and stores the monthly research CSV) · research.py (checks each finding)
+            session.py (research brief and review) · publish.py (takes finished research from its branch)
+            address.py · geo.py
+            build.py · contract.py (the shape the site reads) · history.py (monthly maps)
+            pages.py (gym and fighter pages) · common.py (divisions: names, order, colours)
+data/       fighters.json · gyms.json · overrides.json (manual fixes) · fights.json · tapology.json
+            geocode_cache.json · rankings/ (latest, changes, history)
+research/   fighter_gyms_<YYYYMM>.csv (one per month, kept); the session's working files (brief.md,
+            queue.json, review.csv …) are not committed
+site/       index.html (the map) · fight-web/ · about.html · privacy.html · ads.txt · assets/
+            data/ (atlas, fights, sources, history) · vendor/
             robots.txt · manifest.webmanifest · icons · og-image.png (the share preview)
             (vendor/maplibre-gl has one local change: a longer pinch-zoom glide. After upgrading MapLibre,
              find "{deceleration:20,maxSpeed:1400" in maplibre-gl.mjs and change 20 to 14 again.)

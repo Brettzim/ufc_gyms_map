@@ -3,6 +3,22 @@
     35.0841,
     -106.65099
   ],
+  "albuquerque, united states": [
+    35.0841,
+    -106.65099
+  ],
+  "alicante, spain": [
+    38.34364,
+    -0.48817
+  ],
+  "alkmaar, netherlands": [
+    52.60085,
+    4.8171
+  ],
+  "almaty, almaty, kazakhstan": [
+    43.23639,
+    76.94573
+  ],
   "almaty, kazakhstan": [
     43.23639,
     76.94573
@@ -11,9 +27,53 @@
     39.80055,
     -105.08116
   ],
+  "aubervilliers, île-de-france, france": [
+    48.91461,
+    2.38219
+  ],
+  "auckland, auckland, new zealand": [
+    -36.85209,
+    174.76318
+  ],
   "auckland, new zealand": [
     -36.85209,
     174.76318
+  ],
+  "aurora, colorado, united states": [
+    39.74014,
+    -104.87334
+  ],
+  "aurora, united states": [
+    41.75717,
+    -88.31475
+  ],
+  "belem, brazil": [
+    -1.45056,
+    -48.46825
+  ],
+  "belém, pará, brazil": [
+    -1.45056,
+    -48.46825
+  ],
+  "bensenville, illinois, united states": [
+    41.95384,
+    -87.94318
+  ],
+  "bethel, connecticut, united states": [
+    41.37121,
+    -73.41401
+  ],
+  "birmingham, england, united kingdom": [
+    52.4949,
+    -1.85184
+  ],
+  "birmingham, united kingdom": [
+    52.4949,
+    -1.85184
+  ],
+  "brasilia, brazil": [
+    -15.79399,
+    -47.8828
   ],
   "brasilia, distrito federal, brazil": [
     -15.79399,
@@ -23,9 +83,45 @@
     -15.79399,
     -47.8828
   ],
+  "brno, czechia": [
+    49.19224,
+    16.61134
+  ],
+  "brno, south moravia, czechia": [
+    49.19224,
+    16.61134
+  ],
+  "calgary, alberta, canada": [
+    51.04561,
+    -114.05754
+  ],
   "centennial, colorado, united states": [
     39.57916,
     -104.87692
+  ],
+  "chicago, united states": [
+    41.87556,
+    -87.62442
+  ],
+  "chisinau, moldova": [
+    47.02451,
+    28.83229
+  ],
+  "citrus heights, california, united states": [
+    38.70712,
+    -121.28106
+  ],
+  "coconut creek, florida, united states": [
+    26.25175,
+    -80.17894
+  ],
+  "coconut creek, united states": [
+    26.25175,
+    -80.17894
+  ],
+  "colchester, england, united kingdom": [
+    51.88969,
+    0.89947
   ],
   "colchester, essex, united kingdom": [
     51.88969,
@@ -39,9 +135,25 @@
     33.66334,
     -117.90332
   ],
+  "curitiba, brazil": [
+    -25.4296,
+    -49.27127
+  ],
   "curitiba, paraná, brazil": [
     -25.4296,
     -49.27127
+  ],
+  "dallas, texas, united states": [
+    32.77627,
+    -96.79686
+  ],
+  "dallas, united states": [
+    32.77627,
+    -96.79686
+  ],
+  "danbury, united states": [
+    41.39482,
+    -73.45401
   ],
   "deerfield beach, florida, united states": [
     26.31834,
@@ -63,6 +175,14 @@
     38.68274,
     -121.05368
   ],
+  "englewood, colorado, united states": [
+    39.64821,
+    -104.98796
+  ],
+  "englewood, united states": [
+    40.89293,
+    -73.97265
+  ],
   "fair lawn, new jersey, united states": [
     40.93584,
     -74.11751
@@ -75,15 +195,55 @@
     -12.25789,
     -38.9598
   ],
+  "fort lauderdale, united states": [
+    26.12231,
+    -80.14338
+  ],
+  "fountain valley, california, united states": [
+    33.70381,
+    -117.96273
+  ],
   "frisco, texas, united states": [
     33.1506,
     -96.82382
+  ],
+  "glendale, united states": [
+    34.14694,
+    -118.24785
   ],
   "gloucester, gloucestershire, united kingdom": [
     51.86537,
     -2.24582
   ],
+  "grand rapids, united states": [
+    42.96324,
+    -85.66786
+  ],
+  "guadalajara, jalisco, mexico": [
+    20.67845,
+    -103.33569
+  ],
+  "guadalajara, mexico": [
+    20.67845,
+    -103.33569
+  ],
+  "hialeah, florida, united states": [
+    25.82678,
+    -80.2814
+  ],
+  "honolulu, hawaii, united states": [
+    21.30455,
+    -157.85568
+  ],
+  "honolulu, united states": [
+    21.30455,
+    -157.85568
+  ],
   "houston, texas, united states": [
+    29.75894,
+    -95.3677
+  ],
+  "houston, united states": [
     29.75894,
     -95.3677
   ],
@@ -91,7 +251,23 @@
     33.67833,
     -118.00002
   ],
+  "huntington, united states": [
+    38.41925,
+    -82.44515
+  ],
+  "ipswich, united kingdom": [
+    52.05793,
+    1.15281
+  ],
+  "irvine, california, united states": [
+    33.6857,
+    -117.82598
+  ],
   "las vegas, nevada, united states": [
+    36.16743,
+    -115.14841
+  ],
+  "las vegas, united states": [
     36.16743,
     -115.14841
   ],
@@ -103,9 +279,29 @@
     39.61332,
     -105.01665
   ],
+  "liverpool, england, united kingdom": [
+    53.39334,
+    -2.91664
+  ],
+  "liverpool, united kingdom": [
+    53.39334,
+    -2.91664
+  ],
   "london, england, united kingdom": [
     51.50745,
     -0.12777
+  ],
+  "los angeles, california, united states": [
+    34.05369,
+    -118.24277
+  ],
+  "los angeles, united states": [
+    34.05369,
+    -118.24277
+  ],
+  "maceio, brazil": [
+    -9.64768,
+    -35.73393
   ],
   "madrid, community of madrid, spain": [
     40.41678,
@@ -115,6 +311,22 @@
     42.98302,
     47.50487
   ],
+  "makhachkala, russia": [
+    42.98302,
+    47.50487
+  ],
+  "manchester, united kingdom": [
+    53.44246,
+    -2.23245
+  ],
+  "mesa, arizona, united states": [
+    33.41546,
+    -111.73616
+  ],
+  "mexico city, cdmx, mexico": [
+    19.43263,
+    -99.13318
+  ],
   "mexico city, mexico": [
     19.32077,
     -99.15147
@@ -123,25 +335,81 @@
     25.77416,
     -80.1936
   ],
+  "milwaukee, united states": [
+    43.03865,
+    -87.90908
+  ],
+  "montreal, canada": [
+    45.50318,
+    -73.56981
+  ],
+  "montreal, quebec, canada": [
+    45.50318,
+    -73.56981
+  ],
+  "moscow, moscow, russia": [
+    55.75054,
+    37.61748
+  ],
   "moscow, russia": [
     55.62558,
     37.60639
+  ],
+  "naha, japan": [
+    26.21223,
+    127.67915
+  ],
+  "naha, okinawa, japan": [
+    26.21223,
+    127.67915
   ],
   "natal, rio grande do norte, brazil": [
     -5.8054,
     -35.20809
   ],
+  "new york, united states": [
+    40.71273,
+    -74.00602
+  ],
   "newport beach, california, united states": [
     33.61701,
     -117.92944
+  ],
+  "northwich, cheshire, united kingdom": [
+    53.26025,
+    -2.51451
+  ],
+  "nuremberg, bavaria, germany": [
+    49.45387,
+    11.0773
   ],
   "pantin, île-de-france, france": [
     48.8965,
     2.40198
   ],
+  "paris, france": [
+    48.8535,
+    2.34839
+  ],
+  "paris, ile-de-france, france": [
+    48.8535,
+    2.34839
+  ],
   "paris, île-de-france, france": [
     48.8535,
     2.34839
+  ],
+  "pattaya, thailand": [
+    12.93669,
+    100.8865
+  ],
+  "peoria, arizona, united states": [
+    33.61044,
+    -112.24227
+  ],
+  "perth, australia": [
+    -31.9559,
+    115.86058
   ],
   "perth, western australia, australia": [
     -31.9559,
@@ -151,13 +419,25 @@
     39.95272,
     -75.16353
   ],
+  "philadelphia, united states": [
+    39.95272,
+    -75.16353
+  ],
   "phoenix, arizona, united states": [
+    33.44844,
+    -112.07414
+  ],
+  "phoenix, united states": [
     33.44844,
     -112.07414
   ],
   "phuket, phuket, thailand": [
     7.88479,
     98.38915
+  ],
+  "phuket, thailand": [
+    7.9366,
+    98.35293
   ],
   "pleasant gap, pennsylvania, united states": [
     40.8675,
@@ -167,17 +447,65 @@
     -34.48097,
     150.90133
   ],
+  "poznan, poland": [
+    52.40827,
+    16.93352
+  ],
+  "pretoria, gauteng, south africa": [
+    -25.74593,
+    28.18791
+  ],
+  "pretoria, south africa": [
+    -25.74593,
+    28.18791
+  ],
+  "rancho cucamonga, california, united states": [
+    34.12184,
+    -117.57015
+  ],
+  "rancho cucamonga, united states": [
+    34.12184,
+    -117.57015
+  ],
   "reno, nevada, united states": [
     39.52618,
     -119.81266
+  ],
+  "richland hills, texas, united states": [
+    32.81596,
+    -97.22807
+  ],
+  "rio de janeiro, brazil": [
+    -22.91101,
+    -43.20937
   ],
   "rio de janeiro, rio de janeiro, brazil": [
     -22.91101,
     -43.20937
   ],
+  "sacramento, california, united states": [
+    38.58106,
+    -121.49389
+  ],
+  "sacramento, united states": [
+    38.58106,
+    -121.49389
+  ],
+  "salvador, bahia, brazil": [
+    -12.98225,
+    -38.48128
+  ],
   "san diego, california, united states": [
     32.71571,
     -117.16383
+  ],
+  "san jose, united states": [
+    37.33617,
+    -121.89059
+  ],
+  "sao paulo, brazil": [
+    -23.55065,
+    -46.63338
   ],
   "sao paulo, sao paulo, brazil": [
     -23.55065,
@@ -187,14 +515,40 @@
     -23.55065,
     -46.63338
   ],
+  "sparks, nevada, united states": [
+    39.5349,
+    -119.75428
+  ],
   "spokane, washington, united states": [
     47.65719,
     -117.42351
   ],
-  "st helens, merseyside, united kingdom": null,
+  "st helens, england, united kingdom": [
+    53.45355,
+    -2.73432
+  ],
+  "st helens, merseyside, united kingdom": {
+    "miss": "2026-12-22"
+  },
   "st helens, united kingdom": [
     53.45355,
     -2.73432
+  ],
+  "st. catharines, canada": [
+    43.15798,
+    -79.2441
+  ],
+  "st. catharines, ontario, canada": [
+    43.15798,
+    -79.2441
+  ],
+  "st. louis, united states": [
+    38.62541,
+    -90.19001
+  ],
+  "stockholm, sweden": [
+    59.32512,
+    18.07109
   ],
   "stockton, california, united states": [
     37.9577,
@@ -208,6 +562,18 @@
     49.1913,
     -122.84914
   ],
+  "sydney, australia": [
+    -33.86984,
+    151.20828
+  ],
+  "sydney, new south wales, australia": [
+    -33.86984,
+    151.20828
+  ],
+  "são caetano do sul, são paulo, brazil": [
+    -23.61959,
+    -46.56883
+  ],
   "são paulo, são paulo, brazil": [
     -23.55065,
     -46.63338
@@ -219,6 +585,18 @@
   "tempe, arizona, united states": [
     33.42551,
     -111.94002
+  ],
+  "tijuana, baja california, mexico": [
+    32.53648,
+    -117.03712
+  ],
+  "tijuana, mexico": [
+    32.53648,
+    -117.03712
+  ],
+  "tokyo, tokyo, japan": [
+    35.68125,
+    139.76671
   ],
   "varginha, minas gerais, brazil": [
     -21.55659,
@@ -232,12 +610,44 @@
     34.53611,
     -117.29116
   ],
+  "victorville, united states": [
+    34.53611,
+    -117.29116
+  ],
   "vienna, austria": [
     48.20835,
     16.3725
   ],
+  "warsaw, masovia, poland": [
+    52.23337,
+    21.07115
+  ],
+  "warsaw, masovian voivodeship, poland": [
+    52.23337,
+    21.07115
+  ],
+  "warsaw, poland": [
+    52.23196,
+    21.00672
+  ],
+  "westminster, united states": [
+    39.83665,
+    -105.0372
+  ],
+  "wheat ridge, colorado, united states": [
+    39.7661,
+    -105.07721
+  ],
   "wigan, england, united kingdom": [
     53.54621,
     -2.63191
+  ],
+  "wissous, île-de-france, france": [
+    48.73164,
+    2.32687
+  ],
+  "yekaterinburg, sverdlovsk oblast, russia": [
+    56.83821,
+    60.60079
   ]
 }

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MMA Gym Atlas: Where UFC Fighters Train (Interactive Map)</title>
   <meta name="description" content="See where every UFC champion and top-15 ranked fighter trains. An interactive world map of MMA gyms and fight camps, with addresses, updated when the rankings change.">
@@ -43,8 +44,9 @@
   <link rel="modulepreload" href="vendor/maplibre-gl/maplibre-gl.mjs">
   <link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
   <link rel="stylesheet" href="assets/styles.css">
-  <!-- Google AdSense (site verification and auto ads). Explicit units: site/data/monetization.json. -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3050085117145274" crossorigin="anonymous"></script>
+  <!-- Google AdSense: the account tag only. The map is an app screen, and AdSense turns sites down
+       for ads on screens without content of their own, so the ad script loads only on the content pages. -->
+  <meta name="google-adsense-account" content="ca-pub-3050085117145274">
 </head>
 <body>
   <div id="map" aria-label="World map of training gyms" role="region"></div>
@@ -92,7 +94,7 @@
     <div class="panel-body" id="panel-body" tabindex="-1">
       <div class="view" id="view-list" role="tabpanel"></div>
       <div class="view detail" id="view-detail" hidden></div>
-      <nav class="body-foot" aria-label="Site links"><a href="gyms/">All gyms</a> · <a href="fighters/">Fighters</a> · <a href="about.html">About</a> · <a href="privacy.html" title="Privacy and affiliate disclosure">Privacy</a></nav>
+      <nav class="body-foot" aria-label="Site links"><a href="fight-web/">Fight Web</a> · <a href="gyms/">All gyms</a> · <a href="fighters/">Fighters</a> · <a href="about.html">About</a> · <a href="privacy.html" title="Privacy and affiliate disclosure">Privacy</a></nav>
     </div>
 
     <footer class="panel-foot">
@@ -106,6 +108,10 @@
   </button>
 
   <div class="map-controls" role="toolbar" aria-label="Map controls">
+    <a href="fight-web/" class="ctl ctl-web" title="The Fight Web: who beat who">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="18" cy="5" r="2.2"/><circle cx="12" cy="13" r="2.6"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M6.8 7.4l3.4 3.8M16.3 6.4l-3 4.5M10 14.6l-3.4 3M14.3 14.4l3 2.4"/></svg>
+      <span class="sr-only">The Fight Web: who fought and beat who</span>
+    </a>
     <button type="button" id="btn-history" class="ctl" aria-pressed="false" aria-haspopup="menu" aria-expanded="false" aria-controls="history-menu" title="Past rankings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
       <span class="sr-only">Show the map from an earlier month</span>

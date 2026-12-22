@@ -1,0 +1,189 @@
+/* The Fight Web (fight-web/). Loaded after styles.css for its fonts and colours. */
+
+body.web {
+  margin: 0; height: 100dvh; overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #10131a 0%, #08090b 60%, #050607 100%);
+  color: var(--text); font-family: "Inter", system-ui, sans-serif; -webkit-tap-highlight-color: transparent;
+}
+#web {
+  position: fixed; inset: 0; width: 100vw; height: 100dvh; touch-action: none; cursor: grab; display: block;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+#web.dragging { cursor: grabbing; }
+#web.pointing { cursor: pointer; }
+
+/* ── header card ─────────────────────────────────────────────────────────── */
+.web-head {
+  position: fixed; z-index: 3; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border-radius: 18px; box-sizing: border-box;
+  background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .45);
+}
+.web-top { display: flex; align-items: center; gap: 10px; }
+.web-back {
+  display: inline-flex; align-items: center; gap: 2px; padding: 6px 10px 6px 6px; border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-size: 13px; background: var(--card); border: 1px solid var(--line);
+}
+.web-back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.web-back:hover { color: var(--text); }
+.web-title { flex: 1; min-width: 0; }
+.web-title h1 {
+  margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 24px; line-height: 1;
+  letter-spacing: .04em; text-transform: uppercase;
+  background: linear-gradient(90deg, #fff 0%, #ffb199 60%, var(--red-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.web-title p { margin: 3px 0 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.web-dice {
+  flex: none; width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--line-strong); background: var(--card);
+  font-size: 18px; line-height: 1; cursor: pointer;
+}
+.web-dice:hover { background: var(--card-hover); }
+
+.web-search { flex: 1; min-width: 0; }
+.web-dice {
+  flex: none; width: 42px; border-radius: 11px; border: 1px solid var(--line-strong); background: var(--card);
+  font-size: 18px; cursor: pointer;
+}
+.web-dice:hover { background: var(--card-hover); }
+
+.web-search { position: relative; }
+.web-search input {
+  width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--line-strong);
+  background: rgba(0, 0, 0, .35); color: var(--text); font: 16px "Inter", sans-serif; outline: none;
+  text-overflow: ellipsis;
+}
+.web-search input:focus { border-color: var(--red-2); }
+.web-results {
+  position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  max-height: 240px; overflow: auto; border-radius: 12px; background: var(--panel-solid); border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+}
+.web-results li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.web-results li[aria-selected="true"], .web-results li:hover { background: rgba(255, 255, 255, .07); }
+.web-results li i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.web-results.inline { position: static; margin-top: 4px; box-shadow: none; }
+.web-results li span { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
+
+.web-divs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+.web-divs::-webkit-scrollbar { display: none; }
+.web-divs button {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 12px "Inter", sans-serif; cursor: pointer;
+}
+.web-divs button i { width: 7px; height: 7px; border-radius: 50%; }
+.web-divs button[aria-pressed="true"] { color: var(--text); border-color: var(--line-strong); background: rgba(255, 255, 255, .08); }
+
+/* ── fighter / path panel ────────────────────────────────────────────────── */
+.web-panel {
+  position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; max-height: 46dvh; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 20px 20px 0 0; transition: height .3s cubic-bezier(.2, .8, .2, 1);
+  background: var(--panel); border-top: 1px solid var(--line-strong); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, .5); animation: web-up .22s ease-out;
+}
+.web-panel[hidden] { display: none; }
+.wp-body { overflow: auto; overscroll-behavior: contain; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); }
+.wp-grab { flex: none; display: grid; place-items: center; height: 24px; touch-action: none; cursor: grab; }
+.wp-grab span { width: 40px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .22); }
+@keyframes web-up { from { transform: translateY(24px); opacity: 0; } }
+.wp-close {
+  position: absolute; right: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, .08); color: var(--muted); font-size: 16px; cursor: pointer;
+}
+.wp-name { display: flex; align-items: center; gap: 8px; padding-right: 36px; }
+.wp-name h2 { margin: 0; font: 700 26px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.wp-sub { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.wp-sub a { color: #ffb199; text-decoration: none; }
+.wp-label { margin: 14px 0 4px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.wp-fights { list-style: none; margin: 0; padding: 0; }
+.wp-fights li { display: grid; grid-template-columns: 30px 1fr; gap: 2px 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.wp-fights li .res {
+  grid-row: span 2; align-self: center; text-align: center; padding: 4px 0; border-radius: 7px;
+  font: 700 12px "Inter", sans-serif;
+}
+.res.W { background: rgba(255, 106, 61, .16); color: #ff9a73; }
+.res.L { background: rgba(106, 168, 255, .14); color: #8fbcff; }
+.res.D, .res.NC { background: rgba(255, 255, 255, .08); color: var(--muted); }
+.wp-fights .opp { font-weight: 600; font-size: 14.5px; }
+.wp-fights button.opp { all: unset; cursor: pointer; font-weight: 600; font-size: 14.5px; color: var(--text); }
+.wp-fights button.opp:hover { text-decoration: underline; text-decoration-color: var(--red-2); }
+.wp-fights .how { color: var(--muted); font-size: 12.5px; }
+.wp-more { margin-top: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 13px "Inter", sans-serif; cursor: pointer; }
+.wp-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.wp-actions a, .wp-actions button {
+  padding: 8px 14px; border-radius: 999px; border: 0; text-decoration: none; cursor: pointer;
+  font: 600 13px "Inter", sans-serif; color: #fff; background: linear-gradient(135deg, var(--red), var(--red-2));
+}
+.wp-actions .ghost { background: var(--card); border: 1px solid var(--line-strong); color: var(--text); }
+.wp-empty { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+.wp-chain { list-style: none; margin: 10px 0 0; padding: 0; position: relative; }
+.wp-chain li { position: relative; padding: 0 0 14px 26px; }
+.wp-chain li::before {
+  content: ""; position: absolute; left: 6px; top: 6px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--red-2); box-shadow: 0 0 10px var(--red-glow);
+}
+.wp-chain li:not(:last-child)::after { content: ""; position: absolute; left: 10.5px; top: 18px; bottom: 0; width: 1px; background: linear-gradient(var(--red-2), rgba(255, 106, 61, .15)); }
+.wp-chain li.ghost::before { background: transparent; border: 1.5px dashed var(--muted); box-shadow: none; }
+.wp-chain .who { font-weight: 700; font-size: 15px; }
+.wp-chain .who button { all: unset; cursor: pointer; }
+.wp-chain .who button:hover { text-decoration: underline; text-decoration-color: var(--red-2); }
+.wp-chain .how { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.wp-chain .how b { color: #ff9a73; font-weight: 600; }
+.wp-vs { margin-top: 12px; }
+.wp-ask {
+  display: none; width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 11px; text-align: left; cursor: text;
+  border: 1px solid var(--line-strong); background: rgba(0, 0, 0, .35); color: var(--faint); font: 16px "Inter", sans-serif;
+}
+
+/* the phone MMA Math search, pinned to the top of the screen */
+.web-ask {
+  position: fixed; z-index: 6; inset: 0; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(12px + env(safe-area-inset-top)) 12px 12px; box-sizing: border-box;
+  background: rgba(8, 9, 11, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.web-ask[hidden] { display: none; }
+.web-ask-bar { display: flex; align-items: center; gap: 8px; }
+.web-ask-bar .web-search { flex: 1; min-width: 0; }
+#ask-cancel { flex: none; padding: 8px 4px; border: 0; background: none; color: #ffb199; font: 600 15px "Inter", sans-serif; cursor: pointer; }
+.web-ask .web-results { max-height: none; overflow: auto; margin: 0; }
+.wp-verdict { margin: 2px 0 0; font: 700 20px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+
+/* ── zoom buttons, loading ───────────────────────────────────────────────── */
+.web-zoom { position: fixed; z-index: 2; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 6px; }
+.web-zoom button {
+  width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--panel);
+  color: var(--text); font-size: 20px; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.web-zoom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+body.panel-open .web-zoom { display: none; }
+.web-loading {
+  position: fixed; inset: 0; display: grid; place-items: center; z-index: 1; pointer-events: none;
+  font: 700 18px "Barlow Condensed", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.web-loading[hidden] { display: none; }
+.web-noscript { position: fixed; inset: auto 16px 40px; color: var(--muted); }
+
+/* phones: while a fighter or a chain is open, the header shrinks to its top row */
+@media (max-width: 859px) {
+  body.panel-open .web-head > :not(.web-top) { display: none; }
+  body.panel-open .web-head { padding: 8px 10px; }
+  .web-panel { max-height: 82dvh; }
+  .web-panel:not([data-sheet="full"]) .wp-body { overflow: hidden; }
+  .wp-vs input, .wp-vs .web-results { display: none !important; }
+  .wp-ask { display: block; }
+}
+
+/* ── desktop ─────────────────────────────────────────────────────────────── */
+@media (min-width: 860px) {
+  .web-head { right: auto; width: 340px; left: 16px; top: 16px; }
+  .web-title h1 { font-size: 30px; }
+  .web-panel {
+    left: auto; right: 16px; top: 16px; bottom: 16px; width: 360px; max-height: none; border-radius: 18px;
+    border: 1px solid var(--line-strong);
+  }
+  .wp-grab { display: none; }
+  .wp-body { padding: 16px; }
+
+  @keyframes web-up { from { transform: translateX(20px); opacity: 0; } }
+  body.panel-open .web-zoom { display: grid; right: 392px; }
+}
+@media (prefers-reduced-motion: reduce) { .web-panel { animation: none; transition: none; } }

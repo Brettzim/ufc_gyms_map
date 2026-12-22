@@ -23,7 +23,7 @@ def ld(html):
 
 
 def test_every_gym_and_fighter_gets_a_page_and_a_sitemap_entry(tmp_path):
-    assert write_pages(atlas(), tmp_path) == 2 + 2 + 2   # 2 directories, 2 gyms, 2 fighters
+    assert write_pages(atlas(), tmp_path, research={}) == 2 + 2 + 2   # 2 directories, 2 gyms, 2 fighters
 
     fighter = (tmp_path / "fighters/a/index.html").read_text()
     assert "<title>Where Ann &lt;A&gt; trains: Gym g1 — MMA Gym Atlas</title>" in fighter
@@ -41,7 +41,57 @@ def test_every_gym_and_fighter_gets_a_page_and_a_sitemap_entry(tmp_path):
 
 
 def test_a_gym_that_leaves_the_map_loses_its_page(tmp_path):
-    write_pages(atlas(), tmp_path)
-    write_pages(atlas(gyms=("g1",)), tmp_path)
+    write_pages(atlas(), tmp_path, research={})
+    write_pages(atlas(gyms=("g1",)), tmp_path, research={})
     assert not (tmp_path / "gyms/g2").exists()
     assert "/gyms/g2/" not in (tmp_path / "sitemap.xml").read_text()
+
+
+def test_pages_explain_the_research_and_only_content_pages_load_ads(tmp_path):
+    research = {"a": {"status": "found", "method": "ai", "confidence": "medium", "researched_at": "2026-12-05",
+                      "evidence": "UFC.com lists Gym g1. A camp report <confirms> it.",
+                      "sources": [{"title": "UFC.com", "url": "https://www.ufc.com/athlete/a"}, {"title": "bad", "url": "javascript:x"}]},
+                "b": {"status": "found", "method": "legacy", "evidence": "Imported from the original Grok dataset (no web search)."}}
+    data = atlas()
+    write_pages(data, tmp_path, research=research)
+
+    fighter = (tmp_path / "fighters/a/index.html").read_text()
+    assert "<summary>Sources</summary>" in fighter
+    assert "A camp report &lt;confirms&gt; it." in fighter
+    assert "Last checked December 2026 · Confidence: Medium" in fighter
+    assert 'href="https://www.ufc.com/athlete/a" target="_blank" rel="nofollow noopener"' in fighter and "javascript:" not in fighter
+    assert "adsbygoogle.js" in fighter
+
+    legacy = (tmp_path / "fighters/b/index.html").read_text()
+    assert "Grok" not in legacy and "hasn't yet been re-checked" in legacy
+
+    gym = (tmp_path / "gyms/g1/index.html").read_text()
+    assert 'href="/gyms/g2/"' in gym   # other gyms in the same country
+
+    for directory in ("gyms/index.html", "fighters/index.html"):
+        html = (tmp_path / directory).read_text()
+        assert "adsbygoogle.js" not in html and 'name="google-adsense-account"' in html
+
+
+def test_the_map_gets_each_fighters_sources(tmp_path):
+    research = {"a": {"status": "found", "method": "ai", "sources": [{"title": "UFC.com", "url": "https://www.ufc.com/athlete/a"},
+                                                                      {"title": "bad", "url": "javascript:x"}]},
+                "b": {"status": "found", "method": "legacy", "sources": [{"url": "https://example.com"}]}}
+    write_pages(atlas(), tmp_path, research=research)
+    assert json.loads((tmp_path / "data/sources.json").read_text()) == {"a": [["UFC.com", "https://www.ufc.com/athlete/a"]]}
+
+
+def test_fighter_pages_show_the_fight_record(tmp_path):
+    fights = {"fights": {"a": [["W", "b", "TKO (punches)", "UFC 300", "2026-04-13"],
+                               ["W", "~zed", "Submission (rear-naked choke)", "UFC 290", "2025-07-08"],
+                               ["L", "~zed", "Decision (split)", "UFC 280", ""]]},
+              "others": {"~zed": "Zed <Z>"}}
+    write_pages(atlas(), tmp_path, research={}, fights=fights, wiki={"a": "https://en.wikipedia.org/wiki/Ann"})
+    page = (tmp_path / "fighters/a/index.html").read_text()
+    assert "<h2>Fight record</h2>" in page and "3 pro fights" in page
+    assert "<b>1</b> by KO/TKO, <b>1</b> by submission, <b>0</b> by decision" in page
+    assert "Against fighters ranked now: <b>1–0</b>" in page
+    assert '<b><a href="/fighters/b/">Bo</a></b>' in page and "<b>Zed &lt;Z&gt;</b>" in page   # ranked opponents link
+    assert "TKO (punches) · UFC 300 · Apr 2026" in page and "Decision (split) · UFC 280</span>" in page
+    assert 'href="https://en.wikipedia.org/wiki/Ann"' in page and 'href="/fight-web/#f=a"' in page
+    assert "Fight record" not in (tmp_path / "fighters/b/index.html").read_text()   # no record, no section
