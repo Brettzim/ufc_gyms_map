@@ -1024,9 +1024,9 @@ function readHash({ fly = true } = {}) {
 // Bottom sheet (phones)
 // ═══════════════════════════════════════════════════════════════════════════
 
-// Heights: "peek" (just the header), "half" and "full". A tap on the handle opens the sheet all the
-// way or closes it to the header; dragging leaves it where it is let go ("custom", kept as the
-// visible height).
+// Heights: "peek" (just the header), "half" and "full". A tap on the handle or a flick takes the
+// sheet all the way up or down to the header; dragging leaves it where it is let go ("custom", kept
+// as the visible height). "half" is only where the sheet opens for a gym or fighter.
 const sheet = {
   snap: "peek",
   panel: $("#panel"),
@@ -1089,23 +1089,25 @@ function safeBottom() {
 }
 
 const OVER_TOP = 44; // how far the sheet can be pulled past the top, in px
+const FLICK = 0.4;   // letting go faster than this (px per ms) is a flick, not a drag
 
 function initSheet() {
   const panel = sheet.panel;
   let drag = null, bounceTimer = 0;
 
-  const start = (y) => {
+  // Times are the events' own, so a busy page that handles them late still sees a flick as a flick.
+  const start = (y, t, list = false) => {
     const offsets = sheet.offsets();
     panelSlide?.cancel();
     clearTimeout(bounceTimer); panel.classList.remove("bounce");
-    drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t0: performance.now(), t: performance.now(), v: 0, moved: false };
+    drag = { y0: y, base: offsets[sheet.snap], offsets, last: y, t0: t, trail: [{ t, y }], list, moved: false };
     panel.classList.add("dragging");
   };
-  const move = (y) => {
+  const move = (y, now) => {
     if (!drag) return;
-    const now = performance.now();
-    drag.v = (y - drag.last) / Math.max(now - drag.t, 1);
-    drag.last = y; drag.t = now;
+    drag.last = y;
+    drag.trail = drag.trail.filter((p, i, all) => now - p.t < 90 || i === all.length - 1);
+    drag.trail.push({ t: now, y });
     // A finger wobbles a little during a tap: under 10 px it still counts as a tap, not a drag.
     if (Math.abs(y - drag.y0) > 10) drag.moved = true;
     let off = drag.base + (y - drag.y0);
@@ -1116,7 +1118,12 @@ function initSheet() {
     panel.style.setProperty("--offset", off + "px");
     panel.style.setProperty("--pull", off < 0 ? (-off / OVER_TOP).toFixed(3) : "0");
   };
-  const end = () => {
+  // Speed over the last moments of the drag; 0 if the finger held still before letting go.
+  const speed = (now) => {
+    const a = drag.trail[0], b = drag.trail.at(-1);
+    return now - b.t > 70 || b.t - a.t < 8 ? 0 : (b.y - a.y) / (b.t - a.t);
+  };
+  const end = (now) => {
     if (!drag) return;
     panel.classList.remove("dragging");
     const cur = parseFloat(panel.style.getPropertyValue("--offset")) || 0;
@@ -1126,17 +1133,17 @@ function initSheet() {
       clearTimeout(bounceTimer);
       bounceTimer = setTimeout(() => panel.classList.remove("bounce"), 750);
     }
-    const { full, half, peek } = drag.offsets;
+    const { full, peek } = drag.offsets, v = speed(now);
     let target;
-    if (!drag.moved || (performance.now() - drag.t0 < 250 && Math.abs(drag.last - drag.y0) < 16)) {
+    if (!drag.list && (!drag.moved || (now - drag.t0 < 250 && Math.abs(drag.last - drag.y0) < 16))) {
       // A tap (a quick touch that barely moved counts too): all the way open, or all the way closed (from a dragged height, whichever is further).
       target = sheet.snap === "full" || (sheet.snap === "custom" && cur < peek / 2) ? "peek" : "full";
-    } else if (Math.abs(drag.v) > 0.45) {
-      // A flick: all the way up, or down one step (to half, or from half or lower to the header).
-      target = drag.v < 0 ? "full" : cur < half - 24 ? "half" : "peek";
+    } else if (Math.abs(v) > FLICK) {
+      // A flick: all the way up or all the way down.
+      target = v < 0 ? "full" : "peek";
     } else {
-      // Let go slowly: stays where it is, unless it is close to one of the set heights.
-      const near = Object.entries({ full, half, peek }).find(([, o]) => Math.abs(o - cur) < 28);
+      // Let go slowly: stays where it is, unless it is almost at the top or the bottom.
+      const near = Object.entries({ full, peek }).find(([, o]) => Math.abs(o - cur) < 28);
       if (near) target = near[0];
       else if (cur <= 0) target = "full";
       else if (cur >= peek) target = "peek";
@@ -1152,31 +1159,32 @@ function initSheet() {
       if (!isMobile() || e.button > 0) return;
       if (document.activeElement === $("#search")) { exitTo = "full"; $("#search").blur(); } // a drag on the handle ends typing
       el.setPointerCapture(e.pointerId);
-      start(e.clientY);
+      start(e.clientY, e.timeStamp);
     });
-    el.addEventListener("pointermove", (e) => drag && move(e.clientY));
-    el.addEventListener("pointerup", end);
-    el.addEventListener("pointercancel", end);
+    el.addEventListener("pointermove", (e) => drag && move(e.clientY, e.timeStamp));
+    el.addEventListener("pointerup", (e) => end(e.timeStamp));
+    el.addEventListener("pointercancel", (e) => end(e.timeStamp));
   }
 
-  // List gestures: swipe up expands; pull down at the top collapses.
+  // List gestures: until the sheet is all the way up, dragging the list up moves the sheet; pulling
+  // down at the top of the list moves it down.
   const body = $("#panel-body");
   let touch = null;
   body.addEventListener("touchstart", (e) => {
     if (!isMobile()) return;
-    touch = { y0: e.touches[0].clientY, top: body.scrollTop, mode: null };
+    touch = { y0: e.touches[0].clientY, t0: e.timeStamp, top: body.scrollTop, mode: null };
   }, { passive: true });
   body.addEventListener("touchmove", (e) => {
     if (!touch) return;
     const y = e.touches[0].clientY, dy = y - touch.y0;
     if (!touch.mode) {
-      if (sheet.snap !== "full" && dy < -10) { touch.mode = "expand"; sheet.set("full"); }
-      else if (touch.top <= 0 && dy > 8 && document.activeElement !== $("#search")) { touch.mode = "drag"; start(touch.y0); }
+      const up = sheet.snap !== "full" && dy < -8, down = touch.top <= 0 && dy > 8;
+      if ((up || down) && document.activeElement !== $("#search")) { touch.mode = "drag"; start(touch.y0, touch.t0, true); }
       else if (Math.abs(dy) > 10) touch.mode = "scroll";
     }
-    if (touch.mode === "drag") { e.preventDefault(); move(y); }
+    if (touch.mode === "drag") { e.preventDefault(); move(y, e.timeStamp); }
   }, { passive: false });
-  body.addEventListener("touchend", () => { if (touch?.mode === "drag") end(); touch = null; });
+  for (const ev of ["touchend", "touchcancel"]) body.addEventListener(ev, (e) => { if (touch?.mode === "drag") end(e.timeStamp); touch = null; });
 
   $("#search").addEventListener("focus", () => {
     exitTo = null;
