@@ -1761,13 +1761,13 @@
       "KHK MMA (Makhachkala)"
     ],
     "as_of": "2026-11",
-    "confidence": "low",
-    "evidence": "UFC.com lists that he trains at the Nurmagomedov School; UFCalendar, updated after his November 2026 win, lists KHK MMA's Dagestan branch instead. His June and November 2026 UFC.com interviews name no gym.",
+    "confidence": "medium",
+    "evidence": "UFC.com lists that he trains at the Nurmagomedov School; UFCalendar, updated after his November 2026 win, lists KHK MMA's Dagestan branch instead. His June and November 2026 UFC.com interviews name no gym. The site owner confirmed the gym and address (December 2026).",
     "gym": "nurmagomedov-school-makhachkala",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ikram Aliskerov",
-    "research_row": "fighter_gyms_202612.csv:af42659d9bcd",
+    "research_row": "fighter_gyms_202612.csv:7ecfb1567521",
     "researched_at": "2026-12-22",
     "sources": [
       {
@@ -1787,25 +1787,21 @@
   },
   "ilia-topuria": {
     "also_trains_at": [
-      "Topuria Team private gym, Madrid"
+      "Miami (city only, no gym confirmed)"
     ],
-    "as_of": "2026-04-13",
-    "confidence": "low",
-    "evidence": "Eurosport reported in April 2026 that he was swapping his Madrid gym for Miami, naming MMA Masters in Hialeah as where he would almost certainly train. He moved his residence to Miami, and his trainer had him back training there in September 2026.",
-    "gym": "mma-masters-miami",
+    "as_of": "2026-12-22",
+    "confidence": "medium",
+    "evidence": "Correction from the site owner (December 2026): he trains privately at his home in Madrid, with no confirmed public gym. Reports also had him training in Miami in September 2026.",
+    "gym": "topuria-team-private-gym-madrid",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Ilia Topuria",
-    "research_row": "fighter_gyms_202612.csv:104b604d6ca8",
+    "research_row": "fighter_gyms_202612.csv:ef10920be7e4",
     "researched_at": "2026-12-22",
     "sources": [
       {
-        "title": "Eurosport: Topuria's camp moves to Miami",
-        "url": "https://www.eurosport.es/mma/ufc/2026/fase-decisiva-training-camp-ilia-topuria-viaje-miami-preparacion-pelea-casa-blanca_sto23290053/story.shtml"
-      },
-      {
-        "title": "El Espanol: Topuria on moving to Miami",
-        "url": "https://www.elespanol.com/deportes/otros-deportes/20260611/ilia-topuria-dificil-mudarme-espana-hijos-volvere-quiero-vivir-dt/1003744280402_0.html"
+        "title": "beIN: Topuria trains for UFC White House",
+        "url": "https://www.beinsports.com/en-us/combat_sports/mma/articles/ilia-topuria-trains-like-never-before-for-his-big-night-at-ufc-white-house-2026-04-06"
       },
       {
         "title": "LowKickMMA: Topuria back training in Miami",
@@ -1835,13 +1831,13 @@
       "Kislovodsk camp (May 2026)"
     ],
     "as_of": "2026-12",
-    "confidence": "low",
-    "evidence": "UFC.com lists that he trains at 'Nurmagomedov School', and Wikipedia has him fighting out of Makhachkala. July 2026 coverage calls his team Eagles MMA, with Javier Mendez of AKA as longtime coach.",
+    "confidence": "medium",
+    "evidence": "UFC.com lists that he trains at 'Nurmagomedov School', and Wikipedia has him fighting out of Makhachkala. July 2026 coverage calls his team Eagles MMA, with Javier Mendez of AKA as longtime coach. The site owner confirmed the gym and address (December 2026).",
     "gym": "nurmagomedov-school-makhachkala",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Islam Makhachev",
-    "research_row": "fighter_gyms_202612.csv:cb8d68ff68a2",
+    "research_row": "fighter_gyms_202612.csv:720b8a10deec",
     "researched_at": "2026-12-22",
     "sources": [
       {
@@ -4607,13 +4603,13 @@
   "umar-nurmagomedov": {
     "also_trains_at": [],
     "as_of": "2026-08-29",
-    "confidence": "low",
-    "evidence": "UFC.com, updated after his Aug 29, 2026 loss to Song Yadong, lists him at the Nurmagomedov School. Its Aug 27, 2026 feature says he trains with the unit led by Khabib Nurmagomedov, alongside Usman and Islam Makhachev, but names no gym or city.",
+    "confidence": "medium",
+    "evidence": "UFC.com, updated after his Aug 29, 2026 loss to Song Yadong, lists him at the Nurmagomedov School. Its Aug 27, 2026 feature says he trains with the unit led by Khabib Nurmagomedov, alongside Usman and Islam Makhachev, but names no gym or city. The site owner confirmed the gym and address (December 2026).",
     "gym": "nurmagomedov-school-makhachkala",
     "method": "ai",
     "model": "claude-code-session",
     "name": "Umar Nurmagomedov",
-    "research_row": "fighter_gyms_202612.csv:875a5f60c105",
+    "research_row": "fighter_gyms_202612.csv:7d2f37d3b63c",
     "researched_at": "2026-12-22",
     "sources": [
       {
