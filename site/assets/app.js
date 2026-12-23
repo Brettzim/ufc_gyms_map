@@ -538,20 +538,6 @@ function renderHeader() {
     ? `The map at the start of ${fmtDate(state.month, { month: "long", year: "numeric" })}`
     : `Rankings released ${fmtDate(m.released)}${m.released_note ? " " + m.released_note : ""}`;
   $("#foot-source").textContent = `Rankings: ${m.source === "ufc.com" ? "UFC.com" : "Wikipedia"} · ${fmtDate(m.released)}`;
-  const c = snap ? snap.counts : m.counts;
-  const counts = { fighters: c.fighters, gyms: c.gyms, countries: c.countries };
-  document.querySelectorAll("[data-count]").forEach((el) => countUp(el, counts[el.dataset.count]));
-}
-
-function countUp(el, to) {
-  if (reducedMotion) { el.textContent = to; return; }
-  const t0 = performance.now(), dur = 1100;
-  const tick = (t) => {
-    const p = Math.min((t - t0) / dur, 1);
-    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
 }
 
 function renderDivisions() {
@@ -1024,7 +1010,7 @@ function readHash({ fly = true } = {}) {
 // Bottom sheet (phones)
 // ═══════════════════════════════════════════════════════════════════════════
 
-// Heights: "peek" (just the header), "half" and "full". A tap on the handle or a flick takes the
+// Heights: "peek" (just the header and the search field), "half" and "full". A tap on the handle or a flick takes the
 // sheet all the way up or down to the header; dragging leaves it where it is let go ("custom", kept
 // as the visible height). "half" is only where the sheet opens for a gym or fighter.
 const sheet = {
@@ -1034,15 +1020,15 @@ const sheet = {
   customH: 0,
   offsets() {
     const H = this.panel.offsetHeight;
-    const stats = $(".stats");
-    if (stats.offsetHeight) this.peekH = stats.offsetTop + stats.offsetHeight + 2 + safeBottom();
+    const search = $(".search");
+    // Not in the typing layout, where the header is hidden and the field sits higher.
+    if (!this.panel.classList.contains("kb")) this.peekH = search.offsetTop + search.offsetHeight + 12 + safeBottom();
     const peek = Math.max(0, H - this.peekH);
     return { full: 0, half: Math.max(0, H - Math.round(window.innerHeight * 0.52)), peek,
       custom: Math.min(peek, Math.max(0, H - this.customH)) };
   },
   set(snap, { recenter = true } = {}) {
     const changed = snap !== this.snap;
-    if (this.snap === "peek") this.offsets(); // measure the peek height while the stats are visible
     this.snap = snap;
     this.panel.dataset.snap = snap;
     this.apply(isMobile() ? this.offsets()[snap] : 0);
@@ -1153,8 +1139,8 @@ function initSheet() {
     sheet.set(target);
   };
 
-  // Drag zones: handle + header + stats.
-  for (const el of [$("#sheet-handle"), $(".brand"), $(".stats")]) {
+  // Drag zones: handle + header (and the search field, below).
+  for (const el of [$("#sheet-handle"), $(".brand")]) {
     el.addEventListener("pointerdown", (e) => {
       if (!isMobile() || e.button > 0) return;
       if (document.activeElement === $("#search")) { exitTo = "full"; $("#search").blur(); } // a drag on the handle ends typing
@@ -1185,6 +1171,21 @@ function initSheet() {
     if (touch.mode === "drag") { e.preventDefault(); move(y, e.timeStamp); }
   }, { passive: false });
   for (const ev of ["touchend", "touchcancel"]) body.addEventListener(ev, (e) => { if (touch?.mode === "drag") end(e.timeStamp); touch = null; });
+
+  // The search field: a tap types, a swipe moves the sheet.
+  const field = $(".search");
+  let swipe = null;
+  field.addEventListener("touchstart", (e) => {
+    swipe = isMobile() && e.touches.length === 1 && document.activeElement !== $("#search")
+      ? { y0: e.touches[0].clientY, t0: e.timeStamp, on: false } : null;
+  }, { passive: true });
+  field.addEventListener("touchmove", (e) => {
+    if (!swipe) return;
+    const y = e.touches[0].clientY;
+    if (!swipe.on && Math.abs(y - swipe.y0) > 8) { swipe.on = true; start(swipe.y0, swipe.t0, true); }
+    if (swipe.on) { e.preventDefault(); move(y, e.timeStamp); }
+  }, { passive: false });
+  for (const ev of ["touchend", "touchcancel"]) field.addEventListener(ev, (e) => { if (swipe?.on) end(e.timeStamp); swipe = null; });
 
   $("#search").addEventListener("focus", () => {
     exitTo = null;

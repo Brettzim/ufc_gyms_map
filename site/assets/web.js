@@ -27,7 +27,7 @@ const setDivisions = (divs) => {
   RING = [...divs.filter((d) => d.gender !== "women"), ...divs.filter((d) => d.gender === "women").reverse()].map((d) => d.id);
 };
 
-const state = { division: "all", selected: null, path: null, a: null, b: null, showAll: false };
+const state = { selected: null, path: null, a: null, b: null, showAll: false };
 let atlas, fightsData, nodes = [], byId = {}, edges = [], fightsOf = {}, nameOf = {}, winsGraph = {};
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -175,8 +175,6 @@ const lerp = (a, b, f) => a + (b - a) * f;
 const last = (id) => (nameOf[id] || "").split(" ").slice(-1)[0];
 const radius = (n) => n.r * Math.max(0.75, Math.min(cam.k, 2.2));
 
-function visible(n) { return state.division === "all" || n.div === state.division || n.ranks.some((r) => r.d === state.division); }
-
 // What is lit: the selected fighter and their opponents, or the MMA Math path.
 function focusSet() {
   if (state.path) return new Set(state.path.ids.filter((id) => byId[id]));
@@ -213,10 +211,8 @@ function draw(now) {
   // fights
   ctx.lineCap = "round";
   for (const e of edges) {
-    const on = visible(e.s) && visible(e.t);
     const sel = S && (e.s.id === S || e.t.id === S);
-    const base = on ? 0.16 : 0.015;
-    ctx.globalAlpha = !L ? base : sel ? lerp(base, 0.85, dim) : lerp(base, on ? 0.035 : 0.015, dim);
+    ctx.globalAlpha = !L ? 0.16 : lerp(0.16, sel ? 0.85 : 0.035, dim);
     let color = "#9aa3b2";
     if (sel) {
       const other = e.s.id === S ? e.t.id : e.s.id;
@@ -231,7 +227,6 @@ function draw(now) {
   // sparks: one per fight, running from the winner to the loser
   if (!reduced) {
     for (const e of edges) {
-      if (!(visible(e.s) && visible(e.t))) continue;
       const sel = S && (e.s.id === S || e.t.id === S);
       const fade = !L ? 1 : sel ? 1 : 1 - dim;
       if (fade < 0.02) continue;
@@ -255,9 +250,9 @@ function draw(now) {
 
   // fighters
   for (const n of nodes) {
-    const on = visible(n), isLit = !L || L.has(n.id);
+    const isLit = !L || L.has(n.id);
     const r = radius(n);
-    ctx.globalAlpha = !on ? 0.06 : isLit ? 1 : lerp(1, 0.14, dim);
+    ctx.globalAlpha = isLit ? 1 : lerp(1, 0.14, dim);
     const g = r * (n.id === S ? lerp(4.2, 7, dim) : 4.2);
     ctx.drawImage(glow(n.color), n.sx - g / 2, n.sy - g / 2, g, g);
     ctx.fillStyle = n.color;
@@ -279,7 +274,6 @@ function draw(now) {
   ctx.textAlign = "center"; ctx.textBaseline = "top";
   ctx.lineJoin = "round";
   for (const n of nodes) {
-    if (!visible(n)) continue;
     const isLit = L && L.has(n.id), always = k > 1.45 || (n.champ && k > 0.55);
     const a = n.id === hover?.id || n.id === hold?.n.id ? 1 : isLit ? Math.max(dim, always ? 1 : 0) : always ? 1 - dim : 0;
     if (a < 0.02) continue;
@@ -437,7 +431,7 @@ function freeArea() {
   };
 }
 
-// Frame a set of fighters (the "show everyone" button and the weight-class chips).
+// Frame a set of fighters (the "show everyone" button).
 function fit(list, instant = false) {
   if (!list.length) return;
   const xs = list.map((n) => n.hx), ys = list.map((n) => n.hy);
@@ -498,7 +492,6 @@ function velocity() {
 function nodeAt(sx, sy) {
   let best = null, bd = Infinity;
   for (const n of nodes) {
-    if (!visible(n)) continue;
     const d = Math.hypot(n.sx - sx, n.sy - sy), r = radius(n) + 9;
     if (d < r && d < bd) { best = n; bd = d; }
   }
@@ -622,7 +615,7 @@ canvas.addEventListener("wheel", (e) => {
 const zoomBy = (f) => zoomTo(W / 2, H / 2, (zoomAnim ? zoomAnim.lk : Math.log(cam.k)) + Math.log(f));
 $("#zoom-in").addEventListener("click", () => zoomBy(1.5));
 $("#zoom-out").addEventListener("click", () => zoomBy(1 / 1.5));
-$("#zoom-fit").addEventListener("click", () => fit(nodes.filter(visible)));
+$("#zoom-fit").addEventListener("click", () => fit(nodes));
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Fighter panel
@@ -837,7 +830,7 @@ function runMath(a, b) {
 }
 
 $("#dice").addEventListener("click", () => {
-  const pool = nodes.filter((n) => fightsOf[n.id]?.length && visible(n));
+  const pool = nodes.filter((n) => fightsOf[n.id]?.length);
   for (let i = 0; i < 120; i++) {
     const a = pool[(Math.random() * pool.length) | 0], b = pool[(Math.random() * pool.length) | 0];
     const ids = a !== b && chain(a.id, b.id);
@@ -873,19 +866,6 @@ function searchBox(input, list, onPick, { skip = null, keepOpen = false } = {}) 
   list.addEventListener("pointerdown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); pick(Number(li.dataset.i)); } });
 }
 
-function divisionChips() {
-  const chips = [`<button type="button" data-div="all" aria-pressed="true">All</button>`]
-    .concat(RING.map((id) => { const d = atlas.divisions.find((x) => x.id === id); return d ? `<button type="button" data-div="${id}" aria-pressed="false" title="${esc(d.name)}"><i style="background:${COLORS[id]}"></i>${esc(d.short)}</button>` : ""; }));
-  $("#web-divs").innerHTML = chips.join("");
-  $("#web-divs").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-div]");
-    if (!b) return;
-    state.division = b.dataset.div;
-    document.querySelectorAll("#web-divs button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    fit(nodes.filter(visible));
-  });
-}
-
 // #f=<fighter> or #a=<fighter>&b=<fighter>, so a fighter or a chain can be shared.
 function setHash() {
   const h = state.a && state.b ? `#a=${state.a}&b=${state.b}` : state.selected ? `#f=${state.selected}` : "";
@@ -918,7 +898,6 @@ async function start() {
   }
   build();
   await layout();
-  divisionChips();
   addEventListener("resize", resize);
   resize();
   fit(nodes, true);

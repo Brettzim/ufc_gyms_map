@@ -135,17 +135,6 @@ a { color: inherit; }
 .live-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--up); box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: live 2.4s infinite; }
 @keyframes live { 70% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); } }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px 12px; flex: none; }
-.stat {
-  padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
-  min-width: 0;
-}
-.stat b {
-  display: block; font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1;
-  font-variant-numeric: tabular-nums; letter-spacing: .01em;
-}
-.stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
 .divisions {
   display: flex; gap: 6px; padding: 2px 16px 12px; overflow-x: auto; flex: none;
   scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
@@ -441,11 +430,10 @@ a.ctl { display: grid; place-items: center; text-decoration: none; }
   .legend[aria-expanded="false"] > :not(.lg-short) { display: none; }
   .legend[aria-expanded="false"] .lg-short { display: flex; }
   .panel[data-snap="full"] ~ .map-controls, .panel[data-snap="full"] ~ .legend { opacity: 0; pointer-events: none; }
-  /* Give the list room: stats only show in the peek state, filters hide while a gym is open. */
-  .panel:not([data-snap="peek"]) .stats { display: none; }
   /* Fills the strip under the sheet while it is pulled past the top, so the map doesn't show there. */
   .panel::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 60px; background: rgb(13, 15, 19); }
-  .panel.detail-mode .divisions, .panel.detail-mode:not(.searching) .search, .panel.detail-mode .tabs { display: none; }
+  /* Give the list room: filters and tabs hide while a gym is open. The search field always shows. */
+  .panel.detail-mode .divisions, .panel.detail-mode .tabs { display: none; }
   .panel.detail-mode .panel-body { padding-top: 2px; }
   /* Typing on a phone: the panel fills exactly the screen above the keyboard (top set from visualViewport
      in app.js), so the search field can't be pushed out of view, and keeps only search + results. */
@@ -459,7 +447,7 @@ a.ctl { display: grid; place-items: center; text-decoration: none; }
     top: calc(var(--kb-top, 0px) + var(--sheet-top)); height: calc(var(--kb-h, 100dvh) - var(--sheet-top));
     animation: none; transition: top .2s var(--ease);
   }
-  .panel.kb .brand, .panel.kb .stats, .panel.kb .divisions, .panel.kb .tabs, .panel.kb .panel-foot { display: none; }
+  .panel.kb .brand, .panel.kb .divisions, .panel.kb .tabs, .panel.kb .panel-foot { display: none; }
   .panel.kb .search { margin-top: 2px; }
   .panel[data-snap="full"]:not(.kb) .panel-body { padding-bottom: calc(80px + var(--safe-b)); } /* clear of the Map button */
   .gym-hero h2 { font-size: 28px; }
@@ -477,7 +465,6 @@ a.ctl { display: grid; place-items: center; text-decoration: none; }
   .sheet-handle { display: none; }
   .brand { padding: 18px 18px 14px; touch-action: auto; }
   .brand h1 { font-size: 26px; }
-  .stats { padding: 0 18px 14px; }
   .divisions { padding: 2px 18px 12px; flex-wrap: wrap; mask-image: none; overflow: visible; }
   .chip-sep { display: none; }
   .search { margin: 0 18px 10px; }

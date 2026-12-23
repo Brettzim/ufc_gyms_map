@@ -63,15 +63,6 @@ body.web {
 .web-results.inline { position: static; margin-top: 4px; box-shadow: none; }
 .web-results li span { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
 
-.web-divs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
-.web-divs::-webkit-scrollbar { display: none; }
-.web-divs button {
-  flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
-  border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 12px "Inter", sans-serif; cursor: pointer;
-}
-.web-divs button i { width: 7px; height: 7px; border-radius: 50%; }
-.web-divs button[aria-pressed="true"] { color: var(--text); border-color: var(--line-strong); background: rgba(255, 255, 255, .08); }
-
 /* ── fighter / path panel ────────────────────────────────────────────────── */
 .web-panel {
   position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; max-height: 46dvh; display: flex; flex-direction: column; overflow: hidden;
@@ -162,9 +153,8 @@ body.panel-open .web-zoom { display: none; }
 .web-loading[hidden] { display: none; }
 .web-noscript { position: fixed; inset: auto 16px 40px; color: var(--muted); }
 
-/* phones: while a fighter or a chain is open, the header shrinks to its top row */
+/* phones: while a fighter or a chain is open, the header shrinks */
 @media (max-width: 859px) {
-  body.panel-open .web-head > :not(.web-top) { display: none; }
   body.panel-open .web-head { padding: 8px 10px; }
   .web-panel { max-height: 82dvh; }
   .web-panel:not([data-sheet="full"]) .wp-body { overflow: hidden; }
