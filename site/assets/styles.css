@@ -390,7 +390,7 @@ a.ctl { display: grid; place-items: center; text-decoration: none; }
 .lg-dot.s { width: 6px; height: 6px; } .lg-dot.m { width: 9px; height: 9px; } .lg-dot.l { width: 13px; height: 13px; margin-right: 2px; }
 .lg-ring { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--gold); margin-right: 2px; }
 .lg-ramp { width: 34px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2a1d22, #6b2a2c, #c0392b); }
-/* ── ad spaces (hidden until AdSense is configured, see assets/ads.js) ─────── */
+/* ── ad spaces (empty until site/data/monetization.json enables a slot) ────── */
 .ad { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; overflow: hidden; }
 .ad[hidden] { display: none; }
 .ad-label { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
@@ -400,6 +400,12 @@ a.ctl { display: grid; place-items: center; text-decoration: none; }
 }
 #ad-panel { padding: 10px 0 12px; border-top: 1px solid var(--line); }
 .panel-body > #ad-panel { margin-top: 14px; border-top: 0; }
+#ad-rankings { padding: 8px 8px 2px; }
+.offers { display: flex; flex-wrap: wrap; align-items: baseline; margin: 10px 0 0; font-size: 13px; line-height: 1.5; }
+.offers a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.offers a:hover { color: #ffb199; border-bottom-color: var(--red-2); }
+.offer-sep { color: var(--faint); padding: 0 6px; }
+.aff { margin-left: 5px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
 
 
 .tooltip {

@@ -1,6 +1,6 @@
 // MMA Gym Atlas — map + panel. No build step: plain ES modules.
 import * as maplibregl from "../vendor/maplibre-gl/maplibre-gl.mjs";
-import { fillAd } from "./ads.js";
+import { linkFor, loadMonetization, offersHtml } from "./monetization.js";
 
 // OpenFreeMap: free vector tiles from OpenStreetMap, commercial use allowed. Recoloured in restyleBasemap().
 const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
@@ -9,7 +9,6 @@ const HOME = { center: [-38, 26] };
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mobileQuery = matchMedia("(max-width: 859px)");
 // Where the panel ad goes: pinned above the footer on tall desktop screens, else at the end of the list.
-const inlineAdQuery = matchMedia("(max-width: 859px), (max-height: 799px)");
 const isMobile = () => mobileQuery.matches;
 // The map opens on the whole globe across 80% of the free map space (a phone's width, or the
 // shorter side of the area beside the desktop panel), and can't zoom out past that. On a phone in
@@ -793,6 +792,10 @@ function fighterCard(fid, focus) {
     : `Record <b>${esc(f.record)}</b>`);
   if (f.next) meta.push(`Next <b>${esc(f.next.event)}</b>${f.next.opponent ? " vs " + esc(f.next.opponent) : ""}`);
   else if (f.last) meta.push(`Last <b>${esc(f.last.result || "")}</b> ${f.last.opponent ? "vs " + esc(f.last.opponent) : ""}`);
+  const offers = f.next?.event ? offersHtml([
+    linkFor("watch", { event: f.next.event, opponent: f.next.opponent || "", fighter: f.name }),
+    linkFor("tickets", { event: f.next.event, opponent: f.next.opponent || "", fighter: f.name }),
+  ]) : "";
   // A gym that is on the map links to its pin; others stay plain text.
   const also = (a) => typeof a === "string" ? esc(a)
     : a.gym && state.atlas.gyms[a.gym] ? `<button type="button" class="also-link" data-gym="${esc(a.gym)}" title="Show ${esc(state.atlas.gyms[a.gym].name)} on the map">${esc(a.name)}</button>`
@@ -807,6 +810,7 @@ function fighterCard(fid, focus) {
       ${mvBadge(best.m)}
     </div>
     ${meta.length ? `<div class="fcard-meta">${meta.map((m) => `<span>${m}</span>`).join("")}</div>` : ""}
+    ${offers}
   </article>`;
 }
 
@@ -863,6 +867,7 @@ function gymDetail(gid, focusFid) {
         ${inDiv ? `<span class="pill"><b>${inDiv}</b> in ${esc(divLabel())}</span>` : ""}
         ${champs ? `<span class="pill gold">${CROWN}<b>${champs}</b> champion${champs > 1 ? "s" : ""}</span>` : ""}
       </div>
+      ${offersHtml([linkFor("gear", { gym: g.name })])}
     </div>
     ${all.map((fid) => fighterCard(fid, fid === focusFid)).join("")}
     ${correctionLink(g.name)}
@@ -1396,23 +1401,8 @@ function bindUI() {
 // Boot
 // ═══════════════════════════════════════════════════════════════════════════
 
-// One ad space in the panel: pinned above the footer on tall desktop screens, at the end of the
-// scrolling content on phones and short screens. Stays hidden until AdSense is configured (assets/ads.js).
-function initAds() {
-  const box = document.createElement("aside");
-  box.id = "ad-panel";
-  box.hidden = true;
-  box.setAttribute("aria-label", "Advertisement");
-  const place = () => {
-    if (inlineAdQuery.matches) $("#panel-body").appendChild(box);
-    else $("#panel").insertBefore(box, $(".panel-foot"));
-  };
-  place();
-  if (!fillAd(box, "panel", { width: 320, height: 100 })) return;
-  inlineAdQuery.addEventListener("change", place);
-}
-
 async function boot() {
+  const moneyP = loadMonetization();
   const atlasP = fetch("data/atlas.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const topoP = fetch("data/countries-110m.json").then((r) => r.json());
   let atlas;
@@ -1423,12 +1413,12 @@ async function boot() {
     throw err;
   }
   state.atlas = atlas;
+  await moneyP;
   indexAtlas(atlas);
   renderHeader();
   renderDivisions();
   bindUI();
   initSheet();
-  initAds();
   readHash({ fly: false });
 
   await createMap();

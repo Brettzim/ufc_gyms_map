@@ -30,7 +30,7 @@
     #ad-about { margin: 30px 0 0; }
     .note { padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
   </style>
-  <!-- Google AdSense. Ad spaces stay hidden until units are set in assets/ads.js. -->
+  <!-- Google AdSense. The About unit stays hidden until site/data/monetization.json enables it. -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3050085117145274" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -61,10 +61,11 @@
   <h2>Credits</h2>
   <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, map tiles by <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org">OpenMapTiles</a>, rendered with <a href="https://maplibre.org">MapLibre</a>. Country shapes from <a href="https://github.com/topojson/world-atlas">Natural Earth / world-atlas</a>.</p>
   <p>MMA Gym Atlas is an independent fan project. It is not affiliated with or endorsed by the UFC, Zuffa or TKO. Rankings belong to their publishers.</p>
-  <p><a href="privacy.html">Privacy policy</a></p>
+  <p><a href="privacy.html">Privacy and affiliate disclosure</a></p>
 </main>
 <script type="module">
-  import { fillAd } from "./assets/ads.js";
+  import { fillAd, loadMonetization } from "./assets/ads.js";
+  await loadMonetization();
   fillAd(document.getElementById("ad-about"), "about");
 </script>
 </body>
