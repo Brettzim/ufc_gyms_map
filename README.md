@@ -8,7 +8,7 @@ An interactive map of where the UFC's champions and top-15 ranked fighters train
 
 ## Features
 
-- 3D globe with a pin for every gym (same-city gyms are ringed while bunched, and tapping the ring zooms in). Pins with a gold ring train a current champion.
+- 3D globe with a pin for every gym; tapping pins that overlap zooms in until they separate and show their names. Pins with a gold ring train a current champion.
 - A nationality layer that shades countries by how many ranked fighters they produced.
 - Filters for all 11 divisions, search across fighters and gyms, and the pound-for-pound lists.
 - Two tabs, **Gyms** and **Rankings**. The rankings show each fighter's movement since the last release (▲ ▼ NEW).
