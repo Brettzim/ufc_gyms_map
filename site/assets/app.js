@@ -104,17 +104,16 @@ function monthGyms(snap) {
 }
 
 // ── Map markers ───────────────────────────────────────────────────────────
-// Gyms are grouped here rather than by the map library: its grouping works per map tile, and on a
-// globe the tiles near the edge are coarser, so the same place was grouped differently depending on
-// where it sat on screen. Here one rule applies everywhere, regrouped every half zoom level, and
-// each group sits on its biggest gym (never at an average position out at sea).
-const GROUP_STEP = 0.5;
-const GROUP_MAX_ZOOM = 12.5;                                // from here on, every gym has its own marker
-const groupRadius = (z) => (z < 6 ? 40 : z < 9 ? 34 : 28);  // screen pixels
-const SPREAD_M = 300;                                       // gyms pinned to the same spot are fanned out this far
+// Every gym keeps a marker of its own at every zoom level: nothing is ever swapped for a bigger
+// aggregate marker, so every gym stays directly tappable. Gyms that really sit together (the same
+// city or metro) also get a ring around them while their markers are bunched on screen; tapping
+// that ring zooms in on the cluster's bounds until the markers have room to separate.
+const CLUSTER_M = 30000;          // gyms this close, chained, are one cluster (the same city/metro)
+const CLUSTER_SEPARATE_PX = 38;   // a cluster has separated once its markers span this many pixels
+const CLUSTER_RING_PX = 30;       // screen radius of the tap target drawn around a bunched cluster
+const SPREAD_M = 300;             // gyms pinned to the same spot are fanned out this far
 let gymPoints = [];
-let groupLevel = null;
-let groupCache = new Map();
+let gymClusters = [];
 
 function buildGymPoints() {
   const gyms = gymSummaries().map((g) => ({ ...g, x: g.lon, y: g.lat }));
@@ -132,7 +131,7 @@ function buildGymPoints() {
     });
   }
   gymPoints = gyms; // biggest first (gymSummaries sorts them)
-  groupCache = new Map();
+  buildClusters();
 }
 
 function metres(a, b) {
@@ -141,47 +140,74 @@ function metres(a, b) {
   return 2 * 6371008 * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-const levelFor = (zoom) => Math.min(GROUP_MAX_ZOOM, Math.max(0, Math.floor(zoom / GROUP_STEP) * GROUP_STEP));
+const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
 
-function groupGyms(level) {
-  if (level >= GROUP_MAX_ZOOM) return gymPoints.map((g) => [g]);
-  if (!groupCache.has(level)) groupCache.set(level, makeGroups(level));
-  return groupCache.get(level);
-}
-
-function makeGroups(level) {
-  const R = groupRadius(level), pxPerRadian = (512 * 2 ** level) / (2 * Math.PI);
-  const used = new Set(), groups = [];
-  for (const g of gymPoints) {
-    if (used.has(g.id)) continue;
-    used.add(g.id);
-    const group = [g];
-    for (const h of gymPoints) {
-      if (!used.has(h.id) && (metres({ lat: g.y, lon: g.x }, { lat: h.y, lon: h.x }) / 6371008) * pxPerRadian < R) {
-        used.add(h.id);
-        group.push(h);
-      }
+// Clusters are keyed on proximity (gyms chained within CLUSTER_M), never on zoom: the same gyms
+// always make up a cluster, and a lone gym in a sparse area is never part of one.
+function buildClusters() {
+  const parent = gymPoints.map((_, i) => i);
+  const find = (i) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const at = (g) => ({ lat: g.y, lon: g.x });
+  for (let i = 0; i < gymPoints.length; i++) {
+    for (let j = i + 1; j < gymPoints.length; j++) {
+      if (metres(at(gymPoints[i]), at(gymPoints[j])) <= CLUSTER_M) parent[find(i)] = find(j);
     }
-    groups.push(group);
   }
-  return groups;
+  const byRoot = new Map();
+  gymPoints.forEach((g, i) => {
+    g.cluster = null;
+    const root = find(i);
+    if (!byRoot.has(root)) byRoot.set(root, []);
+    byRoot.get(root).push(g);
+  });
+  gymClusters = [];
+  for (const members of byRoot.values()) {
+    if (members.length < 2) continue;
+    let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+    for (const g of members) { w = Math.min(w, g.x); e = Math.max(e, g.x); s = Math.min(s, g.y); n = Math.max(n, g.y); }
+    // The zoom at which the cluster's markers span CLUSTER_SEPARATE_PX on screen (Web Mercator:
+    // 512px per world at zoom 0, so pxPerRadian = 512 * 2^zoom / 2π).
+    const extent0 = Math.max(((e - w) * Math.PI) / 180, mercY(n) - mercY(s));
+    const separateZoom = extent0 > 0
+      ? Math.log2(CLUSTER_SEPARATE_PX / (extent0 * (512 / (2 * Math.PI))))
+      : 18;
+    const cluster = {
+      id: gymClusters.length, gyms: members, center: [(w + e) / 2, (s + n) / 2], separateZoom,
+      count: members.reduce((k, g) => k + g.count, 0), champs: members.reduce((k, g) => k + g.champs, 0),
+      ids: members.map((g) => g.id).join(","),
+    };
+    for (const g of members) g.cluster = cluster.id;
+    gymClusters.push(cluster);
+  }
 }
 
-function gymGeoJSON(level) {
+// One feature for every gym, always. Smallest gyms first so the biggest (and champions) draw on top.
+function gymGeoJSON() {
   return {
     type: "FeatureCollection",
-    features: groupGyms(level).map(([g, ...rest]) => {
-      const all = [g, ...rest];
-      return {
-        type: "Feature",
-        id: hashId(g.id),
-        properties: {
-          id: g.id, name: g.name, city: g.city, group: rest.length > 0, gyms: all.length, ids: all.map((x) => x.id).join(","),
-          count: all.reduce((n, x) => n + x.count, 0), champs: all.reduce((n, x) => n + x.champs, 0),
-        },
-        geometry: { type: "Point", coordinates: [g.x, g.y] },
-      };
-    }),
+    features: [...gymPoints].reverse().map((g) => ({
+      type: "Feature",
+      id: hashId(g.id),
+      properties: { id: g.id, name: g.name, city: g.city, count: g.count, champs: g.champs },
+      geometry: { type: "Point", coordinates: [g.x, g.y] },
+    })),
+  };
+}
+
+// One feature per cluster. The ring layers show it only while the cluster's markers are bunched
+// (zoom below its separateZoom); above that every marker has its own space.
+function clusterGeoJSON() {
+  return {
+    type: "FeatureCollection",
+    features: gymClusters.map((c) => ({
+      type: "Feature",
+      id: hashId(`cluster:${c.id}`),
+      properties: {
+        id: c.id, group: true, gyms: c.gyms.length, ids: c.ids, count: c.count, champs: c.champs,
+        separateZoom: c.separateZoom,
+      },
+      geometry: { type: "Point", coordinates: c.center },
+    })),
   };
 }
 
@@ -192,12 +218,11 @@ function gymPos(gid) {
   return p ? [p.x, p.y] : [g.lon, g.lat];
 }
 
-// The zoom at which a gym gets a marker of its own (at least `from`).
+// The zoom at which a gym's own marker is clear of the rest of its cluster (at least `from`).
 function soloZoom(gid, from) {
-  for (let z = levelFor(from); z < GROUP_MAX_ZOOM; z += GROUP_STEP) {
-    if (groupGyms(z).some((grp) => grp.length === 1 && grp[0].id === gid)) return Math.max(from, z);
-  }
-  return Math.max(from, GROUP_MAX_ZOOM);
+  const p = gymPoints.find((x) => x.id === gid);
+  const c = p && p.cluster != null ? gymClusters[p.cluster] : null;
+  return Math.max(from, c ? c.separateZoom + 0.25 : from);
 }
 const hashId = (s) => [...s].reduce((h, c) => (Math.imul(31, h) + c.charCodeAt(0)) | 0, 7) >>> 0;
 
@@ -386,15 +411,31 @@ function fixAntimeridian(geom) {
 
 function addGyms() {
   buildGymPoints();
-  groupLevel = levelFor(map.getZoom());
-  map.addSource("gyms", { type: "geojson", data: gymGeoJSON(groupLevel) });
-  map.on("zoom", () => {
-    const level = levelFor(map.getZoom());
-    if (level !== groupLevel) { groupLevel = level; map.getSource("gyms").setData(gymGeoJSON(level)); }
-  });
+  map.addSource("gyms", { type: "geojson", data: gymGeoJSON() });
+  map.addSource("gym-clusters", { type: "geojson", data: clusterGeoJSON() });
   const n = ["get", "count"];
   const ch = ["get", "champs"];
   const radius = ["interpolate", ["linear"], n, 1, 9, 3, 11, 6, 13.5, 12, 17, 30, 23];
+  // The cluster ring sits under the gym markers and shows only while the cluster's own markers are
+  // bunched on screen (zoom below its separateZoom), so it never stands in for a gym marker.
+  const bunched = ["<", ["zoom"], ["get", "separateZoom"]];
+  map.addLayer({
+    id: "gym-cluster-ring", type: "circle", source: "gym-clusters", filter: bunched,
+    paint: {
+      "circle-radius": CLUSTER_RING_PX,
+      "circle-color": "rgba(8,9,11,0.3)",
+      "circle-stroke-color": "rgba(241,242,244,0.6)", "circle-stroke-width": 1.5,
+    },
+  });
+  map.addLayer({
+    id: "gym-cluster-label", type: "symbol", source: "gym-clusters", filter: bunched,
+    layout: {
+      "text-field": ["concat", ["to-string", ["get", "gyms"]], " gyms"],
+      "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, -3.5], "text-anchor": "bottom",
+      "text-optional": true,
+    },
+    paint: { "text-color": "#f1f2f4", "text-halo-color": "rgba(8,9,11,0.9)", "text-halo-width": 1.4 },
+  });
   map.addLayer({
     id: "gym-halo", type: "circle", source: "gyms",
     paint: {
@@ -421,7 +462,7 @@ function addGyms() {
     paint: { "text-color": "#fff" },
   });
   map.addLayer({
-    id: "gym-name", type: "symbol", source: "gyms", minzoom: 4.5, filter: ["!", ["get", "group"]],
+    id: "gym-name", type: "symbol", source: "gyms", minzoom: 4.5,
     layout: {
       "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12,
       "text-offset": [0, 1.5], "text-anchor": "top", "text-max-width": 10, "text-optional": true,
@@ -430,37 +471,61 @@ function addGyms() {
   });
 
   // Dots, their halos and their name labels all open the gym. One handler, so a click that
-  // lands on several of them at once only acts once.
-  const CLICKABLE = ["gym-dot", "gym-name", "gym-halo"];
+  // lands on several of them at once only acts once. A gym marker always wins over the cluster
+  // ring it sits in; the ring takes a click that lands between the markers, so a bunched cluster
+  // can be tapped to zoom in without losing a tap on a marker.
+  const GYM_LAYERS = ["gym-dot", "gym-name"];
+  const HALO_LAYERS = ["gym-halo"];
+  const CLUSTER_LAYERS = ["gym-cluster-ring", "gym-cluster-label"];
+  const topHit = (point) =>
+    map.queryRenderedFeatures(point, { layers: GYM_LAYERS })[0]
+    || map.queryRenderedFeatures(point, { layers: CLUSTER_LAYERS })[0]
+    || map.queryRenderedFeatures(point, { layers: HALO_LAYERS })[0];
   map.on("click", (e) => {
     // The strip of map above a full-screen list: a tap there means "show me the map".
     if (isMobile() && sheet.snap === "full" && !$("#panel").classList.contains("kb")) return sheet.set("peek");
-    const f = map.queryRenderedFeatures(e.point, { layers: CLICKABLE })[0];
+    const f = topHit(e.point);
     if (!f) return;
-    if (f.properties.group) {
-      // Frame the group's gyms: zooming to fit them is always enough to split the group.
-      const pts = f.properties.ids.split(",").map((id) => gymPoints.find((g) => g.id === id)).filter(Boolean);
-      const b = new maplibregl.LngLatBounds();
-      for (const g of pts) b.extend([g.x, g.y]);
-      const pad = mapPadding();
-      map.fitBounds(b, { padding: { ...pad, top: pad.top + 40, bottom: pad.bottom + 40, left: pad.left + 40, right: pad.right + 40 }, maxZoom: GROUP_MAX_ZOOM + 0.5, duration: 520 });
-    } else if (historyOn()) {
-      openHistGym(f.properties.id);
-    } else {
-      selectGym(f.properties.id, null, { push: true });
-    }
+    if (CLUSTER_LAYERS.includes(f.layer.id)) return zoomToCluster(f.properties.id);
+    if (historyOn()) openHistGym(f.properties.id);
+    else selectGym(f.properties.id, null, { push: true });
   });
-  for (const layer of ["gym-dot", "gym-name"]) {
+  for (const layer of ["gym-dot", "gym-name", "gym-halo", "gym-cluster-ring", "gym-cluster-label"]) {
     map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", layer, () => { map.getCanvas().style.cursor = ""; hideTooltip(); });
-    if (finePointer) map.on("mousemove", layer, (e) => showTooltip(e.features[0], e.point));
+  }
+  // Same order as a click, so a gym marker's own name and count win over the ring around it.
+  if (finePointer) map.on("mousemove", (e) => {
+    const f = topHit(e.point);
+    if (f) showTooltip(f, e.point);
+    else hideTooltip();
+  });
+}
+
+// Tap on a cluster ring: animate to the cluster's gyms. If fitting them would not zoom in (they
+// are already filling the view but still bunched), step in a level, so repeated taps always make
+// progress until the markers have separated.
+function zoomToCluster(id) {
+  const c = gymClusters.find((x) => x.id === id);
+  if (!c) return;
+  const b = new maplibregl.LngLatBounds();
+  for (const g of c.gyms) b.extend([g.x, g.y]);
+  const pad = mapPadding();
+  const padding = { ...pad, top: pad.top + 40, bottom: pad.bottom + 40, left: pad.left + 40, right: pad.right + 40 };
+  const cam = map.cameraForBounds(b, { padding, maxZoom: 17 });
+  const from = map.getZoom();
+  if (cam && cam.zoom > from + 0.25) {
+    map.fitBounds(b, { padding, maxZoom: 17, duration: 520, essential: true });
+  } else {
+    map.easeTo({ center: c.center, zoom: Math.min(17, from + 1), padding: pad, duration: 420, essential: true });
   }
 }
 
 function refreshGyms() {
   if (!map?.getSource("gyms")) return;
   buildGymPoints();
-  map.getSource("gyms").setData(gymGeoJSON(groupLevel));
+  map.getSource("gyms").setData(gymGeoJSON());
+  map.getSource("gym-clusters")?.setData(clusterGeoJSON());
 }
 
 // Show the live map, or the saved month picked with the clock button.
