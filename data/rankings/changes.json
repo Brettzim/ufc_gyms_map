@@ -1,6 +1,29 @@
 [
   {
     "bootstrap": false,
+    "detected_at": "2026-12-29T21:15:34+00:00",
+    "items": [
+      {
+        "division": "lightweight",
+        "fighter": "diego-lopes",
+        "from": "4",
+        "to": "3",
+        "type": "up"
+      },
+      {
+        "division": "lightweight",
+        "fighter": "charles-oliveira",
+        "from": "3",
+        "to": "4",
+        "type": "down"
+      }
+    ],
+    "note": "after UFC 335",
+    "released": "2026-12-15",
+    "source": "ufc.com"
+  },
+  {
+    "bootstrap": false,
     "detected_at": "2026-12-18T19:17:12+00:00",
     "items": [
       {

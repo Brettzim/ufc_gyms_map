@@ -10,7 +10,7 @@
         "rank": "C",
         "record": "21–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/petr-yan",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Petr_Yan"
       },
@@ -23,7 +23,7 @@
         "rank": "1",
         "record": "21–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/merab-dvalishvili",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Merab_Dvalishvili"
       },
@@ -41,7 +41,7 @@
         "rank": "2",
         "record": "20–3 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/sean-omalley",
+        "ufc_url": "https://www.ufc.com/athlete/sean-omalley",
         "wiki": "https://en.wikipedia.org/wiki/Sean_O'Malley_(fighter)"
       },
       {
@@ -58,7 +58,7 @@
         "rank": "3",
         "record": "24–9–1 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/song-yadong",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Song_Yadong"
       },
       {
@@ -75,7 +75,7 @@
         "rank": "4",
         "record": "20–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/umar-nurmagomedov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Umar_Nurmagomedov"
       },
       {
@@ -92,7 +92,7 @@
         "rank": "5",
         "record": "18–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/mario-bautista",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Mario_Bautista"
       },
       {
@@ -109,7 +109,7 @@
         "rank": "6",
         "record": "18–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/cory-sandhagen",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Cory_Sandhagen"
       },
       {
@@ -126,7 +126,7 @@
         "rank": "7",
         "record": "12–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/payton-talbott",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Payton_Talbott"
       },
       {
@@ -143,7 +143,7 @@
         "rank": "8",
         "record": "15–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/david-martinez",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/David_Martínez_(fighter)"
       },
       {
@@ -160,7 +160,7 @@
         "rank": "9",
         "record": "14–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/aiemann-zahabi",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Aiemann_Zahabi"
       },
       {
@@ -177,7 +177,7 @@
         "rank": "10",
         "record": "13–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/raul-rosas-jr",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Raul_Rosas_Jr."
       },
       {
@@ -194,25 +194,8 @@
         "rank": "11",
         "record": "24–12–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/marlon-vera",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Marlon_Vera"
-      },
-      {
-        "cc": "US",
-        "id": "marcus-mcghee",
-        "last_fight": {
-          "event": "UFC 332",
-          "opponent": "Anthony Romero",
-          "result": "Win"
-        },
-        "movement": 0,
-        "name": "Marcus McGhee",
-        "nationality": "United States",
-        "rank": "12",
-        "record": "12–2",
-        "tied": true,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/marcus-mcghee",
-        "wiki": "https://en.wikipedia.org/wiki/Marcus_McGhee"
       },
       {
         "cc": "BR",
@@ -228,8 +211,25 @@
         "rank": "12",
         "record": "25–8–1",
         "tied": true,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/deiveson-figueiredo",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Deiveson_Figueiredo"
+      },
+      {
+        "cc": "US",
+        "id": "marcus-mcghee",
+        "last_fight": {
+          "event": "UFC 332",
+          "opponent": "Anthony Romero",
+          "result": "Win"
+        },
+        "movement": 0,
+        "name": "Marcus McGhee",
+        "nationality": "United States",
+        "rank": "12",
+        "record": "12–2",
+        "tied": true,
+        "ufc_url": null,
+        "wiki": "https://en.wikipedia.org/wiki/Marcus_McGhee"
       },
       {
         "cc": "BR",
@@ -245,7 +245,7 @@
         "rank": "14",
         "record": "22–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/raoni-barcelos",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Raoni_Barcelos"
       },
       {
@@ -262,7 +262,7 @@
         "rank": "15",
         "record": "19–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/bryce-mitchell",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Bryce_Mitchell"
       }
     ],
@@ -276,7 +276,7 @@
         "rank": "C",
         "record": "29–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alexander-volkanovski",
+        "ufc_url": null,
         "weight_class": "Featherweight",
         "wiki": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
       },
@@ -294,7 +294,7 @@
         "rank": "1",
         "record": "20–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/movsar-evloev",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Movsar_Evloev"
       },
       {
@@ -306,7 +306,7 @@
         "rank": "2",
         "record": "29–8",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/diego-lopes",
+        "ufc_url": null,
         "weight_class": "Lightweight",
         "wiki": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
       },
@@ -324,7 +324,7 @@
         "rank": "3",
         "record": "17–1–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/lerone-murphy",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Lerone_Murphy"
       },
       {
@@ -341,7 +341,7 @@
         "rank": "4",
         "record": "18–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/jean-silva",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Jean_Silva"
       },
       {
@@ -358,7 +358,7 @@
         "rank": "5",
         "record": "19–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/kevin-vallejos",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Kevin_Vallejos"
       },
       {
@@ -375,7 +375,7 @@
         "rank": "6",
         "record": "26–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/aljamain-sterling",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Aljamain_Sterling"
       },
       {
@@ -396,7 +396,7 @@
         "rank": "7",
         "record": "21–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/arnold-allen",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Arnold_Allen"
       },
       {
@@ -417,7 +417,7 @@
         "rank": "8",
         "record": "20–5 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/yair-rodriguez",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Yair_Rodríguez"
       },
       {
@@ -434,7 +434,7 @@
         "rank": "9",
         "record": "18–6–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/youssef-zalal",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Youssef_Zalal"
       },
       {
@@ -455,7 +455,7 @@
         "rank": "10",
         "record": "19–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/steve-garcia",
+        "ufc_url": "https://www.ufc.com/athlete/steve-garcia",
         "wiki": "https://en.wikipedia.org/wiki/Steve_Garcia"
       },
       {
@@ -472,7 +472,7 @@
         "rank": "11",
         "record": "15–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/aaron-pico",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Aaron_Pico"
       },
       {
@@ -489,7 +489,7 @@
         "rank": "12",
         "record": "38–9",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/patricio-freire",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Patrício_Pitbull"
       },
       {
@@ -510,7 +510,7 @@
         "rank": "13",
         "record": "22–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/pat-sabatini",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Pat_Sabatini"
       },
       {
@@ -527,7 +527,7 @@
         "rank": "14",
         "record": "14–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/david-onama",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/David_Onama"
       },
       {
@@ -544,7 +544,7 @@
         "rank": "15",
         "record": "19–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/josh-emmett",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Josh_Emmett"
       }
     ],
@@ -580,7 +580,7 @@
         "rank": "1",
         "record": "23–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/manel-kape",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Manel_Kape"
       },
       {
@@ -597,7 +597,7 @@
         "rank": "2",
         "record": "30–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alexandre-pantoja",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Alexandre_Pantoja"
       },
       {
@@ -614,7 +614,7 @@
         "rank": "3",
         "record": "18–9",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/brandon-royval",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Brandon_Royval"
       },
       {
@@ -631,7 +631,7 @@
         "rank": "4",
         "record": "18–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tatsuro-taira",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Tatsuro_Taira"
       },
       {
@@ -648,7 +648,7 @@
         "rank": "5",
         "record": "37–6 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/kyoji-horiguchi",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Kyoji_Horiguchi"
       },
       {
@@ -665,7 +665,7 @@
         "rank": "6",
         "record": "11–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/loneer-kavanagh",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Lone'er_Kavanagh"
       },
       {
@@ -682,7 +682,7 @@
         "rank": "7",
         "record": "25–10–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/brandon-moreno",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Brandon_Moreno"
       },
       {
@@ -699,7 +699,7 @@
         "rank": "8",
         "record": "24–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/asu-almabayev",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Asu_Almabayev"
       },
       {
@@ -716,7 +716,7 @@
         "rank": "9",
         "record": "18–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/amir-albazi",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Amir_Albazi"
       },
       {
@@ -733,7 +733,7 @@
         "rank": "10",
         "record": "20–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/ramazan-temirov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Ramazan_Temirov"
       },
       {
@@ -750,7 +750,7 @@
         "rank": "11",
         "record": "22–14–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tim-elliott",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Tim_Elliott"
       },
       {
@@ -767,7 +767,7 @@
         "rank": "12",
         "record": "14–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/steve-erceg",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Steve_Erceg"
       },
       {
@@ -778,13 +778,13 @@
           "opponent": "Alex Perez",
           "result": "Win"
         },
-        "movement": "new",
+        "movement": 0,
         "name": "Su Mudaerji",
         "nationality": "China",
         "rank": "13",
         "record": "20–7 (1 NC)",
         "tied": false,
-        "ufc_url": null,
+        "ufc_url": "https://www.ufc.com/athlete/su-mudaerji",
         "wiki": "https://en.wikipedia.org/wiki/Su_Mudaerji"
       },
       {
@@ -801,7 +801,7 @@
         "rank": "14",
         "record": "17–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/tagir-ulanbekov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Tagir_Ulanbekov"
       },
       {
@@ -822,7 +822,7 @@
         "rank": "15",
         "record": "26–11 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alex-perez",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Alex_Perez_(fighter)"
       }
     ],
@@ -836,7 +836,7 @@
         "rank": "C",
         "record": "15–2 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/ciryl-gane",
+        "ufc_url": null,
         "weight_class": "Heavyweight",
         "wiki": "https://en.wikipedia.org/wiki/Ciryl_Gane"
       },
@@ -849,7 +849,7 @@
         "rank": "1",
         "record": "15–3 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tom-aspinall",
+        "ufc_url": null,
         "weight_class": "Heavyweight",
         "wiki": "https://en.wikipedia.org/wiki/Tom_Aspinall"
       },
@@ -867,7 +867,7 @@
         "rank": "2",
         "record": "41–11",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alexander-volkov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Alexander_Volkov_(fighter)"
       },
       {
@@ -879,7 +879,7 @@
         "rank": "3",
         "record": "14–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alex-pereira",
+        "ufc_url": null,
         "weight_class": "Heavyweight",
         "wiki": "https://en.wikipedia.org/wiki/Alex_Pereira"
       },
@@ -897,7 +897,7 @@
         "rank": "4",
         "record": "10–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/josh-hokit",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Josh_Hokit"
       },
       {
@@ -914,7 +914,7 @@
         "rank": "5",
         "record": "21–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/sergei-pavlovich",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Sergei_Pavlovich"
       },
       {
@@ -928,10 +928,14 @@
         "movement": 0,
         "name": "Curtis Blaydes",
         "nationality": "United States",
+        "next_fight": {
+          "event": "UFC Fight Night 297",
+          "opponent": "Tyrell Fortune"
+        },
         "rank": "6",
         "record": "20–6 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/curtis-blaydes",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Curtis_Blaydes"
       },
       {
@@ -948,7 +952,7 @@
         "rank": "7",
         "record": "24–10 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/johnny-walker",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Johnny_Walker_(fighter)"
       },
       {
@@ -965,7 +969,7 @@
         "rank": "8",
         "record": "14–4–1 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/rizvan-kuniev",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Rizvan_Kuniev"
       },
       {
@@ -982,7 +986,7 @@
         "rank": "9",
         "record": "17–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/waldo-cortes-acosta",
+        "ufc_url": "https://www.ufc.com/athlete/waldo-cortes-acosta",
         "wiki": "https://en.wikipedia.org/wiki/Waldo_Cortes-Acosta"
       },
       {
@@ -999,7 +1003,7 @@
         "rank": "10",
         "record": "15–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/vitor-petrino",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Vitor_Petrino"
       },
       {
@@ -1020,7 +1024,7 @@
         "rank": "11",
         "record": "18–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/serghei-spivac",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Serghei_Spivac"
       },
       {
@@ -1041,7 +1045,7 @@
         "rank": "12",
         "record": "26–8",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/ante-delija",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Ante_Delija"
       },
       {
@@ -1058,7 +1062,7 @@
         "rank": "13",
         "record": "16–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/valter-walker",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Valter_Walker"
       },
       {
@@ -1072,10 +1076,14 @@
         "movement": 0,
         "name": "Tyrell Fortune",
         "nationality": "United States",
+        "next_fight": {
+          "event": "UFC Fight Night 297",
+          "opponent": "Curtis Blaydes"
+        },
         "rank": "14",
         "record": "18–4 (2 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tyrell-fortune",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Tyrell_Fortune"
       },
       {
@@ -1092,7 +1100,7 @@
         "rank": "15",
         "record": "29–14 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/derrick-lewis",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Derrick_Lewis"
       }
     ],
@@ -1104,9 +1112,9 @@
         "name": "Carlos Ulberg",
         "nationality": "New Zealand",
         "rank": "C",
-        "record": "15–1",
+        "record": "14–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/carlos-ulberg",
+        "ufc_url": null,
         "weight_class": "Light heavyweight",
         "wiki": "https://en.wikipedia.org/wiki/Carlos_Ulberg"
       },
@@ -1124,7 +1132,7 @@
         "rank": "1",
         "record": "21–2–1 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/magomed-ankalaev",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Magomed_Ankalaev"
       },
       {
@@ -1141,7 +1149,7 @@
         "rank": "2",
         "record": "12–0",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/navajo-stirling",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Navajo_Stirling"
       },
       {
@@ -1158,7 +1166,7 @@
         "rank": "3",
         "record": "32–7–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/jiri-prochazka",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Jiří_Procházka"
       },
       {
@@ -1192,7 +1200,7 @@
         "rank": "5",
         "record": "14–7 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/khalil-rountree-jr",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Khalil_Rountree_Jr."
       },
       {
@@ -1209,7 +1217,7 @@
         "rank": "6",
         "record": "17–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/dominick-reyes",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Dominick_Reyes"
       },
       {
@@ -1226,7 +1234,7 @@
         "rank": "7",
         "record": "16–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/paulo-costa",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Paulo_Costa"
       },
       {
@@ -1247,7 +1255,7 @@
         "rank": "8",
         "record": "18–4–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/bogdan-guskov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Bogdan_Guskov"
       },
       {
@@ -1264,7 +1272,7 @@
         "rank": "9",
         "record": "16–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/azamat-murzakanov",
+        "ufc_url": "https://www.ufc.com/athlete/azamat-murzakanov",
         "wiki": "https://en.wikipedia.org/wiki/Azamat_Murzakanov"
       },
       {
@@ -1302,7 +1310,7 @@
         "rank": "11",
         "record": "29–12–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/jan-blachowicz",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Jan_Błachowicz"
       },
       {
@@ -1319,7 +1327,7 @@
         "rank": "12",
         "record": "11–0",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/abdulrakhman-yakhyaev",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Abdul-Rakhman_Yakhyaev"
       },
       {
@@ -1336,7 +1344,7 @@
         "rank": "13",
         "record": "19–6–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/alonzo-menifield",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Alonzo_Menifield"
       },
       {
@@ -1353,7 +1361,7 @@
         "rank": "14",
         "record": "22–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/reinier-de-ridder",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Reinier_de_Ridder"
       },
       {
@@ -1370,7 +1378,7 @@
         "rank": "15",
         "record": "31–13",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/nikita-krylov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Nikita_Krylov"
       }
     ],
@@ -1384,7 +1392,7 @@
         "rank": "C",
         "record": "28–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/justin-gaethje",
+        "ufc_url": null,
         "weight_class": "Lightweight",
         "wiki": "https://en.wikipedia.org/wiki/Justin_Gaethje"
       },
@@ -1397,7 +1405,7 @@
         "rank": "1",
         "record": "17–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/ilia-topuria",
+        "ufc_url": null,
         "weight_class": "Lightweight",
         "wiki": "https://en.wikipedia.org/wiki/Ilia_Topuria"
       },
@@ -1410,9 +1418,22 @@
         "rank": "2",
         "record": "24–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/arman-tsarukyan",
+        "ufc_url": null,
         "weight_class": "Lightweight",
         "wiki": "https://en.wikipedia.org/wiki/Arman_Tsarukyan"
+      },
+      {
+        "cc": "BR",
+        "id": "diego-lopes",
+        "movement": 1,
+        "name": "Diego Lopes",
+        "nationality": "Brazil",
+        "rank": "3",
+        "record": "29–8",
+        "tied": false,
+        "ufc_url": null,
+        "weight_class": "Lightweight",
+        "wiki": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
       },
       {
         "cc": "BR",
@@ -1422,27 +1443,14 @@
           "opponent": "Diego Lopes",
           "result": "Loss"
         },
-        "movement": 0,
+        "movement": -1,
         "name": "Charles Oliveira",
         "nationality": "Brazil",
-        "rank": "3",
+        "rank": "4",
         "record": "37–12 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/charles-oliveira",
+        "ufc_url": "https://www.ufc.com/athlete/charles-oliveira",
         "wiki": "https://en.wikipedia.org/wiki/Charles_Oliveira"
-      },
-      {
-        "cc": "BR",
-        "id": "diego-lopes",
-        "movement": 0,
-        "name": "Diego Lopes",
-        "nationality": "Brazil",
-        "rank": "4",
-        "record": "29–8",
-        "tied": false,
-        "ufc_url": null,
-        "weight_class": "Lightweight",
-        "wiki": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
       },
       {
         "cc": "GB",
@@ -1458,7 +1466,7 @@
         "rank": "5",
         "record": "24–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/paddy-pimblett",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Paddy_Pimblett"
       },
       {
@@ -1475,7 +1483,7 @@
         "rank": "6",
         "record": "28–9",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/max-holloway",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Max_Holloway"
       },
       {
@@ -1496,7 +1504,7 @@
         "rank": "7",
         "record": "17–4 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/benoit-saint-denis",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Benoît_Saint_Denis"
       },
       {
@@ -1517,7 +1525,7 @@
         "rank": "8",
         "record": "13–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/quillan-salkilld",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Quillan_Salkilld"
       },
       {
@@ -1534,7 +1542,7 @@
         "rank": "9",
         "record": "14–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/mauricio-ruffy",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Maurício_Ruffy"
       },
       {
@@ -1551,7 +1559,7 @@
         "rank": "10",
         "record": "24–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/salahdine-parnasse",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Salahdine_Parnasse"
       },
       {
@@ -1568,7 +1576,7 @@
         "rank": "11",
         "record": "26–5 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/mateusz-gamrot",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Mateusz_Gamrot"
       },
       {
@@ -1585,7 +1593,7 @@
         "rank": "12",
         "record": "12–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tom-nolan",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Tom_Nolan_(fighter)"
       },
       {
@@ -1606,7 +1614,7 @@
         "rank": "13",
         "record": "14–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/rafael-fiziev",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Rafael_Fiziev"
       },
       {
@@ -1623,7 +1631,7 @@
         "rank": "14",
         "record": "25–15",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/dan-hooker",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Dan_Hooker"
       },
       {
@@ -1640,7 +1648,7 @@
         "rank": "15",
         "record": "21–8–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/renato-moicano",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Renato_Moicano"
       }
     ],
@@ -1654,7 +1662,7 @@
         "rank": "1",
         "record": "29–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/islam-makhachev",
+        "ufc_url": null,
         "weight_class": "Welterweight",
         "wiki": "https://en.wikipedia.org/wiki/Islam_Makhachev"
       },
@@ -1667,7 +1675,7 @@
         "rank": "2",
         "record": "29–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alexander-volkanovski",
+        "ufc_url": null,
         "weight_class": "Featherweight",
         "wiki": "https://en.wikipedia.org/wiki/Alexander_Volkanovski"
       },
@@ -1680,7 +1688,7 @@
         "rank": "3",
         "record": "21–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/petr-yan",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Petr_Yan"
       },
@@ -1693,7 +1701,7 @@
         "rank": "4",
         "record": "28–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/justin-gaethje",
+        "ufc_url": null,
         "weight_class": "Lightweight",
         "wiki": "https://en.wikipedia.org/wiki/Justin_Gaethje"
       },
@@ -1706,7 +1714,7 @@
         "rank": "5",
         "record": "17–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/ilia-topuria",
+        "ufc_url": null,
         "weight_class": "Lightweight",
         "wiki": "https://en.wikipedia.org/wiki/Ilia_Topuria"
       },
@@ -1719,7 +1727,7 @@
         "rank": "6",
         "record": "18–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/joshua-van",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Joshua_Van"
       },
@@ -1732,7 +1740,7 @@
         "rank": "7",
         "record": "15–2 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/ciryl-gane",
+        "ufc_url": null,
         "weight_class": "Heavyweight",
         "wiki": "https://en.wikipedia.org/wiki/Ciryl_Gane"
       },
@@ -1745,7 +1753,7 @@
         "rank": "8",
         "record": "15–3 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tom-aspinall",
+        "ufc_url": null,
         "weight_class": "Heavyweight",
         "wiki": "https://en.wikipedia.org/wiki/Tom_Aspinall"
       },
@@ -1758,7 +1766,7 @@
         "rank": "9",
         "record": "31–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/sean-strickland",
+        "ufc_url": null,
         "weight_class": "Middleweight",
         "wiki": "https://en.wikipedia.org/wiki/Sean_Strickland"
       },
@@ -1771,7 +1779,7 @@
         "rank": "10",
         "record": "14–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alex-pereira",
+        "ufc_url": "https://www.ufc.com/athlete/alex-pereira",
         "weight_class": "Heavyweight",
         "wiki": "https://en.wikipedia.org/wiki/Alex_Pereira"
       },
@@ -1784,7 +1792,7 @@
         "rank": "11",
         "record": "21–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/merab-dvalishvili",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Merab_Dvalishvili"
       },
@@ -1797,7 +1805,7 @@
         "rank": "12",
         "record": "15–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/khamzat-chimaev",
+        "ufc_url": null,
         "weight_class": "Middleweight",
         "wiki": "https://en.wikipedia.org/wiki/Khamzat_Chimaev"
       },
@@ -1810,7 +1818,7 @@
         "rank": "13",
         "record": "24–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/arman-tsarukyan",
+        "ufc_url": null,
         "weight_class": "Lightweight",
         "wiki": "https://en.wikipedia.org/wiki/Arman_Tsarukyan"
       },
@@ -1823,7 +1831,7 @@
         "rank": "14",
         "record": "29–8",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/diego-lopes",
+        "ufc_url": null,
         "weight_class": "Lightweight",
         "wiki": "https://en.wikipedia.org/wiki/Diego_Lopes_(fighter)"
       },
@@ -1834,9 +1842,9 @@
         "name": "Carlos Ulberg",
         "nationality": "New Zealand",
         "rank": "15",
-        "record": "15–1",
+        "record": "14–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/carlos-ulberg",
+        "ufc_url": null,
         "weight_class": "Light heavyweight",
         "wiki": "https://en.wikipedia.org/wiki/Carlos_Ulberg"
       }
@@ -1851,7 +1859,7 @@
         "rank": "C",
         "record": "31–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/sean-strickland",
+        "ufc_url": null,
         "weight_class": "Middleweight",
         "wiki": "https://en.wikipedia.org/wiki/Sean_Strickland"
       },
@@ -1864,7 +1872,7 @@
         "rank": "1",
         "record": "15–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/khamzat-chimaev",
+        "ufc_url": null,
         "weight_class": "Middleweight",
         "wiki": "https://en.wikipedia.org/wiki/Khamzat_Chimaev"
       },
@@ -1882,7 +1890,7 @@
         "rank": "2",
         "record": "24–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/dricus-du-plessis",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Dricus_du_Plessis"
       },
       {
@@ -1903,7 +1911,7 @@
         "rank": "3",
         "record": "17–4 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/nassourdine-imavov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Nassourdine_Imavov"
       },
       {
@@ -1920,7 +1928,7 @@
         "rank": "4",
         "record": "28–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/brendan-allen",
+        "ufc_url": "https://www.ufc.com/athlete/brendan-allen",
         "wiki": "https://en.wikipedia.org/wiki/Brendan_Allen"
       },
       {
@@ -1941,7 +1949,7 @@
         "rank": "5",
         "record": "19–2 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/caio-borralho",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Caio_Borralho"
       },
       {
@@ -1962,7 +1970,7 @@
         "rank": "6",
         "record": "16–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/joe-pyfer",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Joe_Pyfer"
       },
       {
@@ -1983,7 +1991,7 @@
         "rank": "7",
         "record": "20–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/gregory-rodrigues",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Gregory_Rodrigues"
       },
       {
@@ -2000,7 +2008,7 @@
         "rank": "8",
         "record": "15–4 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/anthony-hernandez",
+        "ufc_url": "https://www.ufc.com/athlete/anthony-hernandez",
         "wiki": "https://en.wikipedia.org/wiki/Anthony_Hernandez"
       },
       {
@@ -2017,7 +2025,7 @@
         "rank": "9",
         "record": "15–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/christian-leroy-duncan",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Christian_Leroy_Duncan"
       },
       {
@@ -2034,7 +2042,7 @@
         "rank": "10",
         "record": "17–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/roman-kopylov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Roman_Kopylov"
       },
       {
@@ -2051,7 +2059,7 @@
         "rank": "11",
         "record": "19–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/ikram-aliskerov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Ikram_Aliskerov"
       },
       {
@@ -2068,7 +2076,7 @@
         "rank": "12",
         "record": "30–7–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/abus-magomedov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Abusupiyan_Magomedov"
       },
       {
@@ -2085,7 +2093,7 @@
         "rank": "13",
         "record": "24–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/israel-adesanya",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Israel_Adesanya"
       },
       {
@@ -2106,7 +2114,7 @@
         "rank": "14",
         "record": "9–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/bo-nickal",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Bo_Nickal"
       },
       {
@@ -2127,7 +2135,7 @@
         "rank": "15",
         "record": "18–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/shara-magomedov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Sharabutdin_Magomedov"
       }
     ],
@@ -2141,7 +2149,7 @@
         "rank": "C",
         "record": "29–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/islam-makhachev",
+        "ufc_url": null,
         "weight_class": "Welterweight",
         "wiki": "https://en.wikipedia.org/wiki/Islam_Makhachev"
       },
@@ -2159,7 +2167,7 @@
         "rank": "1",
         "record": "18–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/ian-machado-garry",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Ian_Machado_Garry"
       },
       {
@@ -2180,7 +2188,7 @@
         "rank": "2",
         "record": "24–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/carlos-prates",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Carlos_Prates"
       },
       {
@@ -2201,7 +2209,7 @@
         "rank": "3",
         "record": "19–0",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/michael-morales",
+        "ufc_url": "https://www.ufc.com/athlete/michael-morales",
         "wiki": "https://en.wikipedia.org/wiki/Michael_Morales_(fighter)"
       },
       {
@@ -2218,7 +2226,7 @@
         "rank": "4",
         "record": "18–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/jack-della-maddalena",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Jack_Della_Maddalena"
       },
       {
@@ -2239,7 +2247,7 @@
         "rank": "5",
         "record": "20–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/gabriel-bonfim",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Gabriel_Bonfim"
       },
       {
@@ -2260,7 +2268,7 @@
         "rank": "6",
         "record": "19–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/sean-brady",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Sean_Brady_(fighter)"
       },
       {
@@ -2277,7 +2285,7 @@
         "rank": "7",
         "record": "24–6 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/belal-muhammad",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Belal_Muhammad"
       },
       {
@@ -2294,7 +2302,7 @@
         "rank": "8",
         "record": "22–6 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/leon-edwards",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Leon_Edwards"
       },
       {
@@ -2311,7 +2319,7 @@
         "rank": "9",
         "record": "15–2–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/mike-malott",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Mike_Malott"
       },
       {
@@ -2328,7 +2336,7 @@
         "rank": "10",
         "record": "21–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/kamaru-usman",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Kamaru_Usman"
       },
       {
@@ -2345,7 +2353,7 @@
         "rank": "11",
         "record": "14–3–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/uros-medic",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Uroš_Medić"
       },
       {
@@ -2362,7 +2370,7 @@
         "rank": "12",
         "record": "30–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/yaroslav-amosov",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Yaroslav_Amosov"
       },
       {
@@ -2379,7 +2387,7 @@
         "rank": "13",
         "record": "21–9",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/joaquin-buckley",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Joaquin_Buckley"
       },
       {
@@ -2396,7 +2404,7 @@
         "rank": "14",
         "record": "29–15–1 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/kevin-holland",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Kevin_Holland"
       },
       {
@@ -2417,7 +2425,7 @@
         "rank": "15",
         "record": "20–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/daniel-rodriguez",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Daniel_Rodriguez_(fighter)"
       }
     ],
@@ -2431,7 +2439,7 @@
         "rank": "C",
         "record": "20–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/kayla-harrison",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Kayla_Harrison"
       },
@@ -2444,7 +2452,7 @@
         "rank": "1",
         "record": "23–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/amanda-nunes",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Amanda_Nunes"
       },
@@ -2457,7 +2465,7 @@
         "rank": "2",
         "record": "18–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/joselyne-edwards",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Joselyne_Edwards"
       },
@@ -2470,7 +2478,7 @@
         "rank": "3",
         "record": "12–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/julianna-pena",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Julianna_Peña"
       },
@@ -2488,7 +2496,7 @@
         "rank": "4",
         "record": "14–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/ailin-perez",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Ailín_Pérez"
       },
       {
@@ -2505,7 +2513,7 @@
         "rank": "5",
         "record": "12–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/luana-santos",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Luana_Santos"
       },
       {
@@ -2522,7 +2530,7 @@
         "rank": "6",
         "record": "17–9 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/yana-santos",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Yana_Santos"
       },
       {
@@ -2539,7 +2547,7 @@
         "rank": "7",
         "record": "9–0",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/bia-mesquita",
+        "ufc_url": "https://www.ufc.com/athlete/bia-mesquita",
         "wiki": "https://en.wikipedia.org/wiki/Beatriz_Mesquita"
       },
       {
@@ -2556,7 +2564,7 @@
         "rank": "8",
         "record": "9–0",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/michelle-montague"
+        "ufc_url": null
       },
       {
         "cc": "US",
@@ -2576,7 +2584,7 @@
         "rank": "9",
         "record": "16–9",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/raquel-pennington",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Raquel_Pennington"
       },
       {
@@ -2593,7 +2601,7 @@
         "rank": "10",
         "record": "19–8",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/karol-rosa",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Karol_Rosa"
       },
       {
@@ -2610,7 +2618,7 @@
         "rank": "11",
         "record": "10–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/jacqueline-cavalcanti",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Jacqueline_Cavalcanti"
       },
       {
@@ -2627,7 +2635,7 @@
         "rank": "12",
         "record": "10–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/nora-cornolle",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Nora_Cornolle"
       },
       {
@@ -2644,7 +2652,7 @@
         "rank": "13",
         "record": "8–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alice-pereira"
+        "ufc_url": null
       },
       {
         "cc": "US",
@@ -2660,7 +2668,7 @@
         "rank": "14",
         "record": "8–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/chelsea-chandler",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Chelsea_Chandler"
       },
       {
@@ -2677,7 +2685,7 @@
         "rank": "15",
         "record": "8–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/melissa-croden"
+        "ufc_url": null
       }
     ],
     "womens-flyweight": [
@@ -2690,7 +2698,7 @@
         "rank": "C",
         "record": "21–5–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/natalia-silva",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Natália_Silva_(fighter)"
       },
@@ -2703,7 +2711,7 @@
         "rank": "1",
         "record": "26–4–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/valentina-shevchenko",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Valentina_Shevchenko"
       },
@@ -2716,7 +2724,7 @@
         "rank": "2",
         "record": "18–5–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alexa-grasso",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Alexa_Grasso"
       },
@@ -2729,7 +2737,7 @@
         "rank": "3",
         "record": "13–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/manon-fiorot",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Manon_Fiorot"
       },
@@ -2742,7 +2750,7 @@
         "rank": "4",
         "record": "16–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/jasmine-jasudavicius",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Jasmine_Jasudavicius"
       },
@@ -2755,7 +2763,7 @@
         "rank": "5",
         "record": "14–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/erin-blanchfield",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Erin_Blanchfield"
       },
@@ -2768,7 +2776,7 @@
         "rank": "6",
         "record": "14–8",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/rose-namajunas",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Rose_Namajunas"
       },
@@ -2784,13 +2792,13 @@
         "name": "Maycee Barber",
         "nationality": "United States",
         "next_fight": {
-          "event": "(November 6, 2026) – Undisclosed withdrawal",
-          "opponent": null
+          "event": "UFC 337",
+          "opponent": "Carli Judice"
         },
         "rank": "7",
         "record": "15–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/maycee-barber",
+        "ufc_url": "https://www.ufc.com/athlete/maycee-barber",
         "wiki": "https://en.wikipedia.org/wiki/Maycee_Barber"
       },
       {
@@ -2811,7 +2819,7 @@
         "rank": "8",
         "record": "10–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/wang-cong",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Wang_Cong"
       },
       {
@@ -2828,7 +2836,7 @@
         "rank": "9",
         "record": "12–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tracy-cortez",
+        "ufc_url": "https://www.ufc.com/athlete/tracy-cortez",
         "wiki": "https://en.wikipedia.org/wiki/Tracy_Cortez"
       },
       {
@@ -2849,7 +2857,7 @@
         "rank": "10",
         "record": "15–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/miranda-maverick",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Miranda_Maverick"
       },
       {
@@ -2866,7 +2874,7 @@
         "rank": "11",
         "record": "20–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/karine-silva",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Karine_Silva"
       },
       {
@@ -2883,7 +2891,7 @@
         "rank": "12",
         "record": "12–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/casey-oneill",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Casey_O'Neill"
       },
       {
@@ -2904,7 +2912,7 @@
         "rank": "13",
         "record": "12–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/eduarda-moura"
+        "ufc_url": null
       },
       {
         "cc": "MX",
@@ -2920,7 +2928,7 @@
         "rank": "14",
         "record": "9–0",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/regina-malpica-rivera"
+        "ufc_url": null
       },
       {
         "cc": "BR",
@@ -2936,7 +2944,7 @@
         "rank": "15",
         "record": "11–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/gabriella-fernandes"
+        "ufc_url": null
       }
     ],
     "womens-p4p": [
@@ -2949,7 +2957,7 @@
         "rank": "1",
         "record": "20–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/kayla-harrison",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Kayla_Harrison"
       },
@@ -2962,7 +2970,7 @@
         "rank": "2",
         "record": "26–4–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/valentina-shevchenko",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Valentina_Shevchenko"
       },
@@ -2975,7 +2983,7 @@
         "rank": "3",
         "record": "26–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/zhang-weili",
+        "ufc_url": null,
         "weight_class": "Flyweight Strawweight",
         "wiki": "https://en.wikipedia.org/wiki/Zhang_Weili"
       },
@@ -2988,7 +2996,7 @@
         "rank": "4",
         "record": "21–5–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/natalia-silva",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Natália_Silva_(fighter)"
       },
@@ -3001,7 +3009,7 @@
         "rank": "5",
         "record": "17–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/mackenzie-dern",
+        "ufc_url": null,
         "weight_class": "Strawweight",
         "wiki": "https://en.wikipedia.org/wiki/Mackenzie_Dern"
       },
@@ -3014,7 +3022,7 @@
         "rank": "6",
         "record": "18–5–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alexa-grasso",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Alexa_Grasso"
       },
@@ -3027,7 +3035,7 @@
         "rank": "7",
         "record": "23–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/athlete/amanda-nunes",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Amanda_Nunes"
       },
@@ -3040,7 +3048,7 @@
         "rank": "8",
         "record": "13–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/manon-fiorot",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Manon_Fiorot"
       },
@@ -3053,7 +3061,7 @@
         "rank": "9",
         "record": "13–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tatiana-suarez",
+        "ufc_url": null,
         "weight_class": "Strawweight",
         "wiki": "https://en.wikipedia.org/wiki/Tatiana_Suarez"
       },
@@ -3066,7 +3074,7 @@
         "rank": "10",
         "record": "16–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/jasmine-jasudavicius",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Jasmine_Jasudavicius"
       },
@@ -3079,7 +3087,7 @@
         "rank": "11",
         "record": "14–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/erin-blanchfield",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Erin_Blanchfield"
       },
@@ -3092,7 +3100,7 @@
         "rank": "12",
         "record": "12–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/julianna-pena",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Julianna_Peña"
       },
@@ -3105,7 +3113,7 @@
         "rank": "13",
         "record": "14–8",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/rose-namajunas",
+        "ufc_url": null,
         "weight_class": "Flyweight",
         "wiki": "https://en.wikipedia.org/wiki/Rose_Namajunas"
       },
@@ -3118,7 +3126,7 @@
         "rank": "14",
         "record": "13–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/denise-gomes",
+        "ufc_url": null,
         "weight_class": "Strawweight",
         "wiki": "https://en.wikipedia.org/wiki/Denise_Gomes"
       },
@@ -3131,7 +3139,7 @@
         "rank": "15",
         "record": "18–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/joselyne-edwards",
+        "ufc_url": null,
         "weight_class": "Bantamweight",
         "wiki": "https://en.wikipedia.org/wiki/Joselyne_Edwards"
       }
@@ -3159,7 +3167,7 @@
         "rank": "1",
         "record": "26–4",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/zhang-weili",
+        "ufc_url": null,
         "weight_class": "Flyweight Strawweight",
         "wiki": "https://en.wikipedia.org/wiki/Zhang_Weili"
       },
@@ -3172,7 +3180,7 @@
         "rank": "2",
         "record": "13–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tatiana-suarez",
+        "ufc_url": null,
         "weight_class": "Strawweight",
         "wiki": "https://en.wikipedia.org/wiki/Tatiana_Suarez"
       },
@@ -3185,7 +3193,7 @@
         "rank": "3",
         "record": "13–3",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/denise-gomes",
+        "ufc_url": null,
         "weight_class": "Strawweight",
         "wiki": "https://en.wikipedia.org/wiki/Denise_Gomes"
       },
@@ -3203,7 +3211,7 @@
         "rank": "4",
         "record": "17–9",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/gillian-robertson",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Gillian_Robertson"
       },
       {
@@ -3220,7 +3228,7 @@
         "rank": "5",
         "record": "10–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/fatima-kline",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Fatima_Kline"
       },
       {
@@ -3237,7 +3245,7 @@
         "rank": "6",
         "record": "18–6 (1 NC)",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/yan-xiaonan",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Yan_Xiaonan"
       },
       {
@@ -3251,10 +3259,14 @@
         "movement": 0,
         "name": "Loopy Godínez",
         "nationality": "Mexico",
+        "next_fight": {
+          "event": "UFC Fight Night 300",
+          "opponent": "Alexia Thainara"
+        },
         "rank": "7",
         "record": "15–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/loopy-godinez",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Loopy_Godínez"
       },
       {
@@ -3268,10 +3280,14 @@
         "movement": 0,
         "name": "Alexia Thainara",
         "nationality": "Brazil",
+        "next_fight": {
+          "event": "UFC Fight Night 300",
+          "opponent": "Loopy Godínez"
+        },
         "rank": "8",
         "record": "15–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/alexia-thainara"
+        "ufc_url": null
       },
       {
         "cc": "BR",
@@ -3287,7 +3303,7 @@
         "rank": "9",
         "record": "12–5",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/tabatha-ricci",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Tabatha_Ricci"
       },
       {
@@ -3304,7 +3320,7 @@
         "rank": "10",
         "record": "15–7–1",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/amanda-lemos",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Amanda_Lemos"
       },
       {
@@ -3325,7 +3341,7 @@
         "rank": "11",
         "record": "26–15",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/jessica-andrade",
+        "ufc_url": "https://www.ufc.com/athlete/jessica-andrade",
         "wiki": "https://en.wikipedia.org/wiki/Jéssica_Andrade"
       },
       {
@@ -3342,7 +3358,7 @@
         "rank": "12",
         "record": "13–2",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/piera-rodriguez",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Piera_Rodríguez"
       },
       {
@@ -3363,7 +3379,7 @@
         "rank": "13",
         "record": "13–7",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/amanda-ribas",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Amanda_Ribas"
       },
       {
@@ -3380,7 +3396,7 @@
         "rank": "14",
         "record": "20–16",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/angela-hill",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Angela_Hill"
       },
       {
@@ -3397,14 +3413,14 @@
         "rank": "15",
         "record": "16–6",
         "tied": false,
-        "ufc_url": "https://www.ufc.com/index%2ephp/athlete/mizuki-inoue",
+        "ufc_url": null,
         "wiki": "https://en.wikipedia.org/wiki/Mizuki_Inoue"
       }
     ]
   },
   "enriched_from": "wikipedia",
-  "fetched_at": "2026-12-18T19:17:12+00:00",
-  "fingerprint": "37db062eba7a7a92",
+  "fetched_at": "2026-12-29T21:15:34+00:00",
+  "fingerprint": "1f09b86228503067",
   "released": "2026-12-15",
   "released_note": "after UFC 335",
   "source": "ufc.com",
