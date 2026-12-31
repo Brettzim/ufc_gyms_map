@@ -521,16 +521,18 @@
   },
   "cobra-kai-martial-arts-joe-stevensons-cobra-kai-victorville": {
     "added": "2026-12-05",
+    "address": "14845 Monarch Blvd Ste M, Victorville, CA 92395",
+    "address_source": "research",
     "ai_checked": "2026-12-05",
     "aliases": [],
     "cc": "US",
     "city": "Victorville",
     "country": "United States",
-    "lat": 34.53611,
-    "lon": -117.29116,
+    "lat": 34.47244,
+    "lon": -117.34042,
     "name": "Cobra Kai Martial Arts (Joe Stevenson's Cobra Kai)",
     "osm_checked": "2026-12-22",
-    "precision": "city",
+    "precision": "exact",
     "region": "California"
   },
   "constrictor-team-brasilia": {
@@ -564,15 +566,19 @@
   },
   "eagles-mma-makhachkala": {
     "added": "2026-12-22",
-    "aliases": [],
+    "address": "Ulitsa Yusupova, 90, Makhachkala, Republic of Dagestan, Russia, 367013",
+    "address_source": "research",
+    "aliases": [
+      "Nurmagomedov School"
+    ],
     "cc": "RU",
     "city": "Makhachkala",
     "country": "Russia",
-    "lat": 42.98302,
-    "lon": 47.50487,
+    "lat": 42.97215,
+    "lon": 47.51684,
     "name": "Eagles MMA",
     "osm_checked": "2026-12-22",
-    "precision": "city",
+    "precision": "exact",
     "region": "Dagestan"
   },
   "eagles-mma-moscow": {
@@ -698,6 +704,20 @@
     "precision": "city",
     "region": "Distrito Federal"
   },
+  "fight-house-feira-de-santana": {
+    "added": "2026-12-31",
+    "address": "Av. Antônio Carlos Magalhães, 1368 - Cidade Nova, Feira de Santana - BA, 44053-268, Brazil",
+    "address_source": "research",
+    "aliases": [],
+    "cc": "BR",
+    "city": "Feira de Santana",
+    "country": "Brazil",
+    "lat": -12.21998,
+    "lon": -38.95411,
+    "name": "Fight House",
+    "precision": "exact",
+    "region": "Bahia"
+  },
   "fight-sports-deerfield-beach-deerfield-beach": {
     "added": "2026-12-05",
     "ai_checked": "2026-12-05",
@@ -773,6 +793,20 @@
     "osm_checked": "2026-12-22",
     "precision": "exact",
     "region": "New South Wales"
+  },
+  "freestyle-mma-las-vegas": {
+    "added": "2026-12-31",
+    "address": "5240 S Decatur Blvd, Las Vegas, NV 89118",
+    "address_source": "research",
+    "aliases": [],
+    "cc": "US",
+    "city": "Las Vegas",
+    "country": "United States",
+    "lat": 36.09477,
+    "lon": -115.20674,
+    "name": "Freestyle MMA",
+    "precision": "exact",
+    "region": "Nevada"
   },
   "freestyle-mma-polar-bear-team-chisinau": {
     "added": "2026-12-17",
@@ -1415,6 +1449,8 @@
   },
   "muradov-legion-team-tashkent": {
     "added": "2026-12-05",
+    "address": "Stroy Center, 5th floor, Amir Temur Avenue, Yunusobod, Tashkent, Uzbekistan",
+    "address_source": "research",
     "ai_checked": "2026-12-05",
     "aliases": [],
     "cc": "UZ",
@@ -1487,20 +1523,6 @@
     "osm_checked": "2026-12-22",
     "precision": "city",
     "region": null
-  },
-  "nurmagomedov-school-makhachkala": {
-    "added": "2026-12-22",
-    "address": "Ulitsa Yusupova, 90, Makhachkala, Republic of Dagestan, Russia, 367013",
-    "address_source": "research",
-    "aliases": [],
-    "cc": "RU",
-    "city": "Makhachkala",
-    "country": "Russia",
-    "lat": 42.97215,
-    "lon": 47.51684,
-    "name": "Nurmagomedov School",
-    "precision": "exact",
-    "region": "Dagestan"
   },
   "onx-labs-arvada": {
     "added": "2026-12-05",
