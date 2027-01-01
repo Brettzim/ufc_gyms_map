@@ -1,11 +1,16 @@
 name: Publish monthly gym research
 
-# Started by hand only. Every research run now waits for the owner's review (gym-review.md), and its
-# commits ("Gym research: review batch ...") are never taken here. This is for publishing a whole run
-# unreviewed: it copies research/fighter_gyms_YYYYMM.csv into main from a branch whose last commit to
-# the file says "Monthly gym research", once it covers every ranked fighter, then starts the site update.
+# The research session (gym-research.md) commits only research/fighter_gyms_YYYYMM.csv to its own
+# branch and never pushes to main. This workflow copies that one file into main once it covers
+# every ranked fighter, then starts the site update, which stores the rows with its usual checks.
+#
+# It runs on a schedule, not on pushes to the research branch: scheduled runs always use this file
+# and the code as they are on main, so nothing pushed to a branch can change what runs here.
 
 on:
+  schedule:
+    - cron: "23 * 2-6 * *"   # hourly on the 2nd to 6th, while the monthly run finishes
+    - cron: "41 6 * * *"     # daily otherwise, for a run that finished late
   workflow_dispatch:
 
 concurrency:

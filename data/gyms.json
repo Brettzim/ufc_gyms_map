@@ -457,7 +457,8 @@
     "name": "Chute Boxe Diego Lima",
     "osm_checked": "2026-12-22",
     "precision": "exact",
-    "region": null
+    "region": null,
+    "to_check": "May have been renamed"
   },
   "city-kickboxing-auckland": {
     "added": "2026-03-26",
@@ -688,7 +689,8 @@
     "name": "Fight Club N01",
     "osm_checked": "2026-12-22",
     "precision": "city",
-    "region": null
+    "region": null,
+    "to_check": "Google Maps shows a different gym at this address"
   },
   "fight-house-brasilia": {
     "added": "2026-12-05",
@@ -1077,7 +1079,8 @@
     "name": "K-Dojo Warrior Tribe",
     "osm_checked": "2026-12-22",
     "precision": "exact",
-    "region": "New Jersey"
+    "region": "New Jersey",
+    "to_check": "Google Maps shows another gym here; Yelp still lists K-Dojo"
   },
   "khk-mma-makhachkala": {
     "added": "2026-12-05",
@@ -1462,7 +1465,8 @@
     "name": "Muradov Legion Team",
     "osm_checked": "2026-12-22",
     "precision": "city",
-    "region": null
+    "region": null,
+    "to_check": "The December run found a new address, from search summaries only"
   },
   "next-generation-mma-frisco": {
     "added": "2026-12-05",
@@ -2190,7 +2194,8 @@
     "name": "Top Brother",
     "osm_checked": "2026-12-22",
     "precision": "exact",
-    "region": "Rio de Janeiro"
+    "region": "Rio de Janeiro",
+    "to_check": "Not on Google Maps at this address; the head office is at R. Cmte. Rubens Silva 393"
   },
   "topuria-team-private-gym-madrid": {
     "added": "2026-12-06",

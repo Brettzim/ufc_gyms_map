@@ -23,6 +23,7 @@ from .gym_csv import apply_file, latest_file
 from .history import save_month
 from .pages import write_pages
 from .rankings import _get, fetch_rankings
+from .sheet import write_sheet_data
 from .contract import check_atlas, check_fights
 from .fights import FIGHTS_PATH, SITE_FIGHTS_PATH, ranked_fighters, site_fights, update_fights
 from .tapology import other_language_links, update_links, wikidata_links
@@ -143,6 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     if problems := check_atlas(atlas):
         raise SystemExit("atlas.json is not in the shape the site reads:\n  " + "\n  ".join(problems))
     old = read_json(ATLAS_PATH, None)
+    print(f"[sheet] {write_sheet_data(old, atlas, fighters, gyms)} gym change(s) logged")
     if old and {**old, "meta": {**old["meta"], "generated_at": None}} == {**atlas, "meta": {**atlas["meta"], "generated_at": None}}:
         print("[site] data unchanged")  # keep the old timestamp so nothing gets committed
     else:

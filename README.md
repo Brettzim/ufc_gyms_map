@@ -38,18 +38,20 @@ GitHub Actions (weekly, Tuesdays; also on every push to main that changes the si
                      + site/data/fights.json, site/data/sources.json
                      + site/data/history/<YYYY-MM>.json  (the month's first map, for the clock button)
                      + site/gyms/, site/fighters/, site/sitemap.xml  (pages for search engines, not committed)
+                     + site/data/sheet/*.csv  (fighters, gyms and gym changes, loaded by the owner's Google Sheet)
   └─ commit data changes → deploy site/ to GitHub Pages
 
 Claude Code scheduled task (monthly, on the 2nd; runs on the owner's Claude plan, in a cloud container)
-  └─ follows gym-research.md: every ranked fighter, researched with live web search
+  └─ follows gym-research.md: reads the owner's notes (a private Google Sheet), then
+     researches every ranked fighter with live web search
      → research/fighter_gyms_<YYYYMM>.csv, the only file it commits,
        pushed to its own branch 15 fighters at a time (never to main)
 
-     → the gym changes go into the owner's private review sheet (Google Sheets), nothing is published
-
-Owner's review (gym-review.md)
-  └─ the owner decides on each change in the sheet, then asks Claude to publish
-     → the approved CSV goes to main → data/fighters.json, data/gyms.json → the site updates
+GitHub Actions: Publish monthly gym research (hourly on the 2nd–6th, daily otherwise)
+  └─ python -m pipeline.publish, with the code on main
+       copies that one file to main once it has a row for every ranked fighter
+  └─ starts "Update data & deploy site", which stores the rows (checked and geocoded)
+     → data/fighters.json, data/gyms.json → the site updates once
 ```
 
 ### Gym research ([`gym-research.md`](gym-research.md))
@@ -62,9 +64,9 @@ session may change data and research files only, never code, the workflow or `da
 Recent interviews with the fighter or coach count most, then camp coverage and gym posts; profile
 listings (UFC.com, Sherdog, Tapology, ESPN, Wikipedia) count least, since they often lag a move. Each run
 researches every ranked fighter and writes that month's `research/fighter_gyms_<YYYYMM>.csv`, so the
-monthly files are a history of where the ranked fighters trained. Every run waits for the owner's
-review in a private Google Sheet, where the owner also leaves notes for the next run to use
-(`pipeline/sheet.py` prepares its rows). [`gym-review.md`](gym-review.md) says how approved results are published.
+monthly files are a history of where the ranked fighters trained. A run that waits for the owner's
+review sends `research/review.csv` (each fighter's gym now next to the one before) first; it commits
+with a different message, so the publish workflow leaves it for the owner.
 
 Every row is checked before it's used (`pipeline/gym_csv.py`, `pipeline/research.py`), and a row
 is stored once (editing a row stores it again):
@@ -83,11 +85,10 @@ is stored once (editing a row stores it again):
 The research session reads the open web, so anything it reads could try to give it instructions.
 The setup assumes that may one day work, and limits what it could do:
 
-- **Nothing it writes is published by itself.** The session pushes to its own branch, and only the one
-  research file is taken from there, after the owner's review. The rows then pass the checks above, and
-  everything shown on the site is escaped. `research.yml`, which can publish a run without review, only runs by hand.
-- **One connected service.** The scheduled task has Google Sheets and nothing else, no Google Drive or mail.
-  Cells copied from the web are written as plain text, so they can't act as formulas.
+- **Only one file gets through.** The session pushes to its own branch. `research.yml` runs on a
+  schedule, so it always uses the workflow and code on `main`, never anything pushed to a branch,
+  and copies just `research/fighter_gyms_YYYYMM.csv` to `main`. The rows then pass the checks above,
+  and everything shown on the site is escaped.
 - **Scraped text is cleaned.** Names, records and links from Wikipedia and UFC.com are reduced to
   plain characters and checked links (`rankings.sanitize`), and a name cell that holds a sentence
   makes that source count as broken. The brief marks all of it as data, and `gym-research.md` tells
@@ -108,8 +109,9 @@ computer, and its network allowlist is set in the task's environment.
 1. **Enable GitHub Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. **Run it:** Actions → *Update data & deploy site* → Run workflow. After that it runs every Tuesday on its own.
 3. **Gym research:** set up a monthly Claude Code scheduled task with this repository added to it
-   (it needs to push), whose prompt is "Follow gym-research.md in the <owner>/<repo> repository" plus the link to the
-   review sheet, with the Google Sheets connector. Changes to the research belong in `gym-research.md`.
+   (it needs to push), whose prompt is "Follow gym-research.md in the <owner>/<repo> repository".
+   For the owner's notes, add the sheet's link to the prompt and give the task the Google Sheets connector
+   (and no other). Nothing else goes in the prompt; changes to the research belong in `gym-research.md`.
 
 You can also run the workflow by hand at any time, for example if the UFC publishes rankings on a day other than Tuesday. It makes no AI calls.
 
@@ -170,7 +172,6 @@ python -m pipeline.session brief                     # rankings + research brief
 python -m pipeline.session brief --only "Ilia Topuria"   # brief for specific fighters
 python -m pipeline.update --skip-fetch               # store the newest research CSV without fetching anything
 python -m pipeline.session review                    # research/review.csv: each fighter's gym now vs before
-python -m pipeline.sheet changes                     # the run's gym changes, as rows for the review sheet
 
 python -m pipeline.pages                             # the gym and fighter pages (update also builds them)
 python -m pipeline.fights                            # fight records for the Fight Web (update also does)
@@ -181,15 +182,15 @@ cd site && python -m http.server 8000                # http://localhost:8000
 
 ```
 gym-research.md  the monthly gym research: steps, rules, answer format (the scheduled task follows it)
-gym-review.md    how results the owner has reviewed are published
 pipeline/   update.py (CLI: the whole update) · rankings.py (scrape + merge) · tapology.py · fights.py
             gym_csv.py (reads and stores the monthly research CSV) · research.py (checks each finding)
-            session.py (research brief and review) · sheet.py (rows for the review sheet)
-            publish.py (publishes a run unreviewed; started by hand only)
+            session.py (research brief and review) · publish.py (takes finished research from its branch)
+            sheet.py (tables for the owner's Google Sheet)
             address.py · geo.py
             build.py · contract.py (the shape the site reads) · history.py (monthly maps)
             pages.py (gym and fighter pages) · common.py (divisions: names, order, colours)
 data/       fighters.json · gyms.json · overrides.json (manual fixes) · fights.json · tapology.json
+            gym_changes.json (every gym change, with its evidence)
             geocode_cache.json · rankings/ (latest, changes, history)
 research/   fighter_gyms_<YYYYMM>.csv (one per month, kept); the session's working files (brief.md,
             queue.json, review.csv …) are not committed
