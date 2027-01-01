@@ -45,11 +45,11 @@ Claude Code scheduled task (monthly, on the 2nd; runs on the owner's Claude plan
      → research/fighter_gyms_<YYYYMM>.csv, the only file it commits,
        pushed to its own branch 15 fighters at a time (never to main)
 
-GitHub Actions: Publish monthly gym research (hourly on the 2nd–6th, daily otherwise)
-  └─ python -m pipeline.publish, with the code on main
-       copies that one file to main once it has a row for every ranked fighter
-  └─ starts "Update data & deploy site", which stores the rows (checked and geocoded)
-     → data/fighters.json, data/gyms.json → the site updates once
+     → the gym changes go into the owner's private review sheet (Google Sheets), nothing is published
+
+Owner's review (gym-review.md)
+  └─ the owner decides on each change in the sheet, then asks Claude to publish
+     → the approved CSV goes to main → data/fighters.json, data/gyms.json → the site updates
 ```
 
 ### Gym research ([`gym-research.md`](gym-research.md))
@@ -62,9 +62,9 @@ session may change data and research files only, never code, the workflow or `da
 Recent interviews with the fighter or coach count most, then camp coverage and gym posts; profile
 listings (UFC.com, Sherdog, Tapology, ESPN, Wikipedia) count least, since they often lag a move. Each run
 researches every ranked fighter and writes that month's `research/fighter_gyms_<YYYYMM>.csv`, so the
-monthly files are a history of where the ranked fighters trained. A run that waits for the owner's
-review sends `research/review.csv` (each fighter's gym now next to the one before) first; it commits
-with a different message, so the publish workflow leaves it for the owner.
+monthly files are a history of where the ranked fighters trained. Every run waits for the owner's
+review in a private Google Sheet, where the owner also leaves notes for the next run to use
+(`pipeline/sheet.py` prepares its rows). [`gym-review.md`](gym-review.md) says how approved results are published.
 
 Every row is checked before it's used (`pipeline/gym_csv.py`, `pipeline/research.py`), and a row
 is stored once (editing a row stores it again):
@@ -83,10 +83,11 @@ is stored once (editing a row stores it again):
 The research session reads the open web, so anything it reads could try to give it instructions.
 The setup assumes that may one day work, and limits what it could do:
 
-- **Only one file gets through.** The session pushes to its own branch. `research.yml` runs on a
-  schedule, so it always uses the workflow and code on `main`, never anything pushed to a branch,
-  and copies just `research/fighter_gyms_YYYYMM.csv` to `main`. The rows then pass the checks above,
-  and everything shown on the site is escaped.
+- **Nothing it writes is published by itself.** The session pushes to its own branch, and only the one
+  research file is taken from there, after the owner's review. The rows then pass the checks above, and
+  everything shown on the site is escaped. `research.yml`, which can publish a run without review, only runs by hand.
+- **One connected service.** The scheduled task has Google Sheets and nothing else, no Google Drive or mail.
+  Cells copied from the web are written as plain text, so they can't act as formulas.
 - **Scraped text is cleaned.** Names, records and links from Wikipedia and UFC.com are reduced to
   plain characters and checked links (`rankings.sanitize`), and a name cell that holds a sentence
   makes that source count as broken. The brief marks all of it as data, and `gym-research.md` tells
@@ -107,8 +108,8 @@ computer, and its network allowlist is set in the task's environment.
 1. **Enable GitHub Pages:** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. **Run it:** Actions → *Update data & deploy site* → Run workflow. After that it runs every Tuesday on its own.
 3. **Gym research:** set up a monthly Claude Code scheduled task with this repository added to it
-   (it needs to push), whose prompt is "Follow gym-research.md in the <owner>/<repo> repository".
-   Nothing else goes in the prompt; changes to the research belong in `gym-research.md`.
+   (it needs to push), whose prompt is "Follow gym-research.md in the <owner>/<repo> repository" plus the link to the
+   review sheet, with the Google Sheets connector. Changes to the research belong in `gym-research.md`.
 
 You can also run the workflow by hand at any time, for example if the UFC publishes rankings on a day other than Tuesday. It makes no AI calls.
 
