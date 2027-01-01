@@ -170,6 +170,7 @@ python -m pipeline.session brief                     # rankings + research brief
 python -m pipeline.session brief --only "Ilia Topuria"   # brief for specific fighters
 python -m pipeline.update --skip-fetch               # store the newest research CSV without fetching anything
 python -m pipeline.session review                    # research/review.csv: each fighter's gym now vs before
+python -m pipeline.sheet changes                     # the run's gym changes, as rows for the review sheet
 
 python -m pipeline.pages                             # the gym and fighter pages (update also builds them)
 python -m pipeline.fights                            # fight records for the Fight Web (update also does)
@@ -180,9 +181,11 @@ cd site && python -m http.server 8000                # http://localhost:8000
 
 ```
 gym-research.md  the monthly gym research: steps, rules, answer format (the scheduled task follows it)
+gym-review.md    how results the owner has reviewed are published
 pipeline/   update.py (CLI: the whole update) · rankings.py (scrape + merge) · tapology.py · fights.py
             gym_csv.py (reads and stores the monthly research CSV) · research.py (checks each finding)
-            session.py (research brief and review) · publish.py (takes finished research from its branch)
+            session.py (research brief and review) · sheet.py (rows for the review sheet)
+            publish.py (publishes a run unreviewed; started by hand only)
             address.py · geo.py
             build.py · contract.py (the shape the site reads) · history.py (monthly maps)
             pages.py (gym and fighter pages) · common.py (divisions: names, order, colours)
