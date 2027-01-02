@@ -26,6 +26,8 @@ a { color: #ffb199; }
 .note { margin-top: 34px; font-size: 14px; color: var(--muted); }
 footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--faint); }
 footer a { color: var(--muted); text-decoration: none; }
+.seealso { margin: 4px 0 0; font-size: 14.5px; }
+.ad-page { margin: 28px 0 0; }
 .research { margin: 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .research summary { cursor: pointer; padding: 10px 16px; font-weight: 600; color: var(--text); list-style: none; }
 .research summary::-webkit-details-marker { display: none; }

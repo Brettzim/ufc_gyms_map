@@ -22,6 +22,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from .common import ATLAS_PATH, DATA_DIR, FIGHTERS_PATH, OVERRIDES_PATH, SITE_DATA_DIR, SITE_DIR, country_name, read_json
+from .monetization import ad_unit_html, link_for, load_monetization, normalize, offers_html
 
 SITE_URL = "https://fightcampfinder.org"
 SITE_NAME = "MMA Gym Atlas"
@@ -106,7 +107,8 @@ def _gym_ld(gid: str, g: dict) -> dict:
             "hasMap": _maps_url(g)}
 
 
-def _page(path: str, title: str, description: str, crumbs: str, body: str, ld: list[dict], ads: bool = True) -> str:
+def _page(path: str, title: str, description: str, crumbs: str, body: str, ld: list[dict], ads: bool = True,
+          ad: str = "") -> str:
     url = SITE_URL + path
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -137,6 +139,7 @@ def _page(path: str, title: str, description: str, crumbs: str, body: str, ld: l
 <main>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">{SITE_NAME}</a><span aria-hidden="true"> › </span>{crumbs}</nav>
 {body}
+  {ad}
   <footer><a href="/">Map</a> · <a href="/fight-web/">Fight Web</a> · <a href="/gyms/">All gyms</a> · <a href="/fighters/">Fighters</a> · <a href="/about.html">About &amp; data</a> · <a href="/privacy.html">Privacy</a></footer>
 </main>
 </body>
@@ -203,7 +206,8 @@ def _record(fid: str, f: dict, atlas: dict, fights: dict, wiki: str | None) -> s
   <p class="note">Professional fights, newest first, from {source}. <a href="/fight-web/#f={fid}">See {escape(f["name"])} in the Fight Web</a>, the web of who beat who among the ranked fighters.</p>"""
 
 
-def gym_page(gid: str, g: dict, fids: list[str], atlas: dict, ranks: dict, research: dict, by_gym: dict) -> str:
+def gym_page(gid: str, g: dict, fids: list[str], atlas: dict, ranks: dict, research: dict, by_gym: dict,
+             config: dict, ad: str) -> str:
     fighters = atlas["fighters"]
     names = [fighters[f]["name"] for f in fids]
     who = ", ".join(names[:4]) + (f" and {len(names) - 4} more" if len(names) > 4 else "")
@@ -232,6 +236,7 @@ def gym_page(gid: str, g: dict, fids: list[str], atlas: dict, ranks: dict, resea
   <p class="lead">{escape(_place(g))}</p>
   {address}
   <p><a class="cta" href="/#gym={gid}">Open on the map</a></p>
+  {offers_html([link_for("gear", config, gym=g["name"])])}
   <h2>Ranked fighters who train here ({n})</h2>
   <ul class="list">
     {"".join(_fighter_li(f, fighters[f], ranks.get(f, []), None) for f in fids)}
@@ -242,11 +247,12 @@ def gym_page(gid: str, g: dict, fids: list[str], atlas: dict, ranks: dict, resea
     <a href="https://github.com/Brettzim/ufc_gyms_map/issues/new?title={quote('Correction: ' + g['name'])}" rel="nofollow">Suggest a correction</a></p>"""
     ld = [{"@context": "https://schema.org", **_gym_ld(gid, g)},
           _breadcrumbs((SITE_NAME, "/"), ("Gyms", "/gyms/"), (g["name"], f"/gyms/{gid}/"))]
-    return _page(f"/gyms/{gid}/", title, description, '<a href="/gyms/">Gyms</a>', body, ld)
+    return _page(f"/gyms/{gid}/", title, description, '<a href="/gyms/">Gyms</a>', body, ld, ad=ad)
 
 
 def fighter_page(fid: str, f: dict, atlas: dict, ranks: dict, by_gym: dict, research: dict,
-                 fights: dict | None = None, wiki: str | None = None) -> str:
+                 fights: dict | None = None, wiki: str | None = None, config: dict | None = None,
+                 ad: str = "") -> str:
     gid = f.get("gym")
     g = atlas["gyms"].get(gid) if gid else None
     rank = _rank_text(ranks.get(fid, []))
@@ -258,6 +264,18 @@ def fighter_page(fid: str, f: dict, atlas: dict, ranks: dict, by_gym: dict, rese
     else:
         title = f"{f['name']}: training gym — {SITE_NAME}"
         description = f"{f['name']} ({rank}). Training gym not confirmed yet."
+    nxt = f.get("next") or {}
+    if nxt.get("event") and nxt.get("opponent"):
+        description += f" Next: {nxt['event']} vs {nxt['opponent']}."
+    offers = ""
+    if config and nxt.get("event") and nxt.get("opponent"):
+        offers = offers_html([
+            link_for("watch", config, event=nxt["event"], opponent=nxt["opponent"], fighter=f["name"]),
+            link_for("tickets", config, event=nxt["event"], opponent=nxt["opponent"], fighter=f["name"]),
+        ])
+    divisions = " · ".join(
+        f'<a href="/fighters/#{escape(d["id"])}">{escape(d["name"])}</a>'
+        for d in atlas["divisions"] if any(row["f"] == fid for row in d["ranks"]))
     facts = []
     if f.get("record"):
         facts.append(f"Record <b>{escape(f['record'])}</b>")
@@ -308,6 +326,8 @@ def fighter_page(fid: str, f: dict, atlas: dict, ranks: dict, by_gym: dict, rese
   {gym_block}
   {f'<p>Also trains at {" · ".join(also)}</p>' if also else ""}
   {f'<p class="facts">{" · ".join(facts)}</p>' if facts else ""}
+  {offers}
+  {f'<p class="seealso">{divisions}</p>' if divisions else ""}
   <p><a class="cta" href="/#{f'gym={gid}&amp;' if g else ''}fighter={fid}">Open on the map</a>{" · " + " · ".join(links) if links else ""}</p>
   {sources}
   {f'<h2>Ranked teammates at {escape(g["name"])}</h2><ul class="list">' + "".join(_fighter_li(m, atlas["fighters"][m], ranks.get(m, []), None) for m in mates) + "</ul>" if mates else ""}
@@ -321,7 +341,7 @@ def fighter_page(fid: str, f: dict, atlas: dict, ranks: dict, by_gym: dict, rese
     if g:
         person["affiliation"] = _gym_ld(gid, g)
     ld = [person, _breadcrumbs((SITE_NAME, "/"), ("Fighters", "/fighters/"), (f["name"], f"/fighters/{fid}/"))]
-    return _page(f"/fighters/{fid}/", title, description, '<a href="/fighters/">Fighters</a>', body, ld)
+    return _page(f"/fighters/{fid}/", title, description, '<a href="/fighters/">Fighters</a>', body, ld, ad=ad)
 
 
 def gyms_index(atlas: dict, by_gym: dict) -> str:
@@ -358,7 +378,7 @@ def fighters_index(atlas: dict, ranks: dict) -> str:
                if atlas["fighters"][r["f"]].get("gym") in atlas["gyms"] else "")
             + "</span></li>"
             for r in d["ranks"] if r["f"] in atlas["fighters"])
-        sections.append(f"<h2>{escape(d['name'])}</h2><ul class=\"list\">{items}</ul>")
+        sections.append(f'<h2 id="{escape(d["id"])}">{escape(d["name"])}</h2><ul class="list">{items}</ul>')
     body = f"""  <h1>Where UFC-ranked fighters train</h1>
   <p class="lead">Every UFC champion and top-15 ranked fighter and their gym, by weight class.
     <a href="/">See them on the map</a>.</p>
@@ -393,9 +413,12 @@ def sitemap(atlas: dict) -> str:
 
 
 def write_pages(atlas: dict, site_dir: Path = SITE_DIR, research: dict | None = None,
-                fights: dict | None = None, wiki: dict | None = None) -> int:
+                fights: dict | None = None, wiki: dict | None = None,
+                monetization: dict | None = None) -> int:
     """Rewrite every generated page from the atlas (and the research and fight records behind it).
     Returns the number of pages written."""
+    config = load_monetization() if monetization is None else normalize(monetization)
+    ad = ad_unit_html("page", config)
     if research is None:
         research = load_research()
     if fights is None:
@@ -416,9 +439,10 @@ def write_pages(atlas: dict, site_dir: Path = SITE_DIR, research: dict | None = 
         shutil.rmtree(site_dir / name, ignore_errors=True)
     pages = {"gyms/index.html": gyms_index(atlas, by_gym), "fighters/index.html": fighters_index(atlas, ranks)}
     for gid, g in atlas["gyms"].items():
-        pages[f"gyms/{gid}/index.html"] = gym_page(gid, g, by_gym.get(gid, []), atlas, ranks, research, by_gym)
+        pages[f"gyms/{gid}/index.html"] = gym_page(gid, g, by_gym.get(gid, []), atlas, ranks, research, by_gym, config, ad)
     for fid, f in atlas["fighters"].items():
-        pages[f"fighters/{fid}/index.html"] = fighter_page(fid, f, atlas, ranks, by_gym, research, fights, wiki.get(fid))
+        pages[f"fighters/{fid}/index.html"] = fighter_page(
+            fid, f, atlas, ranks, by_gym, research, fights, wiki.get(fid), config, ad)
     for rel, html in pages.items():
         path = site_dir / rel
         path.parent.mkdir(parents=True, exist_ok=True)

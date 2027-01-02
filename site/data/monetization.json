@@ -1,0 +1,21 @@
+{
+  "_comment": "Affiliate IDs and AdSense slot IDs. Blank values never become a tagged URL. See README → Monetization. The weekly update does not edit this file.",
+  "adsense": {
+    "_comment": "Leave enabled false until AdSense has approved the site. Then set enabled to true and paste numeric slot IDs for page and about. Leave panel and rankings blank: the map is an app screen, and ads there got the site turned down. Auto ads stay off.",
+    "enabled": false,
+    "client": "ca-pub-3050085117145274",
+    "slots": {
+      "panel": "",
+      "rankings": "",
+      "about": "",
+      "page": ""
+    }
+  },
+  "affiliates": {
+    "_comment": "amazon_tag is an Amazon Associates tracking ID, for example yoursite-20. watch_url and tickets_url are full affiliate URLs; leave them blank for an ordinary UFC.com or Ticketmaster link. gear_url is optional and replaces the Amazon gear link. Placeholders: {query} {event} {opponent} {fighter} {gym} {tag}.",
+    "amazon_tag": "",
+    "watch_url": "",
+    "tickets_url": "",
+    "gear_url": ""
+  }
+}
